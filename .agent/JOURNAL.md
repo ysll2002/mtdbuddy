@@ -41,6 +41,8 @@
 **给 Paul 的新草稿**（owner 要求）：Gmail 同一线程新建草稿：说明是我们任务列表只显示了一个季度的 bug、今天已修、1 月 6 日起可交 1 月 5 日结束那季（2 月 7 日截止）的说法仍然成立、如看到更早季度逾期请截图。没写季度开始日（production 还没有他的 obligation 记录，未知）。**等 owner 发**；线程里还有一份旧的错误更正草稿，提醒 owner 删掉。
 - 晚间：Paul 回信（截图显示修复后两张季度卡：6 Apr–5 Jan 截止 2/7、6 Apr–5 Apr 截止 5/7）。production `hmrc_obligation_log` 首行证实 HMRC 只返回这两个 Open 义务，Q1/Q2 不再列出（累计制覆盖）。起草回复（Gmail 草稿，未发）：确认时间点、说明最后一期是全年累计、2026-27 年终改为软件内 Final Declaration（2028-01-31 截止，承诺 2027-04 前上线），2025-26 年报仍走 HMRC 网上旧流程（2027-01-31）。Paul 新邮件不在 Gmail，疑似进了 Zoho。
 - owner 要注册 Reddit（lin@mtdbuddy.com）：内置浏览器屏蔽 reddit、Chrome 扩展未连，owner 自行注册。
+- Paul 草稿改写：明确 Final Declaration 即 MTD 下的年度报税（取代旧报税表，不是另加一份）。
+- owner 已自行注册 Reddit 账号。起草第一帖（纯干货、不提产品）：MTD 三个常见误解（累计制/漏交季度/Final Declaration）。已核实 GOV.UK：2026-27 迟交季度更新不计罚分，年度申报和迟缴仍罚。
 
 ---
 
