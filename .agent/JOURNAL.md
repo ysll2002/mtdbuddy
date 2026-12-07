@@ -15,6 +15,13 @@
 
 ---
 
+## 2026-12-07（owner 对话）
+
+- Vance Russell（联系表单）：不是注册用户，问题和 Paul 一样（HMRC 只显示截止日在 2027 的两个累计季度）。owner 已回信要截图。
+- HMRC ULJ714（12-07 Rekha）：除 Individual Losses PUT（Create or Amend Losses and Claims）外全部 Okay。今天在 staging 用 GK649364B / XBIS12345678901 重测：默认和 STATEFUL 都是 400 RULE_TAX_YEAR_NOT_ENDED（corr 186179e6…、7cb262b5…）。2026-27 是 v7 支持的第一年，2027-04-06 之前不可能成功。已起草回信（Gmail 草稿，未发），附 correlation ID，请 HMRC 给出测试方法或先接受、4 月后补交成功调用。
+
+---
+
 ## 2026-12-06（owner 对话）
 **季度提前提交修复**（owner 给了补丁 `mtd-buddy-fixes-2026-12-06.patch`，来自另一个会话：12-05 第一笔真实季度更新是 2027-04-05 结束的季度，提前四个月发给 HMRC 被 400 拒，用户看到原始 JSON，日志只有状态码）：`git am` 无冲突应用，tsc、next build、7 语言 key 校验都通过。PR #144 合进 staging（`1c35d2c`，部署成功）。内容：没结束的季度不能提交（lib/period.ts，按英国日期；submit-quarter 返回 PERIOD_NOT_ENDED；任务卡/代理客户页/季度页显示「X 起可以提交」）；记录不能带未来日期；HMRC 拒绝时说明没有提交，引用 HMRC 原话、代码和 correlation id（7 语言）；hmrc_api_log 记 error_code（只记代码不记 body）；季度页导入账单只取本季度的行。staging 实测：2026-10-06～2027-01-05 季度页显示黄色「这个季度还没有结束」，提交按钮「2027年1月6日 起可以提交」且禁用。**未发 production；迁移 `20261206_hmrc_api_log_error_code.sql`（加 error_code 列 + 索引）还没在任何库执行**——不执行也不会丢日志（代码会退回不带该列再写一次）。等 owner 确认发布和执行 SQL。
 **发布 + SQL**（owner：「发布并执行 SQL」）：PR #145 staging→main（merge `5dd10f5`），Vercel production 部署完成；冒烟 /、/login 200，dashboard 307，/api/hmrc/tasks 和 submit-quarter 未登录 401。迁移 hmrc_api_log_error_code 已在 production（Supabase `MTD Buddy`）和 staging（`MTD Buddy Staging`）执行，production 已确认有 error_code 列和 hmrc_api_log_error_idx 索引。PR #146 同步回 staging（`109ef86`），两边内容一致。
