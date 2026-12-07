@@ -4,6 +4,13 @@
 
 **最后更新：2026-11-14（PR #34 年终 sandbox）；之前 2026-11-13 下午（owner 实时对话：填好 HMRC Software Choices + WCAG 表。指标仍是 10-10 的快照，没有重拉）**
 
+## 2026-12-07 指标快照（production，排除 owner 找人注册的号和 owner 自己的号）
+- 注册 54（近 7 天 2，近 30 天 7；GOV.UK finder 收录 11-20 后 7 个）；其中代理号 1 个，代理客户 0。
+- 连过 HMRC 21 人（finder 收录后注册的 5 人；近 7 天新连 2）。有手动记录的 3 人。
+- **通过 App 的真实申报：0**。下一个可提交窗口 2027-01-06 至 02-07（6 Apr–5 Jan 累计更新）。
+- 会计所冷邮件 3 批 60 封：0 点击、0 回复。
+- mtd-reminder 只在截止前 10–18 天发（约 1-20 至 1-28），窗口 1-06 开时没有提醒。
+
 ## 2026-11-27 改名 MTD Buddy ✅ 已上线
 - **Vercel 项目已改名 `mtdbuddy`**（同一个 ID prj_hXqav…）。deploy.yml 按 ID 链接（PR #92，staging `bf2c307`），改名后 staging 部署成功。API 调用一律用项目 ID。Google 登录页的应用名已改成 MTD Buddy，主页、隐私、条款链接都指向 mtdbuddy.com。Supabase 项目显示名已改成「MTD Buddy」和「MTD Buddy Staging」（ID、连接地址都没变；组织名还是 EasyTax）。
 - **Production = main = staging = `de5f230`**（2026-11-28 owner 批准；PR #97 发布 #96：首页按钮「For sole traders」改成「For individuals」，副标题「Free — file your own MTD quarterly updates and VAT returns」，7 种语言；冒烟通过）。上一版 `4a466f8`（2026-11-28 owner 说「Yes, release」；PR #95 发布 #91 staging 改到 staging.mtdbuddy.com、#92 deploy.yml 按项目 ID 链接、#93/#94 首页 hero 改成「For sole traders」/「For accounting firms」两个入口。production 由 Vercel Git 集成部署，冒烟：首页 200 有新按钮、/register、/agent/register、checker 200，easytax.vip 308）。上一版 `3387944`（2026-11-27 PR #90 发布 #88 大号「HMRC recognised」徽章、全站不再用「approved」，#89 顶部横幅改成「MTD Buddy is HMRC recognised」；owner 授权）。更早一版 `712add7`（2026-11-27 PR #87 发布 #86：首页「HMRC-recognised software」徽章、页脚一行和 FAQ，都链接到 GOV.UK finder，owner 授权）。上一版 `70c4c05`（2026-11-27 owner 说「发布」；PR #85 = #82 filing-window 指标、#83 激活邮件修正、#84 改名 MTD Buddy；无迁移）。

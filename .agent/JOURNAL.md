@@ -22,6 +22,8 @@
 
 - **Losses PUT 400 已解决**：HMRC 源码里有 sandbox 专用头 `suspend-temporal-validations: true`，可跳过 RULE_TAX_YEAR_NOT_ENDED。[PR #168](https://github.com/ysll2002/mtdbuddy/pull/168) 合进 staging `c90f61f`（EoyWorkspace 勾选框，production 永不发送）。staging 重测 2026-27：Losses PUT 204（1d2f9223…）、Tax Liability Adjustments PUT 204（687ed0a4…）、Winter Fuel PUT 204（9be0f317…）。给 Rekha 的 ULJ714 草稿已改成报告成功（未发）。
 
+- owner 问「下一步怎么推进」：拉了 production 指标（见 STATE 12-07 快照），建议顺序：① 发 Rekha 回信拿年终+房产批准→改 finder 条目（报税表/房产/VAT/utm）② 1 月窗口做出第一批真实申报（1-06 主动通知 21 个已连 HMRC 用户 + staging 演练 Q3 累计流程，目标 2-07 前 ≥5 笔）③ £5k 测试预算集中在 1-20 至 2-07 的搜索广告 ④ 暂停会计所冷邮件和 App 上架。
+
 ---
 
 ## 2026-12-06（owner 对话）
