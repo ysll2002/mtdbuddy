@@ -31,7 +31,7 @@
 ## 2026-11-24
 
 - staging = `0628843`（PR #62–#74）；production = `b402c50`（到 PR #72）。PR #74（年终全套 108 个端点 + 房产 records）**只在 staging**，迁移 `20261124_property_records` 只上了 staging。
-- HMRC 2026-ULJ714：年终订阅被退回，需要全量 sandbox 测试 + 新 checklist，计划见 `hmrc/2026-11-eoy-subscriptions/TESTING-PLAN.md`。SDST WFG726 仍在等。
+- HMRC 2026-ULJ714：年终订阅被退回，需要全量 sandbox 测试 + 新 checklist，计划见 `hmrc/2026-11-eoy-subscriptions/TESTING-PLAN.md`。SDST WFG726 仍在等。 **2026-12-07 ULJ714 Rekha 回复：只剩 Losses PUT；已用 sandbox 头 suspend-temporal-validations 拿到 204（PR #168），回信草稿待 owner 发。**
 
 ## HMRC
 

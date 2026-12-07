@@ -20,6 +20,8 @@
 - Vance Russell（联系表单）：不是注册用户，问题和 Paul 一样（HMRC 只显示截止日在 2027 的两个累计季度）。owner 已回信要截图。
 - HMRC ULJ714（12-07 Rekha）：除 Individual Losses PUT（Create or Amend Losses and Claims）外全部 Okay。今天在 staging 用 GK649364B / XBIS12345678901 重测：默认和 STATEFUL 都是 400 RULE_TAX_YEAR_NOT_ENDED（corr 186179e6…、7cb262b5…）。2026-27 是 v7 支持的第一年，2027-04-06 之前不可能成功。已起草回信（Gmail 草稿，未发），附 correlation ID，请 HMRC 给出测试方法或先接受、4 月后补交成功调用。
 
+- **Losses PUT 400 已解决**：HMRC 源码里有 sandbox 专用头 `suspend-temporal-validations: true`，可跳过 RULE_TAX_YEAR_NOT_ENDED。[PR #168](https://github.com/ysll2002/mtdbuddy/pull/168) 合进 staging `c90f61f`（EoyWorkspace 勾选框，production 永不发送）。staging 重测 2026-27：Losses PUT 204（1d2f9223…）、Tax Liability Adjustments PUT 204（687ed0a4…）、Winter Fuel PUT 204（9be0f317…）。给 Rekha 的 ULJ714 草稿已改成报告成功（未发）。
+
 ---
 
 ## 2026-12-06（owner 对话）
