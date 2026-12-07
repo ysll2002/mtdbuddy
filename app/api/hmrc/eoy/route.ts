@@ -17,7 +17,7 @@ import { recordsEndpoint, buildFromRecords, type PropertyRecord } from '@/lib/hm
 //
 //   GET                      the catalog, grouped into sections, and whose
 //                            return this is
-//   POST { endpoint, params, body?, scenario?, records? }
+//   POST { endpoint, params, body?, scenario?, suspendTemporal?, records? }
 //                            one HMRC call; HMRC's status, correlation ID and
 //                            response body are returned as HMRC sent them, so
 //                            its error codes and messages reach the customer
@@ -68,6 +68,8 @@ type Body = {
   query?: Record<string, string>;
   body?: unknown;
   scenario?: string;
+  // Sandbox only: let an end-of-year endpoint accept a tax year that hasn't ended.
+  suspendTemporal?: boolean;
   // Records-built property endpoints: which records to add up.
   records?: { fromDate?: string; toDate?: string; periodStart?: string; fhl?: boolean };
   preview?: boolean;
@@ -105,6 +107,7 @@ export async function POST(req: NextRequest) {
   const q = buildQuery(e, input.query);
   if ('error' in q) return NextResponse.json({ error: q.error }, { status: 400 });
   const scenario = !IS_HMRC_PRODUCTION && input.scenario && SCENARIO_RE.test(input.scenario) ? input.scenario : undefined;
+  const suspendTemporal = !IS_HMRC_PRODUCTION && input.suspendTemporal === true;
 
   // Request body: from the records for records-built endpoints, otherwise
   // what the customer entered in the form.
@@ -135,7 +138,7 @@ export async function POST(req: NextRequest) {
 
   let result;
   try {
-    result = await hmrcRequest(e.method, built.path + q.qs, ctx.token, { version: e.version, body, scenario });
+    result = await hmrcRequest(e.method, built.path + q.qs, ctx.token, { version: e.version, body, scenario, suspendTemporal });
   } catch (err) {
     return fail(err);
   }
