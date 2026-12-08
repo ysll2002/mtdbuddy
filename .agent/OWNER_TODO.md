@@ -9,6 +9,7 @@
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
 | O-1 | 把 lin@ / support@ / hello@ 收到的邮件设成自动转发到 Gmail（Zoho Mail → 设置 → 邮件转发） | 用户来信会落在 Zoho（比如 Paul 12-07 的回信），我每天只能读 Gmail。看不到就没法第一时间起草回复，1 月申报窗口最需要快 | 5 分钟 | 12-10 | open |
+| O-4 | 发出 Gmail 草稿「MTD ITSA obligations for customers who sign up mid-year」给 SDST（已起草好，直接发） | 确认年中加入的用户没有 Q1/Q2 义务、不算迟交，累计提交包含 4 月以来全部数据。我们首页卡片已经这么跟用户说了，需要 HMRC 书面确认 | 2 分钟 | 12-09 | open |
 | O-3 | 开 Google Ads 账户并绑卡，然后把账户 ID 告诉我 | M5 搜索广告测试：1-20 → 2-07 投放，预算 £2,500（在已批的 £5k 测试预算内）。关键词、广告文案、落地页、止损规则都由我准备，你只需要开户、付钱 | 20 分钟 | 2027-01-10 | open |
 
 ## 需要你决定
@@ -26,6 +27,8 @@
 | L-2 | 确认 11-27 改名清单里这三件做了没有：Search Console 的 Change of address、GA4 数据流网址改成新域名、注册 mtdbuddy.co.uk | 10 分钟 |
 
 ## 在等别人（不用你做，我盯着）
+
+- **SDST 年中加入义务确认**（O-4 发出后）：回复如与首页卡片说法不一致，立刻改文案（`dashboard.tasks.nextIncludesEarlier`、`quarter.includesEarlier`）。
 
 - **HMRC ULJ714（Rekha）**：等年终和房产 API 订阅批下来。批了之后，我起草给 Paul Anderson 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
 
