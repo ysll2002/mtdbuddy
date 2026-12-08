@@ -17,7 +17,7 @@
 
 ## 2026-12-08（owner 对话）
 
-- owner 要去掉卡片上的「Add records」和 records 功能 → 指出整个删掉会违反 HMRC 数字记录要求（In-Year #6），owner 选「个人端隐藏 Records 页、底层保留」。#183：卡片只剩「See the figures →」，文案不再提 records，季度页「Review them in Records」链接改成「如需计入请改下面数字」，7 语言；提交时的 figuresMatchRecords 不变。已合 staging `f8d60be`，**未发 production**。
+- owner 要去掉卡片上的「Add records」和 records 功能 → 指出整个删掉会违反 HMRC 数字记录要求（In-Year #6），owner 选「个人端隐藏 Records 页、底层保留」。#183：卡片只剩「See the figures →」，文案不再提 records，季度页「Review them in Records」链接改成「如需计入请改下面数字」，7 语言；提交时的 figuresMatchRecords 不变。已合 staging `f8d60be`；owner「Release now」→ #184 发布到 production（`a3fde31`），#185 同步回 staging，Vercel 自动部署成功。
 - owner 问能否让用户登录就补报、不等 1 月 → 结论：真逾期的（4 月起强制）现在就能报；年中加入的没有更早的期，只能等 5 Jan 期结束。HMRC 规范（物业版）写可在期末前 10 天提前报（即 12-26 起），自雇是否适用未确认；HMRC 指南摘要称一次较晚的累计更新可关闭之前漏报的期。提议把这两个问题加进 SDST 草稿，owner 说**暂不**。不做代码改动。
 - owner 要看登录后的界面 → 本地预览（main `4b95065` + 本地 stub）截图。发现季度页营业额框写「Turnover for this quarter」，但季度更新是从 4 月 6 日累计的，容易让人只填三个月 → #180 改成「Turnover from {start} to {end}」（7 语言），已合 staging `fe37c04`；owner「Release now」→ #181 发布到 production（`0ed6711`），#182 同步回 staging，Vercel 自动部署成功。
 - 小红书笔记 4：图 04/05 的 2027 日期加上年份、05 加网站和「个人用户全部免费」（owner 要求，仅此一张图破例放网址）；正文已重填（页面刷新过）。等 owner 换图、排序、发布（O-5）。
