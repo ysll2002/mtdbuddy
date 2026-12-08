@@ -61,6 +61,14 @@ const nextConfig: NextConfig = {
             destination: 'https://easytax.vip/:path*',
             permanent: true,
           }]),
+      // The old /onboarding mock asked for a Government Gateway ID and
+      // password. MTD Buddy only connects to HMRC through HMRC's own sign-in
+      // (OAuth), so the page is gone and the path goes to the dashboard.
+      {
+        source: '/onboarding',
+        destination: '/dashboard',
+        permanent: true,
+      },
       {
         source: '/privacy-policy',
         destination: '/privacy',

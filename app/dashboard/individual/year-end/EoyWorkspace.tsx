@@ -247,6 +247,11 @@ function EndpointCard({ e, taxYear, qs, sandbox, ids, businesses, lastGet, onRes
   const shownParams = params.filter(p => p !== 'taxYear');
   // In plain mode the sandbox scenario is only shown where HMRC requires one.
   const showScenario = sandbox && e.scenarios.length > 0 && (!plain || !!e.scenarioRequired);
+  // Sandbox testing only: end-of-year endpoints refuse a tax year that hasn't
+  // ended (RULE_TAX_YEAR_NOT_ENDED). HMRC's suspend-temporal-validations
+  // header lifts that rule in the sandbox, so they can be tested in-year.
+  const showSuspend = sandbox && !plain && (e.method === 'PUT' || e.method === 'POST');
+  const [suspendTemporal, setSuspendTemporal] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [query, setQuery] = useState<Record<string, string>>({});
   // A few sandbox endpoints have no default response: HMRC refuses the call
@@ -283,6 +288,7 @@ function EndpointCard({ e, taxYear, qs, sandbox, ids, businesses, lastGet, onRes
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           endpoint: e.id, params: p, query, scenario: scenario || undefined,
+          suspendTemporal: (showSuspend && suspendTemporal) || undefined,
           body: e.recordsBuilt ? undefined : pruneValue(body),
           records: e.recordsBuilt ? recordsWindow() : undefined,
           preview: previewOnly || undefined,
@@ -337,6 +343,13 @@ function EndpointCard({ e, taxYear, qs, sandbox, ids, businesses, lastGet, onRes
                 <p lang="en" className="text-xs mt-1" style={{ color: '#4A4035', lineHeight: 1.55 }}>{description}</p>
               </details>
             ))}
+
+          {showSuspend && (
+            <label className="flex items-center gap-2 mb-3 text-xs" style={{ color: '#4A4035' }}>
+              <input type="checkbox" checked={suspendTemporal} onChange={ev => setSuspendTemporal(ev.target.checked)} />
+              <span>Sandbox: allow a tax year that hasn&rsquo;t ended (<code>suspend-temporal-validations</code>)</span>
+            </label>
+          )}
 
           {(shownParams.length > 0 || e.query.length > 0 || showScenario) && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">

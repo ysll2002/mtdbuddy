@@ -326,7 +326,7 @@ export async function hmrcRequest(
   method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   path: string,
   token: string,
-  opts: { version: string; body?: unknown; scenario?: string },
+  opts: { version: string; body?: unknown; scenario?: string; suspendTemporal?: boolean },
 ): Promise<HmrcResult> {
   const fh = await fraudHeaders();
   const headers: Record<string, string> = {
@@ -334,6 +334,7 @@ export async function hmrcRequest(
     Accept:        `application/vnd.hmrc.${opts.version}+json`,
     ...fh,
     ...testScenarioHeader(opts.scenario),
+    ...suspendTemporalHeader(opts.suspendTemporal),
   };
   // Bodiless POSTs (Ignore Employment, Disapply Late Accounting Date Rule,
   // the calculation triggers) go without a body.
@@ -367,6 +368,19 @@ export async function hmrcRequest(
 function testScenarioHeader(scenario?: string): Record<string, string> {
   if (IS_HMRC_PRODUCTION || !scenario) return {};
   return { 'Gov-Test-Scenario': scenario };
+}
+
+/**
+ * suspend-temporal-validations lets the sandbox accept an end-of-year
+ * submission before the tax year has ended. Without it, endpoints such as
+ * Create or Amend Losses and Claims (Individual Losses 7.0) answer
+ * RULE_TAX_YEAR_NOT_ENDED for every year they support until 6 April 2027, so
+ * they could never be tested. HMRC ignores the header in production; it is
+ * dropped there anyway.
+ */
+function suspendTemporalHeader(suspend?: boolean): Record<string, string> {
+  if (IS_HMRC_PRODUCTION || !suspend) return {};
+  return { 'suspend-temporal-validations': 'true' };
 }
 
 // ─── Business Details ─────────────────────────────────────────────────────────
