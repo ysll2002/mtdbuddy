@@ -130,7 +130,7 @@ PR #136–#138（staging `2a75a7b`）：第 3 步其他收入全部改成白话�
 
 ## 2026-12-01（owner 对话）
 **今日执行**：owner 发出给 SDST 的 App 询问邮件（主题 "MTD Buddy - adding native iOS and Android apps (MOBILE_APP_VIA_SERVER)"）。发前改了措辞：License-IDs 不说「已同意」，改为「仍在原工单讨论，App 跟随结论」；加了「回复前 App 不调 HMRC production」。
-**HMRC 核对（Gmail）**：App 询问工单号 2026-ZDU134（自动回执）。年终：WFG726 和 ULJ714 都在 11-25 交了全量 sandbox 证据 + checklist，之后 SDST 没有新回复，仍待审；production 年终仍由 HMRC_PRODUCTION_EOY_APIS 挡着。Paul Anderson 12-01：MTD Buddy 将在本周五（12-04）的 Software Choices 更新中上线。
+**HMRC 核对（Gmail）**：App 询问工单号 2026-ZDU134（自动回执）。年终：WFG726 和 ULJ714 都在 11-25 交了全量 sandbox 证据 + checklist，之后 SDST 没有新回复，仍待审；production 年终仍由 HMRC_PRODUCTION_EOY_APIS 挡着。用户 Paul 12-01：MTD Buddy 将在本周五（12-04）的 Software Choices 更新中上线。
 **会计公司第 3 批**：再查 900 家 Companies House 事务所，新核实 36 家带邮箱；挑 20 家有自雇/个体户服务的，建了 20 封个性化 Gmail 草稿（campaign firms_2026_12_01，未发），CSV 已标 drafted、12-08 起跟进。核对 Gmail：第 2 批 20 封其实 11-30 都已从 lilingabriel@gmail.com 发出（不是 lin@），CSV 已改 sent、12-07 起跟进。第 3 批 20 封草稿按 owner 要求去掉落款里的「(Finance Panda Limited)」和链接。
 **会计公司邮件效果（GA4 截至 12-01）**：firm_email 来源 0 次访问（firms_2026_11_30、firms_followup_2026_11_27 都是 0）；链接带 UTM 正常、GA4 能记录其他 UTM（gov-finder），所以是真的没人点。无回复、无退信、无自动回复。
 **App 相关**：PR #99 合进 staging（f087b35，部署成功）：新增 /delete-account 页（Play 要求，应用内步骤 + support@ 邮件 + 保留数据说明）、favicon E→M、App 删号文案补充「部分数据按隐私政策保留一段时间」。
@@ -489,14 +489,14 @@ API 路由 `/api/hmrc/year-end` 在 HMRC_ENV=production 时一律 403；生产�
 
 ## 2026-11-13 下午（owner 实时对话）
 
-**HMRC**：owner 给了 Paul Anderson（11-11）邮件的三个附件让我填。已填好，放在 `hmrc/2026-11-software-choices/`：
+**HMRC**：owner 给了 用户 Paul（11-11）邮件的三个附件让我填。已填好，放在 `hmrc/2026-11-software-choices/`：
 ① Software Choices 表：EasyTax / Finance Panda Limited / Individual / 不支持 agent / Quarterly submissions / Standard 期间（日历季度没测过，写进备注）/ Sole trader / 不支持多个 SE 业务（代码只取第一个 self-employment）/ Record keeping / 浏览器 / VAT=Yes / 语言只写 English（申报页面没完整翻译）/ 无障碍声明 Not yet available / Free version available。主页 URL 用首页，因为 /mtd-software 仍有 stg-010 的不实声明。
 ② WCAG 2.1 AA 表：用 axe-core 测了 7 个公开页面，并做了代码检查：28 项 Supports、11 项 Partially、8 项 N/A、1 项 Does Not Support（1.3.5 autocomplete）。dashboard 需要登录，没跑自动测试，也没用屏幕阅读器测。
 ③「Complete Initial Set-up Process」只是 Developer Hub 操作说明，没有要填的内容。
 用 XML 直接写单元格，保留了下拉框（openpyxl 会删掉 x14 数据验证）。填表人姓名留空。
 **发现**：main 从 10-14 起**完全免费**（PR #31），但 11-13 上午的 CMQAA-712 草稿写的是「非免费 £20+VAT」，发之前必须改。memory 里两处过时的定价已更正。
 **失败**：内置浏览器登录的 Gmail 不是 HMRC 那个账号，没法直接读邮件。
-**补充**：owner 想申请 final declaration、房东收入（SA105）和 CT600。整理了对应的 API：Property Business、BSAS、Individual Losses、各类 Individuals 收入 API。CT600 不在 MTD API 里，要走 GovTalk/Transaction Engine 加 iXBRL，并经过 SDST 认可。给 Paul Anderson 的回信草稿写在 `hmrc/2026-11-software-choices/reply-to-paul-anderson.md`（这次会话没有 Gmail connector，所以没存进 Gmail）。草稿附上两张表，说明网站改好之后再上列表，并问年终功能和 property 现在能不能申请、CT600 该找谁。
+**补充**：owner 想申请 final declaration、房东收入（SA105）和 CT600。整理了对应的 API：Property Business、BSAS、Individual Losses、各类 Individuals 收入 API。CT600 不在 MTD API 里，要走 GovTalk/Transaction Engine 加 iXBRL，并经过 SDST 认可。给 用户 Paul 的回信草稿写在 `hmrc/2026-11-software-choices/reply-to-paul-anderson.md`（这次会话没有 Gmail connector，所以没存进 Gmail）。草稿附上两张表，说明网站改好之后再上列表，并问年终功能和 property 现在能不能申请、CT600 该找谁。
 
 ---
 
@@ -504,7 +504,7 @@ API 路由 `/api/hmrc/year-end` 在 HMRC_ENV=production 时一律 403；生产�
 
 **HMRC**：🎉 **production 已批准（2026-11-11）**。John Morris 在 CMQAA-923 / 2026-NQM717 线程确认：ITSA 的 FPH 评估通过，`EasyTax VIP` production 应用（ID 50b9bae2-…）已批准 11 个 ITSA API，外加 VAT (MTD) API。另一个重复的应用 `EasyTax.VIP` 被拒（我们本来就要求关掉它）。
 没批的只有 Check a UK VAT Number 2.0。同一天 Ciaran 在 CMQAA-712 / 2026-DTG878 线程说：这个 API 要交 checklist + 测试提交；另外想上 VAT 兼容软件列表，需要先做一次 live VAT 提交，14 天内报 VRN。
-同日还有：Developer Hub 的验证邮件（之后 owner 在 production 应用加了 client secret，说明已验证）；Paul Anderson（HMRC）发来 ITSA Software Choices 和无障碍 checklist 的邮件，**还没处理**。
+同日还有：Developer Hub 的验证邮件（之后 owner 在 production 应用加了 client secret，说明已验证）；用户 Paul（HMRC）发来 ITSA Software Choices 和无障碍 checklist 的邮件，**还没处理**。
 **今日执行**：在 CMQAA-712 线程里用 `create_draft` 存了回复草稿（未发送）：① 撤回 Check a UK VAT Number 2.0（grep 过代码，没有调用它）；② VAT 列表信息：名称 EasyTax、URL、使用者=Businesses、非 bridging、5 个 VAT 端点都用、非免费（£20+VAT 每次）；live VRN 等有 VAT 客户提交后再报；③ ITSA 列表另找 makingtaxdigital-softwarevendors。
 **学到 / 决定**：Gmail connector 有时连的是 lilin.gabriel.uk@（hello@easytax.vip 转到这里），HMRC 邮件在 lilin.gabriel@，查不到时先看连的是哪个账号。另外 11-12 owner 还让我做了一份求职简历（与 EasyTax 无关），以及 11-11 提出要把网站文案从 test 改成可以真实报税（被打断，**还没做**，见 STATE）。
 **失败**：无。

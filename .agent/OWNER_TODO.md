@@ -30,7 +30,7 @@
 
 - **SDST 年中加入义务确认**（O-4 发出后）：回复如与首页卡片说法不一致，立刻改文案（`dashboard.tasks.nextIncludesEarlier`、`quarter.includesEarlier`）。
 
-- **HMRC ULJ714（Rekha）**：等年终和房产 API 订阅批下来。批了之后，我起草给 Paul Anderson 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
+- **HMRC ULJ714（Rekha）**：等年终和房产 API 订阅批下来。批了之后，我起草给 用户 Paul 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
 
 ## 已完成
 
