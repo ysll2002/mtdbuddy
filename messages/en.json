@@ -707,6 +707,7 @@
     "changeIfCounted": "Change a figure below if any of them should be counted.",
     "income": "Income",
     "turnoverQuarter": "Turnover for this quarter",
+    "turnoverPeriod": "Turnover from {start} to {end}",
     "expenses": "Allowable expenses",
     "about": "About {label}",
     "checkTitle": "Check before you send to HMRC",

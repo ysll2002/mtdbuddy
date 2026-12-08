@@ -707,6 +707,7 @@
     "changeIfCounted": "غيّر رقمًا أدناه إذا كان يجب احتساب أي منها.",
     "income": "الدخل",
     "turnoverQuarter": "إيرادات هذا الربع",
+    "turnoverPeriod": "الإيرادات من {start} إلى {end}",
     "expenses": "المصروفات القابلة للخصم",
     "about": "حول {label}",
     "checkTitle": "راجع قبل الإرسال إلى HMRC",

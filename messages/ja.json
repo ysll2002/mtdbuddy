@@ -707,6 +707,7 @@
     "changeIfCounted": "含めるべきものがあれば、下の数字を変更してください。",
     "income": "収入",
     "turnoverQuarter": "この四半期の売上",
+    "turnoverPeriod": "{start}〜{end}の売上",
     "expenses": "必要経費",
     "about": "{label}について",
     "checkTitle": "HMRC に送信する前に確認してください",

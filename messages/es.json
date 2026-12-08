@@ -707,6 +707,7 @@
     "changeIfCounted": "Cambia una cifra abajo si alguno debe contarse.",
     "income": "Ingresos",
     "turnoverQuarter": "Facturación de este trimestre",
+    "turnoverPeriod": "Facturación del {start} al {end}",
     "expenses": "Gastos deducibles",
     "about": "Sobre {label}",
     "checkTitle": "Revisa antes de enviar a HMRC",
