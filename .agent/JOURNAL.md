@@ -17,6 +17,7 @@
 
 ## 2026-12-08（owner 对话）
 
+- owner 要发小红书「错过前两次报税怎么办」→ 起草笔记 4（5 张图 + 正文，`marketing/xiaohongshu/`），查证 GOV.UK：2026/27 季度更新迟交不记罚分。发帖由 owner 做（O-5）。
 - owner 要求起草给 SDST 的确认邮件 → Gmail 草稿（年中加入用户的 Q1/Q2 义务、迟交、累计范围、能否提前交、Obligations API 是否权威），OWNER_TODO O-4。
 - owner「Release now」→ #178 发布 #175–#177 到 production（`4b95065`），Vercel 正常自动部署，冒烟通过；#179 同步回 staging。
 - owner 问「4 月 6 日后两个季度是不是迟交了、HMRC 有没有接口直接报」：答复——HMRC 对这些用户没有 Q1/Q2 义务，不算迟交、没有罚分；累计接口按义务期间提交，1 月那次已包含 4 月以来全部数据。
