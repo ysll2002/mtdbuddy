@@ -325,8 +325,12 @@ function QuarterForm() {
 
       {notEnded && (
         <div role="status" className="p-4 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#FEF3C7', color: '#92400E', lineHeight: 1.55 }}>
-          <p className="font-semibold mb-1">{t('notEndedTitle')}</p>
-          <p>{t('periodNotEnded', { end: fmtDate(end), opens: fmtDate(opensOn) })}</p>
+          <p className="font-semibold mb-1">{t('notEndedOpens', { opens: fmtDate(opensOn) })}</p>
+          <p>{t('notEndedBody', { start: fmtDate(start), end: fmtDate(end), opens: fmtDate(opensOn) })}</p>
+          {/* HMRC rolls the quarters before someone signed up into their first
+              update (e.g. 6 April to 5 January). Say so, or the customer
+              thinks two quarters are missing (owner, 2026-12-08). */}
+          {params.get('first') === '1' && <p className="mt-2">{t('includesEarlier', { start: fmtDate(start) })}</p>}
         </div>
       )}
 
@@ -340,7 +344,7 @@ function QuarterForm() {
         <div className="flex items-start gap-3">
           <div className="flex-1 text-sm" style={{ color: '#4A4035', lineHeight: 1.55 }}>
             <p className="font-semibold mb-3" style={{ color: '#1C1208' }}>
-              {noRecords || !pulledAt ? t('twoWays') : t('filledIn')}
+              {noRecords || !pulledAt ? t('twoWays') : notEnded ? t('soFar', { opens: fmtDate(opensOn) }) : t('filledIn')}
             </p>
             <div className="grid sm:grid-cols-2 gap-2">
               <button type="button"
