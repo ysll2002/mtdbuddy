@@ -5,6 +5,26 @@
 >
 > Owner 可以直接编辑这个文件来改优先级或否掉条目，agent 每天开工时会读。
 
+## 作战计划（2026-12-07 起由 agent 主导，每天复盘时更新）
+
+**目标**：2027-11 窗口 ≥1 万人报税。眼下的抓手是拿到**第一批真实申报**，并测出每个首次申报的获客成本。
+**截至 12-07**：注册 54，连过 HMRC 21，真实申报 **0**。
+
+| 里程碑 | 截止 | 完成标准 | 谁 | 状态 |
+|---|---|---|---|---|
+| M1 年终 + 房产 API 获批 | HMRC 定 | ULJ714 全部订阅通过 | HMRC（回信 12-07 已发） | 等 HMRC |
+| M2 GOV.UK finder 条目更新 | M1 后 3 天内 | 给 Paul Anderson 的邮件发出：加 Tax return、UK / foreign property、VAT，链接带 utm | agent 起草，owner 发 | 等 M1 |
+| M3 1 月申报准备就绪 | 2027-01-05 | ① staging 按 1-06 场景演练累计季度更新，通过；② 1-06 给已连 HMRC 的用户发的通知（文案 + 发送方式）owner 已批准；③ 窗口期的监控查询就绪 | agent | 未开始 |
+| M4 首批真实申报 | 2027-02-07 | ≥5 个真实用户通过 App 成功提交（production hmrc_api_log 2xx） | agent 盯，owner 发信 | — |
+| M5 搜索广告测试 | 方案 12-31，开户 1-10，投放 1-20 → 2-07 | 每个首次申报成本 ≤ £40，超过就停 | agent 出方案，owner 开户付钱 | 等 O-3 |
+| M6 复盘 | 2027-02-15 | 各渠道每个首次申报的成本，据此定全年预算 | agent | — |
+
+**暂停到 M6**：
+- 会计所冷邮件（stg-009，60 封，0 回复）
+- 原生 App 上架（等 SDST）
+- 社媒四平台全面开号（stg-017）。只保留 Reddit / 小红书答疑，几乎零成本
+- 波兰语 / 罗马尼亚语兼职（等 owner 决定 D-2）
+
 | id | 标题 | 状态 | Risk | Metric | 分支 / PR | 备注 |
 |---|---|---|---|---|---|---|
 | stg-001 | 查清两套自动化增长系统的分工 | proposed | N/A | owner 给出书面分工 | — | 见下方说明；BLOCKED，需 owner 决定。2026-09-22：main 已推进到 PR#20，仍有 #21/#22/#23 挂起 4–6 天未合，production 落后 main 0 个提交但 5 天没有新合并 |
@@ -16,15 +36,20 @@
 | stg-006 | 首页视觉改版："Friendly Flat" 方向（粗描边+cobalt/yellow强调色）预览 | in-progress | MEDIUM | owner 看完 staging 预览后决定是否推广到全站 | `agent/2026-09-22-hero-friendly-flat-preview` / [PR #25](https://github.com/ysll2002/easytax/pull/25) | owner 反馈首页太像 AI 生成网站 → 出了 3 个设计方向 → owner 选中方向 C → 已应用到首页 hero（仅 hero + 公告条，SiteHeader 和其余板块未动），owner 明确要求实现，超出当日 1 项额度但因是 owner 直接指令而做，见 JOURNAL 2026-09-22。等 owner 看完 Vercel PR 预览决定：ship it（合 staging）/ 调整方向 / 推广到全站（更大范围的改动，需要单独评估） |
 | stg-007 | 向 HMRC 书面确认在审 ITSA 申请是否受截止令影响 | done | HIGH（compliance） | HMRC 书面答复 | — | 2026-10-04 解决：HMRC 正式说明 8-10 之前提交的申请继续审，我们 7-08 提交，在范围内。FPH 回信 9-25 已发出，9-29 转 FPH 团队审。剩余风险移到 stg-010 |
 | stg-008 | 让 PR #24 的埋点修复真正上线：staging 合并后还需 staging→main | proposed | LOW | production `never_fired` 中 schedule_requested / editorial_standards_viewed 消失 | PR #24 | 2026-09-23 新增。production 只从 main 构建（metrics `deployment.built_from_main`），本 agent 的 PR 都对 staging，合进 staging 不会改变线上。纯 owner 操作，agent 不合并不部署 |
-| stg-009 | 探索会计师事务所渠道（小型事务所的多客户 MTD 工作台 / 合作页） | in-progress | MEDIUM | 先做 5 个会计师访谈或 1 个 /for-accountants 着陆页的等候名单数 | — | 2026-09-23 新增，PROPOSE-ONLY。依据：HMRC 统计 £50k+ 首批人群 75% 有会计师代理（owner 自己发的市场分析邮件引用）。方向性决策，且取决于 stg-007 结果，不自主实现。2026-10-05：owner 想做面向会计师事务所的功能，并要求找事务所邮箱做冷邮件外联（「给他们定制 MTD 报税流程」）。已整理 14 家（逐家在官网核实过邮箱，只收通用邮箱、不收个人邮箱，都是 Ltd/LLP 或有公司号）→ `outreach/uk-accountancy-firms-2026-10-05.csv`。14 封个性化草稿已存进 Gmail（2026-10-05），待 owner 检查后发送。agent 不发邮件，只起草。注意：邮件文案不能声称现在已能向 HMRC 提交或代理提交（审批中，且没有 agent 授权） |
+| stg-009 | 探索会计师事务所渠道（小型事务所的多客户 MTD 工作台 / 合作页） | **paused（2026-12-07，3 批 60 封，0 点击、0 回复；M6 复盘后再评估，届时考虑换 Accountex 展会或 LinkedIn）** | MEDIUM | 先做 5 个会计师访谈或 1 个 /for-accountants 着陆页的等候名单数 | — | 2026-09-23 新增，PROPOSE-ONLY。依据：HMRC 统计 £50k+ 首批人群 75% 有会计师代理（owner 自己发的市场分析邮件引用）。方向性决策，且取决于 stg-007 结果，不自主实现。2026-10-05：owner 想做面向会计师事务所的功能，并要求找事务所邮箱做冷邮件外联（「给他们定制 MTD 报税流程」）。已整理 14 家（逐家在官网核实过邮箱，只收通用邮箱、不收个人邮箱，都是 Ltd/LLP 或有公司号）→ `outreach/uk-accountancy-firms-2026-10-05.csv`。14 封个性化草稿已存进 Gmail（2026-10-05），待 owner 检查后发送。agent 不发邮件，只起草。注意：邮件文案不能声称现在已能向 HMRC 提交或代理提交（审批中，且没有 agent 授权） |
 | stg-010 | 修正营销页里与实际能力不符的声明（CT600 / final declaration / Self Assessment / landlord 申报） | done（staging，2026-11-16 PR #60；待上 production） | MEDIUM（不碰合规代码，但影响 HMRC 审批） | 公开页面不再声称代码里没有的提交能力；和给 HMRC 的产品声明一致 | — | 2026-10-04 新增，排 #1；2026-10-10 仍排 #1（Risk=MEDIUM，需 owner 授权，未实现）。HMRC readiness 标准要求 ToU「accurate representation」，被拒就要等 2027–28。已核实代码里没有 CT600 提交、final declaration 提交、property API 调用。2026-10-04 追加：production 申请表回答待核实（Vercel region 是否 UK、pen test 报告、「do not advertise」），privacy/trust 页「tokens stored encrypted」措辞，onboarding 页「never stored permanently」。涉及 `app/*-alternative/page.tsx`、`app/mtd-software/page.tsx`、`app/self-assessment-software/page.tsx`、/pricing 文案。和另一套系统的 SEO/alternative 页领域重叠，需要 owner 授权 |
 | stg-011 | OAuth scope 列表补上 `write:self-assessment-assist`，sandbox 测试页显示修正 | verified | HIGH（HMRC 授权入口） | sandbox test 里 SA Assist Produce/Acknowledge 都 2xx | `agent/2026-10-04-fix-sandbox-api-test` / [PR #26](https://github.com/ysll2002/easytax/pull/26)（已合进 staging）→ [PR #27](https://github.com/ysll2002/easytax/pull/27) 已合进 main（owner 授权，2026-10-04 19:24 UTC）。2026-10-04 owner 重新授权后重跑：64/65，SA Assist Produce 200 / Acknowledge 204（Acknowledge 用的是 Produce 返回的真实 reportId，不是写死的备用值）。唯一失败是 VAT Submit 的预期错误 DUPLICATE_SUBMISSION | 2026-10-04 owner 明确要求「先把 sandbox api test 的问题修复好」后实现。改了 hmrc/page.tsx（加 scope）和 sandbox-test/page.tsx（跳过的调用显示成灰色、去掉重复的方法名、错误代码直接显示）。分支从 main 切出（staging 落后 main 33 个提交）。Produce 的 read 权限缺失要 owner 查 sandbox 应用的订阅；合并上线后要重新连接 HMRC |
 | stg-012 | 新建 sandbox VAT 测试机构用户，让 VAT Submit Return 在 30 天内有一次成功调用 | proposed | LOW（owner 在 Developer Hub 操作） | VAT Submit Return 返回 201 | — | 2026-10-04 新增。VRN 308930751 的期间都已提交过，所以一直 DUPLICATE_SUBMISSION。sandbox 应用订阅了 Create Test User 1.0，用它新建 organisation 用户，拿新 VRN，在 Profile 填入后重跑。服务于 VAT FPH 审查（CMQAA-712） |
 | stg-013 | 按 HMRC 要求用不同设备、不同用户各重测一轮；（可选）sandbox 测试遇到 429 自动重试 | proposed | HIGH（compliance：重试要改 `app/api/hmrc/sandbox-test/route.ts`） | FPH 团队收到多设备/多用户流量；单次运行 0 个 429 | — | 2026-10-10 新增。owner 先跑出 56/65（8 个 429），单标签页重跑后 **64/65**，证实是两轮同时在跑造成的限流，不是集成问题。owner 当天要求加重试，但改合规禁区文件的操作被权限检查拦下，没改。重试降为可选加固（只防多标签页同时跑）。主要剩余：多设备/多用户重测，只能 owner 亲自做 |
-| stg-014 | 年终申报（BSAS / Losses / Calculation / final declaration）走 SDST 审批并上线 | approved | HIGH（HMRC 审批） | SDST 批准 + production 可提交 final declaration，**2027-04 前** | PR #62（调用日志） | 2026-11-16 owner 已回信 HMRC（Paul Anderson）承诺 2027-04 前支持，Software Choices 列为 in development。2026-11-16 sandbox 证据已出、SDST 申请草稿已建（待 owner 发）。批准后：production 订阅 BSAS 7.0 / BISS 3.0 / Losses 6.0、去掉年终页 production 拦截和 sandbox 专用逻辑（PR #63–#66）。上线前公开页面不得宣称能做年终申报 | 2026-11-23：HMRC 2026-ULJ714 退回 9 个年终 API 订阅（测试不达标），差距见 `hmrc/2026-11-eoy-subscriptions/GAP-ANALYSIS.md`；2027-04 承诺有风险  2026-11-24：PR #74（staging）补齐 12 个 API 全部 108 个端点 + 房产 records + 代理/修改流程，待 owner 在 sandbox 订阅新版本并完整跑测，见 `hmrc/2026-11-eoy-subscriptions/TESTING-PLAN.md` |
+| stg-014 | 年终申报（BSAS / Losses / Calculation / final declaration）走 SDST 审批并上线 | approved | HIGH（HMRC 审批） | SDST 批准 + production 可提交 final declaration，**2027-04 前** | PR #62（调用日志） | 2026-11-16 owner 已回信 HMRC（Paul Anderson）承诺 2027-04 前支持，Software Choices 列为 in development。2026-11-16 sandbox 证据已出、SDST 申请草稿已建（待 owner 发）。批准后：production 订阅 BSAS 7.0 / BISS 3.0 / Losses 6.0、去掉年终页 production 拦截和 sandbox 专用逻辑（PR #63–#66）。上线前公开页面不得宣称能做年终申报 | 2026-11-23：HMRC 2026-ULJ714 退回 9 个年终 API 订阅（测试不达标），差距见 `hmrc/2026-11-eoy-subscriptions/GAP-ANALYSIS.md`；2027-04 承诺有风险  2026-11-24：PR #74（staging）补齐 12 个 API 全部 108 个端点 + 房产 records + 代理/修改流程，待 owner 在 sandbox 订阅新版本并完整跑测，见 `hmrc/2026-11-eoy-subscriptions/TESTING-PLAN.md`。2026-12-07：Rekha 说只差 Losses PUT；用 sandbox 头 suspend-temporal-validations 拿到 204（PR #168），owner 当天回信。等 HMRC 批（M1） |
 | stg-015 | 12 个月增长计划：2027-11 达到 MRR £10k（代理为主 + 个人） | superseded by stg-016（2026-11-26） | N/A | owner 拍板定价/域名/时间/广告预算 4 件事 | `agent/GROWTH_PLAN_2027.md` | 2026-11-23 owner 要求出推广计划。混合模型：35 家代理所 × £180 + 500 个人 × £7.5。第 0 阶段（12 月）：Stripe 真收款、文案改「可真实报税」、上 GOV.UK 软件列表、激活 44 个注册用户。等 owner 决定后再排进 Top 5 |
 | stg-016 | 一年推广计划：2027-11 申报窗口 ≥1 万人通过 EasyTax 报税（5,000 代理客户 + 5,000 个人） | **approved（2026-11-26）** | N/A | owner 拍板第 11 节 5 件事 | `agent/GROWTH_PLAN_10K_FILERS.md` | 2026-11-25 owner 要求。核心：GOV.UK 查找器（已上架，条目只写自雇+季度更新）、代理所直销、多语言社区、截止日广告。前置：年终申报+房产审批、查找器链接加 utm、首次真实申报（2 月窗口）、扩容。和 stg-015 的收入目标通过「个人免费 + 代理按客户收费」合并 |
 | stg-017 | 社交媒体开号：小红书、LinkedIn、TikTok、Facebook | approved | LOW | 4 周后：小红书收藏≥50、LinkedIn ≥2 家事务所主动联系、TikTok 单条≥1,000 播放、Facebook ≥5 个群答过问题；GA4 按 utm_source 分平台 | — | 2026-11-28 owner 要求。开号包 `marketing/social-media-kit.md`（简介、首批内容、HMRC 用语和身份透明规则、UTM）。开号要 owner 本人（手机/验证码）；agent 起草内容，owner 发。Facebook 重点在群组答疑，不发广告，先读群规 |
+| stg-018 | 1 月首批真实申报准备（M3/M4） | approved（2026-12-07，agent 主导） | MEDIUM | 2-07 前 ≥5 笔真实申报 | — | 子任务：(a) staging 用 1-06 的场景走一遍累计季度更新（12-05 那次 bug 就是提前提交了还没结束的季度）；(b) 1-06 通知已连 HMRC 的用户「截至 1-05 的更新现在可以交了」，并提供一对一帮忙。现有 mtd-reminder 只在截止前 10–18 天发（约 1-20），太晚，考虑在窗口打开当天加一封；12-20 前出文案，给 owner 批；(c) 窗口期每天查 hmrc_api_log，有人卡住当天就联系 |
+| stg-019 | Google 搜索广告测试（M5） | approved（£5k 测试预算内，£2,500） | LOW | 每个首次申报成本 ≤ £40 | — | 12-31 前出方案 `marketing/google-ads-2027-01.md`：关键词、否定词、广告文案（只能说 HMRC recognised）、落地页、每日预算、止损。等 owner 开户（O-3） |
+| stg-020 | GOV.UK finder 条目更新（M2） | blocked（等 M1） | LOW | 勾选报税表 / 房产后的 finder 结果里有我们；GA4 出现 utm_source=gov-finder | — | 现在用户只要勾「需要报税表」或「有房产收入」就会把我们筛掉。M1 批下来当天起草 |
+| stg-021 | 关闭过期 PR：#21–#23（另一套系统，9 月）、#24/#25（9 月）、#73（旧改名分支，不要合） | proposed | LOW | open PR 列表只剩在用的 | — | 关之前每个留一句说明，以后要可以 reopen |
+| stg-022 | 删掉 /onboarding 假页面（要求填 Gateway 账号密码） | **shipped（production）**：staging `99c7d91`（12-07）；owner 12-08 要求「staging 和 production 都去掉」，经 #170 发布，main `d31b0ee`，已同步回 staging（#171） | LOW（风险本身是合规 / 信任） | production `/onboarding` 308 到 `/dashboard`（12-08 已验证） | [PR #169](https://github.com/ysll2002/mtdbuddy/pull/169) → [#170](https://github.com/ysll2002/mtdbuddy/pull/170) | 分析日报报的 P1。页面是早期 mock：表单不发送任何数据，几秒后跳 dashboard；站内没有链接，但公开可访问，和 trust 页、HMRC 规定矛盾。staging 已验证 308 |
 
 ## Owner 的长期禁区 / 已否决方向
 

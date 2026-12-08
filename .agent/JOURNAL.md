@@ -15,6 +15,27 @@
 
 ---
 
+## 2026-12-08（owner 对话）
+
+- **owner：「以后你来主导这个项目，每天复盘，需要我做什么的告诉我」**
+  - RUNBOOK 改成 v2「项目负责人」：agent 定优先级、自己动手做，只把只有 owner 能做的事写进新文件 `agent/OWNER_TODO.md`。
+  - BACKLOG 顶部加了「作战计划」：M1 年终 / 房产获批 → M2 更新 finder 条目 → M3 1-05 前完成申报准备 → M4 2-07 前 ≥5 笔真实申报 → M5 搜索广告测试（≤ £40 / 首次申报）→ M6 2-15 复盘。
+  - 暂停：会计所冷邮件（stg-009）、原生 App 上架、社媒全面开号。
+  - 新增 stg-018 到 stg-022。
+- **发现每日定时任务从 11-22 起一直关着**，已重新启用。改到 08:40 运行，排在 owner 12-04 建的云端分析任务（07:55 发「[MTD Buddy] 日报」，只读）之后。分工是：它出数据和巡检，本 agent 复盘、决策、动手。不再存 Gmail 日报草稿。
+- **核对 owner 待办**：Rekha（ULJ714）、Paul、Vance 的回信都已发出。Gmail 里只剩一封 11-16 的 RTI609 草稿（L-1）。
+- **删掉 `/onboarding` 假页面**：分析日报报了 P1。这个页面是早期 mock，要求填 Government Gateway 账号和密码，填了也不发送，只播一段假动画就跳到 dashboard；站内没有链接指向它，但公开可以打开。
+  - [PR #169](https://github.com/ysll2002/mtdbuddy/pull/169) 删掉 page 和 layout，`next.config.ts` 把 `/onboarding` 308 到 `/dashboard`。合进 staging（`99c7d91`），验证 308。
+  - owner 随后说「在 staging 和 production 上把这个页面去掉」→ [#170](https://github.com/ysll2002/mtdbuddy/pull/170) staging → main（`d31b0ee`，顺带 #168，在 production 不起作用）。production `/onboarding` 308 → `/dashboard`；首页、login、register、trust 都 200。#171 同步回 staging，两边一致。
+- **OWNER_TODO 现有**：
+  - O-1 Zoho 邮件转发到 Gmail
+  - O-2 给分析任务授权 Vercel
+  - O-3 开 Google Ads 账户（1-10 前）
+  - D-1 定时运行能否自己合 staging（推荐：可以）
+  - D-2 波兰语 / 罗马尼亚语兼职（推荐：推迟到 2-15 之后）
+
+---
+
 ## 2026-12-07（owner 对话）
 
 - Vance Russell（联系表单）：不是注册用户，问题和 Paul 一样（HMRC 只显示截止日在 2027 的两个累计季度）。owner 已回信要截图。

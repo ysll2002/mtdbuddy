@@ -2,7 +2,16 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-11-14（PR #34 年终 sandbox）；之前 2026-11-13 下午（owner 实时对话：填好 HMRC Software Choices + WCAG 表。指标仍是 10-10 的快照，没有重拉）**
+**最后更新：2026-12-08（owner 对话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-08）
+- **Production = main = staging**（main `d31b0ee`，12-08 发布 #170）。本次包含两项：
+  - #169：删掉 `/onboarding` 假页面（它要求填 Gateway 账号密码），现在 308 跳到 `/dashboard`。owner 要求，冒烟通过。
+  - #168：sandbox 专用请求头，在 production 里不起作用。
+- HMRC ULJ714：owner 已于 12-07 回信 Rekha，附上 Losses PUT 204 的证据。**等 HMRC 批准**（M1）。
+- 用户 Paul、Vance：owner 已于 12-07 回信。
+- 每日 agent：定时任务 12-07 重新启用，08:40 运行，RUNBOOK v2（项目负责人模式）。它读云端分析 agent `trig_01KKM4VKC6TEKdjFkPb6uwGz` 07:55 发的「[MTD Buddy] 日报」。
+- 过期 open PR：#21–#25、#73（stg-021，待清理）。
 
 ## 2026-12-07 指标快照（production，排除 owner 找人注册的号和 owner 自己的号）
 - 注册 54（近 7 天 2，近 30 天 7；GOV.UK finder 收录 11-20 后 7 个）；其中代理号 1 个，代理客户 0。
