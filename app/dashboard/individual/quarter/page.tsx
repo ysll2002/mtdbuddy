@@ -83,7 +83,6 @@ function QuarterForm() {
   const backHref = clientId ? `/dashboard/agent/clients/${clientId}` : '/dashboard/individual';
   // An agent's client has no separate records page: their records are
   // managed here, by uploading the statement for the quarter.
-  const recordsHref = clientId ? null : '/dashboard/reconcile';
 
   const [turnover,   setTurnover]   = useState('');
   const [expenses,   setExpenses]   = useState<Record<string, string>>({});
@@ -368,9 +367,7 @@ function QuarterForm() {
             {pulledAt && unreviewed > 0 && (
               <p role="status" className="mt-2 text-xs font-semibold" style={{ color: '#8A3A12' }}>
                 {t('unreviewed', { n: unreviewed })}{' '}
-                {recordsHref
-                  ? <Link href={recordsHref} style={{ color: '#A04E1C', textDecoration: 'underline' }}>{t('reviewRecords')}</Link>
-                  : t('changeIfCounted')}
+                {t('changeIfCounted')}
               </p>
             )}
           </div>

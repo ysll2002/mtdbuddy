@@ -413,10 +413,9 @@
       "nextOpenNow": "Prêt à envoyer · à rendre le {due}",
       "nextCovers": "Il couvre tout ce qui va du {start} au {end}, additionné.",
       "nextIncludesEarlier": "HMRC en a fait votre première mise à jour de l'année : les mois précédents y sont inclus. Il n'y a rien à rattraper séparément.",
-      "nextSoFar": "D'après vos enregistrements à ce jour : revenus {income}, dépenses {expenses}.",
-      "nextNoRecords": "Vous n'avez encore aucun enregistrement pour cette période.",
-      "nextKeepAdding": "Continuez d'ajouter vos enregistrements d'ici là. Nous les additionnons pour vous ; le jour venu, il suffit de vérifier et d'envoyer.",
-      "nextAddRecords": "Ajouter des enregistrements",
+      "nextSoFar": "Vos chiffres à ce jour : revenus {income}, dépenses {expenses}.",
+      "nextNoRecords": "Aucun chiffre pour cette période pour l'instant.",
+      "nextKeepAdding": "D'ici là, vous pouvez saisir ou importer vos chiffres et les modifier à tout moment. Le jour venu, il suffit de vérifier et d'envoyer.",
       "nextSeeFigures": "Voir les chiffres",
       "nextSubmit": "Vérifier et envoyer"
     }
@@ -750,7 +749,7 @@
     "notEndedOpens": "Vous pourrez l'envoyer à partir du {opens}",
     "notEndedBody": "Cette mise à jour couvre tout ce qui va du {start} au {end}, additionné. HMRC l'accepte à partir du {opens}. D'ici là, continuez d'ajouter vos enregistrements : les chiffres ci-dessous se mettent à jour.",
     "includesEarlier": "HMRC en a fait votre première mise à jour de l'année : tout ce qui date d'après le {start} y est inclus. Il n'y a rien à rattraper séparément.",
-    "soFar": "Vos chiffres à ce jour, d'après vos enregistrements. Vous pouvez les vérifier ou les modifier dès maintenant et les envoyer à partir du {opens}."
+    "soFar": "Vos chiffres à ce jour. Vous pouvez les vérifier ou les modifier dès maintenant et les envoyer à partir du {opens}."
   },
   "records": {
     "loadFailed": "Impossible de charger vos écritures. Actualisez la page.",

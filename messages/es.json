@@ -413,10 +413,9 @@
       "nextOpenNow": "Listo para enviar ahora · vence el {due}",
       "nextCovers": "Incluye todo lo del {start} al {end}, sumado.",
       "nextIncludesEarlier": "HMRC ha hecho de este tu primer envío del año, así que los meses anteriores están incluidos. No hay nada que recuperar por separado.",
-      "nextSoFar": "Según tus registros hasta ahora: ingresos {income}, gastos {expenses}.",
-      "nextNoRecords": "Aún no tienes registros para este periodo.",
-      "nextKeepAdding": "Sigue añadiendo registros hasta entonces. Los sumamos por ti y ese día solo tienes que revisar y enviar.",
-      "nextAddRecords": "Añadir registros",
+      "nextSoFar": "Tus cifras hasta ahora: ingresos {income}, gastos {expenses}.",
+      "nextNoRecords": "Aún no hay cifras para este periodo.",
+      "nextKeepAdding": "Hasta entonces puedes escribir o subir tus cifras y cambiarlas cuando quieras. Ese día solo tienes que revisar y enviar.",
       "nextSeeFigures": "Ver las cifras",
       "nextSubmit": "Revisar y enviar"
     }
@@ -750,7 +749,7 @@
     "notEndedOpens": "Puedes enviarlo a partir del {opens}",
     "notEndedBody": "Este envío incluye todo lo del {start} al {end}, sumado. HMRC lo acepta a partir del {opens}. Hasta entonces, sigue añadiendo registros. Las cifras de abajo se actualizan a medida que lo haces.",
     "includesEarlier": "HMRC ha hecho de este tu primer envío del año, así que todo desde el {start} está incluido. No hay nada que recuperar por separado.",
-    "soFar": "Tus cifras hasta ahora, según tus registros. Puedes revisarlas o cambiarlas ya y enviarlas a partir del {opens}."
+    "soFar": "Tus cifras hasta ahora. Puedes revisarlas o cambiarlas ya y enviarlas a partir del {opens}."
   },
   "records": {
     "loadFailed": "No se pudieron cargar tus registros. Actualiza la página.",
