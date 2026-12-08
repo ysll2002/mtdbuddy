@@ -5,6 +5,7 @@
 **最后更新：2026-12-08（owner 对话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-08）
+- **staging 领先 main 一个 PR**：#183（个人端去掉 Add records 按钮和 Records 链接，staging `f8d60be`）。下次发布时带上。
 - **Production = main = staging**（main `0ed6711`，12-08 第四次发布 #181，同步回 #182 `9317a42`）：#180 季度页营业额标签改成「Turnover from {start} to {end}」。Vercel 自动部署成功，冒烟 / 和 /login 200。
 - **Production = main = staging**（main `d31b0ee`，12-08 发布 #170）。本次包含两项：
   - #169：删掉 `/onboarding` 假页面（它要求填 Gateway 账号密码），现在 308 跳到 `/dashboard`。owner 要求，冒烟通过。
