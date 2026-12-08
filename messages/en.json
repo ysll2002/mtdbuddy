@@ -407,17 +407,7 @@
       "sandboxNote": "Test data: this account is connected to HMRC's sandbox, so these tasks, dates and amounts are made up by HMRC for testing. Nothing here is a real bill.",
       "groupEarlier": "Earlier balance",
       "earlierNote": "HMRC still shows these as owed, but they fell due more than a year ago, before the period this list covers. Check them in your HMRC account.",
-      "opensOn": "Opens {date}",
-      "nextTitle": "Your next submission to HMRC",
-      "nextOpensOn": "Opens {opens} · due {due}",
-      "nextOpenNow": "Ready to send now · due {due}",
-      "nextCovers": "It covers everything from {start} to {end}, added up.",
-      "nextIncludesEarlier": "HMRC made this your first update of the year, so the earlier months are included in it. There is nothing to catch up separately.",
-      "nextSoFar": "Your figures so far: income {income}, expenses {expenses}.",
-      "nextNoRecords": "No figures for this period yet.",
-      "nextKeepAdding": "Until then you can type in or upload your figures and change them any time. On the day you just check and send.",
-      "nextSeeFigures": "See the figures",
-      "nextSubmit": "Review and send"
+      "opensOn": "Opens {date}"
     }
   },
   "footer": {

@@ -407,17 +407,7 @@
       "sandboxNote": "テストデータ：このアカウントは HMRC のサンドボックスに接続されているため、ここに表示されるタスク・日付・金額はテスト用に HMRC が作成した架空のものです。実際の請求ではありません。",
       "groupEarlier": "以前の残高",
       "earlierNote": "HMRC ではまだ未払いと表示されていますが、期限は1年以上前で、この一覧の対象期間より前のものです。HMRC アカウントでご確認ください。",
-      "opensOn": "{date} から受付",
-      "nextTitle": "次の HMRC への提出",
-      "nextOpensOn": "{opens} から提出可能 · 期限 {due}",
-      "nextOpenNow": "今すぐ提出できます · 期限 {due}",
-      "nextCovers": "{start} から {end} までのすべてを合計して提出します。",
-      "nextIncludesEarlier": "HMRC はこれを今年最初の提出としているため、それより前の月も含まれます。別途さかのぼって提出するものはありません。",
-      "nextSoFar": "現在の数字：収入 {income}、経費 {expenses}。",
-      "nextNoRecords": "この期間の数字はまだありません。",
-      "nextKeepAdding": "それまでは数字の入力やアップロード、修正がいつでもできます。当日は確認して提出するだけです。",
-      "nextSeeFigures": "数字を見る",
-      "nextSubmit": "確認して提出"
+      "opensOn": "{date} から受付"
     }
   },
   "footer": {

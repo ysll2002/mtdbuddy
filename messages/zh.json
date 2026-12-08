@@ -407,17 +407,7 @@
       "sandboxNote": "测试数据：此账户连接的是 HMRC 测试环境（sandbox），这里的任务、日期和金额都是 HMRC 为测试编造的，不是真实账单。",
       "groupEarlier": "更早的欠款",
       "earlierNote": "HMRC 仍显示这些款项未付，但它们的到期日在一年多以前，早于本列表覆盖的时间范围。请在你的 HMRC 账户中核对。",
-      "opensOn": "{date} 开放",
-      "nextTitle": "你下一次向 HMRC 提交",
-      "nextOpensOn": "{opens} 开放 · {due} 截止",
-      "nextOpenNow": "现在可以提交 · {due} 截止",
-      "nextCovers": "这次提交累计 {start} 到 {end} 的全部收支。",
-      "nextIncludesEarlier": "HMRC 把这一期定为你今年的第一次提交，前面几个月都包含在里面，不需要单独补交。",
-      "nextSoFar": "目前的数字：收入 {income}，支出 {expenses}。",
-      "nextNoRecords": "这一期还没有数字。",
-      "nextKeepAdding": "在那之前，你可以随时填写或上传数字，也可以随时修改。到时只需核对后提交。",
-      "nextSeeFigures": "查看数字",
-      "nextSubmit": "核对并提交"
+      "opensOn": "{date} 开放"
     }
   },
   "footer": {
