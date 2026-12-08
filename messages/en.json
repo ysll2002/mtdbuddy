@@ -407,7 +407,18 @@
       "sandboxNote": "Test data: this account is connected to HMRC's sandbox, so these tasks, dates and amounts are made up by HMRC for testing. Nothing here is a real bill.",
       "groupEarlier": "Earlier balance",
       "earlierNote": "HMRC still shows these as owed, but they fell due more than a year ago, before the period this list covers. Check them in your HMRC account.",
-      "opensOn": "Opens {date}"
+      "opensOn": "Opens {date}",
+      "nextTitle": "Your next submission to HMRC",
+      "nextOpensOn": "Opens {opens} · due {due}",
+      "nextOpenNow": "Ready to send now · due {due}",
+      "nextCovers": "It covers everything from {start} to {end}, added up.",
+      "nextIncludesEarlier": "HMRC made this your first update of the year, so the earlier months are included in it. There is nothing to catch up separately.",
+      "nextSoFar": "From your records so far: income {income}, expenses {expenses}.",
+      "nextNoRecords": "You have no records for this period yet.",
+      "nextKeepAdding": "Keep adding records until then. We'll add them up for you, and on the day you just check and send.",
+      "nextAddRecords": "Add records",
+      "nextSeeFigures": "See the figures",
+      "nextSubmit": "Review and send"
     }
   },
   "footer": {
@@ -734,7 +745,11 @@
     "opensOn": "You can submit from {date}",
     "hmrcRejected": "HMRC did not accept this update, so nothing has been filed.",
     "hmrcSaid": "HMRC said: “{message}”{code}.",
-    "hmrcRef": "If you contact us or HMRC, quote reference {ref}."
+    "hmrcRef": "If you contact us or HMRC, quote reference {ref}.",
+    "notEndedOpens": "You can send this from {opens}",
+    "notEndedBody": "This update covers everything from {start} to {end}, added up. HMRC accepts it from {opens}. Until then, keep adding records. The figures below update as you go.",
+    "includesEarlier": "HMRC made this your first update of the year, so everything since {start} is included in it. There is nothing to catch up separately.",
+    "soFar": "Your figures so far, from your records. You can check or change them now and send them from {opens}."
   },
   "records": {
     "loadFailed": "Could not load your records. Please refresh the page.",

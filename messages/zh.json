@@ -407,7 +407,18 @@
       "sandboxNote": "测试数据：此账户连接的是 HMRC 测试环境（sandbox），这里的任务、日期和金额都是 HMRC 为测试编造的，不是真实账单。",
       "groupEarlier": "更早的欠款",
       "earlierNote": "HMRC 仍显示这些款项未付，但它们的到期日在一年多以前，早于本列表覆盖的时间范围。请在你的 HMRC 账户中核对。",
-      "opensOn": "{date} 开放"
+      "opensOn": "{date} 开放",
+      "nextTitle": "你下一次向 HMRC 提交",
+      "nextOpensOn": "{opens} 开放 · {due} 截止",
+      "nextOpenNow": "现在可以提交 · {due} 截止",
+      "nextCovers": "这次提交累计 {start} 到 {end} 的全部收支。",
+      "nextIncludesEarlier": "HMRC 把这一期定为你今年的第一次提交，前面几个月都包含在里面，不需要单独补交。",
+      "nextSoFar": "按你目前的记录：收入 {income}，支出 {expenses}。",
+      "nextNoRecords": "这一期还没有任何记录。",
+      "nextKeepAdding": "在那之前继续录入记录就行，我们会帮你汇总，到时你只需核对后提交。",
+      "nextAddRecords": "添加记录",
+      "nextSeeFigures": "查看数字",
+      "nextSubmit": "核对并提交"
     }
   },
   "footer": {
@@ -734,7 +745,11 @@
     "opensOn": "{date} 起可以提交",
     "hmrcRejected": "HMRC 没有接受这次申报，因此没有提交任何内容。",
     "hmrcSaid": "HMRC 的回复：“{message}”{code}。",
-    "hmrcRef": "联系我们或 HMRC 时，请提供参考号 {ref}。"
+    "hmrcRef": "联系我们或 HMRC 时，请提供参考号 {ref}。",
+    "notEndedOpens": "{opens} 起可以提交",
+    "notEndedBody": "这次提交累计 {start} 到 {end} 的全部收支。HMRC 从 {opens} 起接收。在那之前请继续录入记录，下面的数字会随之更新。",
+    "includesEarlier": "HMRC 把这一期定为你今年的第一次提交，{start} 以来的全部收支都包含在里面，不需要单独补交。",
+    "soFar": "这是按你的记录汇总的目前数字。现在可以核对或修改，{opens} 起提交。"
   },
   "records": {
     "loadFailed": "无法加载你的记录，请刷新页面。",
