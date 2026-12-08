@@ -202,7 +202,10 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
     </div>
   );
 
-  if (sandbox && isPayment) return <div>{card}</div>;
+  // Sandbox: a made-up charge must not link to the real GOV.UK payment page.
+  // A plain date reminder still links to the HMRC account, so its "Check"
+  // pill works in testing too (it used to look clickable and do nothing).
+  if (sandbox && owed) return <div>{card}</div>;
   if (owed && task.status !== 'completed') {
     return <a href="https://www.gov.uk/pay-self-assessment-tax-bill" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block' }}>{card}</a>;
   }
@@ -232,6 +235,91 @@ function Group({ title, icon, tasks, sandbox, note, defaultOpen = true }: { titl
   );
 }
 
+/** No other quarterly update in the same tax year ends before this one:
+ *  HMRC has made it the customer's first, so the months before it (when they
+ *  were not yet signed up) are included rather than missing. */
+function isFirstOfYear(task: Task, all: Task[]): boolean {
+  // A first update that is just the first quarter (6 Apr – 5 Jul) has no
+  // earlier months to explain.
+  const longerThanAQuarter = new Date(task.periodEnd!).getTime() - new Date(task.periodStart!).getTime() > 120 * 86400000;
+  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
+}
+
+/** The customer's next quarterly submission, at the top of the list, with
+ *  what their records add up to so far. Customers who had added records but
+ *  could not submit yet were leaving without knowing the records were ready
+ *  and when to come back (2026-12-08). */
+function NextSubmission({ task, first }: { task: Task; first: boolean }) {
+  const t = useTranslations('dashboard.tasks');
+  const locale = useLocale();
+  const start = task.periodStart!, end = task.periodEnd!;
+  const open = periodHasEnded(end);
+  // ?first=1 tells the quarter page to explain that earlier months are in it.
+  const href = first ? `${task.actionHref}&first=1` : task.actionHref!;
+  const [totals, setTotals] = useState<{ income: number; expenses: number } | null>(null);
+  const [empty, setEmpty] = useState(false);
+
+  useEffect(() => {
+    fetch(`/api/individual/quarter-totals?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`)
+      .then(async r => {
+        const d = await r.json().catch(() => ({}));
+        if (d.error === 'no_records') { setEmpty(true); return; }
+        if (!r.ok) return;
+        const src = d.yearToDate ?? { turnover: d.turnover, expenses: d.expenses };
+        const exp = Object.values((src.expenses ?? {}) as Record<string, number>).reduce((a, b) => a + (Number(b) || 0), 0);
+        setTotals({ income: Number(src.turnover) || 0, expenses: exp });
+      })
+      .catch(() => {});
+  }, [start, end]);
+
+  return (
+    <section aria-labelledby="next-submission" className="p-5 mb-6 rounded-2xl" style={{ backgroundColor: '#F4F7F1', border: '1px solid #C9D8C6' }}>
+      <p className="text-xs font-semibold mb-1" style={{ color: '#4B6A4E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('nextTitle')}</p>
+      <h3 id="next-submission" className="font-bold mb-1" style={{ color: '#1C1208', fontSize: '1.05rem' }}>
+        {open
+          ? t('nextOpenNow', { due: fmtDate(task.dueDate, locale) })
+          : t('nextOpensOn', { opens: fmtDate(submissionOpensOn(end), locale), due: fmtDate(task.dueDate, locale) })}
+      </h3>
+      <p className="text-sm mb-1" style={{ color: '#4A4035', lineHeight: 1.6 }}>
+        {t('nextCovers', { start: fmtDate(start, locale), end: fmtDate(end, locale) })}
+        {first && <> {t('nextIncludesEarlier')}</>}
+      </p>
+      {totals && (
+        <p className="text-sm mb-1" style={{ color: '#4A4035' }}>
+          {t('nextSoFar', { income: gbp(totals.income, locale), expenses: gbp(totals.expenses, locale) })}
+        </p>
+      )}
+      {empty && <p className="text-sm mb-1" style={{ color: '#4A4035' }}>{t('nextNoRecords')}</p>}
+      {!open && <p className="text-sm" style={{ color: '#6B6256' }}>{t('nextKeepAdding')}</p>}
+      <div className="flex flex-wrap gap-2 mt-3">
+        {open ? (
+          <Link href={href} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
+            {t('nextSubmit')} →
+          </Link>
+        ) : (
+          <>
+            <Link href="/dashboard/reconcile" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
+              {t('nextAddRecords')}
+            </Link>
+            <Link href={href} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: '1px solid #1C1208', color: '#1C1208', textDecoration: 'none' }}>
+              {t('nextSeeFigures')}
+            </Link>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** A Self Assessment payment card with no amount: only a date, shown when
+ *  MTD Buddy cannot see the customer's HMRC account. Customers read
+ *  "Balancing Payment · due 31 Jan" as a bill they owe, and it is about
+ *  their old Self Assessment, not MTD (owner, 2026-12-08), so these are left
+ *  out. A charge HMRC actually reports (source 'hmrc') is still shown. */
+function isDateReminder(task: Task): boolean {
+  return task.type.startsWith('payment') && task.source !== 'hmrc';
+}
+
 /** The stats row and the four grouped lists. `showStats` is off on the
  *  standalone page, which puts the same counts in its header instead. */
 export default function TasksTimeline({ showStats = true }: { showStats?: boolean } = {}) {
@@ -257,7 +345,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
     // taking that path.
     hmrcFetch('/api/hmrc/tasks')
       .then(r => r.json())
-      .then(d => { if (d.error) setError(d.error); else { setTasks(d.tasks ?? []); setPaymentsFromHmrc(d.payments === 'hmrc'); setSandbox(d.sandbox === true); } })
+      .then(d => { if (d.error) setError(d.error); else { setTasks(((d.tasks ?? []) as Task[]).filter(x => !isDateReminder(x))); setPaymentsFromHmrc(d.payments === 'hmrc'); setSandbox(d.sandbox === true); } })
       .catch(() => setError('UNREACHABLE'))
       .finally(() => setLoading(false));
   }, []);
@@ -344,8 +432,14 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
     );
   }
 
+  // The quarterly update the customer has to send next.
+  const next = inWindow
+    .filter(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && x.periodStart && x.periodEnd && x.actionHref)
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0];
+
   return (
     <div>
+      {next && <NextSubmission task={next} first={isFirstOfYear(next, inWindow)} />}
       {sandbox && (
         <div className="flex items-start gap-2 p-3 mb-5 rounded-xl text-xs" style={{ backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', color: '#92400E', lineHeight: 1.5 }}>
           <FlaskConical size={14} className="flex-shrink-0 mt-0.5" />

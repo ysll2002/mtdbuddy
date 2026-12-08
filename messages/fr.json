@@ -407,7 +407,18 @@
       "sandboxNote": "Données de test : ce compte est connecté au sandbox du HMRC. Les tâches, dates et montants sont fictifs et générés par le HMRC pour les tests. Rien ici n'est une vraie facture.",
       "groupEarlier": "Solde antérieur",
       "earlierNote": "Le HMRC indique encore ces montants comme dus, mais leur échéance remonte à plus d'un an, avant la période couverte par cette liste. Vérifiez-les dans votre compte HMRC.",
-      "opensOn": "Ouvre le {date}"
+      "opensOn": "Ouvre le {date}",
+      "nextTitle": "Votre prochain envoi à HMRC",
+      "nextOpensOn": "Ouvre le {opens} · à rendre le {due}",
+      "nextOpenNow": "Prêt à envoyer · à rendre le {due}",
+      "nextCovers": "Il couvre tout ce qui va du {start} au {end}, additionné.",
+      "nextIncludesEarlier": "HMRC en a fait votre première mise à jour de l'année : les mois précédents y sont inclus. Il n'y a rien à rattraper séparément.",
+      "nextSoFar": "D'après vos enregistrements à ce jour : revenus {income}, dépenses {expenses}.",
+      "nextNoRecords": "Vous n'avez encore aucun enregistrement pour cette période.",
+      "nextKeepAdding": "Continuez d'ajouter vos enregistrements d'ici là. Nous les additionnons pour vous ; le jour venu, il suffit de vérifier et d'envoyer.",
+      "nextAddRecords": "Ajouter des enregistrements",
+      "nextSeeFigures": "Voir les chiffres",
+      "nextSubmit": "Vérifier et envoyer"
     }
   },
   "footer": {
@@ -734,7 +745,11 @@
     "opensOn": "Envoi possible à partir du {date}",
     "hmrcRejected": "HMRC n’a pas accepté cette mise à jour : rien n’a été déclaré.",
     "hmrcSaid": "Réponse de HMRC : « {message} »{code}.",
-    "hmrcRef": "Si vous nous contactez ou contactez HMRC, indiquez la référence {ref}."
+    "hmrcRef": "Si vous nous contactez ou contactez HMRC, indiquez la référence {ref}.",
+    "notEndedOpens": "Vous pourrez l'envoyer à partir du {opens}",
+    "notEndedBody": "Cette mise à jour couvre tout ce qui va du {start} au {end}, additionné. HMRC l'accepte à partir du {opens}. D'ici là, continuez d'ajouter vos enregistrements : les chiffres ci-dessous se mettent à jour.",
+    "includesEarlier": "HMRC en a fait votre première mise à jour de l'année : tout ce qui date d'après le {start} y est inclus. Il n'y a rien à rattraper séparément.",
+    "soFar": "Vos chiffres à ce jour, d'après vos enregistrements. Vous pouvez les vérifier ou les modifier dès maintenant et les envoyer à partir du {opens}."
   },
   "records": {
     "loadFailed": "Impossible de charger vos écritures. Actualisez la page.",
