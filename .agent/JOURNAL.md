@@ -17,6 +17,7 @@
 
 ## 2026-12-08（owner 对话）
 
+- owner 授权 Vercel 团队（O-2 完成）。读到 7 天报错：`/dashboard/individual` null session TypeError 6 次 → owner 说「Fix it now」→ PR #172 合进 staging，未登录跳 /login 已验证。发现 Hobby 日志只留 1 小时，查不到用户 B 的 HMRC 授权过程。
 - **owner：「以后你来主导这个项目，每天复盘，需要我做什么的告诉我」**
   - RUNBOOK 改成 v2「项目负责人」：agent 定优先级、自己动手做，只把只有 owner 能做的事写进新文件 `agent/OWNER_TODO.md`。
   - BACKLOG 顶部加了「作战计划」：M1 年终 / 房产获批 → M2 更新 finder 条目 → M3 1-05 前完成申报准备 → M4 2-07 前 ≥5 笔真实申报 → M5 搜索广告测试（≤ £40 / 首次申报）→ M6 2-15 复盘。
