@@ -202,7 +202,10 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
     </div>
   );
 
-  if (sandbox && isPayment) return <div>{card}</div>;
+  // Sandbox: a made-up charge must not link to the real GOV.UK payment page.
+  // A plain date reminder still links to the HMRC account, so its "Check"
+  // pill works in testing too (it used to look clickable and do nothing).
+  if (sandbox && owed) return <div>{card}</div>;
   if (owed && task.status !== 'completed') {
     return <a href="https://www.gov.uk/pay-self-assessment-tax-bill" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block' }}>{card}</a>;
   }
