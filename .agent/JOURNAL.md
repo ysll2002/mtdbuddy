@@ -17,6 +17,8 @@
 
 ## 2026-12-08（owner 对话）
 
+- owner 要看用户看到的页面：在 `~/clawd/easytax-wt-preview`（main + 本地不提交的义务 stub）起本地预览 :3100，连 staging 库，测试账号 `agent-preview-test@example.test`（43 条样例记录，密码在 worktree 的 `.preview-test-account`），截图给 owner。发现首页/季度页没解释「为什么没有 Q1/Q2」、文案互相矛盾，已提议改版，等 owner 答复。
+- owner 发现付款提醒的「Check」点不动：只在 sandbox（staging/本地）发生，production 本来就打开 GOV.UK 个人税务账户。PR #175 合进 staging，staging 领先 main。
 - owner 说「Release now」→ #173 合进 main（`dd96d40`）。Vercel git 集成没触发，按 sha 手动建 production 部署，Ready；/dashboard/individual、/dashboard/company 307 → /login，/onboarding 308 正常；#174 同步回 staging。
 - owner 问：用户已有记录，为什么不能先交前两个季度？查 production obligation log：两位有记录的用户 HMRC 只下发 4/6–1/5（1-06 起可交，2-07 截止）和 4/6–4/5 两期累计义务，没有 Q1/Q2 义务，所以没有东西可以单独提交，4–10 月的记录会包含在 1 月那次累计提交里。owner 的不满是 UX 问题：页面没讲清楚。→ 做 dashboard「1 月 6 日开放 + 记录已就绪」提示（日报建议 ②）。
 - owner 授权 Vercel 团队（O-2 完成）。读到 7 天报错：`/dashboard/individual` null session TypeError 6 次 → owner 说「Fix it now」→ PR #172 合进 staging，未登录跳 /login 已验证。发现 Hobby 日志只留 1 小时，查不到用户 B 的 HMRC 授权过程。

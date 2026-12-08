@@ -12,6 +12,7 @@
 - 用户 Paul、Vance：owner 已于 12-07 回信。
 - 每日 agent：定时任务 12-07 重新启用，08:40 运行，RUNBOOK v2（项目负责人模式）。它读云端分析 agent `trig_01KKM4VKC6TEKdjFkPb6uwGz` 07:55 发的「[MTD Buddy] 日报」。
 - 过期 open PR：#21–#25、#73（stg-021，待清理）。
+- staging 领先 main：#175（sandbox 下付款提醒 Check 链接修复，production 无影响，不急着发布）。
 - **Production = main = staging**（main `dd96d40`，12-08 第二次发布 #173，同步回 #174）：#172 修复 dashboard 页面在 session 为空时崩溃，现在跳 /login，production 已验证。⚠️ 这次 Vercel 没收到 main 合并的 webhook（GitHub 上没有 Vercel 状态），是用 Vercel API 按 main 的 sha 手动建的 production 部署。以后发布后 5 分钟内没有新的 production 部署，就照这个办法补。
 - Vercel：O-2 已授权，本地能读部署和 7 天报错汇总。Hobby 计划逐条运行日志只保留 1 小时，事后排查单个用户靠不上，要靠自建埋点。
 
