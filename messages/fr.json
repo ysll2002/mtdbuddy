@@ -707,6 +707,7 @@
     "changeIfCounted": "Modifiez un montant ci-dessous si certaines doivent être comptées.",
     "income": "Revenus",
     "turnoverQuarter": "Chiffre d’affaires du trimestre",
+    "turnoverPeriod": "Chiffre d’affaires du {start} au {end}",
     "expenses": "Dépenses déductibles",
     "about": "À propos : {label}",
     "checkTitle": "Vérifiez avant d’envoyer à HMRC",

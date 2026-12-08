@@ -394,7 +394,7 @@ function QuarterForm() {
                 <h2 className="font-bold text-sm" style={{ color: '#1C1208' }}>{t('income')}</h2>
               </div>
               <label className="block">
-                <span className="text-sm block mb-1.5" style={{ color: '#4A4035' }}>{t('turnoverQuarter')}</span>
+                <span className="text-sm block mb-1.5" style={{ color: '#4A4035' }}>{start && end ? t('turnoverPeriod', { start: fmtDate(start), end: fmtDate(end) }) : t('turnoverQuarter')}</span>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 font-semibold" style={{ color: '#6B6256' }}>£</span>
                   <input
