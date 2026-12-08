@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useTranslations, useLocale } from 'next-intl';
 import {
   CheckCircle2, AlertCircle, ChevronRight,
-  FileText, Receipt, CreditCard, TrendingUp, CalendarClock, History, FlaskConical,
+  FileText, Receipt, CreditCard, TrendingUp, CalendarClock, History, FlaskConical, Info,
 } from 'lucide-react';
 import type { Task, TaskType, TaskStatus } from '@/app/api/hmrc/tasks/route';
 import { hmrcFetch } from '@/lib/hmrc-client';
@@ -256,6 +256,27 @@ function isDateReminder(task: Task): boolean {
 
 /** The stats row and the four grouped lists. `showStats` is off on the
  *  standalone page, which puts the same counts in its header instead. */
+/** Customers HMRC signed up part-way through the year see their first
+ *  quarterly update start on 6 April and open months later, and ask why they
+ *  cannot send "6 April to today" or catch up earlier quarters (2026-12-08). */
+function FirstUpdateNote({ task }: { task: Task }) {
+  const t = useTranslations('dashboard.tasks');
+  const locale = useLocale();
+  const start = fmtDate(task.periodStart!, locale), end = fmtDate(task.periodEnd!, locale);
+  const due = fmtDate(task.dueDate, locale);
+  return (
+    <div className="flex items-start gap-2.5 p-4 mb-5 rounded-xl text-sm" style={{ backgroundColor: '#F3EEE6', border: '1px solid #E8E2DA', color: '#4A4035', lineHeight: 1.55 }}>
+      <Info size={16} className="flex-shrink-0 mt-0.5" color="#6B6256" aria-hidden />
+      <div>
+        <p className="font-semibold mb-1" style={{ color: '#1C1208' }}>{t('firstNoteTitle', { start, end })}</p>
+        <p>{periodHasEnded(task.periodEnd!)
+          ? t('firstNoteBodyOpen', { start, due })
+          : t('firstNoteBody', { start, opens: fmtDate(submissionOpensOn(task.periodEnd!), locale), due })}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function TasksTimeline({ showStats = true }: { showStats?: boolean } = {}) {
   const t = useTranslations('dashboard.tasks');
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -292,6 +313,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
   const inWindow  = tasks.filter(t => !t.earlier).map((t, _, all) =>
     t.type === 'quarterly_mtd' && t.actionHref && t.periodStart && t.periodEnd && isFirstOfYear(t, all)
       ? { ...t, actionHref: `${t.actionHref}&first=1` } : t);
+  const firstUpdate = inWindow.find(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && x.actionHref?.endsWith('&first=1'));
   const overdue   = inWindow.filter(t => t.status === 'overdue');
   const dueSoon   = inWindow.filter(t => t.status === 'due_soon');
   const upcoming  = inWindow.filter(t => t.status === 'upcoming');
@@ -372,6 +394,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
 
   return (
     <div>
+      {firstUpdate && <FirstUpdateNote task={firstUpdate} />}
       {sandbox && (
         <div className="flex items-start gap-2 p-3 mb-5 rounded-xl text-xs" style={{ backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', color: '#92400E', lineHeight: 1.5 }}>
           <FlaskConical size={14} className="flex-shrink-0 mt-0.5" />

@@ -407,7 +407,10 @@
       "sandboxNote": "Datos de prueba: esta cuenta está conectada al sandbox de HMRC, así que estas tareas, fechas e importes son ficticios, creados por HMRC para pruebas. Nada de esto es una factura real.",
       "groupEarlier": "Saldo anterior",
       "earlierNote": "HMRC todavía los muestra como pendientes, pero vencieron hace más de un año, antes del periodo que cubre esta lista. Revísalos en tu cuenta de HMRC.",
-      "opensOn": "Se abre el {date}"
+      "opensOn": "Se abre el {date}",
+      "firstNoteTitle": "Por qué tu primera actualización va del {start} al {end}",
+      "firstNoteBody": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. HMRC solo acepta una actualización cuando termina su periodo, así que puedes enviar esta a partir del {opens} (vence el {due}). Ya puedes introducir tus cifras.",
+      "firstNoteBodyOpen": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. Ya puedes enviarla (vence el {due})."
     }
   },
   "footer": {
