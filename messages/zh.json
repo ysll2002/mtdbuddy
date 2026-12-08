@@ -407,7 +407,10 @@
       "sandboxNote": "测试数据：此账户连接的是 HMRC 测试环境（sandbox），这里的任务、日期和金额都是 HMRC 为测试编造的，不是真实账单。",
       "groupEarlier": "更早的欠款",
       "earlierNote": "HMRC 仍显示这些款项未付，但它们的到期日在一年多以前，早于本列表覆盖的时间范围。请在你的 HMRC 账户中核对。",
-      "opensOn": "{date} 开放"
+      "opensOn": "{date} 开放",
+      "firstNoteTitle": "为什么你的第一次更新是 {start} 到 {end}",
+      "firstNoteBody": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。HMRC 要等一期结束后才接受提交，所以这一期 {opens} 起可以提交（{due} 截止）。现在就可以先填好数字。",
+      "firstNoteBodyOpen": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。现在就可以提交（{due} 截止）。"
     }
   },
   "footer": {

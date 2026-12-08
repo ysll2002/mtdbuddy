@@ -407,7 +407,10 @@
       "sandboxNote": "Test data: this account is connected to HMRC's sandbox, so these tasks, dates and amounts are made up by HMRC for testing. Nothing here is a real bill.",
       "groupEarlier": "Earlier balance",
       "earlierNote": "HMRC still shows these as owed, but they fell due more than a year ago, before the period this list covers. Check them in your HMRC account.",
-      "opensOn": "Opens {date}"
+      "opensOn": "Opens {date}",
+      "firstNoteTitle": "Why your first update runs from {start} to {end}",
+      "firstNoteBody": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are not missing and there is nothing to catch up. HMRC only accepts an update once its period has ended, so you can send this one from {opens} (due {due}). You can put in your figures now.",
+      "firstNoteBodyOpen": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are not missing and there is nothing to catch up. You can send it now (due {due})."
     }
   },
   "footer": {
