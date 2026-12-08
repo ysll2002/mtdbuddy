@@ -407,7 +407,10 @@
       "sandboxNote": "Données de test : ce compte est connecté au sandbox du HMRC. Les tâches, dates et montants sont fictifs et générés par le HMRC pour les tests. Rien ici n'est une vraie facture.",
       "groupEarlier": "Solde antérieur",
       "earlierNote": "Le HMRC indique encore ces montants comme dus, mais leur échéance remonte à plus d'un an, avant la période couverte par cette liste. Vérifiez-les dans votre compte HMRC.",
-      "opensOn": "Ouvre le {date}"
+      "opensOn": "Ouvre le {date}",
+      "firstNoteTitle": "Pourquoi votre première mise à jour va du {start} au {end}",
+      "firstNoteBody": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle : elle inclut tout depuis le {start}. Les mois précédents ne manquent pas et il n'y a rien à rattraper. Le HMRC n'accepte une mise à jour qu'une fois sa période terminée : vous pourrez envoyer celle-ci à partir du {opens} (échéance le {due}). Vous pouvez déjà saisir vos chiffres.",
+      "firstNoteBodyOpen": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle : elle inclut tout depuis le {start}. Les mois précédents ne manquent pas et il n'y a rien à rattraper. Vous pouvez l'envoyer dès maintenant (échéance le {due})."
     }
   },
   "footer": {
