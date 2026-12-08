@@ -17,7 +17,7 @@
 
 ## 2026-12-08（owner 对话）
 
-- owner 要看登录后的界面 → 本地预览（main `4b95065` + 本地 stub）截图。发现季度页营业额框写「Turnover for this quarter」，但季度更新是从 4 月 6 日累计的，容易让人只填三个月 → #180 改成「Turnover from {start} to {end}」（7 语言），已合 staging `fe37c04`，**还没发 production**。
+- owner 要看登录后的界面 → 本地预览（main `4b95065` + 本地 stub）截图。发现季度页营业额框写「Turnover for this quarter」，但季度更新是从 4 月 6 日累计的，容易让人只填三个月 → #180 改成「Turnover from {start} to {end}」（7 语言），已合 staging `fe37c04`；owner「Release now」→ #181 发布到 production（`0ed6711`），#182 同步回 staging，Vercel 自动部署成功。
 - 小红书笔记 4：图 04/05 的 2027 日期加上年份、05 加网站和「个人用户全部免费」（owner 要求，仅此一张图破例放网址）；正文已重填（页面刷新过）。等 owner 换图、排序、发布（O-5）。
 - owner 要发小红书「错过前两次报税怎么办」→ 起草笔记 4（5 张图 + 正文，`marketing/xiaohongshu/`），查证 GOV.UK：2026/27 季度更新迟交不记罚分。发帖由 owner 做（O-5）。
 - owner 要求起草给 SDST 的确认邮件 → Gmail 草稿（年中加入用户的 Q1/Q2 义务、迟交、累计范围、能否提前交、Obligations API 是否权威），OWNER_TODO O-4。
