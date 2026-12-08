@@ -407,17 +407,7 @@
       "sandboxNote": "Datos de prueba: esta cuenta está conectada al sandbox de HMRC, así que estas tareas, fechas e importes son ficticios, creados por HMRC para pruebas. Nada de esto es una factura real.",
       "groupEarlier": "Saldo anterior",
       "earlierNote": "HMRC todavía los muestra como pendientes, pero vencieron hace más de un año, antes del periodo que cubre esta lista. Revísalos en tu cuenta de HMRC.",
-      "opensOn": "Se abre el {date}",
-      "nextTitle": "Tu próximo envío a HMRC",
-      "nextOpensOn": "Se abre el {opens} · vence el {due}",
-      "nextOpenNow": "Listo para enviar ahora · vence el {due}",
-      "nextCovers": "Incluye todo lo del {start} al {end}, sumado.",
-      "nextIncludesEarlier": "HMRC ha hecho de este tu primer envío del año, así que los meses anteriores están incluidos. No hay nada que recuperar por separado.",
-      "nextSoFar": "Tus cifras hasta ahora: ingresos {income}, gastos {expenses}.",
-      "nextNoRecords": "Aún no hay cifras para este periodo.",
-      "nextKeepAdding": "Hasta entonces puedes escribir o subir tus cifras y cambiarlas cuando quieras. Ese día solo tienes que revisar y enviar.",
-      "nextSeeFigures": "Ver las cifras",
-      "nextSubmit": "Revisar y enviar"
+      "opensOn": "Se abre el {date}"
     }
   },
   "footer": {
