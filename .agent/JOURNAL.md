@@ -17,6 +17,8 @@
 
 ## 2026-12-08（owner 对话）
 
+- owner「Release now」→ #178 发布 #175–#177 到 production（`4b95065`），Vercel 正常自动部署，冒烟通过；#179 同步回 staging。
+- owner 问「4 月 6 日后两个季度是不是迟交了、HMRC 有没有接口直接报」：答复——HMRC 对这些用户没有 Q1/Q2 义务，不算迟交、没有罚分；累计接口按义务期间提交，1 月那次已包含 4 月以来全部数据。
 - owner：「清缴补缴的特别困惑，把它们去掉」→ PR #177 合进 staging：任务列表不再显示只有日期、没有金额的 SA 付款提醒（Balancing Payment / Payment on Account）；HMRC 真实报告的欠款仍显示。API 未改。
 - owner「Yes, rework them」→ PR #176 合进 staging（`509492f`）：首页任务列表顶部加「你下一次向 HMRC 提交」卡片（开放日/截止日、累计范围、目前记录合计、添加记录/查看数字）；当年第一期且超过一个季度时说明「前面几个月已包含，无需补交」；季度页未到期时改文案。7 种语言。本地预览验证；staging 上没用真实 sandbox 连接测过。1 月 6 日通知邮件还没做。
 - owner 要看用户看到的页面：在 `~/clawd/easytax-wt-preview`（main + 本地不提交的义务 stub）起本地预览 :3100，连 staging 库，测试账号 `agent-preview-test@example.test`（43 条样例记录，密码在 worktree 的 `.preview-test-account`），截图给 owner。发现首页/季度页没解释「为什么没有 Q1/Q2」、文案互相矛盾，已提议改版，等 owner 答复。
