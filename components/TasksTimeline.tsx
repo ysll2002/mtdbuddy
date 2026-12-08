@@ -297,14 +297,9 @@ function NextSubmission({ task, first }: { task: Task; first: boolean }) {
             {t('nextSubmit')} →
           </Link>
         ) : (
-          <>
-            <Link href="/dashboard/reconcile" className="text-sm px-4 py-2 rounded-full font-semibold" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
-              {t('nextAddRecords')}
-            </Link>
-            <Link href={href} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ border: '1px solid #1C1208', color: '#1C1208', textDecoration: 'none' }}>
-              {t('nextSeeFigures')}
-            </Link>
-          </>
+          <Link href={href} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
+            {t('nextSeeFigures')} →
+          </Link>
         )}
       </div>
     </section>
