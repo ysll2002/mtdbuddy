@@ -12,7 +12,7 @@
 - 用户 Paul、Vance：owner 已于 12-07 回信。
 - 每日 agent：定时任务 12-07 重新启用，08:40 运行，RUNBOOK v2（项目负责人模式）。它读云端分析 agent `trig_01KKM4VKC6TEKdjFkPb6uwGz` 07:55 发的「[MTD Buddy] 日报」。
 - 过期 open PR：#21–#25、#73（stg-021，待清理）。
-- **staging 领先 main 一个 PR**：#172（`48fb26e`）修复 `/dashboard/individual` 在 session 为空时崩溃（production 11-24→12-06 共 6 次 TypeError），改为跳转 /login；company、agent 客户页同样加了保护。未登录跳转已在 staging 验证；登录态没测（staging 没有测试账号）。等下次发布带上 main。
+- **Production = main = staging**（main `dd96d40`，12-08 第二次发布 #173，同步回 #174）：#172 修复 dashboard 页面在 session 为空时崩溃，现在跳 /login，production 已验证。⚠️ 这次 Vercel 没收到 main 合并的 webhook（GitHub 上没有 Vercel 状态），是用 Vercel API 按 main 的 sha 手动建的 production 部署。以后发布后 5 分钟内没有新的 production 部署，就照这个办法补。
 - Vercel：O-2 已授权，本地能读部署和 7 天报错汇总。Hobby 计划逐条运行日志只保留 1 小时，事后排查单个用户靠不上，要靠自建埋点。
 
 ## 2026-12-07 指标快照（production，排除 owner 找人注册的号和 owner 自己的号）
