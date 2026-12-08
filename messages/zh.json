@@ -413,10 +413,9 @@
       "nextOpenNow": "现在可以提交 · {due} 截止",
       "nextCovers": "这次提交累计 {start} 到 {end} 的全部收支。",
       "nextIncludesEarlier": "HMRC 把这一期定为你今年的第一次提交，前面几个月都包含在里面，不需要单独补交。",
-      "nextSoFar": "按你目前的记录：收入 {income}，支出 {expenses}。",
-      "nextNoRecords": "这一期还没有任何记录。",
-      "nextKeepAdding": "在那之前继续录入记录就行，我们会帮你汇总，到时你只需核对后提交。",
-      "nextAddRecords": "添加记录",
+      "nextSoFar": "目前的数字：收入 {income}，支出 {expenses}。",
+      "nextNoRecords": "这一期还没有数字。",
+      "nextKeepAdding": "在那之前，你可以随时填写或上传数字，也可以随时修改。到时只需核对后提交。",
       "nextSeeFigures": "查看数字",
       "nextSubmit": "核对并提交"
     }
@@ -750,7 +749,7 @@
     "notEndedOpens": "{opens} 起可以提交",
     "notEndedBody": "这次提交累计 {start} 到 {end} 的全部收支。HMRC 从 {opens} 起接收。在那之前请继续录入记录，下面的数字会随之更新。",
     "includesEarlier": "HMRC 把这一期定为你今年的第一次提交，{start} 以来的全部收支都包含在里面，不需要单独补交。",
-    "soFar": "这是按你的记录汇总的目前数字。现在可以核对或修改，{opens} 起提交。"
+    "soFar": "这是目前的数字。现在可以核对或修改，{opens} 起提交。"
   },
   "records": {
     "loadFailed": "无法加载你的记录，请刷新页面。",

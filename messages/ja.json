@@ -413,10 +413,9 @@
       "nextOpenNow": "今すぐ提出できます · 期限 {due}",
       "nextCovers": "{start} から {end} までのすべてを合計して提出します。",
       "nextIncludesEarlier": "HMRC はこれを今年最初の提出としているため、それより前の月も含まれます。別途さかのぼって提出するものはありません。",
-      "nextSoFar": "現在の記録による合計：収入 {income}、経費 {expenses}。",
-      "nextNoRecords": "この期間の記録はまだありません。",
-      "nextKeepAdding": "それまで記録を追加し続けてください。合計はこちらで計算するので、当日は確認して提出するだけです。",
-      "nextAddRecords": "記録を追加",
+      "nextSoFar": "現在の数字：収入 {income}、経費 {expenses}。",
+      "nextNoRecords": "この期間の数字はまだありません。",
+      "nextKeepAdding": "それまでは数字の入力やアップロード、修正がいつでもできます。当日は確認して提出するだけです。",
       "nextSeeFigures": "数字を見る",
       "nextSubmit": "確認して提出"
     }
@@ -750,7 +749,7 @@
     "notEndedOpens": "{opens} から提出できます",
     "notEndedBody": "この提出は {start} から {end} までのすべてを合計したものです。HMRC は {opens} から受け付けます。それまで記録を追加し続けてください。下の数字は自動で更新されます。",
     "includesEarlier": "HMRC はこれを今年最初の提出としているため、{start} 以降のすべてが含まれます。別途さかのぼって提出するものはありません。",
-    "soFar": "記録から集計した現在の数字です。今のうちに確認・修正でき、{opens} から提出できます。"
+    "soFar": "現在の数字です。今のうちに確認・修正でき、{opens} から提出できます。"
   },
   "records": {
     "loadFailed": "記録を読み込めませんでした。ページを再読み込みしてください。",
