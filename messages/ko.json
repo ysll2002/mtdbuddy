@@ -707,6 +707,7 @@
     "changeIfCounted": "포함해야 할 것이 있으면 아래 숫자를 수정하세요.",
     "income": "수입",
     "turnoverQuarter": "이 분기 매출",
+    "turnoverPeriod": "{start}~{end} 매출",
     "expenses": "공제 가능 비용",
     "about": "{label} 안내",
     "checkTitle": "HMRC에 보내기 전에 확인하세요",

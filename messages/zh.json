@@ -707,6 +707,7 @@
     "changeIfCounted": "如果其中有应计入的，请修改下面的数字。",
     "income": "收入",
     "turnoverQuarter": "本季度营业额",
+    "turnoverPeriod": "{start} 至 {end} 的营业额",
     "expenses": "可抵扣费用",
     "about": "关于{label}",
     "checkTitle": "提交给 HMRC 前请核对",
