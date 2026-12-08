@@ -17,7 +17,7 @@
 
 ## 2026-12-08（owner 对话）
 
-- owner：年中加入用户最困惑「为什么第一期从 4 月 6 日开始、要等 1 月」→ #189 任务列表顶部加一段说明（之前月份已包含、无需补报、HMRC 期满才收、{opens} 起可交、现在可先填数字），7 语言；只对「第一期长于一个季度」的用户显示，4 月起就逾期的用户不显示（本地已验证）。已合 staging，**未发 production**。
+- owner：年中加入用户最困惑「为什么第一期从 4 月 6 日开始、要等 1 月」→ #189 任务列表顶部加一段说明（之前月份已包含、无需补报、HMRC 期满才收、{opens} 起可交、现在可先填数字），7 语言；只对「第一期长于一个季度」的用户显示，4 月起就逾期的用户不显示（本地已验证）。已合 staging；owner「Release now」→ #190 发布到 production（`edda61d`），#191 同步回 staging，Vercel 自动部署成功。
 - 用户 Vance 追问为什么不能报「4 月 6 日至今」→ 截图只有 6 Apr–5 Jan、6 Apr–5 Apr 两期（年中加入，无逾期）。起草回信（Gmail 草稿，原串内），列为 O-6。
 - owner 要隐藏整张「Your next submission」卡片 → #186 删掉卡片和 10 个文案 key（7 语言）；年中加入用户的第一期在任务行链接上带 ?first=1，季度页照样说明「之前月份已包含」。已合 staging；owner「Release now」→ #187 发布到 production（`16c1f6b`），#188 同步回 staging，Vercel 自动部署成功。另：owner 问 4 月起就该报、逾期的用户怎么显示 → 本地模拟：两条红色 Overdue（Was due 7 Aug / 7 Nov，按钮 Fix now），1 月那期 Upcoming「Opens 6 Jan」；点进去可直接核对提交。顶部计数仍把逾期算进「upcoming」（未改）。
 - owner 要去掉卡片上的「Add records」和 records 功能 → 指出整个删掉会违反 HMRC 数字记录要求（In-Year #6），owner 选「个人端隐藏 Records 页、底层保留」。#183：卡片只剩「See the figures →」，文案不再提 records，季度页「Review them in Records」链接改成「如需计入请改下面数字」，7 语言；提交时的 figuresMatchRecords 不变。已合 staging `f8d60be`；owner「Release now」→ #184 发布到 production（`a3fde31`），#185 同步回 staging，Vercel 自动部署成功。
