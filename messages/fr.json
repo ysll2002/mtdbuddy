@@ -407,17 +407,7 @@
       "sandboxNote": "Données de test : ce compte est connecté au sandbox du HMRC. Les tâches, dates et montants sont fictifs et générés par le HMRC pour les tests. Rien ici n'est une vraie facture.",
       "groupEarlier": "Solde antérieur",
       "earlierNote": "Le HMRC indique encore ces montants comme dus, mais leur échéance remonte à plus d'un an, avant la période couverte par cette liste. Vérifiez-les dans votre compte HMRC.",
-      "opensOn": "Ouvre le {date}",
-      "nextTitle": "Votre prochain envoi à HMRC",
-      "nextOpensOn": "Ouvre le {opens} · à rendre le {due}",
-      "nextOpenNow": "Prêt à envoyer · à rendre le {due}",
-      "nextCovers": "Il couvre tout ce qui va du {start} au {end}, additionné.",
-      "nextIncludesEarlier": "HMRC en a fait votre première mise à jour de l'année : les mois précédents y sont inclus. Il n'y a rien à rattraper séparément.",
-      "nextSoFar": "Vos chiffres à ce jour : revenus {income}, dépenses {expenses}.",
-      "nextNoRecords": "Aucun chiffre pour cette période pour l'instant.",
-      "nextKeepAdding": "D'ici là, vous pouvez saisir ou importer vos chiffres et les modifier à tout moment. Le jour venu, il suffit de vérifier et d'envoyer.",
-      "nextSeeFigures": "Voir les chiffres",
-      "nextSubmit": "Vérifier et envoyer"
+      "opensOn": "Ouvre le {date}"
     }
   },
   "footer": {

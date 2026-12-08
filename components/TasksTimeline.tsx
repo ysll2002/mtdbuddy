@@ -245,67 +245,6 @@ function isFirstOfYear(task: Task, all: Task[]): boolean {
   return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
 }
 
-/** The customer's next quarterly submission, at the top of the list, with
- *  what their records add up to so far. Customers who had added records but
- *  could not submit yet were leaving without knowing the records were ready
- *  and when to come back (2026-12-08). */
-function NextSubmission({ task, first }: { task: Task; first: boolean }) {
-  const t = useTranslations('dashboard.tasks');
-  const locale = useLocale();
-  const start = task.periodStart!, end = task.periodEnd!;
-  const open = periodHasEnded(end);
-  // ?first=1 tells the quarter page to explain that earlier months are in it.
-  const href = first ? `${task.actionHref}&first=1` : task.actionHref!;
-  const [totals, setTotals] = useState<{ income: number; expenses: number } | null>(null);
-  const [empty, setEmpty] = useState(false);
-
-  useEffect(() => {
-    fetch(`/api/individual/quarter-totals?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`)
-      .then(async r => {
-        const d = await r.json().catch(() => ({}));
-        if (d.error === 'no_records') { setEmpty(true); return; }
-        if (!r.ok) return;
-        const src = d.yearToDate ?? { turnover: d.turnover, expenses: d.expenses };
-        const exp = Object.values((src.expenses ?? {}) as Record<string, number>).reduce((a, b) => a + (Number(b) || 0), 0);
-        setTotals({ income: Number(src.turnover) || 0, expenses: exp });
-      })
-      .catch(() => {});
-  }, [start, end]);
-
-  return (
-    <section aria-labelledby="next-submission" className="p-5 mb-6 rounded-2xl" style={{ backgroundColor: '#F4F7F1', border: '1px solid #C9D8C6' }}>
-      <p className="text-xs font-semibold mb-1" style={{ color: '#4B6A4E', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{t('nextTitle')}</p>
-      <h3 id="next-submission" className="font-bold mb-1" style={{ color: '#1C1208', fontSize: '1.05rem' }}>
-        {open
-          ? t('nextOpenNow', { due: fmtDate(task.dueDate, locale) })
-          : t('nextOpensOn', { opens: fmtDate(submissionOpensOn(end), locale), due: fmtDate(task.dueDate, locale) })}
-      </h3>
-      <p className="text-sm mb-1" style={{ color: '#4A4035', lineHeight: 1.6 }}>
-        {t('nextCovers', { start: fmtDate(start, locale), end: fmtDate(end, locale) })}
-        {first && <> {t('nextIncludesEarlier')}</>}
-      </p>
-      {totals && (
-        <p className="text-sm mb-1" style={{ color: '#4A4035' }}>
-          {t('nextSoFar', { income: gbp(totals.income, locale), expenses: gbp(totals.expenses, locale) })}
-        </p>
-      )}
-      {empty && <p className="text-sm mb-1" style={{ color: '#4A4035' }}>{t('nextNoRecords')}</p>}
-      {!open && <p className="text-sm" style={{ color: '#6B6256' }}>{t('nextKeepAdding')}</p>}
-      <div className="flex flex-wrap gap-2 mt-3">
-        {open ? (
-          <Link href={href} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
-            {t('nextSubmit')} →
-          </Link>
-        ) : (
-          <Link href={href} className="text-sm px-4 py-2 rounded-full font-semibold" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
-            {t('nextSeeFigures')} →
-          </Link>
-        )}
-      </div>
-    </section>
-  );
-}
-
 /** A Self Assessment payment card with no amount: only a date, shown when
  *  MTD Buddy cannot see the customer's HMRC account. Customers read
  *  "Balancing Payment · due 31 Jan" as a bill they owe, and it is about
@@ -348,7 +287,11 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
   // Charges that fell due before the past-year window are still owed, but are
   // listed on their own and left out of the counts, which cover the window.
   const earlier   = tasks.filter(t => t.earlier);
-  const inWindow  = tasks.filter(t => !t.earlier);
+  // ?first=1 tells the quarter page to explain that the months before the
+  // customer's first update are included in it.
+  const inWindow  = tasks.filter(t => !t.earlier).map((t, _, all) =>
+    t.type === 'quarterly_mtd' && t.actionHref && t.periodStart && t.periodEnd && isFirstOfYear(t, all)
+      ? { ...t, actionHref: `${t.actionHref}&first=1` } : t);
   const overdue   = inWindow.filter(t => t.status === 'overdue');
   const dueSoon   = inWindow.filter(t => t.status === 'due_soon');
   const upcoming  = inWindow.filter(t => t.status === 'upcoming');
@@ -427,14 +370,8 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
     );
   }
 
-  // The quarterly update the customer has to send next.
-  const next = inWindow
-    .filter(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && x.periodStart && x.periodEnd && x.actionHref)
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))[0];
-
   return (
     <div>
-      {next && <NextSubmission task={next} first={isFirstOfYear(next, inWindow)} />}
       {sandbox && (
         <div className="flex items-start gap-2 p-3 mb-5 rounded-xl text-xs" style={{ backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', color: '#92400E', lineHeight: 1.5 }}>
           <FlaskConical size={14} className="flex-shrink-0 mt-0.5" />
