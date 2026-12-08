@@ -311,6 +311,15 @@ function NextSubmission({ task, first }: { task: Task; first: boolean }) {
   );
 }
 
+/** A Self Assessment payment card with no amount: only a date, shown when
+ *  MTD Buddy cannot see the customer's HMRC account. Customers read
+ *  "Balancing Payment · due 31 Jan" as a bill they owe, and it is about
+ *  their old Self Assessment, not MTD (owner, 2026-12-08), so these are left
+ *  out. A charge HMRC actually reports (source 'hmrc') is still shown. */
+function isDateReminder(task: Task): boolean {
+  return task.type.startsWith('payment') && task.source !== 'hmrc';
+}
+
 /** The stats row and the four grouped lists. `showStats` is off on the
  *  standalone page, which puts the same counts in its header instead. */
 export default function TasksTimeline({ showStats = true }: { showStats?: boolean } = {}) {
@@ -336,7 +345,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
     // taking that path.
     hmrcFetch('/api/hmrc/tasks')
       .then(r => r.json())
-      .then(d => { if (d.error) setError(d.error); else { setTasks(d.tasks ?? []); setPaymentsFromHmrc(d.payments === 'hmrc'); setSandbox(d.sandbox === true); } })
+      .then(d => { if (d.error) setError(d.error); else { setTasks(((d.tasks ?? []) as Task[]).filter(x => !isDateReminder(x))); setPaymentsFromHmrc(d.payments === 'hmrc'); setSandbox(d.sandbox === true); } })
       .catch(() => setError('UNREACHABLE'))
       .finally(() => setLoading(false));
   }, []);
