@@ -1,12 +1,16 @@
 import { auth } from '@/auth';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Receipt, FileText, BarChart2, TrendingUp, RefreshCw, BookOpen, ChevronRight, CheckCircle2, Lock } from 'lucide-react';
 
 export default async function CompanyPage() {
   const session = await auth();
-  const profileId = session!.user.profileId;
+  // The dashboard layout also redirects, but Next renders this page in
+  // parallel with it, so the page has to handle a missing session itself.
+  if (!session?.user) redirect('/login');
+  const profileId = session.user.profileId;
   const t = await getTranslations('dashboard.company');
   const locale = await getLocale();
 
