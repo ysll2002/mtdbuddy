@@ -7,6 +7,8 @@ import { readQueue, reviewEmailInput } from '@/lib/review-queue';
 import { existingArticleRun } from '@/lib/editorial-run';
 import { reconcileQueue } from '@/lib/queue-reconcile';
 import { reviewEmailIsDue, sendArticleReviewEmail } from '@/lib/email';
+import { runMtdReminder, type CronResult } from '@/lib/mtd-reminder';
+import { runWindowOpenEmail } from '@/lib/window-open-email';
 
 // One cron for everything that happens once a day and is not slow.
 //
@@ -65,6 +67,12 @@ async function run(step: string, fn: () => Promise<unknown>): Promise<Step> {
  * reports a step as successful when nothing ran, which is the exact failure
  * this whole route exists to stop happening quietly.
  */
+/** A non-2xx CronResult becomes a failed step, like a non-2xx fetch did. */
+function unwrap({ status, body }: CronResult): unknown {
+  if (status >= 400) throw new Error(`returned ${status}: ${JSON.stringify(body)}`);
+  return body;
+}
+
 async function fetchJson(url: URL): Promise<unknown> {
   const res = await fetch(url, { cache: 'no-store' });
   const type = res.headers.get('content-type') ?? '';
@@ -204,11 +212,17 @@ export async function GET(req: NextRequest) {
 
   // Quarterly-update reminders. Self-guarding on the real deadline: outside its
   // window this returns `skipped` and sends nothing.
-  steps.push(await run('mtd-reminder', async () => {
-    const url = new URL('/api/cron/mtd-reminder', base);
-    if (cronSecret) url.searchParams.set('secret', cronSecret);
-    return fetchJson(url);
-  }));
+  //
+  // 2026-12-09: called in-process. This step used to fetch
+  // /api/cron/mtd-reminder?secret=…, but that route only read the
+  // Authorization header, so it answered 401 every day and no reminder was
+  // ever sent (email_sends was empty in production).
+  steps.push(await run('mtd-reminder', async () => unwrap(await runMtdReminder())));
+
+  // "Your MTD update can be sent now": once, 1–3 days after a quarterly period
+  // closes (6 January for the period ending 5 January). Self-guarding on the
+  // date like the reminder above.
+  steps.push(await run('window-open', async () => unwrap(await runWindowOpenEmail())));
 
   // The editorial freeze alarm.
   //
