@@ -8,13 +8,13 @@
 ## 作战计划（2026-12-07 起由 agent 主导，每天复盘时更新）
 
 **目标**：2027-11 窗口 ≥1 万人报税。眼下的抓手是拿到**第一批真实申报**，并测出每个首次申报的获客成本。
-**截至 12-07**：注册 54，连过 HMRC 21，真实申报 **0**。
+**截至 12-09**：注册 55（日报口径），完成 HMRC 授权 16，真实申报 **0**。
 
 | 里程碑 | 截止 | 完成标准 | 谁 | 状态 |
 |---|---|---|---|---|
 | M1 年终 + 房产 API 获批 | HMRC 定 | ULJ714 全部订阅通过 | HMRC（回信 12-07 已发） | 等 HMRC |
 | M2 GOV.UK finder 条目更新 | M1 后 3 天内 | 给 用户 Paul 的邮件发出：加 Tax return、UK / foreign property、VAT，链接带 utm | agent 起草，owner 发 | 等 M1 |
-| M3 1 月申报准备就绪 | 2027-01-05 | ① staging 按 1-06 场景演练累计季度更新，通过；② 1-06 给已连 HMRC 的用户发的通知（文案 + 发送方式）owner 已批准；③ 窗口期的监控查询就绪 | agent | 未开始 |
+| M3 1 月申报准备就绪 | 2027-01-05 | ① staging 按 1-06 场景演练累计季度更新，通过；② 1-06 给已连 HMRC 的用户发的通知（文案 + 发送方式）owner 已批准；③ 窗口期的监控查询就绪 | agent | 进行中：② 已做成 PR #193（12-09），等 owner 合并 = 批准文案；① ③ 未开始 |
 | M4 首批真实申报 | 2027-02-07 | ≥5 个真实用户通过 App 成功提交（production hmrc_api_log 2xx） | agent 盯，owner 发信 | — |
 | M5 搜索广告测试 | 方案 12-31，开户 1-10，投放 1-20 → 2-07 | 每个首次申报成本 ≤ £40，超过就停 | agent 出方案，owner 开户付钱 | 等 O-3 |
 | M6 复盘 | 2027-02-15 | 各渠道每个首次申报的成本，据此定全年预算 | agent | — |
@@ -45,11 +45,14 @@
 | stg-015 | 12 个月增长计划：2027-11 达到 MRR £10k（代理为主 + 个人） | superseded by stg-016（2026-11-26） | N/A | owner 拍板定价/域名/时间/广告预算 4 件事 | `agent/GROWTH_PLAN_2027.md` | 2026-11-23 owner 要求出推广计划。混合模型：35 家代理所 × £180 + 500 个人 × £7.5。第 0 阶段（12 月）：Stripe 真收款、文案改「可真实报税」、上 GOV.UK 软件列表、激活 44 个注册用户。等 owner 决定后再排进 Top 5 |
 | stg-016 | 一年推广计划：2027-11 申报窗口 ≥1 万人通过 EasyTax 报税（5,000 代理客户 + 5,000 个人） | **approved（2026-11-26）** | N/A | owner 拍板第 11 节 5 件事 | `agent/GROWTH_PLAN_10K_FILERS.md` | 2026-11-25 owner 要求。核心：GOV.UK 查找器（已上架，条目只写自雇+季度更新）、代理所直销、多语言社区、截止日广告。前置：年终申报+房产审批、查找器链接加 utm、首次真实申报（2 月窗口）、扩容。和 stg-015 的收入目标通过「个人免费 + 代理按客户收费」合并 |
 | stg-017 | 社交媒体开号：小红书、LinkedIn、TikTok、Facebook | approved | LOW | 4 周后：小红书收藏≥50、LinkedIn ≥2 家事务所主动联系、TikTok 单条≥1,000 播放、Facebook ≥5 个群答过问题；GA4 按 utm_source 分平台 | — | 2026-11-28 owner 要求。开号包 `marketing/social-media-kit.md`（简介、首批内容、HMRC 用语和身份透明规则、UTM）。开号要 owner 本人（手机/验证码）；agent 起草内容，owner 发。Facebook 重点在群组答疑，不发广告，先读群规 |
-| stg-018 | 1 月首批真实申报准备（M3/M4） | approved（2026-12-07，agent 主导） | MEDIUM | 2-07 前 ≥5 笔真实申报 | — | 子任务：(a) staging 用 1-06 的场景走一遍累计季度更新（12-05 那次 bug 就是提前提交了还没结束的季度）；(b) 1-06 通知已连 HMRC 的用户「截至 1-05 的更新现在可以交了」，并提供一对一帮忙。现有 mtd-reminder 只在截止前 10–18 天发（约 1-20），太晚，考虑在窗口打开当天加一封；12-20 前出文案，给 owner 批；(c) 窗口期每天查 hmrc_api_log，有人卡住当天就联系 |
+| stg-018 | 1 月首批真实申报准备（M3/M4） | in-progress（(b) 已开 [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193)，12-09） | MEDIUM | 2-07 前 ≥5 笔真实申报 | — | 子任务：(a) staging 用 1-06 的场景走一遍累计季度更新（12-05 那次 bug 就是提前提交了还没结束的季度）；(b) 1-06 通知已连 HMRC 的用户「截至 1-05 的更新现在可以交了」，并提供一对一帮忙。现有 mtd-reminder 只在截止前 10–18 天发（约 1-20），太晚，考虑在窗口打开当天加一封；12-20 前出文案，给 owner 批；(c) 窗口期每天查 hmrc_api_log，有人卡住当天就联系 |
 | stg-019 | Google 搜索广告测试（M5） | approved（£5k 测试预算内，£2,500） | LOW | 每个首次申报成本 ≤ £40 | — | 12-31 前出方案 `marketing/google-ads-2027-01.md`：关键词、否定词、广告文案（只能说 HMRC recognised）、落地页、每日预算、止损。等 owner 开户（O-3） |
 | stg-020 | GOV.UK finder 条目更新（M2） | blocked（等 M1） | LOW | 勾选报税表 / 房产后的 finder 结果里有我们；GA4 出现 utm_source=gov-finder | — | 现在用户只要勾「需要报税表」或「有房产收入」就会把我们筛掉。M1 批下来当天起草 |
 | stg-021 | 关闭过期 PR：#21–#23（另一套系统，9 月）、#24/#25（9 月）、#73（旧改名分支，不要合） | proposed | LOW | open PR 列表只剩在用的 | — | 关之前每个留一句说明，以后要可以 reopen |
 | stg-022 | 删掉 /onboarding 假页面（要求填 Gateway 账号密码） | **shipped（production）**：staging `99c7d91`（12-07）；owner 12-08 要求「staging 和 production 都去掉」，经 #170 发布，main `d31b0ee`，已同步回 staging（#171） | LOW（风险本身是合规 / 信任） | production `/onboarding` 308 到 `/dashboard`（12-08 已验证） | [PR #169](https://github.com/ysll2002/mtdbuddy/pull/169) → [#170](https://github.com/ysll2002/mtdbuddy/pull/170) | 分析日报报的 P1。页面是早期 mock：表单不发送任何数据，几秒后跳 dashboard；站内没有链接，但公开可访问，和 trust 页、HMRC 规定矛盾。staging 已验证 308 |
+| stg-023 | 手机首页第一屏放主 CTA；副标题加 2027 年 £30k | proposed（PR 已开） | LOW | 上 production 后 7 天，手机 `home_hero_individual` 点击 > 0（现在 0） | `agent/2026-12-09-mobile-hero-cta` / [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192) | 分析日报 12-09 P1+P2。12-08 Facebook 来的 5 个手机访客全部 0% 滚动 |
+| stg-024 | 修季度提醒邮件从未发出（daily 用 ?secret= 调 mtd-reminder，后者只认 header → 401） | proposed（PR 已开） | MEDIUM（真发邮件） | production email_sends 出现 mtd-reminder:2026-Q3 行（~1-20） | `agent/2026-12-09-window-open-email` / [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) | 12-09 agent 发现：production email_sends 0 行。和 stg-018(b) 同一个 PR |
+| stg-025 | HMRC 授权半途放弃的埋点（Connect 点击、回调成功/失败） | proposed | HIGH（动 HMRC 回调） | 卡在授权的 5 人能看到在哪一步失败 | — | 分析日报 12-08/12-09 P1。Vercel Hobby 日志只留 1 小时，只能靠埋点。要 sandbox 实测，排下一个 PR 额度 |
 
 ## Owner 的长期禁区 / 已否决方向
 

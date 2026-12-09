@@ -15,6 +15,18 @@
 
 ---
 
+## 2026-12-09（每日复盘）
+
+- **输入**：分析日报 12-09 收到（12-08 会话 35，+76%，主要是一次 Facebook 分享；5 个手机访客 0% 滚动、0 次点击；注册 0；Vercel 24h 0 错误；173 页全通过）。production hmrc_api_log 近 24h 无 POST/PUT，无真实申报、无人卡住。main = staging（只差同步 merge commit），open PR 只有旧的 #21–#25、#73。
+- **OWNER_TODO 核对**：O-4（SDST 年中加入义务确认）12-08 已发；O-6（回 Vance）12-08 16:38 已从 lin@ 发；O-1 Zoho 转发已生效（lin@ 收的 Vance 回信、X、Instagram 邮件都进了 Gmail）。owner 自己开了 X @MTDBuddy 和 Instagram 账号。
+- **发现 P1 bug：季度提醒邮件从来没发出过。** production `email_sends` 0 行。`/api/cron/daily` 用 `?secret=` 调 `/api/cron/mtd-reminder`，但后者只认 Authorization 头 → 每天 401。8-07、11-07 两次截止都没提醒，1-20～1-28 那次也会失败。
+- **PR #193**（`agent/2026-12-09-window-open-email` → staging）：① 提醒逻辑原样搬到 `lib/mtd-reminder.ts`，daily 进程内调用，修好上面的 bug；② 新增「现在可以提交了」邮件：季度结束后 1–3 天（1-06）发给已完成 HMRC 授权、未退订的个人用户（production 现 22 个地址，含 owner/测试号），email_sends 去重；③ `/api/cron/window-open?dry=1&now=…` 手动预览。本地连 staging 库 dry run：1-05 跳过、1-06/1-08 命中 2026-Q3、1-09 跳过、4-06 命中 Q4；无 secret 401。**合进 main = 批准文案；必须 1-06 前上 production。** 这是 M3 ② 的交付物。
+- **PR #192**（`agent/2026-12-09-mobile-hero-cta` → staging）：手机首页公告条缩成 2 行、hero 改 flex 列，手机上两个 CTA 紧跟标题（390×844 第一屏内可见），桌面不变；副标题 7 语言加「2027 年 4 月起 £30k 以上也要用 MTD」。回应日报 P1（手机首屏无 CTA）+ P2（只写 £50k）。
+- **决定**：日报的「HMRC 授权埋点」（P1）要动 `app/api/auth/callback/hmrc`，按 HIGH 处理、需要 sandbox 实测，今天额度用完，排到下次。
+- **失败**：无。
+
+---
+
 ## 2026-12-08（owner 对话）
 
 - owner：年中加入用户最困惑「为什么第一期从 4 月 6 日开始、要等 1 月」→ #189 任务列表顶部加一段说明（之前月份已包含、无需补报、HMRC 期满才收、{opens} 起可交、现在可先填数字），7 语言；只对「第一期长于一个季度」的用户显示，4 月起就逾期的用户不显示（本地已验证）。已合 staging；owner「Release now」→ #190 发布到 production（`edda61d`），#191 同步回 staging，Vercel 自动部署成功。

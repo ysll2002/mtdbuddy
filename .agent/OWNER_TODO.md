@@ -8,10 +8,9 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
-| O-1 | 把 lin@ / support@ / hello@ 收到的邮件设成自动转发到 Gmail（Zoho Mail → 设置 → 邮件转发） | 用户来信会落在 Zoho（比如 Paul 12-07 的回信），我每天只能读 Gmail。看不到就没法第一时间起草回复，1 月申报窗口最需要快 | 5 分钟 | 12-10 | open |
-| O-4 | 发出 Gmail 草稿「MTD ITSA obligations for customers who sign up mid-year」给 SDST（已起草好，直接发） | 确认年中加入的用户没有 Q1/Q2 义务、不算迟交，累计提交包含 4 月以来全部数据。我们首页卡片已经这么跟用户说了，需要 HMRC 书面确认 | 2 分钟 | 12-09 | open |
+| O-7 | 审并合 [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) 进 staging，再发 production：修好从未发出的季度提醒 + 1 月 6 日「现在可以提交了」邮件。**合进 main 就等于批准邮件文案**（文案全文在 PR 描述里） | 提醒邮件 8 月、11 月都没发出去（bug）；1-06 是大多数用户第一次能交的日子，M4 要 2-07 前 ≥5 笔真实申报 | 10 分钟 | 2026-12-31（最晚 1-05 前上 production） | open |
+| O-8 | 审并合 [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192)：手机首页第一屏就能看到「For individuals」按钮，副标题加 2027 年 £30k | 12-08 Facebook 来的 5 个手机访客全部 0% 滚动就走了 | 5 分钟 | 12-12 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
-| O-6 | 发出 Gmail 草稿：回用户 Vance「为什么不能报 4 月 6 日到今天」（在原邮件串里，已起草好）。发前确认发件人是 lin@mtdbuddy.com，称呼用 Vance（之前回信写的是 Connor，是邮箱名） | 他截图只有 1 月和 4 月两期 = 年中加入，没有漏报；解释 1-06 开放、可先录数字 | 2 分钟 | 12-09 | open |
 | O-3 | 开 Google Ads 账户并绑卡，然后把账户 ID 告诉我 | M5 搜索广告测试：1-20 → 2-07 投放，预算 £2,500（在已批的 £5k 测试预算内）。关键词、广告文案、落地页、止损规则都由我准备，你只需要开户、付钱 | 20 分钟 | 2027-01-10 | open |
 
 ## 需要你决定
@@ -27,14 +26,20 @@
 |---|---|---|
 | L-1 | Gmail 里还有一封 11-16 的 Bulk Data File List（RTI609）申请草稿没发（带附件，回给 SDST）。发出去，或者删掉 | 2 分钟 |
 | L-2 | 确认 11-27 改名清单里这三件做了没有：Search Console 的 Change of address、GA4 数据流网址改成新域名、注册 mtdbuddy.co.uk | 10 分钟 |
+| L-3 | 以后在群里 / 社媒发链接时带 UTM：`?utm_source=facebook&utm_medium=community&utm_campaign=<群名>`，并尽量发针对性页面（如 /hmrc-signed-me-up-for-mtd）而不是首页。12-08 那次 Facebook 分享来了 5 人，但分不出是哪个群 | 0 分钟（习惯） |
+| L-4 | 给云端分析 agent 一个 staging 测试账号和 Vercel Protection Bypass 密钥（用安全方式，别写进邮件），它才能测登录后和写入流程。Vercel 升 Pro 看 24h 日志：**我不建议**，HMRC 授权埋点我会补 | 10 分钟 |
 
 ## 在等别人（不用你做，我盯着）
 
-- **SDST 年中加入义务确认**（O-4 发出后）：回复如与首页卡片说法不一致，立刻改文案（`dashboard.tasks.nextIncludesEarlier`、`quarter.includesEarlier`）。
+- **SDST 年中加入义务确认**（12-08 已发，等回复）：回复如与首页卡片说法不一致，立刻改文案（`dashboard.tasks.nextIncludesEarlier`、`quarter.includesEarlier`）。
 
 - **HMRC ULJ714（Rekha）**：等年终和房产 API 订阅批下来。批了之后，我起草给 用户 Paul 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
 
 ## 已完成
+
+- 2026-12-08 Zoho 邮件转发到 Gmail（O-1）✅ lin@ 收的用户回信已出现在 Gmail
+- 2026-12-08 发出 SDST「年中加入用户的义务」询问（O-4）✅ 等回复
+- 2026-12-08 回用户 Vance（O-6）✅
 
 - 2026-12-08 授权 Vercel 团队（O-2）✅ 本地已验证能读部署记录和 7 天报错汇总；云端日报 12-09 是否不再 403 待确认。注意：Hobby 计划逐条运行日志只保留 1 小时，事后查单个用户请求查不到
 

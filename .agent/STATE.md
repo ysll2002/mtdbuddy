@@ -2,7 +2,15 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-08（owner 对话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-09（每日 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-09）
+- **Production = main `edda61d` = staging**（staging 只多同步 merge `31d4394`）。今天没有发布。
+- **待 owner 合的 agent PR：2 个**：[#192](https://github.com/ysll2002/mtdbuddy/pull/192) 手机首屏 CTA + £30k 文案；[#193](https://github.com/ysll2002/mtdbuddy/pull/193) 修提醒邮件 + 1-06「现在可以提交了」邮件（必须 1-05 前上 production）。
+- ⚠️ **季度提醒邮件从未发出**：production `email_sends` 0 行（daily cron 调 mtd-reminder 一直 401）。修复在 #193。
+- 数字（分析日报 12-09，排除测试/自有号）：注册 55（昨日 0），填 NINO 21，完成 HMRC 授权 16，有记录 3 人（152 条），真实申报 0。近 24h hmrc_api_log 无 POST/PUT。12-08 GA4 会话 35（Facebook 分享 5 人，0% 滚动）。
+- HMRC：ULJ714 等批（M1）；SDST 年中加入义务询问 12-08 已发，等回复。
+- 邮件：Zoho → Gmail 转发已生效（O-1 完成）。
 
 ## 最新（2026-12-08）
 - **Production = main = staging**（main `edda61d`，12-08 第七次发布 #190，同步回 #191 `31d4394`）：#189 年中加入用户第一期的说明框。Vercel 自动部署成功，冒烟 / 和 /login 200。
