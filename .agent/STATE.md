@@ -4,6 +4,10 @@
 
 **最后更新：2026-12-09（每日 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-10）
+- **HMRC ULJ714（12-09 Jacob）**：production 应用已加 BSAS 7.0、Individual Losses 7.0、Individuals Tax Liability Adjustments 1.0（年终最低功能过关，WFG726 同一请求）。7 个非必选 API（房产 6.0、BISS 3.0、Employments 2.0、Pensions 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0）的确认回信草稿待 owner 发（O-9）。
+- production `HMRC_PRODUCTION_EOY_APIS` 仍是 `self-assessment-accounts-api`；新批的 API 在 production 还调不了（D-3）。
+
 ## 最新（2026-12-09）
 - **Production = main `edda61d` = staging**（staging 只多同步 merge `31d4394`）。今天没有发布。
 - **待 owner 合的 agent PR：2 个**：[#192](https://github.com/ysll2002/mtdbuddy/pull/192) 手机首屏 CTA + £30k 文案；[#193](https://github.com/ysll2002/mtdbuddy/pull/193) 修提醒邮件 + 1-06「现在可以提交了」邮件（必须 1-05 前上 production）。

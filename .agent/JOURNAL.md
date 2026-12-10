@@ -15,6 +15,15 @@
 
 ---
 
+## 2026-12-10（owner 对话）
+
+- **HMRC ULJ714 批了必选的那部分**（Jacob，12-09 15:19 UTC）：已经看到完整端到端构建要求的测试，production 应用 EasyTax VIP 已加 **Business Source Adjustable Summary、Individual Losses、Individuals Tax Liability Adjustments**。WFG726（年终）是同一个请求，等于年终最低功能这一关过了。HMRC 问非必选的 API 还要不要、要哪几个。
+- 已在原邮件串起草回信（Gmail 草稿 r3293168508431837847，没发）：确认要加这 7 个：Property Business 6.0、BISS 3.0、Employments Income 2.0、Pensions Income 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0。附 sandbox 应用 ID、NINO GK649364B、11-25 全量测试和 12-07 Winter Fuel 204。**11-25 的调用大约 12-25 就超出 HMRC 30 天日志**，所以要尽快发（O-9）。
+- production 开关还没动：现在 `HMRC_PRODUCTION_EOY_APIS=self-assessment-accounts-api`。新批的 3 个 API 要加 `self-assessment-bsas-api,individual-losses-api,individuals-tax-liability-adjustments-api` 才能在 production 调用；最终申报要加 `year-end`。我的推荐是先不开（D-3）。
+- 顺带发现：因为 12-06 起这个变量非空，`anyEoyApproved()` 在 production 已经返回 true，年终页现在显示的是工作台（大部分端点被挡），而不是「暂不支持」。还没上线看过，记入 D-3 一起处理。
+
+---
+
 ## 2026-12-09（每日复盘）
 
 - **输入**：分析日报 12-09 收到（12-08 会话 35，+76%，主要是一次 Facebook 分享；5 个手机访客 0% 滚动、0 次点击；注册 0；Vercel 24h 0 错误；173 页全通过）。production hmrc_api_log 近 24h 无 POST/PUT，无真实申报、无人卡住。main = staging（只差同步 merge commit），open PR 只有旧的 #21–#25、#73。

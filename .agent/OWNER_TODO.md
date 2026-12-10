@@ -8,6 +8,7 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
+| O-9 | 发出 Gmail 草稿：回 HMRC ULJ714（Jacob），确认要加 7 个非必选 API（房产、BISS、工作收入、养老金、福利、Charges、Expenses）。在原邮件串里，已起草好 | 房产 API 批了，GOV.UK finder 条目才能加房产（M2）。我们 11-25 的测试记录大约 12-25 就出了 HMRC 的 30 天日志，拖过去就要重测 | 2 分钟 | 12-12 | open |
 | O-7 | 审并合 [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) 进 staging，再发 production：修好从未发出的季度提醒 + 1 月 6 日「现在可以提交了」邮件。**合进 main 就等于批准邮件文案**（文案全文在 PR 描述里） | 提醒邮件 8 月、11 月都没发出去（bug）；1-06 是大多数用户第一次能交的日子，M4 要 2-07 前 ≥5 笔真实申报 | 10 分钟 | 2026-12-31（最晚 1-05 前上 production） | open |
 | O-8 | 审并合 [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192)：手机首页第一屏就能看到「For individuals」按钮，副标题加 2027 年 £30k | 12-08 Facebook 来的 5 个手机访客全部 0% 滚动就走了 | 5 分钟 | 12-12 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
@@ -18,6 +19,7 @@
 | # | 问题 | 我的推荐 | 截止 |
 |---|---|---|---|
 | D-1 | 定时运行的我，能不能把自己的 PR 直接合进 staging？现在只有你开的对话里能合，定时运行只能开 PR 等你合 | **可以，只限 staging。**staging 是测试环境，合错了可以再修；main 和 production 仍然每次都等你说 | 12-10 |
+| D-3 | production 现在要不要打开年终功能？HMRC 12-09 已把 BSAS、Losses、Tax Liability Adjustments 加到 production。要开得改 Vercel 的 `HMRC_PRODUCTION_EOY_APIS`，加上这三个 key 和 `year-end` | **先不开，2027-03 再开。**2026-27 税年 4 月 6 日才结束，现在开了用户也提交不了，只会看到 HMRC 报错。3 月我先做 staging 演练，再请你改变量，并在 production 冒烟一遍。另外：这个变量 12-06 起非空，production 年终页现在可能显示的是工作台而不是「暂不支持」，我会先查清楚 | 12-20 |
 | D-2 | 2 月之前还请波兰语、罗马尼亚语兼职吗？（11-26 决定过先请） | **先不请，推迟到 2-15 复盘之后。**界面现在没有这两种语言，请来的人没东西可推；1 月最该花钱的地方是申报截止前的搜索广告。这 £1,300 先留着不动 | 12-14 |
 
 ## 低优先级（有空再做）
