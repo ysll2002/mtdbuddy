@@ -5,6 +5,7 @@
 **最后更新：2026-12-10（每日 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-10）
+- **Production = main `84b1fd4` = staging（内容一致）**：12-10 #196 发布 #195（超过一个季度的任务卡改叫 Year-to-date update，7 语言），#197 同步回 staging。Vercel 自动部署成功，冒烟通过。#192、#193 仍未合。
 - **HMRC ULJ714（12-09 Jacob）**：production 应用已加 BSAS 7.0、Individual Losses 7.0、Individuals Tax Liability Adjustments 1.0（年终最低功能过关，WFG726 同一请求）。7 个非必选 API（房产 6.0、BISS 3.0、Employments 2.0、Pensions 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0）：owner 12-10 已回信确认，等 HMRC 加。
 - production `HMRC_PRODUCTION_EOY_APIS` 仍是 `self-assessment-accounts-api`；新批的 API 在 production 还调不了（D-3）。production 年终页现在显示「最终申报暂不可用」+ 其他收入表单（调用全被挡），不是故障。
 - **Production = main `edda61d` = staging**，今天没有发布。**待 owner 合的 agent PR：3 个**：#192（手机首屏 CTA）、#193（提醒邮件修复 + 1-06 邮件）、[#194](https://github.com/ysll2002/mtdbuddy/pull/194)（季度没结束时填的数字能保存）。
