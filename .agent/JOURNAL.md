@@ -15,6 +15,18 @@
 
 ---
 
+## 2026-12-10（每日复盘）
+
+- **输入**：分析日报 12-10 收到。12-09 真实注册 2，都在当天完成了 HMRC 授权，其中 1 个来自 ChatGPT，是第一次有 AI 助手带来注册。GA4 会话 19，自然搜索 6（Bing 4）。185 个 URL 正常，Vercel 0 错误。production hmrc_api_log 近 24h 没有 POST/PUT：没有真实申报，也没有人卡住。HMRC：ULJ714 的 12-09 来信，owner 对话里已处理，回信 12-10 已发（已在 in:sent 核实，O-9）。
+- **发现并修复：季度还没结束时，用户填的数字根本不保存。** 季度页在 notEnded 时提交按钮被禁用，也没有别的保存路径，可 dashboard 上写着「You can put in your figures now」。日报看到两个新用户都打开了季度页、都没留下数字，原因就在这。[PR #194](https://github.com/ysll2002/mtdbuddy/pull/194)（`agent/2026-12-10-quarter-save-early`）加了「先保存这些数字」按钮：走原来的调整记录路径，日期用今天（records API 不收未来日期），保存后重新汇总核对；`soFar` 文案 7 种语言同步改。tsc 通过，没在浏览器里点过（staging 要登录）。这是 stg-026，O-10。
+- **M3 ③ 完成**：`hmrc/2027-01-window/monitoring.sql`，共 5 条只读查询：提交、准备度漏斗、有数字未提交的人、邮件发送、token。已在 production 试跑：已授权 23（含 owner 和测试号），1 月这一期有数字的 2，没有 refresh token 的 0，email_sends 0。
+- **D-3 查清**：production 年终页因为 `HMRC_PRODUCTION_EOY_APIS` 非空，显示的是「最终申报暂不可用」+ 其他收入表单，调用全部被 `productionAllows` 挡住，不会发到 HMRC。不算故障，不占 PR 额度，3 月开年终时一起改。
+- **决定**：等 owner 合的 agent PR 现在 3 个（#192/#193/#194），按 RUNBOOK 明天不开新 PR，除非 owner 先合掉一些。stg-025（HMRC 授权埋点）继续往后排。日报建议的「AI 助手 / Bing 渠道」：先让 owner 确认 Bing Webmaster（L-5），llms.txt 问答化留到 PR 额度空出来再做。
+- **备注**：主 clone `~/clawd/easytax` 停在旧分支 `vercel-project-mtdbuddy`（f901161），按 RUNBOOK 没动它，照常用 worktree 干活。
+- **失败**：无。
+
+---
+
 ## 2026-12-10（owner 对话）
 
 - **HMRC ULJ714 批了必选的那部分**（Jacob，12-09 15:19 UTC）：已经看到完整端到端构建要求的测试，production 应用 EasyTax VIP 已加 **Business Source Adjustable Summary、Individual Losses、Individuals Tax Liability Adjustments**。WFG726（年终）是同一个请求，等于年终最低功能这一关过了。HMRC 问非必选的 API 还要不要、要哪几个。

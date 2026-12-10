@@ -8,13 +8,13 @@
 ## 作战计划（2026-12-07 起由 agent 主导，每天复盘时更新）
 
 **目标**：2027-11 窗口 ≥1 万人报税。眼下的抓手是拿到**第一批真实申报**，并测出每个首次申报的获客成本。
-**截至 12-09**：注册 55（日报口径），完成 HMRC 授权 16，真实申报 **0**。
+**截至 12-10**：注册 57（日报口径，12-09 +2，其中 1 个来自 ChatGPT），完成 HMRC 授权 18，有记录 3，真实申报 **0**。
 
 | 里程碑 | 截止 | 完成标准 | 谁 | 状态 |
 |---|---|---|---|---|
 | M1 年终 + 房产 API 获批 | HMRC 定 | ULJ714 全部订阅通过 | HMRC | **一半**：12-09 必选的 BSAS / Losses / Tax Liability Adjustments 已加到 production（年终最低功能过关）；房产 + 其他 6 个非必选 API owner 12-10 已回信确认，等 HMRC 加 |
 | M2 GOV.UK finder 条目更新 | M1 后 3 天内 | 给 用户 Paul 的邮件发出：加 Tax return、UK / foreign property、VAT，链接带 utm | agent 起草，owner 发 | 等 M1 |
-| M3 1 月申报准备就绪 | 2027-01-05 | ① staging 按 1-06 场景演练累计季度更新，通过；② 1-06 给已连 HMRC 的用户发的通知（文案 + 发送方式）owner 已批准；③ 窗口期的监控查询就绪 | agent | 进行中：② 已做成 PR #193（12-09），等 owner 合并 = 批准文案；① ③ 未开始 |
+| M3 1 月申报准备就绪 | 2027-01-05 | ① staging 按 1-06 场景演练累计季度更新，通过；② 1-06 给已连 HMRC 的用户发的通知（文案 + 发送方式）owner 已批准；③ 窗口期的监控查询就绪 | agent | 进行中：② PR #193（12-09）等 owner 合并 = 批准文案；③ **已完成**（12-10，`hmrc/2027-01-window/monitoring.sql`，已在 production 试跑）；① 未开始（要 owner 登录 staging sandbox，排 12 月下旬）。另：#194 修了「季度没结束时填的数字不保存」，不合就没人能提前准备 |
 | M4 首批真实申报 | 2027-02-07 | ≥5 个真实用户通过 App 成功提交（production hmrc_api_log 2xx） | agent 盯，owner 发信 | — |
 | M5 搜索广告测试 | 方案 12-31，开户 1-10，投放 1-20 → 2-07 | 每个首次申报成本 ≤ £40，超过就停 | agent 出方案，owner 开户付钱 | 等 O-3 |
 | M6 复盘 | 2027-02-15 | 各渠道每个首次申报的成本，据此定全年预算 | agent | — |
@@ -52,6 +52,7 @@
 | stg-022 | 删掉 /onboarding 假页面（要求填 Gateway 账号密码） | **shipped（production）**：staging `99c7d91`（12-07）；owner 12-08 要求「staging 和 production 都去掉」，经 #170 发布，main `d31b0ee`，已同步回 staging（#171） | LOW（风险本身是合规 / 信任） | production `/onboarding` 308 到 `/dashboard`（12-08 已验证） | [PR #169](https://github.com/ysll2002/mtdbuddy/pull/169) → [#170](https://github.com/ysll2002/mtdbuddy/pull/170) | 分析日报报的 P1。页面是早期 mock：表单不发送任何数据，几秒后跳 dashboard；站内没有链接，但公开可访问，和 trust 页、HMRC 规定矛盾。staging 已验证 308 |
 | stg-023 | 手机首页第一屏放主 CTA；副标题加 2027 年 £30k | proposed（PR 已开） | LOW | 上 production 后 7 天，手机 `home_hero_individual` 点击 > 0（现在 0） | `agent/2026-12-09-mobile-hero-cta` / [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192) | 分析日报 12-09 P1+P2。12-08 Facebook 来的 5 个手机访客全部 0% 滚动 |
 | stg-024 | 修季度提醒邮件从未发出（daily 用 ?secret= 调 mtd-reminder，后者只认 header → 401） | proposed（PR 已开） | MEDIUM（真发邮件） | production email_sends 出现 mtd-reminder:2026-Q3 行（~1-20） | `agent/2026-12-09-window-open-email` / [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) | 12-09 agent 发现：production email_sends 0 行。和 stg-018(b) 同一个 PR |
+| stg-026 | 季度没结束时填的数字能保存（之前根本不保存，提示却说「现在就可以填」） | proposed（PR 已开） | MEDIUM（不碰 HMRC API；记录仍是数字链接来源） | 已授权 HMRC 的用户中有记录的：3/18 → 1-06 前 ≥8 | `agent/2026-12-10-quarter-save-early` / [PR #194](https://github.com/ysll2002/mtdbuddy/pull/194) | 分析日报 12-10 建议 ②：两个新用户都打开季度页但没填。查代码发现 notEnded 时没有任何保存路径。改成「先保存这些数字」按钮，记录日期用今天（API 不收未来日期）。复盘：1-06 看 monitoring.sql Q2 的 has_figures |
 | stg-025 | HMRC 授权半途放弃的埋点（Connect 点击、回调成功/失败） | proposed | HIGH（动 HMRC 回调） | 卡在授权的 5 人能看到在哪一步失败 | — | 分析日报 12-08/12-09 P1。Vercel Hobby 日志只留 1 小时，只能靠埋点。要 sandbox 实测，排下一个 PR 额度 |
 
 ## Owner 的长期禁区 / 已否决方向

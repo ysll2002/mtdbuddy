@@ -2,11 +2,14 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-09（每日 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-10（每日 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-10）
 - **HMRC ULJ714（12-09 Jacob）**：production 应用已加 BSAS 7.0、Individual Losses 7.0、Individuals Tax Liability Adjustments 1.0（年终最低功能过关，WFG726 同一请求）。7 个非必选 API（房产 6.0、BISS 3.0、Employments 2.0、Pensions 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0）：owner 12-10 已回信确认，等 HMRC 加。
-- production `HMRC_PRODUCTION_EOY_APIS` 仍是 `self-assessment-accounts-api`；新批的 API 在 production 还调不了（D-3）。
+- production `HMRC_PRODUCTION_EOY_APIS` 仍是 `self-assessment-accounts-api`；新批的 API 在 production 还调不了（D-3）。production 年终页现在显示「最终申报暂不可用」+ 其他收入表单（调用全被挡），不是故障。
+- **Production = main `edda61d` = staging**，今天没有发布。**待 owner 合的 agent PR：3 个**：#192（手机首屏 CTA）、#193（提醒邮件修复 + 1-06 邮件）、[#194](https://github.com/ysll2002/mtdbuddy/pull/194)（季度没结束时填的数字能保存）。
+- 数字（分析日报 12-10，排除测试/自有号）：注册 57（12-09 +2，都当天完成 HMRC 授权；1 个来自 ChatGPT，首次 AI 助手渠道），完成授权 18，有记录 3，真实申报 0。12-09 GA4 会话 19，自然搜索 6（Bing 4）。近 24h hmrc_api_log 无 POST/PUT。email_sends 仍 0 行。
+- 1 月窗口监控查询：`hmrc/2027-01-window/monitoring.sql`（Q1 提交、Q2 准备度漏斗、Q3 有数字未提交、Q4 邮件、Q5 token）。
 
 ## 最新（2026-12-09）
 - **Production = main `edda61d` = staging**（staging 只多同步 merge `31d4394`）。今天没有发布。
