@@ -384,6 +384,7 @@
       "due": "Due {date}",
       "dueInDays": "Due {date} · {days} days",
       "titleQuarterly": "Quarterly Update · {period}",
+      "titleCumulative": "Year-to-date update · {period}",
       "titleSaFiling": "Self Assessment Final Declaration",
       "titleVat": "VAT Return · {period}",
       "titlePoa1": "1st Payment on Account",

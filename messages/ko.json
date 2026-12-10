@@ -384,6 +384,7 @@
       "due": "기한 {date}",
       "dueInDays": "기한 {date} · {days}일 남음",
       "titleQuarterly": "분기 업데이트 · {period}",
+      "titleCumulative": "누적 업데이트 · {period}",
       "titleSaFiling": "Self Assessment 최종 신고",
       "titleVat": "VAT 신고 · {period}",
       "titlePoa1": "1차 예납",

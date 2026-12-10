@@ -384,6 +384,7 @@
       "due": "Échéance le {date}",
       "dueInDays": "Échéance le {date} · {days} jours",
       "titleQuarterly": "Mise à jour trimestrielle · {period}",
+      "titleCumulative": "Mise à jour cumulée · {period}",
       "titleSaFiling": "Déclaration finale Self Assessment",
       "titleVat": "Déclaration de TVA · {period}",
       "titlePoa1": "1er acompte",

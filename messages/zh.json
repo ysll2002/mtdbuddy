@@ -384,6 +384,7 @@
       "due": "{date} 到期",
       "dueInDays": "{date} 到期 · 还有 {days} 天",
       "titleQuarterly": "季度申报 · {period}",
+      "titleCumulative": "累计更新 · {period}",
       "titleSaFiling": "Self Assessment 最终申报",
       "titleVat": "VAT 申报 · {period}",
       "titlePoa1": "第一笔预缴税款",
