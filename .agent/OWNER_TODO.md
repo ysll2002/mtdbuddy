@@ -8,7 +8,6 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
-| O-9 | 发出 Gmail 草稿：回 HMRC ULJ714（Jacob），确认要加 7 个非必选 API（房产、BISS、工作收入、养老金、福利、Charges、Expenses）。在原邮件串里，已起草好 | 房产 API 批了，GOV.UK finder 条目才能加房产（M2）。我们 11-25 的测试记录大约 12-25 就出了 HMRC 的 30 天日志，拖过去就要重测 | 2 分钟 | 12-12 | open |
 | O-7 | 审并合 [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) 进 staging，再发 production：修好从未发出的季度提醒 + 1 月 6 日「现在可以提交了」邮件。**合进 main 就等于批准邮件文案**（文案全文在 PR 描述里） | 提醒邮件 8 月、11 月都没发出去（bug）；1-06 是大多数用户第一次能交的日子，M4 要 2-07 前 ≥5 笔真实申报 | 10 分钟 | 2026-12-31（最晚 1-05 前上 production） | open |
 | O-8 | 审并合 [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192)：手机首页第一屏就能看到「For individuals」按钮，副标题加 2027 年 £30k | 12-08 Facebook 来的 5 个手机访客全部 0% 滚动就走了 | 5 分钟 | 12-12 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
@@ -38,6 +37,8 @@
 - **HMRC ULJ714（Rekha）**：等年终和房产 API 订阅批下来。批了之后，我起草给 用户 Paul 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
 
 ## 已完成
+
+- 2026-12-10 回 HMRC ULJ714（Jacob），确认 7 个非必选 API（O-9）✅ 等 HMRC 加订阅
 
 - 2026-12-08 Zoho 邮件转发到 Gmail（O-1）✅ lin@ 收的用户回信已出现在 Gmail
 - 2026-12-08 发出 SDST「年中加入用户的义务」询问（O-4）✅ 等回复

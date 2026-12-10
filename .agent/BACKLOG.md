@@ -12,7 +12,7 @@
 
 | 里程碑 | 截止 | 完成标准 | 谁 | 状态 |
 |---|---|---|---|---|
-| M1 年终 + 房产 API 获批 | HMRC 定 | ULJ714 全部订阅通过 | HMRC | **一半**：12-09 必选的 BSAS / Losses / Tax Liability Adjustments 已加到 production（年终最低功能过关）；房产 + 其他 6 个非必选 API 等我们确认，回信草稿待 owner 发（O-9） |
+| M1 年终 + 房产 API 获批 | HMRC 定 | ULJ714 全部订阅通过 | HMRC | **一半**：12-09 必选的 BSAS / Losses / Tax Liability Adjustments 已加到 production（年终最低功能过关）；房产 + 其他 6 个非必选 API owner 12-10 已回信确认，等 HMRC 加 |
 | M2 GOV.UK finder 条目更新 | M1 后 3 天内 | 给 用户 Paul 的邮件发出：加 Tax return、UK / foreign property、VAT，链接带 utm | agent 起草，owner 发 | 等 M1 |
 | M3 1 月申报准备就绪 | 2027-01-05 | ① staging 按 1-06 场景演练累计季度更新，通过；② 1-06 给已连 HMRC 的用户发的通知（文案 + 发送方式）owner 已批准；③ 窗口期的监控查询就绪 | agent | 进行中：② 已做成 PR #193（12-09），等 owner 合并 = 批准文案；① ③ 未开始 |
 | M4 首批真实申报 | 2027-02-07 | ≥5 个真实用户通过 App 成功提交（production hmrc_api_log 2xx） | agent 盯，owner 发信 | — |
