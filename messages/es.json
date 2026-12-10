@@ -384,6 +384,7 @@
       "due": "Vence el {date}",
       "dueInDays": "Vence el {date} · {days} días",
       "titleQuarterly": "Actualización trimestral · {period}",
+      "titleCumulative": "Actualización acumulada · {period}",
       "titleSaFiling": "Declaración final de Self Assessment",
       "titleVat": "Declaración de IVA · {period}",
       "titlePoa1": "1.º pago a cuenta",

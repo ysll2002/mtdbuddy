@@ -384,6 +384,7 @@
       "due": "تستحق في {date}",
       "dueInDays": "تستحق في {date} · {days} يوماً",
       "titleQuarterly": "التحديث الربعي · {period}",
+      "titleCumulative": "التحديث التراكمي · {period}",
       "titleSaFiling": "الإقرار النهائي لـ Self Assessment",
       "titleVat": "إقرار ضريبة القيمة المضافة · {period}",
       "titlePoa1": "الدفعة المقدمة الأولى",

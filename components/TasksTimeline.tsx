@@ -93,6 +93,13 @@ function fmtDate(iso: string, locale: string, withYear = true): string {
   });
 }
 
+/** More than ~3 months between start and end (a quarter is 91–92 days). */
+function spansMoreThanAQuarter(start?: string, end?: string): boolean {
+  if (!start || !end) return false;
+  const days = (new Date(end).getTime() - new Date(start).getTime()) / 86400000;
+  return days > 100;
+}
+
 function taskTitle(task: Task, t: T, locale: string): string {
   const key = TITLE_KEY[task.type];
   // Penalties, interest and other charges: HMRC's own description.
@@ -101,7 +108,14 @@ function taskTitle(task: Task, t: T, locale: string): string {
     const period = task.periodStart && task.periodEnd
       ? `${fmtDate(task.periodStart, locale, false)} – ${fmtDate(task.periodEnd, locale)}`
       : '';
-    return period ? t(key, { period }) : t(key, { period: '' }).replace(/\s*·\s*$/, '');
+    // 2026-12-10 (owner): ITSA updates are cumulative from 6 April, so HMRC's
+    // later periods run 6 Apr – 5 Jan or 6 Apr – 5 Apr. Calling a 9- or
+    // 12-month period a "Quarterly Update" reads wrong; those get a
+    // year-to-date title instead. A real three-month period keeps "Quarterly".
+    const k = task.type === 'quarterly_mtd' && spansMoreThanAQuarter(task.periodStart, task.periodEnd)
+      ? 'titleCumulative'
+      : key;
+    return period ? t(k, { period }) : t(k, { period: '' }).replace(/\s*·\s*$/, '');
   }
   return t(key);
 }
