@@ -33,7 +33,7 @@
 - 已在原邮件串起草回信（Gmail 草稿 r3293168508431837847，没发）：确认要加这 7 个：Property Business 6.0、BISS 3.0、Employments Income 2.0、Pensions Income 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0。附 sandbox 应用 ID、NINO GK649364B、11-25 全量测试和 12-07 Winter Fuel 204。**11-25 的调用大约 12-25 就超出 HMRC 30 天日志**，所以要尽快发（O-9）。
 - production 开关还没动：现在 `HMRC_PRODUCTION_EOY_APIS=self-assessment-accounts-api`。新批的 3 个 API 要加 `self-assessment-bsas-api,individual-losses-api,individuals-tax-liability-adjustments-api` 才能在 production 调用；最终申报要加 `year-end`。我的推荐是先不开（D-3）。
 - owner 已回信 HMRC（O-9 完成）。
-- owner 转来用户截图（「还没交过 2026 的季度更新，想补上」），指出 6 Apr – 5 Jan、6 Apr – 5 Apr 这种超过一个季度的期间还叫「Quarterly Update」不合适 → [PR #195](https://github.com/ysll2002/mtdbuddy/pull/195)：期间超过 100 天的任务卡改叫「Year-to-date update / 累计更新」（7 语言），真正三个月的期间仍叫 Quarterly Update。本地登录测试号 + 本地假 obligations（未提交）验证通过。自动合 staging 被权限检查拦下，PR 等 owner 合。
+- owner 转来用户截图（「还没交过 2026 的季度更新，想补上」），指出 6 Apr – 5 Jan、6 Apr – 5 Apr 这种超过一个季度的期间还叫「Quarterly Update」不合适 → [PR #195](https://github.com/ysll2002/mtdbuddy/pull/195)：期间超过 100 天的任务卡改叫「Year-to-date update / 累计更新」（7 语言），真正三个月的期间仍叫 Quarterly Update。本地登录测试号 + 本地假 obligations（未提交）验证通过。自动合 staging 被权限检查拦下；owner 说「Merge it」后合进 staging（`d9aa9cb`），staging 部署成功。**未发 production。**
 - 顺带发现：因为 12-06 起这个变量非空，`anyEoyApproved()` 在 production 已经返回 true，年终页现在显示的是工作台（大部分端点被挡），而不是「暂不支持」。还没上线看过，记入 D-3 一起处理。
 
 ---
