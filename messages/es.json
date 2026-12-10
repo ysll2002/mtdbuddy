@@ -742,7 +742,9 @@
     "notEndedOpens": "Puedes enviarlo a partir del {opens}",
     "notEndedBody": "Este envío incluye todo lo del {start} al {end}, sumado. HMRC lo acepta a partir del {opens}. Hasta entonces, sigue añadiendo registros. Las cifras de abajo se actualizan a medida que lo haces.",
     "includesEarlier": "HMRC ha hecho de este tu primer envío del año, así que todo desde el {start} está incluido. No hay nada que recuperar por separado.",
-    "soFar": "Tus cifras hasta ahora. Puedes revisarlas o cambiarlas ya y enviarlas a partir del {opens}."
+    "soFar": "Tus cifras hasta ahora. Puedes cambiarlas y guardarlas ya, y enviarlas a partir del {opens}.",
+    "saveNow": "Guardar estas cifras por ahora",
+    "savedForLater": "Guardado. Tus cifras se quedan aquí, listas para enviar a partir del {opens}."
   },
   "records": {
     "loadFailed": "No se pudieron cargar tus registros. Actualiza la página.",

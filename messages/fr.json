@@ -742,7 +742,9 @@
     "notEndedOpens": "Vous pourrez l'envoyer à partir du {opens}",
     "notEndedBody": "Cette mise à jour couvre tout ce qui va du {start} au {end}, additionné. HMRC l'accepte à partir du {opens}. D'ici là, continuez d'ajouter vos enregistrements : les chiffres ci-dessous se mettent à jour.",
     "includesEarlier": "HMRC en a fait votre première mise à jour de l'année : tout ce qui date d'après le {start} y est inclus. Il n'y a rien à rattraper séparément.",
-    "soFar": "Vos chiffres à ce jour. Vous pouvez les vérifier ou les modifier dès maintenant et les envoyer à partir du {opens}."
+    "soFar": "Vos montants à ce jour. Vous pouvez les modifier et les enregistrer dès maintenant, puis les envoyer à partir du {opens}.",
+    "saveNow": "Enregistrer ces montants pour l’instant",
+    "savedForLater": "Enregistré. Vos montants restent ici, prêts à être envoyés à partir du {opens}."
   },
   "records": {
     "loadFailed": "Impossible de charger vos écritures. Actualisez la page.",

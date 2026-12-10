@@ -742,7 +742,9 @@
     "notEndedOpens": "You can send this from {opens}",
     "notEndedBody": "This update covers everything from {start} to {end}, added up. HMRC accepts it from {opens}. Until then, keep adding records. The figures below update as you go.",
     "includesEarlier": "HMRC made this your first update of the year, so everything since {start} is included in it. There is nothing to catch up separately.",
-    "soFar": "Your figures so far. You can check or change them now and send them from {opens}."
+    "soFar": "Your figures so far. You can change them now and save them, then send them from {opens}.",
+    "saveNow": "Save these figures for now",
+    "savedForLater": "Saved. Your figures are kept here, ready to send from {opens}."
   },
   "records": {
     "loadFailed": "Could not load your records. Please refresh the page.",
