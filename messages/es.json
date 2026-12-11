@@ -391,6 +391,7 @@
       "titlePoa2": "2.º pago a cuenta",
       "titleBalancing": "Pago de regularización",
       "subQuarterly": "MTD ITSA · Año fiscal {taxYear}",
+      "subProperty": "MTD ITSA · Inmuebles en el Reino Unido · Año fiscal {taxYear}",
       "subSaFiling": "Año fiscal {taxYear} · Vence el {date}",
       "subVat": "Making Tax Digital · IVA · Vence el {date}",
       "subPayment": "Self Assessment {taxYear} · Vence {date} · Solo si tienes una factura: consulta tu cuenta de HMRC",
@@ -744,6 +745,15 @@
     "notEndedBody": "Este envío incluye todo lo del {start} al {end}, sumado. HMRC lo acepta a partir del {opens}. Hasta entonces, sigue añadiendo registros. Las cifras de abajo se actualizan a medida que lo haces.",
     "includesEarlier": "HMRC ha hecho de este tu primer envío del año, así que todo desde el {start} está incluido. No hay nada que recuperar por separado.",
     "soFar": "Tus cifras hasta ahora. Puedes revisarlas o cambiarlas ya y enviarlas a partir del {opens}."
+  },
+  "propertyQuarter": {
+    "badge": "Actualización de inmuebles en el Reino Unido · {year}",
+    "intro": "Tus cifras se han rellenado a partir de tus registros de inmuebles en el Reino Unido. Revísalas, corrige las que estén mal y luego revisa y envía.",
+    "doneBody": "Tu actualización de inmuebles en el Reino Unido se ha enviado a HMRC.",
+    "ytdIntro": "HMRC recibe tus totales de inmuebles en el Reino Unido del año hasta la fecha, del {from} al {to}. MTD Buddy los suma a partir de tus registros.",
+    "sendTotals": "Estos totales se enviarán a HMRC como tu actualización de inmuebles en el Reino Unido.",
+    "totalIncome": "Ingresos totales",
+    "needFigures": "Introduce al menos una cifra primero."
   },
   "records": {
     "loadFailed": "No se pudieron cargar tus registros. Actualiza la página.",

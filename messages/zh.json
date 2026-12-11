@@ -391,6 +391,7 @@
       "titlePoa2": "第二笔预缴税款",
       "titleBalancing": "汇算清缴补缴",
       "subQuarterly": "MTD ITSA · 税年 {taxYear}",
+      "subProperty": "MTD ITSA · 英国房产 · {taxYear} 税年",
       "subSaFiling": "税年 {taxYear} · {date} 到期",
       "subVat": "Making Tax Digital · VAT · {date} 到期",
       "subPayment": "自我评估 {taxYear} · {date} 到期 · 仅在你有账单时才需支付——请在 HMRC 账户中查看",
@@ -744,6 +745,15 @@
     "notEndedBody": "这次提交累计 {start} 到 {end} 的全部收支。HMRC 从 {opens} 起接收。在那之前请继续录入记录，下面的数字会随之更新。",
     "includesEarlier": "HMRC 把这一期定为你今年的第一次提交，{start} 以来的全部收支都包含在里面，不需要单独补交。",
     "soFar": "这是目前的数字。现在可以核对或修改，{opens} 起提交。"
+  },
+  "propertyQuarter": {
+    "badge": "英国房产更新 · {year}",
+    "intro": "数字已根据你的英国房产记录填好。检查一下，有错就改，然后核对并提交。",
+    "doneBody": "你的英国房产更新已提交给 HMRC。",
+    "ytdIntro": "HMRC 收的是你本税年到目前为止的英国房产合计，从 {from} 到 {to}。MTD Buddy 根据你的记录加总。",
+    "sendTotals": "这些合计会作为你的英国房产更新提交给 HMRC。",
+    "totalIncome": "收入合计",
+    "needFigures": "请先至少填一个数字。"
   },
   "records": {
     "loadFailed": "无法加载你的记录，请刷新页面。",
