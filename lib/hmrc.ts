@@ -410,9 +410,13 @@ export type Obligation = {
   status:          'Open' | 'Fulfilled';
 };
 
-export async function getObligations(nino: string, token: string): Promise<Obligation[]> {
+export async function getObligations(
+  nino: string,
+  token: string,
+  typeOfBusiness: 'self-employment' | 'uk-property' = 'self-employment',
+): Promise<Obligation[]> {
   const data = await hmrcFetch(
-    `/obligations/details/${nino}/income-and-expenditure?typeOfBusiness=self-employment`,
+    `/obligations/details/${nino}/income-and-expenditure?typeOfBusiness=${typeOfBusiness}`,
     token,
     { headers: { Accept: 'application/vnd.hmrc.3.0+json' } },
   );
@@ -424,7 +428,9 @@ export async function getObligations(nino: string, token: string): Promise<Oblig
     ...ob,
     status: String(ob.status).toLowerCase() === 'fulfilled' ? 'Fulfilled' : 'Open',
   })) ?? [];
-  await logObligations(allObs);
+  // The log keeps the self-employment periods only: logging both kinds into
+  // one history would make every load look like a change.
+  if (typeOfBusiness === 'self-employment') await logObligations(allObs);
   return allObs;
 }
 
@@ -520,6 +526,24 @@ export async function submitQuarterlyUpdate(
     `/individuals/business/self-employment/${nino}/${businessId}/period`,
     token,
     { method: 'POST', headers: { Accept: 'application/vnd.hmrc.5.0+json' }, body: JSON.stringify(figures) },
+  );
+}
+
+// ─── UK property quarterly update ─────────────────────────────────────────────
+// Property Business (MTD) API 6.0, Create or Amend a UK Property Cumulative
+// Period Summary. The body is built on the server from the customer's
+// records (lib/hmrc-eoy/property-records.ts, shape 'uk-cumulative').
+export async function submitUkPropertyCumulative(
+  nino: string,
+  businessId: string,
+  taxYear: string,
+  body: Record<string, unknown>,
+  token: string,
+) {
+  return hmrcFetch(
+    `/individuals/business/property/uk/${nino}/${businessId}/cumulative/${taxYear}`,
+    token,
+    { method: 'PUT', headers: { Accept: 'application/vnd.hmrc.6.0+json' }, body: JSON.stringify(body) },
   );
 }
 
