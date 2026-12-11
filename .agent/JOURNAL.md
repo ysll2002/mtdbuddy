@@ -19,7 +19,7 @@
 
 - owner 发 Dext 截图（房东客户 4 期可报）→ 查 production：我们 4 个真实用户 HMRC 都只给了 1 月和 4 月两期（年中加入），差别在 HMRC 什么时候把人加进 MTD，不是 Dext 能提前报。
 - 房产 API（ULJ714）：owner 12-10 已回信确认 7 个非必选 API，HMRC 还没回。
-- owner 同意现在就做房东季度申报：PR #198（未合并）——任务列表加 uk-property 期、新页面 /dashboard/individual/property-quarter、新接口 submit-property-quarter（Property Business 6.0 累计）。production 由 HMRC_PRODUCTION_EOY_APIS 含 property-business-api 才打开。只做个人，代理和海外房产以后做。tsc 通过；**sandbox 实测未完成**：本地预览测试号的 HMRC sandbox 连接已失效（401），需要用 staging 测试号（GK649364B）登录本地 :3101 再测。测完再合 staging。
+- owner 同意现在就做房东季度申报：PR #198 **已合 staging `1e2c2fe`**——任务列表加 uk-property 期、新页面 /dashboard/individual/property-quarter、新接口 submit-property-quarter（Property Business 6.0 累计）。production 由 HMRC_PRODUCTION_EOY_APIS 含 property-business-api 才打开（等 ULJ714）。只做个人，代理和海外房产以后做。本地（staging 库 + HMRC sandbox，GK649364B）实测：房产义务 200、两次累计 PUT 204、调整记录和年初至今合计正确、sa_filings 正确。
 
 ## 2026-12-10（每日复盘）
 
