@@ -744,7 +744,9 @@
     "notEndedOpens": "{opens} 起可以提交",
     "notEndedBody": "这次提交累计 {start} 到 {end} 的全部收支。HMRC 从 {opens} 起接收。在那之前请继续录入记录，下面的数字会随之更新。",
     "includesEarlier": "HMRC 把这一期定为你今年的第一次提交，{start} 以来的全部收支都包含在里面，不需要单独补交。",
-    "soFar": "这是目前的数字。现在可以核对或修改，{opens} 起提交。"
+    "soFar": "这是目前的数字。现在就可以修改并保存，{opens} 起再提交。",
+    "saveNow": "先保存这些数字",
+    "savedForLater": "已保存。数字会留在这里，{opens} 起就能直接提交。"
   },
   "propertyQuarter": {
     "badge": "英国房产更新 · {year}",

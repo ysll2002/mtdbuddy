@@ -7,7 +7,7 @@ import { TrendingUp, TrendingDown, CheckCircle2, ChevronRight, Info, PenLine, Up
 import { hmrcFetch } from '@/lib/hmrc-client';
 import { CsvImport } from '@/app/dashboard/reconcile/RecordsClient';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
-import { periodHasEnded, submissionOpensOn } from '@/lib/period';
+import { periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
 const EXPENSE_FIELDS = [
   { key: 'costOfGoods',          label: 'Cost of goods / materials',    hint: 'Stock, raw materials, direct costs' },
@@ -71,6 +71,10 @@ function QuarterForm() {
   // nothing is saved as an adjustment or submitted until the day after it ends.
   const notEnded = !!end && !periodHasEnded(end);
   const opensOn  = end ? submissionOpensOn(end) : '';
+  // While a quarter is running its figures can still be saved, dated today
+  // (a record cannot be dated in the future), so they are kept until the
+  // update opens. Only once the quarter has started: today must fall inside it.
+  const canSaveEarly = notEnded && !!start && start <= ukToday();
   // Allow overriding via ?taxYear=2025-26 — useful for HMRC sandbox testing
   // because the sandbox test data is typically populated for the previous
   // tax year, not the current one.
@@ -105,6 +109,7 @@ function QuarterForm() {
   const [sorting,    setSorting]    = useState<{ done: number; total: number } | null>(null);
   const [savingAdj,  setSavingAdj]  = useState(false);
   const [adjSaved,   setAdjSaved]   = useState(0);
+  const [savedEarly, setSavedEarly] = useState(false);
   // Review step before anything is sent to HMRC (WCAG 3.3.4 Error Prevention:
   // a submission has legal effect, so the figures are shown back for
   // confirmation first).
@@ -200,14 +205,16 @@ function QuarterForm() {
 
   // Save the changes to the records, then pull the figures from the records
   // again so the submission matches them.
-  async function saveAdjustments(): Promise<boolean> {
+  // `date` defaults to the last day of the period; a running quarter's
+  // figures are saved dated today instead (see canSaveEarly).
+  async function saveAdjustments(date: string = end): Promise<boolean> {
     const adj = pendingAdjustments();
     if (!adj.length) return true;
     setSavingAdj(true); setError('');
     try {
       const res = await fetch(recordsUrl(clientId), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source: 'manual', records: adj.map(a => ({ date: end, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) }),
+        body: JSON.stringify({ source: 'manual', records: adj.map(a => ({ date, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) }),
       });
       if (!res.ok) throw new Error();
       const wanted = { t: round2(num(turnover)), e: Object.fromEntries(EXPENSE_FIELDS.map(f => [f.key, round2(num(expenses[f.key]))])) };
@@ -225,6 +232,13 @@ function QuarterForm() {
       setSavingAdj(false);
     }
   }
+
+  // A running quarter: keep the figures typed so far in the records.
+  async function handleSaveEarly() {
+    setSavedEarly(false);
+    if (await saveAdjustments(ukToday())) setSavedEarly(true);
+  }
+  const unsaved = pendingAdjustments().length > 0;
 
   const totalExpenses = EXPENSE_FIELDS.reduce((sum, f) => sum + parseFloat(expenses[f.key] || '0'), 0);
   const income        = parseFloat(turnover || '0');
@@ -472,6 +486,24 @@ function QuarterForm() {
                 <button type="button" onClick={() => setConfirming(false)} className="text-sm font-semibold" style={{ background: 'none', border: 'none', padding: 0, color: '#A04E1C', textDecoration: 'underline', cursor: 'pointer' }}>
                   {t('goBack')}
                 </button>
+              </div>
+            )}
+
+            {/* A running quarter cannot be sent yet, but the figures typed in
+                must not be lost: save them to the records now. */}
+            {canSaveEarly && pulledAt && (
+              <div>
+                <button type="button" onClick={handleSaveEarly} disabled={savingAdj || !unsaved}
+                  className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-semibold"
+                  style={{ backgroundColor: '#1C1208', color: '#FDFCF8', border: 'none', fontSize: '0.95rem',
+                    opacity: (savingAdj || !unsaved) ? 0.5 : 1, cursor: (savingAdj || !unsaved) ? 'not-allowed' : 'pointer' }}>
+                  {savingAdj
+                    ? <><div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />{t('savingChanges')}</>
+                    : t('saveNow')}
+                </button>
+                <p role="status" aria-live="polite" className="mt-2 text-sm" style={{ color: '#4B6A4E', fontWeight: 600 }}>
+                  {savedEarly && !unsaved ? t('savedForLater', { opens: fmtDate(opensOn) }) : ''}
+                </p>
               </div>
             )}
 
