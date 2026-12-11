@@ -15,6 +15,12 @@
 
 ---
 
+## 2026-12-11（owner 对话）
+
+- owner 发 Dext 截图（房东客户 4 期可报）→ 查 production：我们 4 个真实用户 HMRC 都只给了 1 月和 4 月两期（年中加入），差别在 HMRC 什么时候把人加进 MTD，不是 Dext 能提前报。
+- 房产 API（ULJ714）：owner 12-10 已回信确认 7 个非必选 API，HMRC 还没回。
+- owner 同意现在就做房东季度申报：PR #198（未合并）——任务列表加 uk-property 期、新页面 /dashboard/individual/property-quarter、新接口 submit-property-quarter（Property Business 6.0 累计）。production 由 HMRC_PRODUCTION_EOY_APIS 含 property-business-api 才打开。只做个人，代理和海外房产以后做。tsc 通过；**sandbox 实测未完成**：本地预览测试号的 HMRC sandbox 连接已失效（401），需要用 staging 测试号（GK649364B）登录本地 :3101 再测。测完再合 staging。
+
 ## 2026-12-10（每日复盘）
 
 - **输入**：分析日报 12-10 收到。12-09 真实注册 2，都在当天完成了 HMRC 授权，其中 1 个来自 ChatGPT，是第一次有 AI 助手带来注册。GA4 会话 19，自然搜索 6（Bing 4）。185 个 URL 正常，Vercel 0 错误。production hmrc_api_log 近 24h 没有 POST/PUT：没有真实申报，也没有人卡住。HMRC：ULJ714 的 12-09 来信，owner 对话里已处理，回信 12-10 已发（已在 in:sent 核实，O-9）。
