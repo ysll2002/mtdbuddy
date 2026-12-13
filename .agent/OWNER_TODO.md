@@ -8,12 +8,33 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
+| O-11 | 发小红书笔记 5「英国MTD报税时间表📅一篇记全」：图在 `marketing/xiaohongshu/note5/`（01–06 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节。图和正文都没有网址 | owner 12-13 要求；1 月 31 日、2 月 7 日两个截止日前，接住「MTD 什么时候交」的搜索 | 5 分钟 | 12-16 | open |
 | O-7 | 审并合 [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) 进 staging，再发 production：修好从未发出的季度提醒 + 1 月 6 日「现在可以提交了」邮件。**合进 main 就等于批准邮件文案**（文案全文在 PR 描述里） | 提醒邮件 8 月、11 月都没发出去（bug）；1-06 是大多数用户第一次能交的日子，M4 要 2-07 前 ≥5 笔真实申报 | 10 分钟 | 2026-12-31（最晚 1-05 前上 production） | open |
 | O-8 | 审并合 [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192)：手机首页第一屏就能看到「For individuals」按钮，副标题加 2027 年 £30k | 12-08 Facebook 来的 5 个手机访客全部 0% 滚动就走了 | 5 分钟 | 12-12 | open |
 | O-10 | 审并合 [PR #194](https://github.com/ysll2002/mtdbuddy/pull/194)：季度还没结束时，用户填的数字现在能「先保存」。之前填了也不保存，离开页面就没了，可 dashboard 上写着「现在就可以填数字」 | 18 个已授权用户只有 3 个有数字；1-06 能直接提交的人越多，M4 越稳。可以和 #193 一起发 production | 10 分钟 | 12-20 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-7 | 发出 Gmail 草稿：SDST 追问（在 12-08「mid-year」邮件串里，已起草好）——自雇累计更新能否在期末前 10 天提前报；一次较晚的累计更新能否关闭之前漏报的期 | 如果能提前 10 天，年中加入的用户 12-26 就能报，不用等 1-06；第二问决定逾期用户要报一次还是两次 | 2 分钟 | 12-11 | open |
 | O-3 | 开 Google Ads 账户并绑卡，然后把账户 ID 告诉我 | M5 搜索广告测试：1-20 → 2-07 投放，预算 £2,500（在已批的 £5k 测试预算内）。关键词、广告文案、落地页、止损规则都由我准备，你只需要开户、付钱 | 20 分钟 | 2027-01-10 | open |
+
+## App 上架清单（iOS + Android，PR #199）
+
+> App 代码、商店文案、隐私答卷、审核说明都备好了：`mobile/store/`（listing.md / privacy.md / review-notes.md）、`mobile/eas.json`、`mobile/app.json`。下面是**只有你能做**的步骤，按顺序。
+> ⚠️ **别急着提交审核**：production 里 app 的 HMRC 功能还关着（`MOBILE_HMRC_ENABLED` 未设），要等 SDST 回复手机端 fraud header（`gov-client-public-port`，工单 2026-ZDU134）。现在提交，用户打开只会看到「请去 mtdbuddy.com 申报」，很可能被 Apple 按 4.2（功能太少）拒。账户可以先开，D-U-N-S 要等 1–2 周。
+
+| # | 事 | 用时 / 费用 | 状态 |
+|---|---|---|---|
+| A-1 | 给 Finance Panda Ltd 申请 D-U-N-S 号（Apple 开组织账号要用，免费，约 5–14 天） | 15 分钟 | open |
+| A-2 | 用公司名注册 Apple Developer Program（组织）。要 D-U-N-S，**你本人接受条款并付费** | 30 分钟，$99/年 | open |
+| A-3 | 注册 Google Play Console（组织账号），付费，完成身份验证 | 30 分钟，$25 一次性 | open |
+| A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
+| A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
+| A-6 | Play Console 新建 App（包名 `com.mtdbuddy.app`），建一个 service account，下载 JSON 存成 `mobile/play-service-account.json`（**不要提交进 git**，我会把它加进 .gitignore） | 20 分钟 | open |
+| A-7 | 建一个审核专用的演示账号：production 上的个人账号，HMRC 已连接（审核员没法自己连 HMRC）。账号密码只填进 App Store Connect / Play 的审核信息里，别发给我 | 15 分钟 | open |
+| A-8 | 修隐私政策两处，再上架（Apple 和 Google 都会对照）：① 删号写的是 30 天删除，但政策写「保留 6 年」，要说清楚哪些因为法律要求保留；② 政策里没写 Anthropic（AI 分类记录用的处理方） | 我起草，你批准，10 分钟 | open |
+| A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST |
+| A-10 | 构建并提交：`npx eas-cli build --profile production --platform all`，然后 `npx eas-cli submit --platform ios` / `--platform android`（Android 默认进 internal 轨道草稿）。**提交审核、接受条款这两步由你点** | 1 小时（大部分在等构建） | 等 A-1…A-9 |
+| A-11 | 安卓真机 / 模拟器测一遍：这台 Mac 没装安卓 SDK，我只验证了能打包。可以 `eas build --profile preview --platform android` 生成 APK，装到你的安卓手机上走一遍登录 → 季度申报（连 staging 要另配 API 地址，我可以做） | 20 分钟 | open |
+| A-12 | Play 商店的 1024×500 宣传图还没做；iPhone 截图在 `mobile/store/screenshots/` | 我来做，0 分钟 | open |
 
 ## 需要你决定
 

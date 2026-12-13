@@ -2,7 +2,13 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-10（每日 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-13）
+- **原生 App 重做：[PR #199](https://github.com/ysll2002/mtdbuddy/pull/199)**（`feat/mobile-app-v2`，基于 staging `1e2c2fe`）。App 改成和网站个人端同一套流程：首页是任务列表（/api/hmrc/tasks，含年中加入说明框）、季度申报、UK 房产申报（PR #198）、CSV 导入。没有 Records 页（PR #183），7 种语言，商店文案和隐私答卷在 `mobile/store/`。
+  - HMRC sandbox 实测（本地 server + staging 库 + iOS 模拟器）：自雇累计 PUT 204，房产累计 PUT 204，都存了调整记录。手机 FPH 验证只剩 `gov-client-public-port` 报错（SDST 2026-ZDU134 在问）。
+  - 安卓：只验证了能打包（export/prebuild），这台 Mac 没有安卓 SDK，没在模拟器上跑。
+  - production：App 调 HMRC 仍关着（`MOBILE_HMRC_ENABLED` 未设）。上架步骤见 OWNER_TODO「App 上架清单」A-1…A-12。
 
 ## 最新（2026-12-10）
 - **staging 比 production 多 #198**（`1e2c2fe`，12-11）：房东 UK property 季度申报（个人）。production 开关 = HMRC_PRODUCTION_EOY_APIS 加 property-business-api，等 HMRC ULJ714 批 Property Business 后再发布+开。sandbox 本地实测通过。

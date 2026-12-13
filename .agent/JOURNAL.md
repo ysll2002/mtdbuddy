@@ -15,6 +15,37 @@
 
 ---
 
+## 2026-12-13（owner 对话 · 小红书笔记 5）
+
+- owner：「发布一个小红书帖子，告诉大家每次 MTD 报税的时间」。agent 没有能发小红书的工具，所以做好图和正文，由 owner 发（stg-017 的做法）。
+- 新增笔记 5「MTD 报税时间表」，6 张图：`marketing/xiaohongshu/note5/`，用 `make_images.py note5` 生成。内容：4 个季度截止日（都是 7 号），自然季度选项，累计更新和提交窗口，年终 1-31，缴税 1-31 / 7-31，接下来一年的日子（1-06、1-31、2-07、4-06 £30k、5-07、7-31、2028-01-31），2026/27 迟交不扣分。
+- 正文写在 `captions.md` 最后一节。图和正文都没有网址，只说「HMRC recognised / 列入 GOV.UK 名单」。OWNER_TODO 加了 O-11。
+
+## 2026-12-13（owner 对话 · App 子会话）
+
+- owner：「根据现有网站的业务逻辑搭建 ios 和 android app 并发布」。审计发现旧 `feat/mobile-app` 早已经 #98/#99 合进 staging，但它是旧的 records 优先流程（有 Records 页，没有任务列表、多语言和房产）。所以从 staging 开新分支 `feat/mobile-app-v2` 重做。
+- [PR #199](https://github.com/ysll2002/mtdbuddy/pull/199)：
+  - 首页 = 网站的 TasksTimeline（任务列表 + 年中加入说明框）。
+  - 季度页、房产页 1:1 移植：从记录填数，改动存成调整记录，服务端照样核对 figuresMatchRecords。
+  - 不做 Records 页，CSV 导入限本期 + AI 分类。
+  - 7 语言：网站文案用脚本同步，typecheck 检查有没有漏同步。
+  - 服务端：tasks / ai-classify / test-fph 三个 handler 从 auth() 改成 currentSession()；新增 5 个 /api/mobile/v1 路由，HMRC 相关的都受 mobileHmrcAllowed 管，test-fph 在 production 返回 404。
+- 实测（HMRC sandbox）：
+  - iOS 模拟器里：登录 → 任务列表 → 自雇季度改一项 → 调整已存 → 提交，PUT 204。
+  - 房产季度：改租金 → 年初至今核对 → 提交，PUT 204。
+  - 手机 FPH 验证：只有 public-port 报错（已知，等 SDST）。
+- 商店准备：
+  - app.json：隐私清单、7 种语言、安卓只要网络权限。
+  - eas.json：build / submit 配置。
+  - `mobile/store/`：listing、privacy、review-notes。
+  - OWNER_TODO 加了 A-1…A-12：D-U-N-S、Apple $99、Play $25、Expo、ASC/Play 建 App、审核演示号、隐私政策两处、SDST 回复后开 MOBILE_HMRC_ENABLED、提交。
+- **决定 / 风险**：SDST 回复之前别提交审核。production 里 App 只会显示「去网站申报」，可能被 Apple 按 4.2 拒。
+- **注意**：任务描述写的连接方式是 MOBILE_APP_DIRECT，但代码一直是 MOBILE_APP_VIA_SERVER。由服务器调 HMRC 时，VIA_SERVER 才对，所以没改。
+- **没做到**：
+  - 安卓没在模拟器上跑（本机无 SDK）。
+  - CSV 导入 UI 和年中加入说明框没在真数据上点过（sandbox 没有这种期）。
+  - Play 宣传图没做。
+
 ## 2026-12-11（owner 对话）
 
 - owner 发 Dext 截图（房东客户 4 期可报）→ 查 production：我们 4 个真实用户 HMRC 都只给了 1 月和 4 月两期（年中加入），差别在 HMRC 什么时候把人加进 MTD，不是 Dext 能提前报。
