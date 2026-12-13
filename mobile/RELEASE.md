@@ -2,16 +2,20 @@
 
 Native iOS and Android app built with Expo (React Native), in `mobile/`. It talks only to our server through `/api/mobile/v1/*` (`app/api/mobile/v1`), which reuses the website's route handlers via `lib/mobile-session.ts`.
 
-## What v1 does
+## What 1.0 does
+
+Same business logic as the website's individual (sole trader / landlord) flow, through the website's own route handlers:
 
 - Email and password sign-in and sign-up (individual accounts only).
-- Home: next quarterly deadline, HMRC connection, this tax year's quarters.
-- Records: list by quarter, sort into business income, business expense or personal, add, delete, and import a bank CSV (same parser as the website).
-- Quarterly update: totals from records, year-to-date figures, then send to HMRC.
-- Sent to HMRC: filings with HMRC's reference.
-- Account: NI number, privacy, terms, support, sign out, delete account.
+- Setup: National Insurance number, then connect to HMRC in the system browser.
+- Home = the website's task list (`/api/hmrc/tasks`): overdue, due soon and upcoming quarterly updates, "year-to-date update" titles for periods longer than a quarter, the explanation box for a first update that covers part of the year, the sandbox note. Year end, VAT and payments are listed and open on mtdbuddy.com.
+- Quarterly update (self-employment): figures filled in from records, every change saved as an adjustment record dated at the period end, figures pulled again, review step with year-to-date totals, then `/hmrc/submit-quarter` (server re-checks `figuresMatchRecords`). Sendable from the day after the period ends.
+- UK property update: same flow against `/property-quarter-totals` and `/hmrc/submit-property-quarter`; in production only once `HMRC_PRODUCTION_EOY_APIS` includes `property-business-api` (HMRC ULJ714).
+- Bank statement upload (CSV, same parser as the website), lines outside the period left out, then AI sorting as on the website's quarter page.
+- Sent to HMRC: filings with HMRC's reference. Account: NI number, language (7), privacy, terms, support, sign out, delete account.
+- 7 languages (en, zh, ar, es, fr, ja, ko). Screens the website also has use the website's strings, copied by `npm run sync-messages` (`npm run typecheck` fails if they are out of date); app-only strings are in `src/i18n/app.ts`. Arabic switches to right-to-left on the next app start.
 
-Not in v1: Google sign-in, VAT returns, property income, year-end, push notifications, agent accounts.
+Not in 1.0: Records page (hidden for individuals on the website since 2026-12-08; records stay underneath), Google sign-in, VAT returns, year-end, push notifications, agent accounts, overseas property.
 
 ## Before anything reaches HMRC production from the app
 
@@ -39,7 +43,11 @@ Known gap: `Gov-Client-Public-Port` is not sent from the app (see the SDST email
 
 Also an Expo account (free) for cloud builds and store submission (`eas build`, `eas submit`), because this Mac has no Android Studio.
 
-## Store listing
+## Store listing, privacy, review notes, screenshots
+
+See `store/listing.md`, `store/privacy.md`, `store/review-notes.md` and `store/screenshots/`. The summary below is kept for reference.
+
+## Store listing (summary)
 
 - **Name**: MTD Buddy: MTD tax returns (or "MTD Buddy" if taken)
 - **Subtitle (iOS, 30 chars)**: Free MTD quarterly updates
@@ -68,7 +76,7 @@ cd mobile
 npm install
 npx tsc --noEmit
 npx expo run:ios                 # local simulator build (Xcode)
-npx eas-cli@latest build --platform all --profile production   # cloud builds, needs Expo account
+npx eas-cli@latest build --platform all --profile production   # cloud builds, needs Expo account (eas.json)
 npx eas-cli@latest submit --platform ios                         # needs Apple account
 ```
 

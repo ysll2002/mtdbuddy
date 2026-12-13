@@ -4,11 +4,14 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { colors } from '@/lib/theme';
+import { I18nProvider, useT } from '@/i18n';
 
 function Gate() {
   const { ready, signedIn } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+  const tq = useT('quarter');
+  const ta = useT('app');
 
   useEffect(() => {
     if (!ready) return;
@@ -18,12 +21,12 @@ function Gate() {
   }, [ready, signedIn, segments, router]);
 
   return (
-    <Stack screenOptions={{ headerTintColor: colors.ink, headerStyle: { backgroundColor: colors.bg }, contentStyle: { backgroundColor: colors.bg }, headerShadowVisible: false }}>
+    <Stack screenOptions={{ headerTintColor: colors.ink, headerStyle: { backgroundColor: colors.bg }, contentStyle: { backgroundColor: colors.bg }, headerShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }}>
       <Stack.Screen name="(auth)" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="record/new" options={{ presentation: 'modal', title: 'Add a record' }} />
-      <Stack.Screen name="import" options={{ presentation: 'modal', title: 'Import bank statement' }} />
-      <Stack.Screen name="quarter/[start]" options={{ title: 'Quarterly update' }} />
+      <Stack.Screen name="import" options={{ presentation: 'modal', title: ta('importTitle') }} />
+      <Stack.Screen name="quarter" options={{ title: tq('title') }} />
+      <Stack.Screen name="property-quarter" options={{ title: ta('propertyUpdate') }} />
     </Stack>
   );
 }
@@ -31,10 +34,12 @@ function Gate() {
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <AuthProvider>
-        <StatusBar style="dark" />
-        <Gate />
-      </AuthProvider>
+      <I18nProvider>
+        <AuthProvider>
+          <StatusBar style="dark" />
+          <Gate />
+        </AuthProvider>
+      </I18nProvider>
     </SafeAreaProvider>
   );
 }

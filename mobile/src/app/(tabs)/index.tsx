@@ -1,26 +1,161 @@
 import { useCallback, useState } from 'react';
-import { RefreshControl, Text, View, Pressable } from 'react-native';
+import { Pressable, RefreshControl, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import * as WebBrowser from 'expo-web-browser';
-import { api, type Me, type Filing } from '@/lib/api';
-import { Banner, Button, Card, Disclaimer, H1, H2, Loading, P, Screen } from '@/components/ui';
-import { currentYearQuarters, daysUntil, isoDate, nextQuarterDeadline } from '@/lib/format';
+import { api, ApiError, type Me, type Task, type TasksResponse } from '@/lib/api';
+import { Banner, Button, Card, Disclaimer, H1, H2, LinkText, Loading, Note, P, Screen } from '@/components/ui';
+import { daysUntil, fmtDate, gbp, periodHasEnded, spansMoreThanAQuarter, submissionOpensOn } from '@/lib/format';
+import { WEB_BASE } from '@/lib/config';
 import { colors, radius, space } from '@/lib/theme';
+import { useLocale, useT, type T, type Locale } from '@/i18n';
+
+// Home: the website's task list (components/TasksTimeline.tsx), from the same
+// /api/hmrc/tasks handler. Quarterly updates (self-employment and UK
+// property) open in the app; year end, VAT and payments open on the website.
+
+const STATUS_KEY = { completed: 'statusCompleted', overdue: 'statusOverdue', due_soon: 'statusDueSoon', upcoming: 'statusUpcoming' } as const;
+const STATUS_STYLE = {
+  completed: { bg: '#E2EDE2', fg: '#4B6A4E' },
+  overdue:   { bg: '#FEE2E2', fg: '#991B1B' },
+  due_soon:  { bg: '#FEF3C7', fg: '#92400E' },
+  upcoming:  { bg: '#F0EBE1', fg: '#6B6256' },
+} as const;
+const TITLE_KEY: Record<Task['type'], string> = {
+  quarterly_mtd: 'titleQuarterly', sa_filing: 'titleSaFiling', vat_return: 'titleVat',
+  payment_poa1: 'titlePoa1', payment_poa2: 'titlePoa2', payment_balancing: 'titleBalancing', payment_other: 'titleOtherCharge',
+};
+
+function taskTitle(task: Task, t: T, locale: Locale): string {
+  if (task.type === 'payment_other') return task.title || t(TITLE_KEY[task.type]);
+  if (task.type === 'quarterly_mtd' || task.type === 'vat_return') {
+    const period = task.periodStart && task.periodEnd
+      ? `${fmtDate(task.periodStart, locale, { month: 'short', year: false })} – ${fmtDate(task.periodEnd, locale, { month: 'short' })}` : '';
+    // A period longer than a quarter (6 Apr – 5 Jan) is a year-to-date update.
+    const k = task.type === 'quarterly_mtd' && spansMoreThanAQuarter(task.periodStart, task.periodEnd) ? 'titleCumulative' : TITLE_KEY[task.type];
+    return period ? t(k, { period }) : t(k, { period: '' }).replace(/\s*·\s*$/, '');
+  }
+  return t(TITLE_KEY[task.type]);
+}
+
+function taskSubtitle(task: Task, t: T, locale: Locale): string | null {
+  const date = fmtDate(task.dueDate, locale, { month: 'short' });
+  switch (task.type) {
+    case 'quarterly_mtd':
+      if (!task.taxYear) return null;
+      return task.incomeSource === 'uk-property' ? t('subProperty', { taxYear: task.taxYear }) : t('subQuarterly', { taxYear: task.taxYear });
+    case 'sa_filing': return task.taxYear ? t('subSaFiling', { taxYear: task.taxYear, date }) : null;
+    case 'vat_return': return t('subVat', { date });
+    default:
+      if (task.source === 'hmrc' && task.amount !== undefined) return t('subPaymentOwed', { taxYear: task.taxYear ?? '', amount: gbp(task.amount, locale) });
+      return task.taxYear ? t('subPayment', { taxYear: task.taxYear, date }) : null;
+  }
+}
+
+/** HMRC made this the customer's first update of the year, so the months
+ *  before they signed up are included in it (website: isFirstOfYear). */
+function isFirstOfYear(task: Task, all: Task[]): boolean {
+  if (task.type !== 'quarterly_mtd' || !task.periodStart || !task.periodEnd) return false;
+  const longer = new Date(task.periodEnd).getTime() - new Date(task.periodStart).getTime() > 120 * 86400000;
+  return longer && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.taxYear === task.taxYear && !!x.periodEnd && x.periodEnd < task.periodEnd!);
+}
+
+const isDateReminder = (task: Task) => task.type.startsWith('payment') && task.source !== 'hmrc';
+
+function openTask(task: Task, first: boolean, sandbox: boolean) {
+  const isPayment = task.type.startsWith('payment');
+  if (task.type === 'quarterly_mtd' && task.periodStart && task.periodEnd) {
+    router.push({
+      pathname: task.incomeSource === 'uk-property' ? '/property-quarter' : '/quarter',
+      params: { start: task.periodStart, end: task.periodEnd, ...(first ? { first: '1' } : {}) },
+    });
+    return;
+  }
+  if (isPayment && task.status !== 'completed') {
+    if (sandbox && task.source === 'hmrc') return; // made-up test charge
+    void WebBrowser.openBrowserAsync(task.source === 'hmrc' ? 'https://www.gov.uk/pay-self-assessment-tax-bill' : 'https://www.gov.uk/personal-tax-account');
+    return;
+  }
+  if (task.actionHref) void WebBrowser.openBrowserAsync(`${WEB_BASE}${task.actionHref}`);
+}
+
+function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbox: boolean }) {
+  const t = useT('dashboard.tasks');
+  const ta = useT('app');
+  const locale = useLocale();
+  const st = STATUS_STYLE[task.status];
+  const days = daysUntil(task.dueDate);
+  const isPayment = task.type.startsWith('payment');
+  const owed = isPayment && task.source === 'hmrc';
+  const inApp = task.type === 'quarterly_mtd';
+  const notYetOpen = inApp && task.status !== 'completed' && !!task.periodEnd && !periodHasEnded(task.periodEnd);
+  const timing = task.completedDate
+    ? t('completedOn', { date: fmtDate(task.completedDate, locale, { month: 'short' }) })
+    : task.status === 'overdue'
+    ? t('wasDue', { date: fmtDate(task.dueDate, locale, { month: 'short', year: false }), days: Math.abs(days) })
+    : days >= 0 && days <= 90
+    ? t('dueInDays', { date: fmtDate(task.dueDate, locale, { month: 'short' }), days })
+    : t('due', { date: fmtDate(task.dueDate, locale, { month: 'short' }) });
+  const subtitle = taskSubtitle(task, t, locale);
+  const action = task.status === 'completed' ? (isPayment ? t('paid') : null)
+    : owed && sandbox ? t('testCharge')
+    : owed ? (task.amount !== undefined ? t('payAmount', { amount: gbp(task.amount, locale) }) : t('pay'))
+    : isPayment ? t('checkOwed')
+    : notYetOpen ? t('opensOn', { date: fmtDate(submissionOpensOn(task.periodEnd!), locale, { month: 'short', year: false }) })
+    : !inApp ? ta('onWebOnly')
+    : task.status === 'overdue' ? t('fixNow') : t('start');
+  const strong = !notYetOpen && inApp && task.status !== 'completed';
+
+  return (
+    <Pressable accessibilityRole="button" testID={`task-${task.id}`} onPress={() => openTask(task, first, sandbox)}
+      style={({ pressed }) => [{
+        backgroundColor: task.status === 'completed' ? '#FAFAF8' : colors.card,
+        borderRadius: radius.md, padding: space(4), marginBottom: space(2.5),
+        borderWidth: 1.5, borderColor: task.status === 'overdue' ? '#FCA5A5' : task.status === 'due_soon' ? '#FDE68A' : colors.line,
+        opacity: pressed ? 0.85 : task.status === 'completed' ? 0.8 : 1,
+      }]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: space(2), marginBottom: space(1) }}>
+        <Text style={{ fontSize: 15, fontWeight: '700', color: task.status === 'completed' ? colors.muted : colors.ink, flexShrink: 1 }}>{taskTitle(task, t, locale)}</Text>
+        <View style={{ backgroundColor: st.bg, borderRadius: 999, paddingHorizontal: space(2), paddingVertical: 2 }}>
+          <Text style={{ color: st.fg, fontSize: 12, fontWeight: '600' }}>{t(STATUS_KEY[task.status])}</Text>
+        </View>
+      </View>
+      <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{timing}</Text>
+      {subtitle ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{subtitle}</Text> : null}
+      {action ? (
+        <View style={{ alignSelf: 'flex-start', marginTop: space(2.5), borderRadius: 999, paddingHorizontal: space(3), paddingVertical: space(1.5),
+          backgroundColor: strong ? (task.status === 'overdue' ? '#EF4444' : colors.ink) : owed && !sandbox ? '#7C3AED' : 'transparent',
+          borderWidth: strong || (owed && !sandbox) ? 0 : 1, borderColor: '#DDD5C8' }}>
+          <Text style={{ fontSize: 13, fontWeight: '600', color: strong || (owed && !sandbox) ? '#FDFCF8' : colors.muted }}>{action}</Text>
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
 
 export default function Home() {
+  const ta = useT('app');
+  const t = useT('dashboard.tasks');
+  const locale = useLocale();
   const [me, setMe] = useState<Me | null>(null);
-  const [filings, setFilings] = useState<Filing[]>([]);
+  const [tasks, setTasks] = useState<TasksResponse | null>(null);
+  const [tasksError, setTasksError] = useState<ApiError | null>(null);
   const [error, setError] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [connecting, setConnecting] = useState(false);
+  const [showDone, setShowDone] = useState(false);
 
   const load = useCallback(async () => {
     setError('');
     try {
-      const [m, h] = await Promise.all([api<Me>('/me'), api<{ filings: Filing[] }>('/history')]);
-      setMe(m); setFilings(h.filings);
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not load.'); }
-  }, []);
+      const m = await api<Me>('/me');
+      setMe(m);
+      if (m.hmrc.connected && m.hmrcFromApp) {
+        try { setTasks(await api<TasksResponse>('/hmrc/tasks')); setTasksError(null); }
+        catch (e) { setTasks(null); setTasksError(e instanceof ApiError ? e : new ApiError(0, 'UNREACHABLE', '')); }
+      }
+    } catch (e) { setError(e instanceof Error ? e.message : ta('errGeneric')); }
+  }, [ta]);
 
   useFocusEffect(useCallback(() => { void load(); }, [load]));
 
@@ -31,76 +166,105 @@ export default function Home() {
       const result = await WebBrowser.openAuthSessionAsync(url, returnUrl);
       if (result.type === 'success') {
         const status = new URL(result.url).searchParams.get('status');
-        if (status !== 'connected') setError('HMRC did not connect. Please try again.');
+        if (status !== 'connected') setError(ta('connectFailed'));
       }
       await load();
-    } catch (e) { setError(e instanceof Error ? e.message : 'Could not open HMRC.'); }
+    } catch (e) { setError(e instanceof Error ? e.message : ta('connectFailed')); }
     finally { setConnecting(false); }
   }
 
   if (!me && !error) return <Loading />;
 
-  const next = nextQuarterDeadline();
-  const filedStarts = new Set(filings.filter(f => f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment').map(f => f.period_start));
-  const quarters = currentYearQuarters();
+  const all = (tasks?.tasks ?? []).filter(x => !isDateReminder(x));
+  const inWindow = all.filter(x => !x.earlier);
+  const firstIds = new Set(inWindow.filter(x => isFirstOfYear(x, inWindow)).map(x => x.id));
+  const firstUpdate = inWindow.find(x => firstIds.has(x.id) && x.status !== 'completed');
+  const todo = [...inWindow.filter(x => x.status === 'overdue'), ...inWindow.filter(x => x.status === 'due_soon'), ...inWindow.filter(x => x.status === 'upcoming')];
+  const done = inWindow.filter(x => x.status === 'completed');
+  const earlier = all.filter(x => x.earlier);
+  const setupDone = !!me?.hmrc.hasNino && !!me?.hmrc.connected;
 
   return (
-    <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}>
-      <H1>{me?.user?.name ? `Hi ${me.user.name.split(' ')[0]}` : 'Your MTD'}</H1>
-      {error ? <Banner tone="error">{error}</Banner> : null}
+    <SafeAreaView edges={['top']} style={{ flex: 1, backgroundColor: colors.bg }}>
+      <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}>
+        <H1>{me?.user?.name ? ta('hi', { name: me.user.name.split(' ')[0] }) : ta('yourMtd')}</H1>
+        {error ? <Banner tone="error">{error}</Banner> : null}
 
-      {next ? (
-        <Card style={{ backgroundColor: colors.ink, borderColor: colors.ink }}>
-          <Text style={{ color: '#CFC6B8', fontSize: 13, fontWeight: '600', letterSpacing: 0.5 }}>NEXT QUARTERLY UPDATE</Text>
-          <Text style={{ color: colors.bg, fontSize: 26, fontWeight: '700', marginTop: space(1), fontFamily: 'Georgia' }}>{next.deadlineLabel}</Text>
-          <Text style={{ color: '#CFC6B8', fontSize: 14, marginTop: space(1) }}>
-            {next.key} {next.taxYear} · {next.periodLabel} · {daysUntil(next.deadline)} days left
-          </Text>
-        </Card>
-      ) : null}
+        {me && !setupDone ? (
+          <Card>
+            <H2>{ta('setupTitle')}</H2>
+            <Text style={{ fontWeight: '700', color: colors.ink, marginTop: space(1) }}>{me.hmrc.hasNino ? '✓ ' : ''}{ta('step1')}</Text>
+            <P muted>{ta('step1Body')}</P>
+            {!me.hmrc.hasNino ? <LinkText title={`${ta('addNino')} →`} onPress={() => router.push('/(tabs)/account')} /> : null}
+            <Text style={{ fontWeight: '700', color: colors.ink, marginTop: space(3) }}>{me.hmrc.connected ? '✓ ' : ''}{ta('step2')}</Text>
+            <P muted style={{ marginBottom: space(2) }}>{ta('step2Body')}</P>
+            {!me.hmrc.connected && me.hmrcFromApp ? <Button title={ta('connect')} onPress={connectHmrc} loading={connecting} disabled={!me.hmrc.hasNino} /> : null}
+          </Card>
+        ) : null}
 
-      {me && !me.hmrc.connected ? (
-        <Card>
-          <H2>Connect to HMRC</H2>
-          <P muted style={{ marginBottom: space(2) }}>
-            Sign in with your HMRC (Government Gateway) details once, so MTD Buddy can send your quarterly updates. HMRC's sign-in opens in your browser.
-          </P>
-          {me.hmrcFromApp
-            ? <Button title="Connect HMRC" onPress={connectHmrc} loading={connecting} />
-            : <>
-                <Banner>Connecting to HMRC from the app is coming soon. For now, connect on mtdbuddy.com with the same account. You can keep and sort your records here.</Banner>
-                <Button title="Open mtdbuddy.com" variant="secondary" onPress={() => WebBrowser.openBrowserAsync('https://mtdbuddy.com/dashboard/individual/hmrc')} />
-              </>}
-        </Card>
-      ) : null}
+        {me && !me.hmrcFromApp ? (
+          <Card>
+            <Banner>{ta('notInAppYet')}</Banner>
+            <Button title={ta('openWeb')} variant="secondary" onPress={() => WebBrowser.openBrowserAsync(`${WEB_BASE}/dashboard/individual`)} />
+          </Card>
+        ) : null}
 
-      {me?.hmrc.connected && !me.hmrc.hasNino ? (
-        <Banner>Add your National Insurance number in Account so we can find your business with HMRC.</Banner>
-      ) : null}
-
-      <H2>This tax year</H2>
-      {quarters.length === 0 ? <P muted>Your first quarter starts on 6 April.</P> : null}
-      {quarters.slice().reverse().map(q => {
-        const start = isoDate(q.periodStart);
-        const filed = filedStarts.has(start);
-        const ended = q.periodEnd.getTime() < Date.now();
-        return (
-          <Pressable key={start} accessibilityRole="button" onPress={() => router.push({ pathname: '/quarter/[start]', params: { start } })}>
-            <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ flex: 1 }}>
-                <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{q.key} · {q.periodLabel}</Text>
-                <Text style={{ fontSize: 14, color: colors.muted, marginTop: 2 }}>Due {q.deadlineLabel}</Text>
-              </View>
-              <View style={{ paddingHorizontal: space(2.5), paddingVertical: space(1), borderRadius: radius.sm, backgroundColor: filed ? colors.greenSoft : ended ? colors.accentSoft : colors.line }}>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: filed ? colors.green : colors.ink }}>{filed ? 'Sent' : ended ? 'Ready to send' : 'In progress'}</Text>
-              </View>
-            </Card>
-          </Pressable>
-        );
-      })}
-
-      <Button title="Add a record" variant="secondary" onPress={() => router.push('/record/new')} />
-      <Disclaimer />
-    </Screen>
+        {me?.hmrc.connected && me.hmrcFromApp ? (
+          <>
+            <H2>{ta('yourTasks')}</H2>
+            {!tasks && !tasksError ? <Loading /> : null}
+            {tasksError ? <TasksError err={tasksError} /> : null}
+            {tasks && all.length === 0 ? <Note title={t('emptyTitle')}>{t('emptyBody')}</Note> : null}
+            {firstUpdate ? (
+              <Note title={t('firstNoteTitle', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), end: fmtDate(firstUpdate.periodEnd!, locale, { month: 'short' }) })}>
+                {periodHasEnded(firstUpdate.periodEnd!)
+                  ? t('firstNoteBodyOpen', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), due: fmtDate(firstUpdate.dueDate, locale, { month: 'short' }) })
+                  : t('firstNoteBody', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), opens: fmtDate(submissionOpensOn(firstUpdate.periodEnd!), locale, { month: 'short' }), due: fmtDate(firstUpdate.dueDate, locale, { month: 'short' }) })}
+              </Note>
+            ) : null}
+            {tasks?.sandbox ? <Note tone="warn">{t('sandboxNote')}</Note> : null}
+            {tasks?.payments === 'hmrc' && !all.some(x => x.type.startsWith('payment')) ? <P style={{ color: colors.green, marginBottom: space(3) }}>✓ {t('nothingToPay')}</P> : null}
+            {todo.length ? <GroupTitle title={t('groupUpcoming')} n={todo.length} /> : null}
+            {todo.map(x => <TaskCard key={x.id} task={x} first={firstIds.has(x.id)} sandbox={!!tasks?.sandbox} />)}
+            {done.length ? <GroupTitle title={t('groupCompleted')} n={done.length} open={showDone} onPress={() => setShowDone(v => !v)} /> : null}
+            {showDone ? done.map(x => <TaskCard key={x.id} task={x} first={false} sandbox={!!tasks?.sandbox} />) : null}
+            {earlier.length ? <GroupTitle title={t('groupEarlier')} n={earlier.length} /> : null}
+            {earlier.length ? <P muted style={{ fontSize: 13, marginBottom: space(2) }}>{t('earlierNote')}</P> : null}
+            {earlier.map(x => <TaskCard key={x.id} task={x} first={false} sandbox={!!tasks?.sandbox} />)}
+          </>
+        ) : null}
+        {me && !setupDone && me.hmrcFromApp ? <P muted style={{ marginTop: space(2) }}>{ta('setupFirst')}</P> : null}
+        <Disclaimer />
+      </Screen>
+    </SafeAreaView>
   );
+}
+
+function GroupTitle({ title, n, open, onPress }: { title: string; n: number; open?: boolean; onPress?: () => void }) {
+  return (
+    <Pressable disabled={!onPress} onPress={onPress} accessibilityRole={onPress ? 'button' : 'header'} accessibilityState={onPress ? { expanded: !!open } : undefined}
+      style={{ flexDirection: 'row', alignItems: 'center', marginTop: space(3), marginBottom: space(2), minHeight: 32 }}>
+      <Text style={{ fontSize: 12, fontWeight: '700', letterSpacing: 0.8, color: colors.muted, textTransform: 'uppercase' }}>{title}</Text>
+      <Text style={{ fontSize: 12, color: colors.muted, marginStart: space(2) }}>{n}</Text>
+      {onPress ? <Text style={{ marginStart: 'auto', color: colors.muted }}>{open ? '▲' : '▼'}</Text> : null}
+    </Pressable>
+  );
+}
+
+function TasksError({ err }: { err: ApiError }) {
+  const t = useT('dashboard.tasks');
+  const ta = useT('app');
+  if (err.code === 'No HMRC connection') return <Note tone="warn" title={t('errNotConnectedTitle')}>{t('errNotConnectedBody')}</Note>;
+  if (err.code === 'CLIENT_OR_AGENT_NOT_AUTHORISED') {
+    return (
+      <Note tone="warn" title={t('errNotAuthorisedTitle')}>
+        <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{t('errNotAuthorisedBody')}</Text>
+        <LinkText title={t('errNotAuthorisedSignUp')} onPress={() => WebBrowser.openBrowserAsync('https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax')} />
+        <Text style={{ color: '#92400E', fontSize: 14 }}>{t('errNotAuthorisedElse')}</Text>
+        <LinkText title={t('errNotAuthorisedCheckNino')} onPress={() => router.push('/(tabs)/account')} />
+      </Note>
+    );
+  }
+  if (err.code === 'hmrc_from_app_not_enabled') return <Banner>{ta('notInAppYet')}</Banner>;
+  return <Note tone="warn" title={t('errGenericTitle')}>{err.code === 'network' || err.code === 'UNREACHABLE' ? t('errUnreachable') : err.message}</Note>;
 }
