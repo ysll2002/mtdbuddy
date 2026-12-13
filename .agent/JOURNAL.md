@@ -42,7 +42,7 @@
   - OWNER_TODO 加了 A-1…A-12：D-U-N-S、Apple $99、Play $25、Expo、ASC/Play 建 App、审核演示号、隐私政策两处、SDST 回复后开 MOBILE_HMRC_ENABLED、提交。
 - **决定 / 风险**：SDST 回复之前别提交审核。production 里 App 只会显示「去网站申报」，可能被 Apple 按 4.2 拒。
 - **注意**：任务描述写的连接方式是 MOBILE_APP_DIRECT，但代码一直是 MOBILE_APP_VIA_SERVER。由服务器调 HMRC 时，VIA_SERVER 才对，所以没改。
-- owner 给了 D-U-N-S：225150509（A-1 完成），A-2 Apple / A-3 Play 可以开户。
+- owner 给了 D-U-N-S：225150509（A-1 完成），A-2 Apple / A-3 Play 可以开户。owner 当天开好了 Play Console 组织账号（lin@，Account ID 7666539976805503700），还差身份、trader、网站、电话验证；Apple 账号在注册中。
 - **没做到**：
   - 安卓没在模拟器上跑（本机无 SDK）。
   - CSV 导入 UI 和年中加入说明框没在真数据上点过（sandbox 没有这种期）。

@@ -23,8 +23,8 @@
 | # | 事 | 用时 / 费用 | 状态 |
 |---|---|---|---|
 | A-1 | ~~申请 D-U-N-S 号~~ ✅ 2026-12-13 已有：**225150509**（Finance Panda Ltd） | — | done |
-| A-2 | 用公司名注册 Apple Developer Program（组织）。要 D-U-N-S，**你本人接受条款并付费** | 30 分钟，$99/年 | open |
-| A-3 | 注册 Google Play Console（组织账号，同样要填 D-U-N-S 225150509），付费，完成身份验证 | 30 分钟，$25 一次性 | open |
+| A-2 | 用公司名注册 Apple Developer Program（组织）。要 D-U-N-S，**你本人接受条款并付费**。公司名 Finance Panda Limited（以 D-U-N-S 登记为准），D-U-N-S 225150509，网站 mtdbuddy.com，联系邮箱用 lin@（公司域名） | 30 分钟，$99/年 | open |
+| A-3 | ~~开 Play Console 组织账号~~ ✅ 12-13 已开（账号 lin@，Account ID 7666539976805503700）。**还差 4 项验证才能建 App**：① Verify your identity：上传你本人证件；② Declare your trader status：选 trader（公司），信息会对欧盟用户公开；③ Verify website：Play 发请求给 mtdbuddy.com 在 Search Console 的所有者，你在 Search Console 里批准；④ 电话验证（前三项过了才会开放） | 20 分钟 + Google 审核几天 | in-progress |
 | A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
 | A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
 | A-6 | Play Console 新建 App（包名 `com.mtdbuddy.app`），建一个 service account，下载 JSON 存成 `mobile/play-service-account.json`（**不要提交进 git**；已在 .gitignore 里） | 20 分钟 | open |
@@ -62,6 +62,7 @@
 ## 已完成
 
 | O-11 | 发小红书笔记 5「英国MTD报税时间表📅一篇记全」：图在 `marketing/xiaohongshu/note5/`（01–06 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节。图和正文都没有网址 | owner 12-13 要求；1 月 31 日、2 月 7 日两个截止日前，接住「MTD 什么时候交」的搜索 | 5 分钟 | 12-16 | done（12-13 agent 在 owner 的浏览器里代发，owner 拖图） |
+- 2026-12-13 Play Console 组织账号已开（A-3 前半），等身份 / 网站 / trader 验证
 - 2026-12-13 D-U-N-S 号 225150509（A-1）✅ 下一步 A-2 Apple、A-3 Play 都可以开了
 
 - 2026-12-10 回 HMRC ULJ714（Jacob），确认 7 个非必选 API（O-9）✅ 等 HMRC 加订阅
