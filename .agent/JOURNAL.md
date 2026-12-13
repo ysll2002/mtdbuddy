@@ -24,7 +24,7 @@
 ## 2026-12-13（owner 对话 · App 子会话）
 
 - owner：「根据现有网站的业务逻辑搭建 ios 和 android app 并发布」。审计发现旧 `feat/mobile-app` 早已经 #98/#99 合进 staging，但它是旧的 records 优先流程（有 Records 页，没有任务列表、多语言和房产）。所以从 staging 开新分支 `feat/mobile-app-v2` 重做。
-- [PR #199](https://github.com/ysll2002/mtdbuddy/pull/199)：
+- [PR #199](https://github.com/ysll2002/mtdbuddy/pull/199)（**已合 staging `684c003`**，部署成功；production 未动）：
   - 首页 = 网站的 TasksTimeline（任务列表 + 年中加入说明框）。
   - 季度页、房产页 1:1 移植：从记录填数，改动存成调整记录，服务端照样核对 figuresMatchRecords。
   - 不做 Records 页，CSV 导入限本期 + AI 分类。

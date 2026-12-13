@@ -28,7 +28,7 @@
 | A-3 | 注册 Google Play Console（组织账号），付费，完成身份验证 | 30 分钟，$25 一次性 | open |
 | A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
 | A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
-| A-6 | Play Console 新建 App（包名 `com.mtdbuddy.app`），建一个 service account，下载 JSON 存成 `mobile/play-service-account.json`（**不要提交进 git**，我会把它加进 .gitignore） | 20 分钟 | open |
+| A-6 | Play Console 新建 App（包名 `com.mtdbuddy.app`），建一个 service account，下载 JSON 存成 `mobile/play-service-account.json`（**不要提交进 git**；已在 .gitignore 里） | 20 分钟 | open |
 | A-7 | 建一个审核专用的演示账号：production 上的个人账号，HMRC 已连接（审核员没法自己连 HMRC）。账号密码只填进 App Store Connect / Play 的审核信息里，别发给我 | 15 分钟 | open |
 | A-8 | 修隐私政策两处，再上架（Apple 和 Google 都会对照）：① 删号写的是 30 天删除，但政策写「保留 6 年」，要说清楚哪些因为法律要求保留；② 政策里没写 Anthropic（AI 分类记录用的处理方） | 我起草，你批准，10 分钟 | open |
 | A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST |
