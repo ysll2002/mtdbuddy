@@ -82,6 +82,22 @@ npx eas-cli@latest submit --platform ios                         # needs Apple a
 
 To test against a local server: `EXPO_PUBLIC_API_BASE=http://<mac-ip>:3000 npx expo start`.
 
+### Android on this Mac (no EAS needed)
+
+Set up 2026-12-13: `brew install openjdk@17` and `--cask android-commandlinetools`. The SDK is in `~/Library/Android/sdk` (platform android-37.0, build-tools 37.0.0, NDK 27.1.12297006, CMake 3.22.1) and the emulator AVD is `mtdbuddy_pixel` (Android 36, arm64).
+
+```bash
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17 ANDROID_HOME=$HOME/Library/Android/sdk
+~/Library/Android/sdk/emulator/emulator -avd mtdbuddy_pixel &
+adb reverse tcp:3125 tcp:3125            # emulator's localhost:3125 -> Mac's local server
+EXPO_PUBLIC_API_BASE=http://localhost:3125 npx expo run:android   # debug build in the emulator
+npx expo prebuild --platform android --clean --no-install
+cd android && ./gradlew bundleRelease    # Play upload: app/build/outputs/bundle/release/app-release.aab
+cd android && ./gradlew assembleRelease  # sideload APK: app/build/outputs/apk/release/app-release.apk
+```
+
+Release builds are signed with the **upload key** by `plugins/with-upload-signing.js`. That only happens when `MTDBUDDY_UPLOAD_*` is set in `~/.gradle/gradle.properties`; otherwise they use the debug key, which Play rejects. The key and its password live in `~/.mtdbuddy-keys/` (never in git). **Back that folder up.** Turn on Play App Signing; if the upload key is lost, Play support can reset it.
+
 `patches/expo-modules-jsi+58.0.24.patch` (applied by `patch-package` on `npm install`) compiles Expo's JSI module in Swift 5 language mode, working around an Xcode 26.3 build error ("sending 'slot' risks causing data races"). Delete the patch when Expo ships a fixed `expo-modules-jsi`.
 
 ## Before public release (owner says go)

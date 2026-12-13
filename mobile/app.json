@@ -130,7 +130,8 @@
       "expo-status-bar",
       "expo-secure-store",
       "expo-web-browser",
-      "expo-localization"
+      "expo-localization",
+      "./plugins/with-upload-signing"
     ],
     "scheme": "mtdbuddy",
     "experiments": {

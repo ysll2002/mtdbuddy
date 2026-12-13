@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
-import { colors, radius, space } from '@/lib/theme';
+import { colors, radius, serif, space } from '@/lib/theme';
 import { useT } from '@/i18n';
 
 export function Screen({ children, scroll = true, refreshControl }: { children: ReactNode; scroll?: boolean; refreshControl?: React.ReactElement<any> }) {
@@ -123,7 +123,7 @@ export function LinkText({ title, onPress }: { title: string; onPress: () => voi
 const s = StyleSheet.create({
   screenBg: { flex: 1, backgroundColor: colors.bg },
   screen: { padding: space(4), paddingBottom: space(12), backgroundColor: colors.bg, flexGrow: 1 },
-  h1: { fontSize: 28, fontWeight: '700', color: colors.ink, marginBottom: space(2), fontFamily: 'Georgia' },
+  h1: { fontSize: 28, fontWeight: '700', color: colors.ink, marginBottom: space(2), fontFamily: serif },
   h2: { fontSize: 18, fontWeight: '700', color: colors.ink, marginBottom: space(2) },
   p: { fontSize: 15, lineHeight: 22, color: colors.ink },
   card: { backgroundColor: colors.card, borderRadius: radius.md, padding: space(4), marginBottom: space(3), borderWidth: 1, borderColor: colors.line },
