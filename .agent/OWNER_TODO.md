@@ -23,9 +23,9 @@
 
 | # | 事 | 用时 / 费用 | 状态 |
 |---|---|---|---|
-| A-1 | 给 Finance Panda Ltd 申请 D-U-N-S 号（Apple 开组织账号要用，免费，约 5–14 天） | 15 分钟 | open |
+| A-1 | ~~申请 D-U-N-S 号~~ ✅ 2026-12-13 已有：**225150509**（Finance Panda Ltd） | — | done |
 | A-2 | 用公司名注册 Apple Developer Program（组织）。要 D-U-N-S，**你本人接受条款并付费** | 30 分钟，$99/年 | open |
-| A-3 | 注册 Google Play Console（组织账号），付费，完成身份验证 | 30 分钟，$25 一次性 | open |
+| A-3 | 注册 Google Play Console（组织账号，同样要填 D-U-N-S 225150509），付费，完成身份验证 | 30 分钟，$25 一次性 | open |
 | A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
 | A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
 | A-6 | Play Console 新建 App（包名 `com.mtdbuddy.app`），建一个 service account，下载 JSON 存成 `mobile/play-service-account.json`（**不要提交进 git**；已在 .gitignore 里） | 20 分钟 | open |
@@ -61,6 +61,8 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 你 12-10 已回信确认，等 HMRC 加。加完之后，我起草给 用户 Paul 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
 
 ## 已完成
+
+- 2026-12-13 D-U-N-S 号 225150509（A-1）✅ 下一步 A-2 Apple、A-3 Play 都可以开了
 
 - 2026-12-10 回 HMRC ULJ714（Jacob），确认 7 个非必选 API（O-9）✅ 等 HMRC 加订阅
 
