@@ -43,8 +43,8 @@
 - **决定 / 风险**：SDST 回复之前别提交审核。production 里 App 只会显示「去网站申报」，可能被 Apple 按 4.2 拒。
 - **注意**：任务描述写的连接方式是 MOBILE_APP_DIRECT，但代码一直是 MOBILE_APP_VIA_SERVER。由服务器调 HMRC 时，VIA_SERVER 才对，所以没改。
 - owner 给了 D-U-N-S：225150509（A-1 完成），A-2 Apple / A-3 Play 可以开户。owner 当天开好了 Play Console 组织账号（lin@，Account ID 7666539976805503700），还差身份、trader、网站、电话验证；Apple 账号在注册中。
+- 安卓补完（owner 同意装本机、接受 SDK 许可）：brew openjdk@17 + android-commandlinetools，sdkmanager 装 platform android-37.0 / build-tools 37 / NDK 27.1 / CMake / 模拟器（android-36 arm64）。模拟器里登录 → 任务 → 季度改营业额 → 提交，SE PUT 204。修了安卓标题字体（Georgia 只有 iOS）和 Account 图标太小。上传密钥本机生成在 ~/.mtdbuddy-keys/，签名插件 [PR #200](https://github.com/ysll2002/mtdbuddy/pull/200) 已合 staging `6c27786`。AAB 52MB / APK 78MB 在 ~/Documents/EasyTax/builds/android/，已核对是上传密钥签名、连 mtdbuddy.com。
 - **没做到**：
-  - 安卓没在模拟器上跑（本机无 SDK）。
   - CSV 导入 UI 和年中加入说明框没在真数据上点过（sandbox 没有这种期）。
   - Play 宣传图没做。
 

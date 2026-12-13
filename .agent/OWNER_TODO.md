@@ -15,7 +15,9 @@
 | O-7 | 发出 Gmail 草稿：SDST 追问（在 12-08「mid-year」邮件串里，已起草好）——自雇累计更新能否在期末前 10 天提前报；一次较晚的累计更新能否关闭之前漏报的期 | 如果能提前 10 天，年中加入的用户 12-26 就能报，不用等 1-06；第二问决定逾期用户要报一次还是两次 | 2 分钟 | 12-11 | open |
 | O-3 | 开 Google Ads 账户并绑卡，然后把账户 ID 告诉我 | M5 搜索广告测试：1-20 → 2-07 投放，预算 £2,500（在已批的 £5k 测试预算内）。关键词、广告文案、落地页、止损规则都由我准备，你只需要开户、付钱 | 20 分钟 | 2027-01-10 | open |
 
-## App 上架清单（iOS + Android，PR #199）
+## App 上架清单（iOS + Android，PR #199、#200）
+
+> 🔑 **请备份 `~/.mtdbuddy-keys/` 整个文件夹**（安卓上传密钥 + 密码，存进你的密码管理器或加密 U 盘）。它不在 git 里，这台 Mac 坏了就没了。Play 开启 App 签名后丢了也能申请重置，但要走客服。
 
 > App 代码、商店文案、隐私答卷、审核说明都备好了：`mobile/store/`（listing.md / privacy.md / review-notes.md）、`mobile/eas.json`、`mobile/app.json`。下面是**只有你能做**的步骤，按顺序。
 > ⚠️ **别急着提交审核**：production 里 app 的 HMRC 功能还关着（`MOBILE_HMRC_ENABLED` 未设），要等 SDST 回复手机端 fraud header（`gov-client-public-port`，工单 2026-ZDU134）。现在提交，用户打开只会看到「请去 mtdbuddy.com 申报」，很可能被 Apple 按 4.2（功能太少）拒。账户可以先开，D-U-N-S 要等 1–2 周。
@@ -27,12 +29,12 @@
 | A-3 | ~~开 Play Console 组织账号~~ ✅ 12-13 已开（账号 lin@，Account ID 7666539976805503700）。网站验证 ✅、trader 声明 ✅、身份证件已上传（Google 审核中，几天，结果发邮件）。**剩下**：审核通过后验证电话号码，然后才能「Create app」 | 等 Google | in-progress |
 | A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
 | A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
-| A-6 | Play Console 新建 App（包名 `com.mtdbuddy.app`），建一个 service account，下载 JSON 存成 `mobile/play-service-account.json`（**不要提交进 git**；已在 .gitignore 里） | 20 分钟 | open |
+| A-6 | Play Console 建 service account 下载 JSON → `mobile/play-service-account.json`（不进 git）。**现在不是必须**：AAB 已经能在本机做好，第一次可以你在 Play Console 网页上手动上传 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.aab`。以后想让我自动上传再建 | 20 分钟 | optional |
 | A-7 | 建一个审核专用的演示账号：production 上的个人账号，HMRC 已连接（审核员没法自己连 HMRC）。账号密码只填进 App Store Connect / Play 的审核信息里，别发给我 | 15 分钟 | open |
 | A-8 | 修隐私政策两处，再上架（Apple 和 Google 都会对照）：① 删号写的是 30 天删除，但政策写「保留 6 年」，要说清楚哪些因为法律要求保留；② 政策里没写 Anthropic（AI 分类记录用的处理方） | 我起草，你批准，10 分钟 | open |
 | A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST |
 | A-10 | 构建并提交：`npx eas-cli build --profile production --platform all`，然后 `npx eas-cli submit --platform ios` / `--platform android`（Android 默认进 internal 轨道草稿）。**提交审核、接受条款这两步由你点** | 1 小时（大部分在等构建） | 等 A-1…A-9 |
-| A-11 | 安卓真机 / 模拟器测一遍：这台 Mac 没装安卓 SDK，我只验证了能打包。可以 `eas build --profile preview --platform android` 生成 APK，装到你的安卓手机上走一遍登录 → 季度申报（连 staging 要另配 API 地址，我可以做） | 20 分钟 | open |
+| A-11 | ~~安卓模拟器测试~~ ✅ 12-13 本机装了安卓 SDK + 模拟器，登录 → 任务 → 季度申报 → HMRC sandbox 204 走通（PR #200）。**你可选做**：把 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.apk` 装到自己的安卓手机上看看（连的是 mtdbuddy.com，production 里 App 还不能申报，只能登录和看页面） | 10 分钟 | done |
 | A-12 | Play 商店的 1024×500 宣传图还没做；iPhone 截图在 `mobile/store/screenshots/` | 我来做，0 分钟 | open |
 
 ## 需要你决定

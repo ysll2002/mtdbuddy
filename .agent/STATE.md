@@ -7,7 +7,8 @@
 ## 最新（2026-12-13）
 - **原生 App 重做：[PR #199](https://github.com/ysll2002/mtdbuddy/pull/199)**（**已合 staging `684c003`**，staging 部署成功）。App 改成和网站个人端同一套流程：首页是任务列表（/api/hmrc/tasks，含年中加入说明框）、季度申报、UK 房产申报（PR #198）、CSV 导入。没有 Records 页（PR #183），7 种语言，商店文案和隐私答卷在 `mobile/store/`。
   - HMRC sandbox 实测（本地 server + staging 库 + iOS 模拟器）：自雇累计 PUT 204，房产累计 PUT 204，都存了调整记录。手机 FPH 验证只剩 `gov-client-public-port` 报错（SDST 2026-ZDU134 在问）。
-  - 安卓：只验证了能打包（export/prebuild），这台 Mac 没有安卓 SDK，没在模拟器上跑。
+  - 安卓：12-13 本机装了 JDK17 + SDK + 模拟器（AVD mtdbuddy_pixel），模拟器里季度申报 sandbox PUT 204。PR #200（上传密钥签名插件 + 安卓字体）已合 staging `6c27786`。签名好的 AAB/APK 在 `~/Documents/EasyTax/builds/android/`（versionCode 1）。上传密钥在 `~/.mtdbuddy-keys/`（SHA-256 3508…b504），不进 git。
+  - Play Console 组织账号已开（ID 7666539976805503700），网站 / trader 已验证，身份审核中；Apple 组织账号 owner 在注册。
   - production：App 调 HMRC 仍关着（`MOBILE_HMRC_ENABLED` 未设）。上架步骤见 OWNER_TODO「App 上架清单」A-1…A-12。
 
 ## 最新（2026-12-10）
