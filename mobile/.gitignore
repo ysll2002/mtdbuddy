@@ -43,3 +43,6 @@ yarn-error.*
 # Generated native projects (CNG)
 /ios
 /android
+
+# Play Console service account key (owner keeps it locally)
+play-service-account.json
