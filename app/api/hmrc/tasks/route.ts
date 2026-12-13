@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
@@ -69,7 +69,9 @@ function fmtPeriod(start: string, end: string): string {
 }
 
 export async function GET() {
-  const session = await auth();
+  // currentSession(), not auth(): the app (/api/mobile/v1/hmrc/tasks) runs
+  // this same handler for its task list.
+  const session = await currentSession();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const profileId = session.user.profileId;

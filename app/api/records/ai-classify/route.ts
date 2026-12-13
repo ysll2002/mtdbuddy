@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { auth } from '@/auth';
+import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { AgentError } from '@/lib/agent';
 import { recordsOwner, ownerFilter } from '@/lib/records-owner';
@@ -89,7 +89,7 @@ async function classify(rows: Row[]): Promise<Verdict[]> {
 const bad = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
 export async function POST(req: NextRequest) {
-  const session = await auth();
+  const session = await currentSession();
   const uid = session?.user?.profileId;
   if (!uid) return bad('unauthorised', 401);
   let clientId: string | null;
