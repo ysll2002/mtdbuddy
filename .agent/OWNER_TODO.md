@@ -8,7 +8,6 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
-| O-11 | 发小红书笔记 5「英国MTD报税时间表📅一篇记全」：图在 `marketing/xiaohongshu/note5/`（01–06 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节。图和正文都没有网址 | owner 12-13 要求；1 月 31 日、2 月 7 日两个截止日前，接住「MTD 什么时候交」的搜索 | 5 分钟 | 12-16 | open |
 | O-7 | 审并合 [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) 进 staging，再发 production：修好从未发出的季度提醒 + 1 月 6 日「现在可以提交了」邮件。**合进 main 就等于批准邮件文案**（文案全文在 PR 描述里） | 提醒邮件 8 月、11 月都没发出去（bug）；1-06 是大多数用户第一次能交的日子，M4 要 2-07 前 ≥5 笔真实申报 | 10 分钟 | 2026-12-31（最晚 1-05 前上 production） | open |
 | O-8 | 审并合 [PR #192](https://github.com/ysll2002/mtdbuddy/pull/192)：手机首页第一屏就能看到「For individuals」按钮，副标题加 2027 年 £30k | 12-08 Facebook 来的 5 个手机访客全部 0% 滚动就走了 | 5 分钟 | 12-12 | open |
 | O-10 | 审并合 [PR #194](https://github.com/ysll2002/mtdbuddy/pull/194)：季度还没结束时，用户填的数字现在能「先保存」。之前填了也不保存，离开页面就没了，可 dashboard 上写着「现在就可以填数字」 | 18 个已授权用户只有 3 个有数字；1-06 能直接提交的人越多，M4 越稳。可以和 #193 一起发 production | 10 分钟 | 12-20 | open |
@@ -62,6 +61,7 @@
 
 ## 已完成
 
+| O-11 | 发小红书笔记 5「英国MTD报税时间表📅一篇记全」：图在 `marketing/xiaohongshu/note5/`（01–06 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节。图和正文都没有网址 | owner 12-13 要求；1 月 31 日、2 月 7 日两个截止日前，接住「MTD 什么时候交」的搜索 | 5 分钟 | 12-16 | done（12-13 agent 在 owner 的浏览器里代发，owner 拖图） |
 - 2026-12-13 D-U-N-S 号 225150509（A-1）✅ 下一步 A-2 Apple、A-3 Play 都可以开了
 
 - 2026-12-10 回 HMRC ULJ714（Jacob），确认 7 个非必选 API（O-9）✅ 等 HMRC 加订阅
