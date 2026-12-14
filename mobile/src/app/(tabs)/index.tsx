@@ -6,6 +6,7 @@ import { api, type Me, type Filing } from '@/lib/api';
 import { Banner, Button, Card, Disclaimer, H1, H2, Loading, P, Screen } from '@/components/ui';
 import { currentYearQuarters, daysUntil, isoDate, nextQuarterDeadline } from '@/lib/format';
 import { colors, radius, space } from '@/lib/theme';
+import { isEarlySubmissionWindow, periodHasEnded, ukToday } from '@shared/period';
 
 export default function Home() {
   const [me, setMe] = useState<Me | null>(null);
@@ -41,8 +42,11 @@ export default function Home() {
   if (!me && !error) return <Loading />;
 
   const next = nextQuarterDeadline();
-  const filedStarts = new Set(filings.filter(f => f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment').map(f => f.period_start));
+  const selfEmploymentFilings = filings.filter(f => f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment');
+  const filedEnds = new Set(selfEmploymentFilings.map(f => f.period_end));
+  const filedStarts = new Set(selfEmploymentFilings.filter(f => !f.period_end).map(f => f.period_start));
   const quarters = currentYearQuarters();
+  const today = ukToday();
 
   return (
     <Screen refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}>
@@ -82,8 +86,11 @@ export default function Home() {
       {quarters.length === 0 ? <P muted>Your first quarter starts on 6 April.</P> : null}
       {quarters.slice().reverse().map(q => {
         const start = isoDate(q.periodStart);
-        const filed = filedStarts.has(start);
-        const ended = q.periodEnd.getTime() < Date.now();
+        const end = isoDate(q.periodEnd);
+        const filed = filedEnds.has(end) || filedStarts.has(start);
+        const ended = periodHasEnded(end, today);
+        const early = !!(me?.hmrcFromApp && me.hmrc.connected && isEarlySubmissionWindow(end, today));
+        const status = filed ? 'Sent' : ended ? 'Ready to send' : early ? 'Can send early' : 'In progress';
         return (
           <Pressable key={start} accessibilityRole="button" onPress={() => router.push({ pathname: '/quarter/[start]', params: { start } })}>
             <Card style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -91,8 +98,8 @@ export default function Home() {
                 <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>{q.key} · {q.periodLabel}</Text>
                 <Text style={{ fontSize: 14, color: colors.muted, marginTop: 2 }}>Due {q.deadlineLabel}</Text>
               </View>
-              <View style={{ paddingHorizontal: space(2.5), paddingVertical: space(1), borderRadius: radius.sm, backgroundColor: filed ? colors.greenSoft : ended ? colors.accentSoft : colors.line }}>
-                <Text style={{ fontSize: 12, fontWeight: '700', color: filed ? colors.green : colors.ink }}>{filed ? 'Sent' : ended ? 'Ready to send' : 'In progress'}</Text>
+              <View style={{ paddingHorizontal: space(2.5), paddingVertical: space(1), borderRadius: radius.sm, backgroundColor: filed ? colors.greenSoft : ended || early ? colors.accentSoft : colors.line }}>
+                <Text style={{ fontSize: 12, fontWeight: '700', color: filed ? colors.green : colors.ink }}>{status}</Text>
               </View>
             </Card>
           </Pressable>

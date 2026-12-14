@@ -7,7 +7,7 @@ import { TrendingUp, TrendingDown, CheckCircle2, ChevronRight, Info, PenLine, Up
 import { hmrcFetch } from '@/lib/hmrc-client';
 import { CsvImport } from '@/app/dashboard/reconcile/RecordsClient';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
-import { periodHasEnded, submissionOpensOn } from '@/lib/period';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
 const EXPENSE_FIELDS = [
   { key: 'costOfGoods',          label: 'Cost of goods / materials',    hint: 'Stock, raw materials, direct costs' },
@@ -29,7 +29,7 @@ function currentTaxYear() {
 // The page's language, for dates; set by QuarterForm from next-intl.
 let LOCALE = 'en-GB';
 function fmtDate(d: string) {
-  return new Date(d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
 // What the customer reads when a submission is refused, in their language.
@@ -40,6 +40,7 @@ function submitErrorText(data: SubmitError, t: ReturnType<typeof useTranslations
   if (data.code === 'PERIOD_NOT_ENDED' && data.periodEndDate && data.opensOn) {
     return t('periodNotEnded', { end: fmtDate(data.periodEndDate), opens: fmtDate(data.opensOn) });
   }
+  if (data.code === 'EARLY_SUBMISSION_CONFIRMATION_REQUIRED') return t('earlyConfirmNeeded');
   if (data.code === 'HMRC_REJECTED') {
     const parts = [t('hmrcRejected')];
     const said = data.hmrcMessage ?? data.hmrcCode;
@@ -66,11 +67,12 @@ function QuarterForm() {
   void router;
   const start   = params.get('start') ?? '';
   const end     = params.get('end')   ?? '';
-  // A quarter that is still running cannot be sent to HMRC (lib/period.ts).
-  // The page still opens, to see the figures so far and add records, but
-  // nothing is saved as an adjustment or submitted until the day after it ends.
-  const notEnded = !!end && !periodHasEnded(end);
+  const resendEarlyUpdate = params.get('resend') === '1';
+  const today = ukToday();
+  const notEnded = !!end && !periodHasEnded(end, today);
+  const inEarlyWindow = !resendEarlyUpdate && !!start && start <= today && !!end && isEarlySubmissionWindow(end, today);
   const opensOn  = end ? submissionOpensOn(end) : '';
+  const earlyOpensOn = end ? earlySubmissionOpensOn(end) : '';
   // Allow overriding via ?taxYear=2025-26 — useful for HMRC sandbox testing
   // because the sandbox test data is typically populated for the previous
   // tax year, not the current one.
@@ -88,6 +90,7 @@ function QuarterForm() {
   const [expenses,   setExpenses]   = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted,  setSubmitted]  = useState(false);
+  const [submittedEarly, setSubmittedEarly] = useState(false);
   const [error,      setError]      = useState('');
   const [hinted,     setHinted]     = useState<string | null>(null);
   const [pulling,    setPulling]    = useState(false);
@@ -109,15 +112,17 @@ function QuarterForm() {
   // a submission has legal effect, so the figures are shown back for
   // confirmation first).
   const [confirming, setConfirming] = useState(false);
-  const canSubmit = pulledAt != null && !notEnded;
+  const [earlyConfirmationFor, setEarlyConfirmationFor] = useState('');
+  const period = `${clientId ?? ''}:${start}:${end}`;
+  const expectsNoFurtherTransactions = earlyConfirmationFor === period;
+  const canSubmit = pulledAt != null && (!notEnded || (inEarlyWindow && expectsNoFurtherTransactions));
 
   // HMRC MTD-ITSA production requirement (In-Year #6): quarterly figures
   // come from the customer's digital record (their business records). The
   // figures are filled in from the records for the period. The customer may
   // change a figure; before anything is sent, every change is saved to their
-  // records as an adjustment record dated at the end of the period, and the
-  // figures are pulled from the records again. What is sent to HMRC is
-  // therefore always what the records add up to.
+  // records as an adjustment dated at the end of the period (or today when
+  // filing early). The figures sent to HMRC are pulled from those records.
   const handlePull = useCallback(async (): Promise<Figures | null> => {
     if (!start || !end) { setError(t('missingDates')); return null; }
     setPulling(true); setError(''); setConfirming(false);
@@ -200,14 +205,14 @@ function QuarterForm() {
 
   // Save the changes to the records, then pull the figures from the records
   // again so the submission matches them.
-  async function saveAdjustments(): Promise<boolean> {
+  async function saveAdjustments(adjustmentDate: string): Promise<boolean> {
     const adj = pendingAdjustments();
     if (!adj.length) return true;
     setSavingAdj(true); setError('');
     try {
       const res = await fetch(recordsUrl(clientId), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source: 'manual', records: adj.map(a => ({ date: end, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) }),
+        body: JSON.stringify({ source: 'manual', records: adj.map(a => ({ date: adjustmentDate, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) }),
       });
       if (!res.ok) throw new Error();
       const wanted = { t: round2(num(turnover)), e: Object.fromEntries(EXPENSE_FIELDS.map(f => [f.key, round2(num(expenses[f.key]))])) };
@@ -232,9 +237,20 @@ function QuarterForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (notEnded) { setError(t('periodNotEnded', { end: fmtDate(end), opens: fmtDate(opensOn) })); return; }
+    if (!start || !end) { setError(t('missingDates')); return; }
+    const today = ukToday();
+    const sendingEarly = !periodHasEnded(end, today);
+    if (sendingEarly && (resendEarlyUpdate || start > today || !isEarlySubmissionWindow(end, today))) {
+      setError(t('periodNotEnded', { end: fmtDate(end), opens: fmtDate(opensOn) }));
+      return;
+    }
+    if (sendingEarly && !expectsNoFurtherTransactions) {
+      setError(t('earlyConfirmNeeded'));
+      return;
+    }
+    if (!pulledAt) return;
     if (!confirming) {
-      if (!(await saveAdjustments())) return;
+      if (!(await saveAdjustments(sendingEarly ? today : end))) return;
       setConfirming(true);
       return;
     }
@@ -248,10 +264,15 @@ function QuarterForm() {
       const res = await hmrcFetch(`/api/hmrc/submit-quarter${clientQs ? `?${clientQs}` : ''}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ taxYear, periodStartDate: start, periodEndDate: end, turnover: income, expenses: expObj }),
+        body: JSON.stringify({
+          taxYear, periodStartDate: start, periodEndDate: end, turnover: income, expenses: expObj,
+          expectsNoFurtherTransactions: sendingEarly && expectsNoFurtherTransactions,
+          resendEarlyUpdate,
+        }),
       });
       const data = await res.json();
       if (data.error) { setError(submitErrorText(data, t)); setConfirming(false); return; }
+      setSubmittedEarly(sendingEarly);
       setSubmitted(true);
     } catch {
       setError(t('submitFailed'));
@@ -274,7 +295,7 @@ function QuarterForm() {
             {start && end ? `${fmtDate(start)} – ${fmtDate(end)}` : taxYear}
           </p>
           <p className="text-sm mb-8" style={{ color: '#4A4035' }}>
-            {t('doneBody')}
+            {t('doneBody')}{submittedEarly && ` ${t('earlyFollowUp')}`}
           </p>
           {clientId ? (
             <Link href={backHref}
@@ -320,12 +341,18 @@ function QuarterForm() {
             {t('agentNote')} <Link href={backHref} style={{ color: '#A04E1C' }}>{t('backToClient')}</Link>
           </p>
         )}
+        {resendEarlyUpdate && <p className="text-sm mt-2" style={{ color: '#6B6256' }}>{t('resendHelp')}</p>}
       </div>
 
       {notEnded && (
         <div role="status" className="p-4 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#FEF3C7', color: '#92400E', lineHeight: 1.55 }}>
-          <p className="font-semibold mb-1">{t('notEndedOpens', { opens: fmtDate(opensOn) })}</p>
-          <p>{t('notEndedBody', { start: fmtDate(start), end: fmtDate(end), opens: fmtDate(opensOn) })}</p>
+          <p className="font-semibold mb-1">{inEarlyWindow ? t('earlyTitle') : t('notEndedOpens', { opens: fmtDate(opensOn) })}</p>
+          <p>{inEarlyWindow
+            ? t('earlyBody', { end: fmtDate(end), opens: fmtDate(opensOn) })
+            : t('notEndedBody', { start: fmtDate(start), end: fmtDate(end) })}</p>
+          {!inEarlyWindow && !resendEarlyUpdate && (
+            <p className="mt-2">{t('earlyAvailableOn', { date: fmtDate(start > earlyOpensOn ? start : earlyOpensOn) })}</p>
+          )}
           {/* HMRC rolls the quarters before someone signed up into their first
               update (e.g. 6 April to 5 January). Say so, or the customer
               thinks two quarters are missing (owner, 2026-12-08). */}
@@ -343,7 +370,7 @@ function QuarterForm() {
         <div className="flex items-start gap-3">
           <div className="flex-1 text-sm" style={{ color: '#4A4035', lineHeight: 1.55 }}>
             <p className="font-semibold mb-3" style={{ color: '#1C1208' }}>
-              {noRecords || !pulledAt ? t('twoWays') : notEnded ? t('soFar', { opens: fmtDate(opensOn) }) : t('filledIn')}
+              {noRecords || !pulledAt ? t('twoWays') : notEnded ? t('soFar') : t('filledIn')}
             </p>
             <div className="grid sm:grid-cols-2 gap-2">
               <button type="button"
@@ -447,6 +474,22 @@ function QuarterForm() {
               </div>
             </div>
 
+            {inEarlyWindow && (
+              <label className="flex items-start gap-3 p-4 rounded-xl text-sm" style={{ border: '1.5px solid #E8E2DA', color: '#1C1208' }}>
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#A04E1C]"
+                  checked={expectsNoFurtherTransactions}
+                  disabled={submitting || savingAdj}
+                  onChange={e => {
+                    setEarlyConfirmationFor(e.target.checked ? period : '');
+                    setConfirming(false);
+                  }}
+                />
+                {t(clientId ? 'earlyConfirmationAgent' : 'earlyConfirmation', { end: fmtDate(end) })}
+              </label>
+            )}
+
             {confirming && canSubmit && (
               <div role="region" aria-labelledby="confirm-heading" className="p-5 rounded-2xl" style={{ border: '1.5px solid #1C1208', backgroundColor: '#FFFFFF' }}>
                 <h2 id="confirm-heading" className="font-bold text-sm mb-3" style={{ color: '#1C1208' }}>{t('checkTitle')}</h2>
@@ -478,7 +521,7 @@ function QuarterForm() {
             <button type="submit" disabled={submitting || savingAdj || !canSubmit}
               className="w-full flex items-center justify-center gap-2 py-4 rounded-xl font-semibold"
               style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', opacity: (submitting || !canSubmit) ? 0.5 : 1, cursor: (submitting || !canSubmit) ? 'not-allowed' : 'pointer', border: 'none', fontSize: '0.95rem' }}
-              title={notEnded ? t('notEndedTitle') : !canSubmit ? t('needRecordsTitle') : undefined}>
+              title={!inEarlyWindow && notEnded ? t('notEndedTitle') : inEarlyWindow && !expectsNoFurtherTransactions ? t('earlyConfirmNeeded') : !canSubmit ? t('needRecordsTitle') : undefined}>
               {savingAdj
                 ? <><div className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />{t('savingChanges')}</>
                 : submitting
@@ -487,8 +530,10 @@ function QuarterForm() {
                 ? <>{t('confirm')} <ChevronRight size={16} /></>
                 : canSubmit
                 ? <>{t('review')} <ChevronRight size={16} /></>
-                : notEnded
+                : notEnded && !inEarlyWindow
                 ? <>{t('opensOn', { date: fmtDate(opensOn) })}</>
+                : inEarlyWindow && !expectsNoFurtherTransactions
+                ? <>{t('review')}</>
                 : <>{t('needRecords')}</>}
             </button>
           </div>

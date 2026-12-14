@@ -84,5 +84,6 @@ export type Filing = {
   id?: string; tax_year: string; filing_type: string; income_source: string | null;
   period_start: string | null; period_end: string | null; turnover: number | null;
   total_expenses: number | null; submitted_at: string | null;
+  early_submission_on?: string | null;
   hmrc_response: { result?: { submissionId?: string; [k: string]: unknown } } | null;
 };
