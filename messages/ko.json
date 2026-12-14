@@ -410,7 +410,7 @@
       "earlierNote": "HMRC에는 아직 미납으로 표시되지만 납부 기한이 1년도 더 지나 이 목록의 대상 기간 이전입니다. HMRC 계정에서 확인하세요.",
       "opensOn": "{date} 오픈",
       "firstNoteTitle": "첫 업데이트가 {start}~{end}인 이유",
-      "firstNoteBody": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 이전 달이 빠진 것이 아니며 따로 소급해 제출할 것도 없습니다. HMRC는 기간이 끝난 뒤에만 제출을 받으므로 이 업데이트는 {opens}부터 제출할 수 있습니다(마감 {due}). 지금 금액을 미리 입력해 둘 수 있습니다.",
+      "firstNoteBody": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 이전 달을 포함하여 {start} 이후의 모든 내역이 포함됩니다. 일반 제출은 {opens}부터 가능하며, 마감일은 {due}입니다. 지금 금액을 입력해 둘 수 있습니다.",
       "firstNoteBodyOpen": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 이전 달이 빠진 것이 아니며 따로 소급해 제출할 것도 없습니다. 지금 제출할 수 있습니다(마감 {due})."
     }
   },
@@ -734,16 +734,26 @@
       "professionalFees": "회계, 법률, 컨설팅 비용",
       "otherExpenses": "기타 공제 가능한 비용"
     },
+    "earlyAction": "조기 제출",
+    "earlyTitle": "이번 업데이트 조기 제출",
+    "earlyBody": "{end}까지 추가 거래가 예상되지 않으면 이번 업데이트를 미리 제출할 수 있습니다. 추가 거래가 예상되면 {opens}부터 제출할 수 있습니다.",
+    "earlyConfirmation": "{end}까지 추가 거래가 예상되지 않음을 확인합니다.",
+    "earlyConfirmationAgent": "고객에게 {end}까지 추가 거래가 예상되지 않음을 확인합니다.",
+    "earlyConfirmNeeded": "조기 제출을 하려면 추가 거래가 예상되지 않음을 확인하세요.",
+    "earlyAvailableOn": "기간이 끝나기 전에 추가 거래가 예상되지 않으면 {date}부터 조기 제출할 수 있습니다.",
+    "earlyFollowUp": "이 기간이 끝나기 전에 추가 거래가 발생하면 기록에 추가하세요. 기간이 끝난 뒤 업데이트를 검토하고 다시 제출할 수 있습니다.",
+    "resendAction": "검토 및 재제출",
+    "resendHelp": "다시 제출하기 전에 이 기간의 업데이트된 기록을 검토하세요.",
     "notEndedTitle": "이 분기는 아직 끝나지 않았습니다",
-    "periodNotEnded": "이 분기는 {end}까지입니다. HMRC는 {opens}부터 이 분기의 신고를 받습니다. 그때까지 기록을 계속 추가할 수 있으며, 여기 금액도 함께 업데이트됩니다.",
+    "periodNotEnded": "이 분기는 {end}에 종료됩니다. 일반 제출은 {opens}부터 가능합니다. 그동안 기록을 계속 추가할 수 있습니다.",
     "opensOn": "{date}부터 제출할 수 있습니다",
     "hmrcRejected": "HMRC가 이번 신고를 받아들이지 않아 아무것도 제출되지 않았습니다.",
     "hmrcSaid": "HMRC 응답: “{message}”{code}.",
     "hmrcRef": "저희나 HMRC에 문의할 때 참조 번호 {ref}를 알려 주세요.",
-    "notEndedOpens": "{opens}부터 제출할 수 있습니다",
-    "notEndedBody": "이번 제출은 {start}부터 {end}까지의 모든 내역을 합산한 것입니다. HMRC는 {opens}부터 접수합니다. 그때까지 기록을 계속 추가하세요. 아래 금액이 함께 업데이트됩니다.",
+    "notEndedOpens": "일반 제출은 {opens}부터 가능합니다",
+    "notEndedBody": "이 업데이트는 {start}부터 {end}까지의 모든 내역을 포함합니다. 기록을 추가하면 아래 금액이 업데이트됩니다.",
     "includesEarlier": "HMRC가 이번 제출을 올해 첫 제출로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 따로 소급해 제출할 것은 없습니다.",
-    "soFar": "지금까지의 금액입니다. 지금 확인하거나 수정할 수 있고, {opens}부터 제출할 수 있습니다."
+    "soFar": "현재까지의 금액입니다. 지금 확인하거나 수정할 수 있습니다."
   },
   "records": {
     "loadFailed": "기록을 불러올 수 없습니다. 페이지를 새로고침하세요.",

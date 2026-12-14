@@ -1,10 +1,11 @@
 import { useCallback, useState } from 'react';
-import { Alert } from 'react-native';
+import { Alert, Switch, View } from 'react-native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { api, ApiError, type Filing, type Me, type QuarterTotals } from '@/lib/api';
 import { Banner, Button, Card, Disclaimer, H2, Loading, P, Row, Screen } from '@/components/ui';
-import { EXPENSE_LABELS, gbp, hmrcTaxYear, isoDate, quarterByStart } from '@/lib/format';
+import { EXPENSE_LABELS, fmtDate, gbp, hmrcTaxYear, isoDate, quarterByStart } from '@/lib/format';
 import { space } from '@/lib/theme';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@shared/period';
 
 export default function Quarter() {
   const { start } = useLocalSearchParams<{ start: string }>();
@@ -15,6 +16,7 @@ export default function Quarter() {
   const [filing, setFiling] = useState<Filing | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [confirmedPeriodEnd, setConfirmedPeriodEnd] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     if (!q) return;
@@ -23,7 +25,9 @@ export default function Quarter() {
     try {
       const [m, h] = await Promise.all([api<Me>('/me'), api<{ filings: Filing[] }>('/history')]);
       setMe(m);
-      setFiling(h.filings.find(f => f.filing_type === 'quarterly' && f.period_start === s && (f.income_source ?? 'self-employment') === 'self-employment') ?? null);
+      setFiling(h.filings.find(f => f.filing_type === 'quarterly'
+        && (f.period_end ? f.period_end === e : f.period_start === s)
+        && (f.income_source ?? 'self-employment') === 'self-employment') ?? null);
       try { setTotals(await api<QuarterTotals>('/quarter-totals', { query: { start: s, end: e } })); }
       catch (err) { if (err instanceof ApiError && err.status === 404) { setTotals(null); setEmpty(true); } else throw err; }
     } catch (err) { setError(err instanceof Error ? err.message : 'Could not load.'); }
@@ -33,19 +37,34 @@ export default function Quarter() {
 
   if (!q) return <Screen><Banner tone="error">Unknown quarter.</Banner></Screen>;
 
-  const ended = q.periodEnd.getTime() < Date.now();
+  const periodEnd = isoDate(q.periodEnd);
+  const today = ukToday();
+  const ended = periodHasEnded(periodEnd, today);
+  const inEarlyWindow = isEarlySubmissionWindow(periodEnd, today);
+  const confirmedEarly = confirmedPeriodEnd === periodEnd;
+  const canSendToday = ended || (inEarlyWindow && confirmedEarly);
+  const confirmationLabel = `I expect no further transactions through ${fmtDate(periodEnd)}.`;
   const totalExpenses = totals ? Object.values(totals.expenses).reduce((a, b) => a + b, 0) : 0;
   const canSend = !!(me?.hmrcFromApp && me.hmrc.connected && totals && !filing && totals.unreviewed === 0);
 
   async function send() {
-    if (!q || !totals) return;
+    if (!q || !totals || !canSend || !canSendToday) return;
     setBusy(true); setError('');
     try {
       await api('/hmrc/submit-quarter', {
         method: 'POST',
-        body: { taxYear: hmrcTaxYear(q), periodStartDate: isoDate(q.periodStart), periodEndDate: isoDate(q.periodEnd), turnover: totals.turnover, expenses: totals.expenses },
+        body: {
+          taxYear: hmrcTaxYear(q),
+          periodStartDate: isoDate(q.periodStart),
+          periodEndDate: periodEnd,
+          turnover: totals.turnover,
+          expenses: totals.expenses,
+          expectsNoFurtherTransactions: inEarlyWindow && confirmedEarly,
+        },
       });
-      Alert.alert('Sent to HMRC', 'Your quarterly update was accepted. You can see the receipt under "Sent to HMRC".');
+      const receiptMessage = 'Your quarterly update was accepted. You can see the receipt under "Sent to HMRC".';
+      const correctionMessage = ' If you record more transactions for this period, resend the update on mtdbuddy.com after the period ends.';
+      Alert.alert('Sent to HMRC', receiptMessage + (inEarlyWindow ? correctionMessage : ''));
       await load();
     } catch (e) { setError(e instanceof Error ? e.message : 'Sending failed.'); }
     finally { setBusy(false); }
@@ -65,6 +84,9 @@ export default function Quarter() {
       <P muted style={{ marginBottom: space(4) }}>{q.periodLabel} · due {q.deadlineLabel}</P>
       {error ? <Banner tone="error">{error}</Banner> : null}
       {filing ? <Banner tone="success">Sent to HMRC{filing.submitted_at ? ` on ${new Date(filing.submitted_at).toLocaleDateString('en-GB')}` : ''}.</Banner> : null}
+      {filing?.early_submission_on ? (
+        <Banner>If you record more transactions for this period, resend the update on mtdbuddy.com after the period ends.</Banner>
+      ) : null}
 
       {!totals && !empty && !error ? <Loading /> : null}
       {empty ? (
@@ -93,10 +115,29 @@ export default function Quarter() {
             </Card>
           ) : null}
           {totals.unreviewed > 0 ? <Banner>{totals.unreviewed} record{totals.unreviewed === 1 ? ' is' : 's are'} still to sort. Sort them on Records before you send.</Banner> : null}
-          {!filing && me && !me.hmrcFromApp ? <Banner>Sending to HMRC from the app is coming soon. Your records are saved, so you can send this update on mtdbuddy.com today.</Banner> : null}
+          {!filing && me && !me.hmrcFromApp ? <Banner>Sending to HMRC from the app is coming soon. Your records are saved, and you can review this update on mtdbuddy.com.</Banner> : null}
           {!filing && me?.hmrcFromApp && !me.hmrc.connected ? <Banner>Connect to HMRC on the Home tab first.</Banner> : null}
-          {!filing && !ended ? <P muted style={{ marginBottom: space(2) }}>This quarter ends on {q.periodLabel.split(' – ')[1]}. You can send it after that.</P> : null}
-          {!filing ? <Button title="Send to HMRC" onPress={confirm} loading={busy} disabled={!canSend || !ended} /> : null}
+          {!filing && !ended && !inEarlyWindow ? (
+            <P muted style={{ marginBottom: space(2) }}>
+              You can send from {fmtDate(earlySubmissionOpensOn(periodEnd))} if you expect no further transactions, or from {fmtDate(submissionOpensOn(periodEnd))} after this period ends.
+            </P>
+          ) : null}
+          {!filing && inEarlyWindow && me?.hmrcFromApp && me.hmrc.connected ? (
+            <Card>
+              <H2>Send early</H2>
+              <P muted>Wait until {fmtDate(submissionOpensOn(periodEnd))} if you expect more transactions.</P>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2), minHeight: 48 }}>
+                <P style={{ flex: 1 }}>{confirmationLabel}</P>
+                <Switch
+                  accessibilityLabel={confirmationLabel}
+                  value={confirmedEarly}
+                  onValueChange={checked => setConfirmedPeriodEnd(checked ? periodEnd : null)}
+                  disabled={busy}
+                />
+              </View>
+            </Card>
+          ) : null}
+          {!filing ? <Button title={inEarlyWindow ? 'Send early to HMRC' : 'Send to HMRC'} onPress={confirm} loading={busy} disabled={!canSend || !canSendToday} /> : null}
         </>
       ) : null}
       <Disclaimer />

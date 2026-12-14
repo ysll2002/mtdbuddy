@@ -410,7 +410,7 @@
       "earlierNote": "HMRC 仍显示这些款项未付，但它们的到期日在一年多以前，早于本列表覆盖的时间范围。请在你的 HMRC 账户中核对。",
       "opensOn": "{date} 开放",
       "firstNoteTitle": "为什么你的第一次更新是 {start} 到 {end}",
-      "firstNoteBody": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。HMRC 要等一期结束后才接受提交，所以这一期 {opens} 起可以提交（{due} 截止）。现在就可以先填好数字。",
+      "firstNoteBody": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收支，也包括之前月份。常规提交从 {opens} 起开放，截止日期为 {due}。现在就可以填写数字。",
       "firstNoteBodyOpen": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。现在就可以提交（{due} 截止）。"
     }
   },
@@ -734,16 +734,26 @@
       "professionalFees": "会计、法律、顾问费用",
       "otherExpenses": "其他可抵扣的费用"
     },
+    "earlyAction": "提前提交",
+    "earlyTitle": "提前提交这次更新",
+    "earlyBody": "如果预计截至 {end} 不会再有交易，可以提前提交这次更新。如果还有预计发生的交易，可从 {opens} 起提交。",
+    "earlyConfirmation": "我确认预计截至 {end} 不会再有交易。",
+    "earlyConfirmationAgent": "我确认我的客户预计截至 {end} 不会再有交易。",
+    "earlyConfirmNeeded": "请确认预计不会再有交易，然后提前提交。",
+    "earlyAvailableOn": "如果预计本期结束前不会再有交易，可从 {date} 起提前提交。",
+    "earlyFollowUp": "如果本期结束前还有交易发生，请将其补充到记录中。本期结束后，你可以核对并重新提交。",
+    "resendAction": "核对并重新提交",
+    "resendHelp": "重新提交前，请核对本期更新后的记录。",
     "notEndedTitle": "这个季度还没有结束",
-    "periodNotEnded": "这个季度截止到 {end}，HMRC 从 {opens} 起才接受这个季度的申报。在那之前你可以继续添加记录，这里的数字会随之更新。",
+    "periodNotEnded": "本期截至 {end}，常规提交从 {opens} 起开放。在此期间，你可以继续添加记录。",
     "opensOn": "{date} 起可以提交",
     "hmrcRejected": "HMRC 没有接受这次申报，因此没有提交任何内容。",
     "hmrcSaid": "HMRC 的回复：“{message}”{code}。",
     "hmrcRef": "联系我们或 HMRC 时，请提供参考号 {ref}。",
-    "notEndedOpens": "{opens} 起可以提交",
-    "notEndedBody": "这次提交累计 {start} 到 {end} 的全部收支。HMRC 从 {opens} 起接收。在那之前请继续录入记录，下面的数字会随之更新。",
+    "notEndedOpens": "常规提交从 {opens} 起开放",
+    "notEndedBody": "这次更新涵盖 {start} 到 {end} 的全部收支。添加记录后，下方的数字会自动更新。",
     "includesEarlier": "HMRC 把这一期定为你今年的第一次提交，{start} 以来的全部收支都包含在里面，不需要单独补交。",
-    "soFar": "这是目前的数字。现在可以核对或修改，{opens} 起提交。"
+    "soFar": "这是目前的数字，现在可以核对或修改。"
   },
   "records": {
     "loadFailed": "无法加载你的记录，请刷新页面。",

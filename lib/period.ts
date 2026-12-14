@@ -1,15 +1,5 @@
 // No server-only imports: shared by the API routes and the dashboard pages.
 //
-// When a quarterly update period has ended, and so can be sent to HMRC.
-//
-// Every open obligation HMRC returns used to get a "Submit" button, including
-// quarters that had not ended. On 2026-12-05 the first real submission was for
-// the quarter ending 5 April 2027: the figures typed on the quarter page were
-// saved as adjustment records dated 2027-04-05, the cumulative update went to
-// HMRC four months before the period ended, and HMRC answered 400. A quarter
-// can now be submitted from the day after it ends, and records cannot be dated
-// in the future.
-//
 // "Today" is the UK date (Europe/London): HMRC's periods and deadlines are UK
 // dates, and a server in another time zone, or a browser abroad, must not open
 // a quarter a day early or late.
@@ -29,7 +19,7 @@ export function addDays(date: string, days: number): string {
   return t.toISOString().slice(0, 10);
 }
 
-/** The first day a quarterly update for a period ending on `periodEnd` can be sent. */
+/** The first day a quarterly update can be sent without an early filing declaration. */
 export function submissionOpensOn(periodEnd: string): string {
   return addDays(periodEnd, 1);
 }
@@ -37,6 +27,15 @@ export function submissionOpensOn(periodEnd: string): string {
 /** True once the period has ended (from the day after its end date, UK time). */
 export function periodHasEnded(periodEnd: string, today: string = ukToday()): boolean {
   return periodEnd < today;
+}
+
+/** HMRC permits early filing when no further transactions are expected. */
+export function earlySubmissionOpensOn(periodEnd: string): string {
+  return addDays(periodEnd, -10);
+}
+
+export function isEarlySubmissionWindow(periodEnd: string, today: string = ukToday()): boolean {
+  return today <= periodEnd && today >= earlySubmissionOpensOn(periodEnd);
 }
 
 /**

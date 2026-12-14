@@ -410,7 +410,7 @@
       "earlierNote": "HMRC todavía los muestra como pendientes, pero vencieron hace más de un año, antes del periodo que cubre esta lista. Revísalos en tu cuenta de HMRC.",
       "opensOn": "Se abre el {date}",
       "firstNoteTitle": "Por qué tu primera actualización va del {start} al {end}",
-      "firstNoteBody": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. HMRC solo acepta una actualización cuando termina su periodo, así que puedes enviar esta a partir del {opens} (vence el {due}). Ya puedes introducir tus cifras.",
+      "firstNoteBody": "HMRC fijó esta como tu primera actualización trimestral. Incluye todo desde el {start}, incluidos los meses anteriores. El plazo normal de envío empieza el {opens} y la fecha límite es el {due}. Ya puedes introducir tus cifras.",
       "firstNoteBodyOpen": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. Ya puedes enviarla (vence el {due})."
     }
   },
@@ -734,16 +734,26 @@
       "professionalFees": "Contable, abogado, consultores",
       "otherExpenses": "Cualquier otro gasto deducible"
     },
+    "earlyAction": "Enviar antes",
+    "earlyTitle": "Enviar esta actualización antes de tiempo",
+    "earlyBody": "Puedes enviar esta actualización antes de tiempo si no se esperan más transacciones hasta el {end}. En caso contrario, puedes enviarla a partir del {opens}.",
+    "earlyConfirmation": "Confirmo que no espero más transacciones hasta el {end}.",
+    "earlyConfirmationAgent": "Confirmo que mi cliente no espera más transacciones hasta el {end}.",
+    "earlyConfirmNeeded": "Confirma que no se esperan más transacciones antes de enviar la actualización por adelantado.",
+    "earlyAvailableOn": "El envío anticipado está disponible a partir del {date} si no se esperan más transacciones antes de que termine el periodo.",
+    "earlyFollowUp": "Si hay más transacciones antes de que termine este periodo, añádelas a los registros. Puedes revisar y volver a enviar la actualización cuando termine el periodo.",
+    "resendAction": "Revisar y volver a enviar",
+    "resendHelp": "Revisa los registros actualizados de este periodo antes de volver a enviarlos.",
     "notEndedTitle": "Este trimestre aún no ha terminado",
-    "periodNotEnded": "Este trimestre va hasta el {end}. HMRC acepta su actualización a partir del {opens}. Hasta entonces puedes seguir añadiendo registros y las cifras se irán actualizando.",
+    "periodNotEnded": "Este trimestre termina el {end}. El plazo normal de envío empieza el {opens}. Mientras tanto, puedes seguir añadiendo registros.",
     "opensOn": "Podrás enviarlo a partir del {date}",
     "hmrcRejected": "HMRC no aceptó esta actualización, así que no se ha presentado nada.",
     "hmrcSaid": "Respuesta de HMRC: “{message}”{code}.",
     "hmrcRef": "Si nos contactas a nosotros o a HMRC, indica la referencia {ref}.",
-    "notEndedOpens": "Puedes enviarlo a partir del {opens}",
-    "notEndedBody": "Este envío incluye todo lo del {start} al {end}, sumado. HMRC lo acepta a partir del {opens}. Hasta entonces, sigue añadiendo registros. Las cifras de abajo se actualizan a medida que lo haces.",
+    "notEndedOpens": "El plazo normal de envío empieza el {opens}",
+    "notEndedBody": "Esta actualización incluye todo lo registrado del {start} al {end}. Las cifras de abajo cambian al añadir registros.",
     "includesEarlier": "HMRC ha hecho de este tu primer envío del año, así que todo desde el {start} está incluido. No hay nada que recuperar por separado.",
-    "soFar": "Tus cifras hasta ahora. Puedes revisarlas o cambiarlas ya y enviarlas a partir del {opens}."
+    "soFar": "Estas son tus cifras hasta ahora. Puedes revisarlas o modificarlas ya."
   },
   "records": {
     "loadFailed": "No se pudieron cargar tus registros. Actualiza la página.",

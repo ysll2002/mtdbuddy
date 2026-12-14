@@ -23,7 +23,7 @@ const MODELS = ['claude-haiku-5-5', 'claude-haiku-4-5-20251001'];
 
 const anthropic = new Anthropic();
 
-type Row = { id: string; txn_date: string; description: string; amount: number };
+type Row = { id: string; txn_date: string; description: string; amount: number; income_source: string | null };
 type Verdict = { n: number; category: 'business_income' | 'business_expense' | 'personal' | 'unsure'; bucket?: ExpenseBucket };
 
 const tool: Anthropic.Tool = {
@@ -109,9 +109,9 @@ export async function POST(req: NextRequest) {
     supabase.from('business_records').select('id, txn_date, description, amount, income_source').eq('user_id', uid), clientId,
   ).eq('category', 'unreviewed').in('id', ids);
   if (error) return bad('db_error', 500);
-  // Records in a quarter already filed with HMRC are locked; leave them be.
+  // Leave records protected by a filed update alone.
   const periods = await filedPeriods(uid, clientId);
-  const rows = ((data ?? []) as Row[]).filter(r => !inFiledPeriod(String(r.txn_date), periods, (r as Row & { income_source?: string }).income_source));
+  const rows = ((data ?? []) as Row[]).filter(r => !inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id));
   if (rows.length === 0) return NextResponse.json({ sorted: 0, unsure: 0 });
 
   let verdicts: Verdict[];
