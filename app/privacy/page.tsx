@@ -29,7 +29,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p style={{ color: '#6B6256', fontSize: '0.875rem', marginBottom: '3rem' }}>
-          Last updated: 14 November 2026 &nbsp;·&nbsp; Effective: 14 November 2026
+          Last updated: 15 December 2026 &nbsp;·&nbsp; Effective: 15 December 2026
         </p>
 
         <div style={{ color: '#4A4035', lineHeight: 1.8 }} className="space-y-10">
@@ -99,9 +99,9 @@ export default function Privacy() {
               </thead>
               <tbody>
                 {[
-                  ['Account data', 'Until account deletion + 30 days', 'Service provision'],
-                  ['Tax return data', '7 years from filing date', 'HMRC legal requirement (6 years + buffer)'],
-                  ['Bank transaction data', '6 years', 'Tax record keeping obligations'],
+                  ['Account data', 'While your account is open, then deleted within 30 days of you deleting it', 'Service provision'],
+                  ['Updates and returns sent to HMRC', '7 years from submission, including after you delete your account', 'HMRC record keeping requirement (6 years + buffer)'],
+                  ['Income and expense records', 'While your account is open, then deleted within 30 days of you deleting it', 'Service provision'],
                   ['HMRC tokens', 'Until disconnected or expired', 'Service provision'],
                   ['Payment records', '7 years', 'Financial record keeping (Companies Act 2006)'],
                   ['Device / fraud prevention data', '13 months', 'HMRC TxM requirement'],
@@ -116,11 +116,29 @@ export default function Privacy() {
               </tbody>
             </table>
             </div>
+            <P>
+              When you delete your account we remove your account, your profile and your income and expense records within 30 days. We keep only what the law requires us to keep: the details of updates and returns you sent to HMRC, the fraud prevention data HMRC requires us to collect, and any payment records, each for the period in the table above. We then delete them. You must keep your own business records for at least 5 years after the 31 January submission deadline for the tax year, so ask us for a copy before you delete your account. See <Link href="/delete-account" style={{ color: '#A04E1C' }}>how to delete your account</Link>.
+            </P>
           </section>
 
           {/* 4 */}
           <section>
-            <H2>4. Your Rights Under UK GDPR</H2>
+            <H2>4. Who We Share Your Data With</H2>
+            <P>We do not sell your personal data or share it for advertising. We share it only with:</P>
+            <Table rows={[
+              ['HMRC', 'Your quarterly updates, returns and the fraud prevention data HMRC requires, when you ask us to submit them.'],
+              ['Supabase', 'Database and sign-in. Stores your account and records.'],
+              ['Vercel', 'Hosts the website and the app\'s server, and gives us aggregated visit statistics.'],
+              ['Resend', 'Sends our emails to you (for example sign-in links and deadline reminders).'],
+              ['Anthropic', 'AI categorisation. When you ask us to sort imported lines, we send each line\'s date, description and amount. We do not send your name, email, National Insurance number or HMRC details. Anthropic does not use this data to train its models.'],
+              ['Zoho and Google', 'Host our support mailbox (Zoho receives it and forwards it to Gmail), so they hold any emails you send us.'],
+            ]} />
+            <P>These providers act as our data processors under written contracts and may only use your data to provide their service to us. Some of them process data outside the UK, including in the United States. Where they do, we rely on the UK&apos;s adequacy regulations or the International Data Transfer Addendum to protect your data. We may also disclose data where the law requires it.</P>
+          </section>
+
+          {/* 5 */}
+          <section>
+            <H2>5. Your Rights Under UK GDPR</H2>
             <P>You have the following rights regarding your personal data. To exercise any of them, email <a href="mailto:privacy@mtdbuddy.com" style={{ color: '#A04E1C' }}>privacy@mtdbuddy.com</a>. We will respond within 30 days.</P>
             <div className="space-y-3" style={{ marginTop: '1rem' }}>
               {[
@@ -141,15 +159,15 @@ export default function Privacy() {
             </div>
           </section>
 
-          {/* 5 */}
+          {/* 6 */}
           <section>
-            <H2>5. Cookies</H2>
+            <H2>6. Cookies</H2>
             <P>We use only technically necessary cookies (session authentication). We do not use advertising or tracking cookies. No cookie consent banner is required for strictly necessary cookies.</P>
           </section>
 
-          {/* 6 */}
+          {/* 7 */}
           <section>
-            <H2>6. Security</H2>
+            <H2>7. Security</H2>
             <P>
               We implement appropriate technical and organisational measures including TLS encryption in transit, encryption at rest, access controls, and token-based authentication. HMRC access tokens are stored encrypted. We do not store Government Gateway passwords.
             </P>
@@ -158,21 +176,21 @@ export default function Privacy() {
             </P>
           </section>
 
-          {/* 7 */}
-          <section>
-            <H2>7. Children</H2>
-            <P>Our service is not directed at anyone under the age of 18. We do not knowingly collect data from minors.</P>
-          </section>
-
           {/* 8 */}
           <section>
-            <H2>8. Changes to This Policy</H2>
-            <P>We may update this policy from time to time. We will notify you of material changes by email or by a prominent notice in the app at least 14 days before changes take effect. The "Last updated" date at the top of this page reflects the most recent revision.</P>
+            <H2>8. Children</H2>
+            <P>Our service is not directed at anyone under the age of 18. We do not knowingly collect data from minors.</P>
           </section>
 
           {/* 9 */}
           <section>
-            <H2>9. How to Complain</H2>
+            <H2>9. Changes to This Policy</H2>
+            <P>We may update this policy from time to time. We will notify you of material changes by email or by a prominent notice in the app at least 14 days before changes take effect. The "Last updated" date at the top of this page reflects the most recent revision.</P>
+          </section>
+
+          {/* 10 */}
+          <section>
+            <H2>10. How to Complain</H2>
             <P>
               If you are unhappy with how we handle your data, please contact us first at <a href="mailto:privacy@mtdbuddy.com" style={{ color: '#A04E1C' }}>privacy@mtdbuddy.com</a>. If you remain unsatisfied, you have the right to lodge a complaint with the UK's supervisory authority:
             </P>
@@ -183,9 +201,9 @@ export default function Privacy() {
             </div>
           </section>
 
-          {/* 10 */}
+          {/* 11 */}
           <section>
-            <H2>10. Contact Us</H2>
+            <H2>11. Contact Us</H2>
             <P>For any privacy-related questions or to exercise your rights:</P>
             <P><strong>Email:</strong> <a href="mailto:privacy@mtdbuddy.com" style={{ color: '#A04E1C' }}>privacy@mtdbuddy.com</a></P>
             <P>We aim to respond to all requests within <strong>30 days</strong>. For complex requests we may extend this by a further two months, in which case we will notify you.</P>
