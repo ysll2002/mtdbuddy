@@ -24,6 +24,7 @@
 - owner：「demo账号建好了」。核对 Play：owner 自己填了登录信息和目标受众（16-17 + 18+），数据安全已正式提交；App content 10/10 全部 Actioned（A-13 done）。
 - owner：「upload the build」。核验 AAB 用上传密钥签名（非 debug）、与 staging 上 PR #200 代码一致；owner 拖入 Play 内部测试，存草稿（1 (1.0.0)，10.5 MB）。唯一警告：没测试者。发布由 owner 点（A-14）。
 - owner：「i want to release it to everyone」→ 我指出生产 App 连不了 HMRC（mobileHmrcAllowed，等 SDST），owner 选「先审核、晚上线」。PR #202 隐私政策修正（A-8）合进 staging；Play 拒绝开 managed publishing（新 App 首次过审前不可用）；production 国家设为 UK。等 owner 选封闭测试 vs 等 SDST（A-15）。
+- owner 选「Closed testing review」。建好 Alpha 轨道 release（library 里的同一 AAB）、测试者名单（lin@）、反馈 hello@；Publishing overview 待提交 13 项（无 production release）。提交按钮留给 owner；先等「合 main」上线隐私政策和 18+ 决定（A-15）。
 - App 子会话另出了 PR #200 附带的 Reddit 帖子 `marketing/reddit/2026-12-13-mtd-timeline.md`（A 版带创始人声明、B 版不提产品），未发，由 owner 发。
 
 ## 2026-12-13（owner 对话 · 小红书笔记 5）
