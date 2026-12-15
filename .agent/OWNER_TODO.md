@@ -35,7 +35,7 @@
 | A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST |
 | A-10 | 构建并提交：`npx eas-cli build --profile production --platform all`，然后 `npx eas-cli submit --platform ios` / `--platform android`（Android 默认进 internal 轨道草稿）。**提交审核、接受条款这两步由你点** | 1 小时（大部分在等构建） | 等 A-1…A-9 |
 | A-11 | ~~安卓模拟器测试~~ ✅ 12-13 本机装了安卓 SDK + 模拟器，登录 → 任务 → 季度申报 → HMRC sandbox 204 走通（PR #200）。**你可选做**：把 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.apk` 装到自己的安卓手机上看看（连的是 mtdbuddy.com，production 里 App 还不能申报，只能登录和看页面） | 10 分钟 | done |
-| A-12 | Play 商店的 1024×500 宣传图还没做；iPhone 截图在 `mobile/store/screenshots/` | 我来做，0 分钟 | open |
+| A-12 | Play 商店信息：12-15 agent 已填好简短说明和完整说明并存草稿（按 `mobile/store/listing.md`，App 名称保持 MTD Buddy）。图片做好了，在 `~/Documents/EasyTax/builds/android/play-listing/`（512 图标、1024×500 宣传图、3 张手机截图，iPhone 截图去掉了状态栏以符合 2:1 上限）。**你拖进去**：Default store listing → Common visual assets，然后点 Save as draft。另：默认语言是 English (US)，想改 English (UK) 在 Store settings 改。提交前确认说明里「UK property」那句还成立（房产要等 HMRC 批 ULJ714） | 5 分钟 | open |
 
 ## 需要你决定
 
