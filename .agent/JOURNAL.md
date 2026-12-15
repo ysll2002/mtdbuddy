@@ -15,6 +15,11 @@
 
 ---
 
+## 2026-12-15（owner 对话 · Play 账号）
+
+- owner：Google Play 开发者账号注册成功（A-3 ✅）。组织账号，不用走个人账号的 12 人 × 14 天封闭测试。下一步可以在 Play Console 建 App（A-3 已写明填法），但 Android 正式上架仍等 A-7 演示账号、A-8 隐私政策、A-9 SDST/`MOBILE_HMRC_ENABLED`。
+- App 子会话另出了 PR #200 附带的 Reddit 帖子 `marketing/reddit/2026-12-13-mtd-timeline.md`（A 版带创始人声明、B 版不提产品），未发，由 owner 发。
+
 ## 2026-12-13（owner 对话 · 小红书笔记 5）
 
 - owner：「发布一个小红书帖子，告诉大家每次 MTD 报税的时间」。agent 没有能发小红书的工具，所以做好图和正文，由 owner 发（stg-017 的做法）。
