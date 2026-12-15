@@ -26,7 +26,7 @@
 |---|---|---|---|
 | A-1 | ~~申请 D-U-N-S 号~~ ✅ 2026-12-13 已有：**225150509**（Finance Panda Ltd） | — | done |
 | A-2 | 用公司名注册 Apple Developer Program（组织）。要 D-U-N-S，**你本人接受条款并付费**。公司名 Finance Panda Limited（以 D-U-N-S 登记为准），D-U-N-S 225150509，网站 mtdbuddy.com，联系邮箱用 lin@（公司域名） | 30 分钟，$99/年 | open |
-| A-3 | ~~开 Play Console 组织账号~~ ✅ 12-13 开户，**12-15 注册完成**（owner 告知；账号 lin@，Account ID 7666539976805503700）。网站验证、trader 声明、身份审核都过了。组织账号**不受**个人账号「12 个测试者 × 14 天封闭测试」规则限制，可以直接走 production 轨道。下一步：Play Console →「Create app」（名称 MTD Buddy，默认语言 English (UK)，App，免费），包名第一次上传 AAB 时定为 `com.mtdbuddy.app` | 已完成 | done |
+| A-3 | ~~开 Play Console 组织账号~~ ✅ 12-13 开户，**12-15 注册完成**（owner 告知；账号 lin@，Account ID 7666539976805503700）。网站验证、trader 声明、身份审核都过了。组织账号**不受**个人账号「12 个测试者 × 14 天封闭测试」规则限制，可以直接走 production 轨道。**App 已建好**（12-15，Draft，包名 `com.mtdbuddy.app`，Play App ID 4973365369652044348）。下一步：商店信息、App content 问卷（数据安全、内容分级）和第一次上传 AAB | 已完成 | done |
 | A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
 | A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
 | A-6 | Play Console 建 service account 下载 JSON → `mobile/play-service-account.json`（不进 git）。**现在不是必须**：AAB 已经能在本机做好，第一次可以你在 Play Console 网页上手动上传 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.aab`。以后想让我自动上传再建 | 20 分钟 | optional |
