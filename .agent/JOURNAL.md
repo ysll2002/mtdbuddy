@@ -22,6 +22,7 @@
 - owner：「Yes, fill them in」（App content）。存了 6 项：隐私政策、广告 No、广告 ID No（AAB 清单无 AD_ID）、政府 No、健康 No、金融功能「无」。停在内容分级（要同意 IARC 条款，需 owner 同意）和数据安全（shared 选项要 owner 定）；登录信息等 A-7，目标受众要先填登录信息。见 OWNER_TODO A-13。
 - owner：「Yes, go ahead」（IARC 条款 + 数据安全）。内容分级提交：全部 No → PEGI 3 / ESRB Everyone / 各地 3+（联系邮箱 owner 改成 hello@）。数据安全按 `mobile/store/privacy.md` 填完 5 个数据类型，存草稿（要先有目标受众才能正式提交）。App content 剩登录信息（等 A-7）和目标受众。
 - owner：「demo账号建好了」。核对 Play：owner 自己填了登录信息和目标受众（16-17 + 18+），数据安全已正式提交；App content 10/10 全部 Actioned（A-13 done）。
+- owner：「upload the build」。核验 AAB 用上传密钥签名（非 debug）、与 staging 上 PR #200 代码一致；owner 拖入 Play 内部测试，存草稿（1 (1.0.0)，10.5 MB）。唯一警告：没测试者。发布由 owner 点（A-14）。
 - App 子会话另出了 PR #200 附带的 Reddit 帖子 `marketing/reddit/2026-12-13-mtd-timeline.md`（A 版带创始人声明、B 版不提产品），未发，由 owner 发。
 
 ## 2026-12-13（owner 对话 · 小红书笔记 5）
