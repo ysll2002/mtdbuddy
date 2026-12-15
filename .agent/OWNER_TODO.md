@@ -36,6 +36,7 @@
 | A-10 | 构建并提交：`npx eas-cli build --profile production --platform all`，然后 `npx eas-cli submit --platform ios` / `--platform android`（Android 默认进 internal 轨道草稿）。**提交审核、接受条款这两步由你点** | 1 小时（大部分在等构建） | 等 A-1…A-9 |
 | A-11 | ~~安卓模拟器测试~~ ✅ 12-13 本机装了安卓 SDK + 模拟器，登录 → 任务 → 季度申报 → HMRC sandbox 204 走通（PR #200）。**你可选做**：把 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.apk` 装到自己的安卓手机上看看（连的是 mtdbuddy.com，production 里 App 还不能申报，只能登录和看页面） | 10 分钟 | done |
 | A-12 | ~~Play 商店信息~~ ✅ 12-15 填好并存草稿：简短说明、完整说明、512 图标、1024×500 宣传图、3 张手机截图（文件在 `~/Documents/EasyTax/builds/android/play-listing/`）。**剩下可选**：默认语言是 English (US)，想改 English (UK) 去 Store settings；提交前确认说明里「UK property」那句还成立（房产要等 HMRC 批 ULJ714） | — | done |
+| A-13 | Play「App content」问卷：12-15 agent 已存 6 项——隐私政策网址 mtdbuddy.com/privacy、无广告、不用广告 ID（已核对 AAB 清单里没有 AD_ID 权限）、不是政府 App、没有健康功能、**没有金融功能**（Google 的分类是贷款/支付/交易/理财建议，报税不在里面；你觉得要选 Other 就改）。**剩下**：① 内容分级——要同意 IARC 服务条款，等你点头；② 数据安全——按 `mobile/store/privacy.md` 填，「发给 HMRC 算不算 shared」要你定；③ 登录信息——要 A-7 演示账号；④ 目标受众——Google 要求先填完登录信息才能开始 | 等你 | in-progress |
 
 ## 需要你决定
 
