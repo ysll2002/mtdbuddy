@@ -18,7 +18,7 @@
 ## 2026-12-15（owner 对话 · Play 账号）
 
 - owner：Google Play 开发者账号注册成功（A-3 ✅）。组织账号，不用走个人账号的 12 人 × 14 天封闭测试。下一步可以在 Play Console 建 App（A-3 已写明填法），agent 打开 Play Console 一看，App 已经建好了（Draft，包名 `com.mtdbuddy.app`，App ID 4973365369652044348），不用再填。Android 正式上架仍等 A-7 演示账号、A-8 隐私政策、A-9 SDST/`MOBILE_HMRC_ENABLED`。
-- owner：「Yes, fill it in」。agent 在 Play Console 默认商店信息里填了简短说明（76 字）和完整说明（1489 字），存了草稿。做了 512 图标、1024×500 宣传图、3 张 2:1 手机截图，放在 `builds/android/play-listing/`；内置浏览器不能上传文件，由 owner 拖进去（A-12）。
+- owner：「Yes, fill it in」。agent 在 Play Console 默认商店信息里填了简短说明（76 字）和完整说明（1489 字），存了草稿。做了 512 图标、1024×500 宣传图、3 张 2:1 手机截图，放在 `builds/android/play-listing/`；内置浏览器不能上传文件，由 owner 拖进去（A-12）。 owner 拖入后，agent 存草稿并重新加载页面核对：5 张图都在（A-12 ✅）。
 - App 子会话另出了 PR #200 附带的 Reddit 帖子 `marketing/reddit/2026-12-13-mtd-timeline.md`（A 版带创始人声明、B 版不提产品），未发，由 owner 发。
 
 ## 2026-12-13（owner 对话 · 小红书笔记 5）
