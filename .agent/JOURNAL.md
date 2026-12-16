@@ -15,6 +15,12 @@
 
 ---
 
+## 2026-12-16（owner 对话 · 年终补表单上线）
+
+- owner：「Release now」→ 先改 Vercel production `HMRC_PRODUCTION_EOY_APIS`，加 individuals-savings-income-api、individuals-dividends-income-api、individuals-reliefs-api、individuals-disclosures-api；再开 [PR #208](https://github.com/ysll2002/mtdbuddy/pull/208)（staging→main）并合并，得到 `41075de`。部署 READY，在改 env 之后创建，所以带上了新 key。冒烟：/、/login、/register、/privacy 200；年终页 307；/api/hmrc/eoy 401；15 分钟内无运行时错误。#209 同步回 staging，内容一致。无迁移。
+- **没验证**：没有人登录 production 实际保存过这些新表单。
+- 下一步：Paul 那边利息/分红/养老金供款/慈善/Marriage Allowance/Class 2/Student Loan 可以改 Ready now（O-12 草稿要更新）。
+
 ## 2026-12-16（owner 对话 · 年终补表单）
 
 - owner：「就在这里做吧」→ [PR #207](https://github.com/ysll2002/mtdbuddy/pull/207) 合进 staging `92222d8`（staging 部署 READY）。年终第 3 步新增：英国银行利息（按账户）、证券利息、国外利息、英国分红、国外分红、私人养老金供款、Gift Aid/慈善捐赠、Marriage Allowance、自愿 Class 2；每份工作加 Student Loan / 研究生贷款扣款（HMRC 没有单独的 Student Loan 接口，PAYE 扣款走 Employments 的 deductions.studentLoans，余额 HMRC 按计划自己算）。Savings 2.0 / Dividends 2.0 / Reliefs 3.0 / Disclosures 2.0 加进 catalog（原 111 个端点不变，新增 36 个），production 由 `productionAllows` 自动挡住，直到 env 加 key。顺手修：保存工作收入不再丢 benefitsInKind；共用一个 HMRC 提交的屏互不覆盖。7 语言。
