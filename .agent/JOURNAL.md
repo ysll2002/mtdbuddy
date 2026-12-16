@@ -15,6 +15,13 @@
 
 ---
 
+## 2026-12-16（owner 对话 · 年终补表单）
+
+- owner：「就在这里做吧」→ [PR #207](https://github.com/ysll2002/mtdbuddy/pull/207) 合进 staging `92222d8`（staging 部署 READY）。年终第 3 步新增：英国银行利息（按账户）、证券利息、国外利息、英国分红、国外分红、私人养老金供款、Gift Aid/慈善捐赠、Marriage Allowance、自愿 Class 2；每份工作加 Student Loan / 研究生贷款扣款（HMRC 没有单独的 Student Loan 接口，PAYE 扣款走 Employments 的 deductions.studentLoans，余额 HMRC 按计划自己算）。Savings 2.0 / Dividends 2.0 / Reliefs 3.0 / Disclosures 2.0 加进 catalog（原 111 个端点不变，新增 36 个），production 由 `productionAllows` 自动挡住，直到 env 加 key。顺手修：保存工作收入不再丢 benefitsInKind；共用一个 HMRC 提交的屏互不覆盖。7 语言。
+- Sandbox 实测（本地 + staging 库，测试号）：14 个写调用全部成功（200/201/204），correlation id 存 `hmrc/2026-12-eoy-other-income/sandbox-evidence.csv`。tsc 通过。
+- 发现：旧的「年度调整」页（/dashboard/individual/adjustments）也发储蓄/分红/Gift Aid 总额，**没有 production 开关**，且 Gift Aid 会覆盖整个慈善提交 → BACKLOG stg-028。一次页面加载出现「HMRC token refresh failed」（目录和首批调用并发刷新 token），刷新即好，已有问题 → stg-029。
+- **未做**：没合 main、没改 Vercel env。上 production 需 owner 说；之后 env 加 `individuals-savings-income-api,individuals-dividends-income-api,individuals-reliefs-api,individuals-disclosures-api`，Paul 那边这些项才能改 Ready now。
+
 ## 2026-12-16（owner 对话 · 删号）
 
 - 收到 App 删号邮件（12-15 23:41）。查 production：账号是 owner 用安卓 APK 测试注册的（example.com 邮箱，注册后 9 分钟申请删除），只有 profile + 1 条 analytics 事件，无记录 / 申报 / HMRC 连接。**owner 明确同意后**删除了这 2 行（事务内，已复核为 0）。测试地址收不到信，没有发确认邮件。统计时这个注册不算。

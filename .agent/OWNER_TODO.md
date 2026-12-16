@@ -41,6 +41,8 @@
 | A-15 | 公开上架，走「封闭测试先过审」。**12-16 owner 已提交，Google 审核中**（Publishing overview「Changes in review」：Alpha「1.0.0 (1) – closed test」+ production 国家 UK + 商店信息和 App content；没有 production release，过审不会公开）。新 App 一般几天到一周。过审后：① 你从 Play 装 Alpha 版试；② SDST 回了 → 开 `MOBILE_HMRC_ENABLED`（A-9）→ 开 managed publishing → 把 Alpha 版本推到 production。审核要是被拒，把邮件转给我 | — | 等 Google |
 | O-12 | 回 Paul（Software Choices）。**Gmail 草稿已按 12-16 上线后的实际情况改好，你看一下再发**：Ready now = 年终申报、Employment、State Pension、HICBC；保持 In development = UK/国外利息、UK/国外分红、私人养老金供款、慈善捐赠、Student Loan、Marriage Allowance、自愿 Class 2（API 都订阅了，但产品里还没有用户表单）；HMRC Assist 不列；另告知现已支持 UK property（季度 + 年终） | 2 分钟 | 等 owner 发 |
 
+| O-13 | 年终补齐的表单（利息、分红、养老金供款、慈善、Marriage Allowance、Class 2、Student Loan，PR #207）已在 staging、sandbox 全部测通。**你说「上线」我就：合 staging→main + Vercel env 加 4 个 key**（savings / dividends / reliefs / disclosures）。上线后再告诉 Paul 这些可以改 Ready now（O-12 草稿先照原样发） | 说一句 | 等 owner |
+
 ## 需要你决定
 
 | # | 问题 | 我的推荐 | 截止 |
