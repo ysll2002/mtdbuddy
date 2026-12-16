@@ -996,9 +996,9 @@
     "sendAdj": "Send adjustments to HMRC",
     "noAdj": "No adjustments needed",
     "step3": "Add everything else for the year",
-    "step3Body": "Before the final calculation, make sure HMRC has all your income for the year. Capital allowances, private use, savings interest, dividends and Gift Aid are on the annual adjustments page. Then tick anything else you had in the year below. Only what you tick needs filling in.",
+    "step3Body": "Before the final calculation, make sure HMRC has all your income for the year. Capital allowances and private use for your business are on the annual adjustments page. Then tick below everything else you had in the year, such as interest, dividends, pension payments or Gift Aid. Only what you tick needs filling in.",
     "goAdjustments": "Go to annual adjustments",
-    "notCovered": "MTD Buddy does not cover capital gains, foreign income other than property, or other income not listed here. If you have any, report it through <hmrc>HMRC online services</hmrc> or <sw>other compatible software</sw> before the final declaration.",
+    "notCovered": "MTD Buddy does not cover capital gains or other income not listed here. If you have any, report it through <hmrc>HMRC online services</hmrc> or <sw>other compatible software</sw> before the final declaration.",
     "step4": "Get your final tax calculation",
     "calcNote": "This calculation is based only on the information HMRC has received about your income and expenses for {year}. It may change if HMRC receives further information.",
     "calcNoteAgent": "This calculation is based only on the information HMRC has received about your client’s income and expenses for {year}. It may change if HMRC receives further information.",
@@ -1061,7 +1061,16 @@
       "pension-charges": "Pension savings over your annual allowance",
       "losses": "A business loss, or losses from earlier years",
       "liability": "A loss from the next tax year carried back to this one",
-      "other-expenses": "Trade union payments for death benefits, or patent royalties you paid"
+      "other-expenses": "Trade union payments for death benefits, or patent royalties you paid",
+      "uk-interest": "Interest from UK bank or building society accounts",
+      "uk-dividends": "Dividends from UK companies or funds",
+      "foreign-interest": "Interest from abroad",
+      "foreign-dividends": "Dividends from companies abroad",
+      "securities": "Interest from gilts, bonds or other securities",
+      "pension-reliefs": "Payments you made into a private pension",
+      "charity": "Gift Aid donations or gifts to charity",
+      "marriage": "Transferring part of your Personal Allowance to your spouse or civil partner (Marriage Allowance)",
+      "class2": "Paying voluntary Class 2 National Insurance"
     }
   },
   "yearEndJobs": {
@@ -1108,7 +1117,12 @@
     "left": "Date you left (if you left)",
     "isPension": "This is a work pension, not a job",
     "adding": "Adding…",
-    "addJob": "Add job"
+    "addJob": "Add job",
+    "studentLoan": "Student Loan",
+    "slUg": "Student Loan taken off (plan 1, 2, 4 or 5) (optional)",
+    "slPg": "Postgraduate Loan taken off (optional)",
+    "slHint": "On your P60 or last payslip. HMRC works out any Student Loan still due from your plan.",
+    "errStudentLoan": "Enter the Student Loan amounts in pounds, or leave them empty."
   },
   "yePlainUi": {
     "errAmount": "enter an amount in pounds.",
@@ -1313,6 +1327,70 @@
       "carryBackLossesDecrease_incomeTax": "Lower Income Tax",
       "carryBackLossesDecrease_class4": "Lower Class 4 National Insurance",
       "carryBackLossesDecrease_capitalGainsTax": "Lower Capital Gains Tax"
+    },
+    "securities": {
+      "intro": "Interest from UK government gilts, corporate bonds and loan notes. Not interest from a bank or building society account.",
+      "securities_grossAmount": "Interest before tax",
+      "securities_taxTakenOff": "UK tax taken off",
+      "securities_taxTakenOff_hint": "Enter 0 if none.",
+      "securities_netAmount": "Interest after tax"
+    },
+    "foreign-interest": {
+      "intro": "Interest from bank accounts or savings outside the UK. Add one entry for each country.",
+      "item_Country": "Country",
+      "add_Country": "Add another country",
+      "countryCode": "Country it came from",
+      "amountBeforeTax": "Interest before any foreign tax",
+      "taxTakenOff": "Foreign tax taken off",
+      "specialWithholdingTax": "Special withholding tax",
+      "specialWithholdingTax_hint": "Rare: only from some EU savings arrangements.",
+      "taxableAmount": "Amount taxable in the UK",
+      "taxableAmount_hint": "Usually the amount before foreign tax.",
+      "foreignTaxCreditRelief": "Claim Foreign Tax Credit Relief for the tax taken off"
+    },
+    "uk-dividends": {
+      "intro": "Your dividend vouchers or your platform’s tax summary show these. Leave out dividends paid inside an ISA.",
+      "ukDividends": "Dividends from UK companies",
+      "ukDividends_hint": "Including your own limited company and employee share schemes.",
+      "otherUkDividends": "Dividends from UK unit trusts, OEICs and investment trusts"
+    },
+    "foreign-dividends": {
+      "intro": "Dividends from companies outside the UK. Add one entry for each country.",
+      "item_Country": "Country",
+      "add_Country": "Add another country",
+      "countryCode": "Country it came from",
+      "amountBeforeTax": "Dividends before any foreign tax",
+      "taxTakenOff": "Foreign tax taken off",
+      "specialWithholdingTax": "Special withholding tax",
+      "specialWithholdingTax_hint": "Rare: only from some EU savings arrangements.",
+      "taxableAmount": "Amount taxable in the UK",
+      "taxableAmount_hint": "Usually the amount before foreign tax.",
+      "foreignTaxCreditRelief": "Claim Foreign Tax Credit Relief for the tax taken off"
+    },
+    "pension-reliefs": {
+      "intro": "Payments you made yourself, for example into a personal pension or SIPP. Leave out payments your employer took from your pay before tax.",
+      "pensionReliefs_regularPensionContributions": "Regular payments into personal pensions",
+      "pensionReliefs_regularPensionContributions_hint": "What you paid. Your provider adds basic-rate tax relief: don’t include it.",
+      "pensionReliefs_oneOffPensionContributionsPaid": "One-off payments into personal pensions",
+      "pensionReliefs_oneOffPensionContributionsPaid_hint": "Already included in the line above.",
+      "pensionReliefs_retirementAnnuityPayments": "Payments into a retirement annuity contract",
+      "pensionReliefs_retirementAnnuityPayments_hint": "Older policies taken out before July 1988.",
+      "pensionReliefs_paymentToEmployersSchemeNoTaxRelief": "Payments into a workplace pension that got no tax relief",
+      "pensionReliefs_overseasPensionSchemeContributions": "Payments into an overseas pension scheme"
+    },
+    "charity": {
+      "intro": "Gift Aid donations: enter what you actually paid. The charity claims basic-rate tax back on top; if you pay higher-rate tax you get more back.",
+      "giftAidPayments_totalAmount": "Gift Aid donations in the year",
+      "giftAidPayments_oneOffAmount": "Of which one-off donations",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear": "Donations to treat as made last tax year",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear_hint": "Only if you choose to carry some back.",
+      "giftAidPayments_amountTreatedAsSpecifiedTaxYear": "Donations made after 5 April to treat as made this year",
+      "gifts_sharesOrSecurities": "Value of shares or securities given to charity",
+      "gifts_landAndBuildings": "Value of land or buildings given to charity"
+    },
+    "class2": {
+      "intro": "If your self-employed profits were below the Small Profits Threshold, you can pay Class 2 voluntarily to protect your State Pension and some benefits. Once HMRC has this for the year, it cannot be taken back.",
+      "class2Nics_class2VoluntaryContributions": "I want to pay voluntary Class 2 National Insurance for this year"
     }
   },
   "adjustmentsPage": {
@@ -1476,5 +1554,53 @@
       "whichApplies": "{label}: which applies?",
       "option": "Option {n}"
     }
+  },
+  "yeSavings": {
+    "intro": "Add each UK bank or building society account that paid you interest, with the interest for the year. Your bank’s annual statement shows it. Leave out ISAs.",
+    "notOn": "HMRC hasn't switched this on for MTD Buddy yet. You can't send it from here for now.",
+    "loading": "Getting your savings accounts from HMRC…",
+    "none": "HMRC has no savings accounts for you yet.",
+    "loadingShort": "Loading…",
+    "noAmount": "No interest for {year} yet",
+    "interest": "Interest",
+    "taxedInterest": "Interest with tax taken off",
+    "addAmount": "Add interest",
+    "changeAmount": "Change",
+    "saved": "Saved {name} with HMRC.",
+    "added": "{name} added.",
+    "addBtn": "+ Add an account",
+    "untaxedLabel": "Interest paid without tax taken off",
+    "untaxedHint": "Almost all bank interest is paid this way.",
+    "taxedLabel": "Interest paid after tax was taken off (optional)",
+    "taxedHint": "Rare: only if your statement shows tax deducted.",
+    "accountName": "Account name",
+    "namePlaceholder": "Nationwide easy saver",
+    "nameHint": "Any name you will recognise. Up to 32 letters, numbers and simple punctuation.",
+    "zeroToRemove": "To remove this year’s interest, enter 0.",
+    "errAmount": "Enter the interest in pounds.",
+    "errName": "Enter an account name: up to 32 letters, numbers and simple punctuation.",
+    "saving": "Saving…",
+    "save": "Save",
+    "cancel": "Cancel",
+    "addTitle": "Add a savings account",
+    "adding": "Adding…",
+    "addAccount": "Add account"
+  },
+  "yeMarriage": {
+    "intro": "You can give £1,260 of your Personal Allowance to your spouse or civil partner, which lowers their tax by up to £252 a year. Send this once; it carries on each year until it is cancelled.",
+    "rule1": "Your income is below your Personal Allowance (usually £12,570).",
+    "rule2": "Your spouse or civil partner pays tax only at the basic rate.",
+    "rule3": "You are married or in a civil partnership (living together is not enough).",
+    "notOn": "HMRC hasn't switched this on for MTD Buddy yet. You can't send it from here for now.",
+    "first": "Their first name (optional)",
+    "surname": "Their surname",
+    "nino": "Their National Insurance number",
+    "dob": "Their date of birth (optional)",
+    "sure": "The three points above are true, and I want to transfer part of my Personal Allowance.",
+    "errFields": "Enter their surname and a valid National Insurance number, like QQ123456C.",
+    "errSure": "Tick the box to confirm first.",
+    "done": "Sent to HMRC.",
+    "sending": "Sending…",
+    "send": "Send to HMRC"
   }
 }

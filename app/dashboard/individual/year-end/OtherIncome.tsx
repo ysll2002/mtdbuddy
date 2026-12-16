@@ -6,9 +6,12 @@ import YourJobs from './YourJobs';
 import PlainForm from './plain/PlainForm';
 import StateBenefits from './plain/StateBenefits';
 import ForeignProperty from './plain/ForeignProperty';
+import UkSavings from './plain/UkSavings';
+import MarriageAllowance from './plain/MarriageAllowance';
 import {
   UK_PROPERTY, EXPENSES, OTHER_EXPENSES, FOREIGN_PENSIONS, CHILD_BENEFIT, WINTER_FUEL,
-  PENSION_CHARGES, LOSSES, LIABILITY,
+  PENSION_CHARGES, LOSSES, LIABILITY, SECURITIES_INTEREST, FOREIGN_INTEREST, UK_DIVIDENDS,
+  FOREIGN_DIVIDENDS, PENSION_RELIEFS, CHARITY, CLASS2_VOLUNTARY,
 } from './plain/topics';
 
 // Step 3 of the declaration: other income for the year, asked as plain
@@ -39,6 +42,15 @@ const ITEMS: Item[] = [
   { key: 'benefits',
     render: ({ taxYear, qs }) => <StateBenefits taxYear={taxYear} qs={qs} /> },
   { key: 'pensions', render: p => <PlainForm topic={FOREIGN_PENSIONS} {...p} /> },
+  { key: 'uk-interest', render: ({ taxYear, qs }) => <UkSavings taxYear={taxYear} qs={qs} /> },
+  { key: 'uk-dividends', render: p => <PlainForm topic={UK_DIVIDENDS} {...p} /> },
+  { key: 'foreign-interest', render: p => <PlainForm topic={FOREIGN_INTEREST} {...p} /> },
+  { key: 'foreign-dividends', render: p => <PlainForm topic={FOREIGN_DIVIDENDS} {...p} /> },
+  { key: 'securities', render: p => <PlainForm topic={SECURITIES_INTEREST} {...p} /> },
+  { key: 'pension-reliefs', render: p => <PlainForm topic={PENSION_RELIEFS} {...p} /> },
+  { key: 'charity', render: p => <PlainForm topic={CHARITY} {...p} /> },
+  { key: 'marriage', render: ({ taxYear, qs }) => <MarriageAllowance taxYear={taxYear} qs={qs} /> },
+  { key: 'class2', render: p => <PlainForm topic={CLASS2_VOLUNTARY} {...p} /> },
   { key: 'expenses', render: p => <PlainForm topic={EXPENSES} {...p} /> },
   { key: 'hicbc', fromYear: '2025-26', render: p => <PlainForm topic={CHILD_BENEFIT} {...p} /> },
   { key: 'winter-fuel', fromYear: '2026-27', render: p => <PlainForm topic={WINTER_FUEL} {...p} /> },
@@ -49,7 +61,8 @@ const ITEMS: Item[] = [
 ];
 
 // What HMRC's detailed forms cover beyond the plain screens.
-const DETAILED_SECTIONS = ['uk-property', 'foreign-property', 'historic-fhl', 'employment', 'expenses', 'pensions', 'benefits', 'losses', 'charges', 'liability'];
+const DETAILED_SECTIONS = ['uk-property', 'foreign-property', 'historic-fhl', 'employment', 'expenses', 'pensions', 'benefits',
+  'savings', 'dividends', 'reliefs', 'disclosures', 'losses', 'charges', 'liability'];
 
 function Detailed({ taxYear, clientId, only, olderForms }: { taxYear: string; clientId?: string; only: string[]; olderForms?: boolean }) {
   const t = useTranslations('yearEnd');

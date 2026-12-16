@@ -32,6 +32,11 @@ type Job = {
   pay?: number;
   tax?: number;
   offPayroll?: boolean;
+  /** Student Loan taken off through PAYE: undergraduate (plans 1, 2, 4, 5) and postgraduate. */
+  slUg?: number;
+  slPg?: number;
+  /** HMRC's benefits in kind for the job, kept when the figures are saved (HMRC replaces the whole submission). */
+  benefitsInKind?: Record<string, unknown>;
   detailsLoaded: boolean;
 };
 
@@ -82,8 +87,14 @@ export default function YourJobs({ taxYear, clientId }: { taxYear: string; clien
     const withFigures = await Promise.all(list.map(async j => {
       if (j.ignored) return { ...j, detailsLoaded: true };
       const d = await call(EP.details, { employmentId: j.employmentId }, undefined, { source: 'latest' });
-      const emp = (d.ok ? (d.body as { employment?: { pay?: { taxablePayToDate?: number; totalTaxToDate?: number }; offPayrollWorker?: boolean } })?.employment : undefined);
-      return { ...j, pay: emp?.pay?.taxablePayToDate, tax: emp?.pay?.totalTaxToDate, offPayroll: emp?.offPayrollWorker, detailsLoaded: true };
+      const emp = (d.ok ? (d.body as { employment?: {
+        pay?: { taxablePayToDate?: number; totalTaxToDate?: number }; offPayrollWorker?: boolean;
+        deductions?: { studentLoans?: { uglDeductionAmount?: number; pglDeductionAmount?: number } };
+        benefitsInKind?: Record<string, unknown>;
+      } })?.employment : undefined);
+      const sl = emp?.deductions?.studentLoans;
+      return { ...j, pay: emp?.pay?.taxablePayToDate, tax: emp?.pay?.totalTaxToDate, offPayroll: emp?.offPayrollWorker,
+        slUg: sl?.uglDeductionAmount, slPg: sl?.pglDeductionAmount, benefitsInKind: emp?.benefitsInKind, detailsLoaded: true };
     }));
     setJobs(withFigures);
   }, [call, t]);
@@ -141,6 +152,7 @@ export default function YourJobs({ taxYear, clientId }: { taxYear: string; clien
                   : <>
                       <div>{t('pay')} <strong>{gbp(j.pay)}</strong></div>
                       <div>{t('taxPaid')} <strong>{gbp(j.tax ?? 0)}</strong></div>
+                      {!!((j.slUg ?? 0) + (j.slPg ?? 0)) && <div>{t('studentLoan')} <strong>{gbp((j.slUg ?? 0) + (j.slPg ?? 0))}</strong></div>}
                     </>}
               </div>
             </div>
@@ -166,9 +178,16 @@ export default function YourJobs({ taxYear, clientId }: { taxYear: string; clien
 
             {editing === j.employmentId && (
               <FiguresForm job={j} taxYear={taxYear} busy={busy} onCancel={() => setEditing(null)}
-                onSave={async (pay, tax, offPayroll) => {
+                onSave={async (pay, tax, offPayroll, slUg, slPg) => {
                   const employment: Record<string, unknown> = { pay: { taxablePayToDate: pay, totalTaxToDate: tax } };
                   if (Number(taxYear.slice(0, 4)) >= 2023) employment.offPayrollWorker = offPayroll;
+                  if (slUg !== null || slPg !== null) {
+                    employment.deductions = { studentLoans: {
+                      ...(slUg !== null ? { uglDeductionAmount: slUg } : {}),
+                      ...(slPg !== null ? { pglDeductionAmount: slPg } : {}),
+                    } };
+                  }
+                  if (j.benefitsInKind && Object.keys(j.benefitsInKind).length) employment.benefitsInKind = j.benefitsInKind;
                   const ok = await act(() => call(EP.figures, { employmentId: j.employmentId }, { employment }), t('savedMsg', { name: j.employerName }));
                   if (ok) setEditing(null);
                 }} />
@@ -218,9 +237,11 @@ function money(v: string): number | null {
 
 function FiguresForm({ job, taxYear, busy, onSave, onCancel }: {
   job: Job; taxYear: string; busy: boolean;
-  onSave: (pay: number, tax: number, offPayroll: boolean) => void; onCancel: () => void;
+  onSave: (pay: number, tax: number, offPayroll: boolean, slUg: number | null, slPg: number | null) => void; onCancel: () => void;
 }) {
   const [pay, setPay] = useState(job.pay !== undefined ? String(job.pay) : '');
+  const [slUg, setSlUg] = useState(job.slUg !== undefined ? String(job.slUg) : '');
+  const [slPg, setSlPg] = useState(job.slPg !== undefined ? String(job.slPg) : '');
   const [tax, setTax] = useState(job.tax !== undefined ? String(job.tax) : '');
   const [off, setOff] = useState(!!job.offPayroll);
   const [err, setErr] = useState('');
@@ -232,7 +253,9 @@ function FiguresForm({ job, taxYear, busy, onSave, onCancel }: {
         ev.preventDefault();
         const p = money(pay), tx = money(tax);
         if (p === null || tx === null) { setErr(t('enterBoth')); return; }
-        setErr(''); onSave(p, tx, off);
+        const ug = slUg.trim() ? money(slUg) : null, pg = slPg.trim() ? money(slPg) : null;
+        if ((slUg.trim() && ug === null) || (slPg.trim() && pg === null)) { setErr(t('errStudentLoan')); return; }
+        setErr(''); onSave(p, tx, off, ug, pg);
       }}>
       <p className="text-xs mb-3" style={{ color: '#4A4035' }}>{t('useP60', { name: job.employerName })}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
@@ -244,7 +267,16 @@ function FiguresForm({ job, taxYear, busy, onSave, onCancel }: {
           <span style={lbl}>{t('taxOff')}</span>
           <input id={`${id}-tax`} inputMode="decimal" style={input} value={tax} onChange={e => setTax(e.target.value)} />
         </label>
+        <label htmlFor={`${id}-slug`}>
+          <span style={lbl}>{t('slUg')}</span>
+          <input id={`${id}-slug`} inputMode="decimal" style={input} value={slUg} onChange={e => setSlUg(e.target.value)} />
+        </label>
+        <label htmlFor={`${id}-slpg`}>
+          <span style={lbl}>{t('slPg')}</span>
+          <input id={`${id}-slpg`} inputMode="decimal" style={input} value={slPg} onChange={e => setSlPg(e.target.value)} />
+        </label>
       </div>
+      <p className="text-xs mt-2" style={{ color: '#6B6256' }}>{t('slHint')}</p>
       {Number(taxYear.slice(0, 4)) >= 2023 && (
         <label className="flex items-start gap-2 text-sm mt-3" style={{ color: '#1C1208' }}>
           <input type="checkbox" className="mt-1" checked={off} onChange={e => setOff(e.target.checked)} />
