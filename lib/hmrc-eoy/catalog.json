@@ -17529,5 +17529,2915 @@
   "path": "/individuals/business/self-employment/{nino}/{businessId}/annual/{taxYear}",
   "summary": "Delete a Self-Employment Annual Submission",
   "bodies": []
+ },
+ {
+  "query": [
+   {
+    "name": "savingsAccountId",
+    "required": false,
+    "enum": null,
+    "description": "The unique identifier of a savings account."
+   }
+  ],
+  "description": "This endpoint allows a developer to retrieve a list of all UK savings accounts that were previously added for an individual. A National Insurance number must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful list."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-get-list-all-uk-savings-accounts",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/savings-income/uk-accounts/{nino}",
+  "summary": "List All UK Savings Accounts",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to add a UK savings account. Interest income data can then be recorded against that savings account using the Amend a UK savings account annual summary endpoint. A National Insurance number must be provided.",
+  "scenarios": [
+   {
+    "value": "MAXIMUM_SAVINGS_ACCOUNTS_LIMIT",
+    "desc": "Simulates the scenario where the maximum number of 1000 savings accounts is exceeded."
+   },
+   {
+    "value": "DUPLICATE_ACCOUNT_NAME",
+    "desc": "Simulates the scenario where a duplicate account name was supplied for the NINO."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-post-add-a-uk-savings-account",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "POST",
+  "path": "/individuals/savings-income/uk-accounts/{nino}",
+  "summary": "Add a UK Savings Account",
+  "bodies": [
+   {
+    "title": "Add a Uk Savings Account Request",
+    "schema": {
+     "title": "Add a Uk Savings Account Request",
+     "description": "Add a Uk Savings Account Request",
+     "type": "object",
+     "properties": {
+      "accountName": {
+       "type": "string",
+       "description": "Friendly account name. Must not be empty or contain only whitespace.",
+       "pattern": "^[A-Za-z0-9 &'\\(\\)\\*,\\-\\./@\u00a3]{1,32}$",
+       "example": "Shares savings account"
+      }
+     },
+     "required": [
+      "accountName"
+     ]
+    },
+    "example": {
+     "accountName": "Shares savings account"
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to update UK savings account information. A National Insurance number and savings account ID must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-put-update-a-uk-savings-account-name",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/savings-income/uk-accounts/{nino}/account-name/{savingsId}",
+  "summary": "Update a UK Savings Account name",
+  "bodies": [
+   {
+    "title": "Update a UK Savings Account name Request",
+    "schema": {
+     "title": "Update a UK Savings Account name Request",
+     "description": "Update a UK Savings Account name Request",
+     "type": "object",
+     "properties": {
+      "accountName": {
+       "type": "string",
+       "description": "Friendly account name. Must not be empty or contain only whitespace.",
+       "pattern": "^[A-Za-z0-9 &'\\(\\)\\*,\\-\\./@\u00a3]{1,32}$",
+       "example": "Shares savings account"
+      }
+     },
+     "required": [
+      "accountName"
+     ]
+    },
+    "example": {
+     "accountName": "Shares savings account"
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve a UK savings account annual summary for a tax year. Use it to get the annual savings interest for a previously added savings account.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve. Use the savingsAccountId of a savings account created with Add a UK Savings Account, otherwise a MATCHING_RESOURCE_NOT_FOUND error will be returned."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-get-retrieve-uk-savings-account-annual-summary",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/savings-income/uk-accounts/{nino}/{taxYear}/{savingsId}",
+  "summary": "Retrieve UK Savings Account Annual Summary",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend a UK savings account annual summary for a tax year. This enables supplying savings interest for a previously added savings account. A National Insurance number, Savings Account ID, and tax year must be provided. To delete a previously submitted value, submit a value of 0.00.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update. Use the savingsAccountId of a savings account created with Add a UK Savings Account, otherwise a MATCHING_RESOURCE_NOT_FOUND error will be returned."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-put-create-and-amend-a-uk-savings-account-annual-summary",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/savings-income/uk-accounts/{nino}/{taxYear}/{savingsId}",
+  "summary": "Create and Amend a UK Savings Account Annual Summary",
+  "bodies": [
+   {
+    "title": "Amend a Uk Savings Account Request",
+    "schema": {
+     "title": "Amend a Uk Savings Account Request",
+     "description": "Amend a Uk Savings Account Request",
+     "type": "object",
+     "properties": {
+      "taxedUkInterest": {
+       "type": "number",
+       "description": "Total net taxed interest for the specified savings account. The value must be between 0 and 99999999999.99 up to 2 decimal places. Note: If taxedUkInterest is not provided, then any existing values will be removed.",
+       "example": 1230.55,
+       "multipleOf": 0.01,
+       "minimum": 0,
+       "maximum": 99999999999.99
+      },
+      "untaxedUkInterest": {
+       "type": "number",
+       "description": "Total untaxed interest for the specified savings account. The value must be between 0 and 99999999999.99 up to 2 decimal places. Note: If untaxedUkInterest is not provided, then any existing values will be removed.",
+       "example": 1230.55,
+       "multipleOf": 0.01,
+       "minimum": 0,
+       "maximum": 99999999999.99
+      }
+     }
+    },
+    "example": {
+     "taxedUkInterest": 31554452289.99,
+     "untaxedUkInterest": 91523009816.0
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to retrieve savings income for securities and foreign interest. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-get-retrieve-savings-income",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/savings-income/other/{nino}/{taxYear}",
+  "summary": "Retrieve Savings Income",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to provide or amend savings income for securities and foreign interest. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-put-create-and-amend-savings-income",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/savings-income/other/{nino}/{taxYear}",
+  "summary": "Create and Amend Savings Income",
+  "bodies": [
+   {
+    "title": "Create And Amend Savings Income Request",
+    "schema": {
+     "title": "Create And Amend Savings Income Request",
+     "description": "Create And Amend Savings Income Request",
+     "type": "object",
+     "properties": {
+      "securities": {
+       "type": "object",
+       "description": "The container that holds the key value for securities",
+       "properties": {
+        "taxTakenOff": {
+         "type": "number",
+         "description": "The amount of tax deducted from Gilt Edge interest. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "grossAmount": {
+         "type": "number",
+         "description": "The gross amount of Gilt Edge interest, securities, and accrued income profits including tax deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "netAmount": {
+         "type": "number",
+         "description": "The amount of Gilt Edge interest after tax has been deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "grossAmount"
+       ]
+      },
+      "foreignInterest": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "description": "Financial details about foreign interest income",
+        "properties": {
+         "countryCode": {
+          "type": "string",
+          "description": "A three-letter code that represents a country name. The value must in a ISO 3166-1 Alpha-3 format.",
+          "example": "FRA"
+         },
+         "amountBeforeTax": {
+          "type": "number",
+          "description": "The total amount of income, in UK pounds, before any foreign tax has been deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "taxTakenOff": {
+          "type": "number",
+          "description": "The total amount of foreign tax taken off your income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "specialWithholdingTax": {
+          "type": "number",
+          "description": "The total amount of Special Withholding Tax (SWT) (in UK pounds) and any UK tax deducted from the foreign income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "foreignTaxCreditRelief": {
+          "type": "boolean",
+          "description": "A boolean indicating whether foreign tax credit relief has been claimed. The value must be true or false",
+          "example": false
+         },
+         "taxableAmount": {
+          "type": "number",
+          "description": "The total taxable amount on dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "countryCode",
+         "taxableAmount"
+        ]
+       }
+      }
+     }
+    },
+    "example": {
+     "securities": {
+      "taxTakenOff": 100.12,
+      "grossAmount": 1455.23,
+      "netAmount": 1355.11
+     },
+     "foreignInterest": [
+      {
+       "amountBeforeTax": 1232.67,
+       "countryCode": "DEU",
+       "taxTakenOff": 12.45,
+       "specialWithholdingTax": 14.78,
+       "taxableAmount": 1032.67,
+       "foreignTaxCreditRelief": true
+      },
+      {
+       "amountBeforeTax": 2232.37,
+       "countryCode": "FRA",
+       "taxTakenOff": 22.29,
+       "specialWithholdingTax": 22.06,
+       "taxableAmount": 1321.24,
+       "foreignTaxCreditRelief": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to delete savings income for securities and foreign interest. A National Insurance number and tax year must be provided. **Warning : This deletes savings income for both securities and foreign interest.**",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-savings-income-delete-delete-savings-income",
+  "apiKey": "individuals-savings-income-api",
+  "api": "Individuals Savings Income",
+  "version": "2.0",
+  "method": "DELETE",
+  "path": "/individuals/savings-income/other/{nino}/{taxYear}",
+  "summary": "Delete Savings Income",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve dividends income: foreign dividend, dividend income received whilst abroad, stock dividend, redeemable shares, bonus issues of securities and close company loans written off. A National Insurance number and tax year must be provided. ### Test data Scenario simulation using Gov-Test-Scenario headers is only available in the sandbox environment. | Header Value (Gov-Test-Scenario) | Scenario | |----------------------------------|------------------------------------------------| | N/A - DEFAULT | Simulates success response. | | NOT_FOUND | Simulates the scenario where no data is found. | | REQUEST_CANNOT_BE_FULFILLED | Simulates the scenario where the reques",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request could not be processed."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-get-retrieve-dividends-income",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/dividends-income/{nino}/{taxYear}",
+  "summary": "Retrieve Dividends Income",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend UK dividends income: foreign dividend, dividend income received whilst abroad, stock dividend, redeemable shares, bonus issues of securities and close company loans written off. A National Insurance number and tax year must be provided. ### Test data Scenario simulation using Gov-Test-Scenario headers is only available in the sandbox environment. | Header Value (Gov-Test-Scenario) | Scenario | |----------------------------------|------------------------------------------------------------------------------------------------| | N/A - DEFAULT | Simulates success response. | | REQUEST_CANNOT_BE_FULFILLED | Simulates the scenario where the request co",
+  "scenarios": [
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request could not be processed."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-put-create-and-amend-dividends-income",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/dividends-income/{nino}/{taxYear}",
+  "summary": "Create and Amend Dividends Income",
+  "bodies": [
+   {
+    "title": "Create And Amend Dividends Income Request",
+    "schema": {
+     "title": "Create And Amend Dividends Income Request",
+     "description": "Create And Amend Dividends Income Request",
+     "type": "object",
+     "properties": {
+      "foreignDividend": {
+       "type": "array",
+       "description": "Financial details about foreign dividend income.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "countryCode": {
+          "type": "string",
+          "description": "A three-letter code that represents a country name. The value must in a ISO 3166-1 Alpha-3 format.",
+          "example": "FRA"
+         },
+         "amountBeforeTax": {
+          "type": "number",
+          "description": "The total amount of income (in UK pounds) before taking off any foreign tax. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "taxTakenOff": {
+          "type": "number",
+          "description": "The total amount of foreign tax taken off the customer's income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "specialWithholdingTax": {
+          "type": "number",
+          "description": "The total amount of Special Withholding Tax (SWT) (in UK pounds) and any UK tax deducted from the foreign income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "foreignTaxCreditRelief": {
+          "type": "boolean",
+          "description": "Boolean indicating whether Foreign Tax Credit Relief (FTCR) has been claimed.",
+          "example": false
+         },
+         "taxableAmount": {
+          "type": "number",
+          "description": "The total taxable amount on dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "countryCode",
+         "taxableAmount"
+        ]
+       }
+      },
+      "dividendIncomeReceivedWhilstAbroad": {
+       "type": "array",
+       "description": "Financial details about foreign dividend income received whilst abroad.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "countryCode": {
+          "type": "string",
+          "description": "A three-letter code that represents a country name. The value must in a ISO 3166-1 Alpha-3 format.",
+          "example": "FRA"
+         },
+         "amountBeforeTax": {
+          "type": "number",
+          "description": "The total amount of income (in UK pounds) before taking off any foreign tax. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "taxTakenOff": {
+          "type": "number",
+          "description": "The total amount of foreign tax taken off the customer's income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "specialWithholdingTax": {
+          "type": "number",
+          "description": "The total amount of Special Withholding Tax (SWT) (in UK pounds) and any UK tax deducted from the foreign income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "foreignTaxCreditRelief": {
+          "type": "boolean",
+          "description": "Boolean indicating whether Foreign Tax Credit Relief (FTCR) has been claimed.",
+          "example": false
+         },
+         "taxableAmount": {
+          "type": "number",
+          "description": "The total taxable amount on dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "countryCode",
+         "taxableAmount"
+        ]
+       }
+      },
+      "stockDividend": {
+       "type": "object",
+       "description": "Object that holds the key value for stock dividends income.",
+       "properties": {
+        "customerReference": {
+         "type": "string",
+         "description": "Customer-supplied reference to identify the stock dividends income. Must not be empty or contain only whitespace.",
+         "example": "Stock dividend income",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+        },
+        "grossAmount": {
+         "type": "number",
+         "description": "The gross amount of the dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "grossAmount"
+       ]
+      },
+      "redeemableShares": {
+       "type": "object",
+       "description": "Object that holds the key value for redeemable shares income.",
+       "properties": {
+        "customerReference": {
+         "type": "string",
+         "description": "Customer-supplied reference to identify the redeemable shares income. Must not be empty or contain only whitespace.",
+         "example": "Redeemable shares income",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+        },
+        "grossAmount": {
+         "type": "number",
+         "description": "The gross amount of the dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "grossAmount"
+       ]
+      },
+      "bonusIssuesOfSecurities": {
+       "type": "object",
+       "description": "Object that holds the key value for bonus issues of securities income.",
+       "properties": {
+        "customerReference": {
+         "type": "string",
+         "description": "Customer-supplied reference to identify the bonus securities income. Must not be empty or contain only whitespace.",
+         "example": "Bonus Securities",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+        },
+        "grossAmount": {
+         "type": "number",
+         "description": "The gross amount of the dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "grossAmount"
+       ]
+      },
+      "closeCompanyLoansWrittenOff": {
+       "type": "object",
+       "description": "Container that holds the key value for close company loans written off income.",
+       "properties": {
+        "customerReference": {
+         "type": "string",
+         "description": "Customer-supplied reference to identify the close company loans written off income. Must not be empty or contain only whitespace.",
+         "example": "Write off",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+        },
+        "grossAmount": {
+         "type": "number",
+         "description": "The gross amount of the dividends. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "grossAmount"
+       ]
+      }
+     }
+    },
+    "example": {
+     "foreignDividend": [
+      {
+       "countryCode": "FRA",
+       "amountBeforeTax": 1999.99,
+       "taxTakenOff": 1999.99,
+       "specialWithholdingTax": 5000.99,
+       "foreignTaxCreditRelief": false,
+       "taxableAmount": 5000.99
+      }
+     ],
+     "dividendIncomeReceivedWhilstAbroad": [
+      {
+       "countryCode": "FRA",
+       "amountBeforeTax": 1999.99,
+       "taxTakenOff": 1999.99,
+       "specialWithholdingTax": 5000.99,
+       "foreignTaxCreditRelief": false,
+       "taxableAmount": 5000.99
+      }
+     ],
+     "stockDividend": {
+      "customerReference": "Stock dividend income",
+      "grossAmount": 5000.99
+     },
+     "redeemableShares": {
+      "customerReference": "Redeemable shares income",
+      "grossAmount": 5000.99
+     },
+     "bonusIssuesOfSecurities": {
+      "customerReference": "Bonus Securities",
+      "grossAmount": 5000.99
+     },
+     "closeCompanyLoansWrittenOff": {
+      "customerReference": "Written off",
+      "grossAmount": 5000.99
+     }
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete dividends income: foreign dividend, dividend income received whilst abroad, stock dividend, redeemable shares, bonus issues of securities and close company loans written off. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request could not be processed."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-delete-delete-dividends-income",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "DELETE",
+  "path": "/individuals/dividends-income/{nino}/{taxYear}",
+  "summary": "Delete Dividends Income",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve UK dividends income. A National Insurance number and tax year must be provided. ### Test data Scenario simulation using Gov-Test-Scenario headers is only available in the sandbox environment. | Header Value (Gov-Test-Scenario) | Scenario | |----------------------------------|------------------------------------------------| | N/A - DEFAULT | Simulates success response. | | NOT_FOUND | Simulates the scenario where no data is found. | | REQUEST_CANNOT_BE_FULFILLED | Simulates the scenario where the request could not be processed. | | STATEFUL | Performs a stateful retrieve. |",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request could not be processed."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-get-retrieve-a-uk-dividends-income-annual-summary",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/dividends-income/uk/{nino}/{taxYear}",
+  "summary": "Retrieve a UK Dividends Income Annual Summary",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend UK dividends income. A National Insurance number and tax year must be provided. ### Test data Scenario simulation using Gov-Test-Scenario headers is only available in the sandbox environment. | Header Value (Gov-Test-Scenario) | Scenario | |----------------------------------|------------------------------------------------| | N/A - DEFAULT | Simulates success response. | | NOT_FOUND | Simulates the scenario where no data is found. | | OUTSIDE_AMENDMENT_WINDOW | Simulates the scenario where request cannot be completed as it is outside the amendment window. | | REQUEST_CANNOT_BE_FULFILLED | Simulates the scenario where the request could not be proc",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request could not be processed."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-put-create-and-amend-a-uk-dividends-income-annual-summary",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/dividends-income/uk/{nino}/{taxYear}",
+  "summary": "Create and Amend a UK Dividends Income Annual Summary",
+  "bodies": [
+   {
+    "title": "Create And Amend Dividends Income Request",
+    "schema": {
+     "title": "Create And Amend Dividends Income Request",
+     "description": "Create And Amend Dividends Income Request",
+     "type": "object",
+     "properties": {
+      "ukDividends": {
+       "type": "number",
+       "description": "The total dividends payments received from UK companies, including any dividends from employee share schemes. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+       "example": 1999.99,
+       "multipleOf": 0.01,
+       "minimum": 0,
+       "maximum": 99999999999.99
+      },
+      "otherUkDividends": {
+       "type": "number",
+       "description": "Dividends received from these types of UK investment fund:\n\nAuthorised unit trusts, Open-ended investment companies or Investment trusts. Include dividends from accumulation units or shares, which are automatically reinvested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+       "example": 1999.99,
+       "multipleOf": 0.01,
+       "minimum": 0,
+       "maximum": 99999999999.99
+      }
+     }
+    },
+    "example": {
+     "ukDividends": 55844806400.99,
+     "otherUkDividends": 60267421355.99
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete a UK dividends income annual summary for a tax year. A National Insurance Number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request could not be processed."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-delete-delete-a-uk-dividends-income-annual-summary",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "DELETE",
+  "path": "/individuals/dividends-income/uk/{nino}/{taxYear}",
+  "summary": "Delete a UK Dividends Income Annual Summary",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve additional directorship/dividend information under each employment ID. A National Insurance number, tax year and employment ID must be provided. Note: To obtain the employment ID, use the List Employments endpoint in the [Individuals Employments Income API](/api-documentation/docs/api/service/individuals-employments-income-api).",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-get-retrieve-additional-directorship-and-dividend-information",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/dividends-income/directorship/{nino}/{taxYear}/{employmentId}",
+  "summary": "Retrieve Additional Directorship and Dividend Information",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create or amend additional directorship/dividend information under each employment ID. A National Insurance number, tax year and employment ID must be provided. Note: To obtain the employment ID, use the List Employments endpoint in the [Individuals Employments Income API](/api-documentation/docs/api/service/individuals-employments-income-api).",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or amend."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-put-create-or-amend-additional-directorship-and-dividend-information",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/dividends-income/directorship/{nino}/{taxYear}/{employmentId}",
+  "summary": "Create or Amend Additional Directorship and Dividend Information",
+  "bodies": [
+   {
+    "title": "Create or Amend Additional Directorship Dividend Request",
+    "schema": {
+     "title": "Create or Amend Additional Directorship Dividend Request",
+     "description": "Create or Amend Additional Directorship Dividend Request",
+     "type": "object",
+     "properties": {
+      "companyDirector": {
+       "type": "boolean",
+       "description": "Indicates whether a taxable entity is a director or not",
+       "example": false
+      },
+      "closeCompany": {
+       "type": "boolean",
+       "description": "Indicates whether the company is a close company. This is required where companyDirector property is true.",
+       "example": false
+      },
+      "directorshipCeasedDate": {
+       "type": "string",
+       "description": "Date when the directorship ceased. This will cease the rollover across tax years for custom employments that were created for Additional Dividends and Directorship. Must conform to the format `YYYY-MM-DD`",
+       "format": "date",
+       "example": "2025-07-01"
+      },
+      "companyName": {
+       "type": "string",
+       "description": "The name by which the company is registered with Companies House. This is required where closeCompany is true.",
+       "example": "Company One",
+       "pattern": "^.{0,160}$"
+      },
+      "companyNumber": {
+       "type": "string",
+       "description": "The number by which the company is registered with Companies House. This is required where closeCompany is true.",
+       "example": "36488522",
+       "pattern": "^(?:\\d{8}|[A-Za-z]{2}\\d{6})$"
+      },
+      "shareholding": {
+       "type": "number",
+       "description": "The percentage shareholding of the company. This is required where closeCompany is true. Where there is no shareholding, a zero can be submitted.\n\nThe value must be between 0 and 100 up to 2 decimal places.",
+       "example": 20.99,
+       "multipleOf": 0.01,
+       "minimum": 0,
+       "maximum": 100
+      },
+      "dividendReceived": {
+       "type": "number",
+       "description": "The amount of dividends received from the company. This is required where closeCompany is true. Where no dividends are received, a zero can be submitted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+       "example": 1024.99,
+       "multipleOf": 0.01,
+       "minimum": 0,
+       "maximum": 99999999999.99
+      }
+     },
+     "required": [
+      "companyDirector"
+     ]
+    },
+    "example": {
+     "companyDirector": true,
+     "closeCompany": true,
+     "directorshipCeasedDate": "2025-07-01",
+     "companyName": "Company One",
+     "companyNumber": "36488522",
+     "shareholding": 20.99,
+     "dividendReceived": 1024.99
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete additional directorship/dividend information under each employment ID. A National Insurance number, tax year and employment ID must be provided. Note: To obtain the employment ID, use the List Employments endpoint in the [Individuals Employments Income API](/api-documentation/docs/api/service/individuals-employments-income-api).",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-dividends-income-delete-delete-additional-directorship-and-dividend-information",
+  "apiKey": "individuals-dividends-income-api",
+  "api": "Individuals Dividends Income",
+  "version": "2.0",
+  "method": "DELETE",
+  "path": "/individuals/dividends-income/directorship/{nino}/{taxYear}/{employmentId}",
+  "summary": "Delete Additional Directorship and Dividend Information",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve relief investments from: VCT subscriptions, EIS subscriptions, Community Investments, Seed Enterprise Investments and Social Enterprise Investments. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-get-retrieve-relief-investments",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/reliefs/investment/{nino}/{taxYear}",
+  "summary": "Retrieve Relief Investments",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend relief investments from: VCT subscriptions, EIS subscriptions, Community Investments, Seed Enterprise Investments and Social Enterprise Investments. A National Insurance number and tax year must be provided. > **Warning:** > Social Enterprise Investments must not be created for tax years 2023-24 onwards.",
+  "scenarios": [
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-put-create-and-amend-relief-investments",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/reliefs/investment/{nino}/{taxYear}",
+  "summary": "Create and Amend Relief Investments",
+  "bodies": [
+   {
+    "title": "TY 2024-25 or before",
+    "schema": {
+     "title": "TY 2024-25 or before",
+     "description": "Allows the amendments of relief investments",
+     "type": "object",
+     "properties": {
+      "vctSubscription": {
+       "description": "Financial details about VCT subscriptions income",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "name": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "VCT fund"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "eisSubscription": {
+       "description": "Financial details about EIS subscriptions income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "name": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "EIS fund"
+         },
+         "knowledgeIntensive": {
+          "description": "A boolean indicating whether companies are carrying out research, development or innovation.",
+          "type": "boolean",
+          "example": true
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "communityInvestment": {
+       "description": "Financial details about community investment income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "name": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "CI X"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount of relief being claimed for the year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "seedEnterpriseInvestment": {
+       "description": "Financial details about seed investment income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "companyName": {
+          "description": "The name of the company holding the investment. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "Company Inc"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "socialEnterpriseInvestment": {
+       "description": "Financial details about social enterprise investment income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "socialEnterpriseName": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "SE Inc"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`.",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      }
+     }
+    },
+    "example": {
+     "vctSubscription": [
+      {
+       "uniqueInvestmentRef": "VCTREF",
+       "name": "VCT Fund X",
+       "dateOfInvestment": "2018-04-16",
+       "amountInvested": 23312.0,
+       "reliefClaimed": 1334.0
+      }
+     ],
+     "eisSubscription": [
+      {
+       "uniqueInvestmentRef": "XTAL",
+       "name": "EIS Fund X",
+       "knowledgeIntensive": true,
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 23312.0,
+       "reliefClaimed": 43432.0
+      }
+     ],
+     "communityInvestment": [
+      {
+       "uniqueInvestmentRef": "CIREF",
+       "name": "CI X",
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 6442.0,
+       "reliefClaimed": 2344.0
+      }
+     ],
+     "seedEnterpriseInvestment": [
+      {
+       "uniqueInvestmentRef": "1234121A",
+       "companyName": "Company Inc",
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 123123.22,
+       "reliefClaimed": 3432.0
+      }
+     ],
+     "socialEnterpriseInvestment": [
+      {
+       "uniqueInvestmentRef": "1234121A",
+       "socialEnterpriseName": "SE Inc",
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 123123.22,
+       "reliefClaimed": 3432.0
+      }
+     ]
+    }
+   },
+   {
+    "title": "TY 2025-26 onwards",
+    "schema": {
+     "title": "TY 2025-26 onwards",
+     "description": "Allows the amendments of relief investments",
+     "type": "object",
+     "properties": {
+      "vctSubscription": {
+       "description": "Financial details about VCT subscriptions income",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "name": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "VCT fund"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "name",
+         "dateOfInvestment",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "eisSubscription": {
+       "description": "Financial details about EIS subscriptions income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "name": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "EIS fund"
+         },
+         "knowledgeIntensive": {
+          "description": "A boolean indicating whether companies are carrying out research, development or innovation.",
+          "type": "boolean",
+          "example": true
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "name",
+         "dateOfInvestment",
+         "knowledgeIntensive",
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "communityInvestment": {
+       "description": "Financial details about community investment income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "name": {
+          "description": "The name of the investment or fund. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "CI X"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount of relief being claimed for the year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      },
+      "seedEnterpriseInvestment": {
+       "description": "Financial details about seed investment income.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "uniqueInvestmentRef": {
+          "description": "The Unique Investment Reference (UIR) or the name of the authorising tax office as shown on the certificate. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "12345678"
+         },
+         "companyName": {
+          "description": "The name of the company holding the investment. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff'}\\- _&`():.'^]{1,105}$",
+          "example": "Company Inc"
+         },
+         "dateOfInvestment": {
+          "description": "The date of the investment. Date in the format `YYYY-MM-DD`",
+          "format": "date",
+          "type": "string",
+          "example": "2018-04-06"
+         },
+         "amountInvested": {
+          "description": "The total amount invested. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "dateOfInvestment",
+         "companyName",
+         "uniqueInvestmentRef",
+         "reliefClaimed"
+        ]
+       }
+      }
+     }
+    },
+    "example": {
+     "vctSubscription": [
+      {
+       "uniqueInvestmentRef": "VCTREF",
+       "name": "VCT Fund X",
+       "dateOfInvestment": "2018-04-16",
+       "amountInvested": 23312.0,
+       "reliefClaimed": 1334.0
+      }
+     ],
+     "eisSubscription": [
+      {
+       "uniqueInvestmentRef": "XTAL",
+       "name": "EIS Fund X",
+       "knowledgeIntensive": true,
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 23312.0,
+       "reliefClaimed": 43432.0
+      }
+     ],
+     "communityInvestment": [
+      {
+       "uniqueInvestmentRef": "CIREF",
+       "name": "CI X",
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 6442.0,
+       "reliefClaimed": 2344.0
+      }
+     ],
+     "seedEnterpriseInvestment": [
+      {
+       "uniqueInvestmentRef": "1234121A",
+       "companyName": "Company Inc",
+       "dateOfInvestment": "2020-12-12",
+       "amountInvested": 123123.22,
+       "reliefClaimed": 3432.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete relief investments from: VCT subscriptions, EIS subscriptions, Community Investments, Seed Enterprise Investments and Social Enterprise Investments. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-delete-delete-relief-investments",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/reliefs/investment/{nino}/{taxYear}",
+  "summary": "Delete Relief Investments",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve details of other reliefs that have been previously submitted. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-get-retrieve-other-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/reliefs/other/{nino}/{taxYear}",
+  "summary": "Retrieve Other Reliefs",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend reliefs other than investments. This includes: loan interest, payroll giving, shares and securities redemptions, maintenance payments, post cessation reliefs, annual payments and qualifying loan interest payments. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "SUBMISSION_FAILED",
+    "desc": "Simulates the scenario where a submission has failed."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-put-create-and-amend-other-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/reliefs/other/{nino}/{taxYear}",
+  "summary": "Create and Amend Other Reliefs",
+  "bodies": [
+   {
+    "title": "Amend Other Reliefs",
+    "schema": {
+     "title": "Amend Other Reliefs",
+     "description": "Allows the amendments of other reliefs",
+     "type": "object",
+     "properties": {
+      "nonDeductibleLoanInterest": {
+       "description": "Details of non-deductible loan interest claimed",
+       "type": "object",
+       "properties": {
+        "customerReference": {
+         "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+         "type": "string",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+         "example": "INPOLY123A"
+        },
+        "reliefClaimed": {
+         "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "reliefClaimed"
+       ]
+      },
+      "payrollGiving": {
+       "description": "Details of payroll giving relief claimed.",
+       "type": "object",
+       "properties": {
+        "customerReference": {
+         "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+         "type": "string",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+         "example": "INPOLY123A"
+        },
+        "reliefClaimed": {
+         "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "reliefClaimed"
+       ]
+      },
+      "qualifyingDistributionRedemptionOfSharesAndSecurities": {
+       "description": "Details of qualifying shares and securities distributed that qualify for relief.",
+       "type": "object",
+       "properties": {
+        "customerReference": {
+         "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+         "type": "string",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+         "example": "INPOLY123A"
+        },
+        "amount": {
+         "description": "The amount of relief claimed on qualifying shares and securities. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "amount"
+       ]
+      },
+      "maintenancePayments": {
+       "description": "Details of maintenance payments made to an ex-spouse. Must not be empty or contain only whitespace.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "customerReference": {
+          "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "INPOLY123A"
+         },
+         "exSpouseName": {
+          "description": "The name of the ex-spouse who receives the payment. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^.{1,105}$",
+          "example": "Hilda",
+          "minLength": 1,
+          "maxLength": 105
+         },
+         "exSpouseDateOfBirth": {
+          "description": "The date the ex-spouse was born. Date in the format: `YYYY-MM-DD`",
+          "type": "string",
+          "format": "date",
+          "example": "2018-04-06"
+         },
+         "amount": {
+          "description": "The amount paid to a former spouse or civil partner who was born before 6 April 1935. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "amount"
+        ]
+       }
+      },
+      "postCessationTradeReliefAndCertainOtherLosses": {
+       "description": "Details of trade reliefs and other losses post cessation of a business.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "customerReference": {
+          "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "INPOLY123A"
+         },
+         "businessName": {
+          "description": "The name of the business that has ceased trading. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^.{1,105}$",
+          "minLength": 1,
+          "maxLength": 105
+         },
+         "dateBusinessCeased": {
+          "description": "The date the business ceased trading. Date in the format: `YYYY-MM-DD`",
+          "type": "string",
+          "format": "date",
+          "example": "2018-04-06"
+         },
+         "natureOfTrade": {
+          "description": "The trading nature of the business. Must not be empty or contain only whitespace.",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "type": "string"
+         },
+         "incomeSource": {
+          "description": "Income source identifier or UTR (Unique Taxpayer Reference). Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^.{1,105}$",
+          "minLength": 1,
+          "maxLength": 105
+         },
+         "amount": {
+          "description": "The amount which can be deducted from chargeable gains. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "amount"
+        ]
+       }
+      },
+      "annualPaymentsMade": {
+       "description": "Details of annual payments made.",
+       "type": "object",
+       "properties": {
+        "customerReference": {
+         "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+         "type": "string",
+         "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+         "example": "INPOLY123A"
+        },
+        "reliefClaimed": {
+         "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "reliefClaimed"
+       ]
+      },
+      "qualifyingLoanInterestPayments": {
+       "description": "Details of qualifying loan interest payments made.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "customerReference": {
+          "description": "A reference or friendly name used by the customer. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$",
+          "example": "INPOLY123A"
+         },
+         "lenderName": {
+          "description": "The name of the individual, public group, private group, or financial institution that made the funds available. Must not be empty or contain only whitespace.",
+          "type": "string",
+          "pattern": "^.{1,105}$",
+          "minLength": 1,
+          "maxLength": 105
+         },
+         "reliefClaimed": {
+          "description": "The amount on which relief is claimed for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 2000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "reliefClaimed"
+        ]
+       }
+      }
+     }
+    },
+    "example": {
+     "nonDeductibleLoanInterest": {
+      "customerReference": "myref",
+      "reliefClaimed": 763.0
+     },
+     "payrollGiving": {
+      "customerReference": "myref",
+      "reliefClaimed": 154.0
+     },
+     "qualifyingDistributionRedemptionOfSharesAndSecurities": {
+      "customerReference": "myref",
+      "amount": 222.22
+     },
+     "maintenancePayments": [
+      {
+       "customerReference": "myref",
+       "exSpouseName": "Hilda",
+       "exSpouseDateOfBirth": "2000-01-01",
+       "amount": 222.22
+      }
+     ],
+     "postCessationTradeReliefAndCertainOtherLosses": [
+      {
+       "customerReference": "myref",
+       "businessName": "ACME Inc",
+       "dateBusinessCeased": "2019-08-10",
+       "natureOfTrade": "Widgets Manufacturer",
+       "incomeSource": "AB12412/A12",
+       "amount": 222.22
+      }
+     ],
+     "annualPaymentsMade": {
+      "customerReference": "myref",
+      "reliefClaimed": 763.0
+     },
+     "qualifyingLoanInterestPayments": [
+      {
+       "customerReference": "myref",
+       "lenderName": "Maurice",
+       "reliefClaimed": 763.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete reliefs that have been previously submitted. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-delete-delete-other-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/reliefs/other/{nino}/{taxYear}",
+  "summary": "Delete Other Reliefs",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve foreign reliefs. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-get-retrieve-foreign-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/reliefs/foreign/{nino}/{taxYear}",
+  "summary": "Retrieve Foreign Reliefs",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend foreign reliefs. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-put-create-and-amend-foreign-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/reliefs/foreign/{nino}/{taxYear}",
+  "summary": "Create and Amend Foreign Reliefs",
+  "bodies": [
+   {
+    "title": "Amend Foreign Reliefs",
+    "schema": {
+     "title": "Amend Foreign Reliefs",
+     "description": "Allows the amendments of foreign reliefs",
+     "type": "object",
+     "properties": {
+      "foreignTaxCreditRelief": {
+       "description": "Relief on foreign tax paid to another country on overseas income.",
+       "type": "object",
+       "properties": {
+        "amount": {
+         "description": "The amount of Foreign Tax Credit Relief (FTCR). The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "amount"
+       ]
+      },
+      "foreignIncomeTaxCreditRelief": {
+       "description": "Financial details about foreign income tax credit relief.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "countryCode": {
+          "description": "A three-letter code that represents a country name. The value must be ISO 3166-1 alpha-3",
+          "type": "string",
+          "example": "FRA"
+         },
+         "foreignTaxPaid": {
+          "description": "The amount of foreign Tax Paid on foreign income tax credit relief. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "taxableAmount": {
+          "description": "The taxable amount paid on foreign income tax credit relief. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "employmentLumpSum": {
+          "description": "A boolean indicating whether employment lump sum for foreign tax credit relief has been claimed.",
+          "type": "boolean",
+          "example": false
+         }
+        },
+        "required": [
+         "countryCode",
+         "taxableAmount",
+         "employmentLumpSum"
+        ]
+       }
+      },
+      "foreignTaxForFtcrNotClaimed": {
+       "description": "Object that holds the key value for foreign tax for FTCR not claimed",
+       "type": "object",
+       "properties": {
+        "amount": {
+         "description": "The amount paid on foreign tax not claimed (FTRC). The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       },
+       "required": [
+        "amount"
+       ]
+      }
+     }
+    },
+    "example": {
+     "foreignTaxCreditRelief": {
+      "amount": 2000.99
+     },
+     "foreignIncomeTaxCreditRelief": [
+      {
+       "countryCode": "FRA",
+       "taxableAmount": 1999.99,
+       "foreignTaxPaid": 1999.99,
+       "employmentLumpSum": false
+      }
+     ],
+     "foreignTaxForFtcrNotClaimed": {
+      "amount": 1999.99
+     }
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete foreign reliefs that have been previously submitted. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where the given expenses could not be found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-delete-delete-foreign-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/reliefs/foreign/{nino}/{taxYear}",
+  "summary": "Delete Foreign Reliefs",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve tax relief on pension contributions. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-get-retrieve-pensions-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/reliefs/pensions/{nino}/{taxYear}",
+  "summary": "Retrieve Pensions Reliefs",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend pensions reliefs for a tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-put-create-and-amend-pensions-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/reliefs/pensions/{nino}/{taxYear}",
+  "summary": "Create and Amend Pensions Reliefs",
+  "bodies": [
+   {
+    "title": "Amend Pensions Reliefs",
+    "schema": {
+     "title": "Amend Pensions Reliefs",
+     "description": "Allows the amendments of pensions reliefs",
+     "type": "object",
+     "properties": {
+      "pensionReliefs": {
+       "type": "object",
+       "description": "Object that holds the key value for pensions reliefs on.",
+       "properties": {
+        "regularPensionContributions": {
+         "type": "number",
+         "description": "The total amount of regular pension contributions.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "oneOffPensionContributionsPaid": {
+         "type": "number",
+         "description": "The amount of one off pension contributions paid.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "retirementAnnuityPayments": {
+         "type": "number",
+         "description": "The amount of retirement annuity payments.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "paymentToEmployersSchemeNoTaxRelief": {
+         "type": "number",
+         "description": "The amount of payments to employers scheme.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "overseasPensionSchemeContributions": {
+         "type": "number",
+         "description": "The amount of overseas pension scheme contributions.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      }
+     },
+     "required": [
+      "pensionReliefs"
+     ]
+    },
+    "example": {
+     "pensionReliefs": {
+      "regularPensionContributions": 1999.99,
+      "oneOffPensionContributionsPaid": 1999.99,
+      "retirementAnnuityPayments": 1999.99,
+      "paymentToEmployersSchemeNoTaxRelief": 1999.99,
+      "overseasPensionSchemeContributions": 1999.99
+     }
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete tax relief on pension contributions for a tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-delete-delete-pensions-reliefs",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/reliefs/pensions/{nino}/{taxYear}",
+  "summary": "Delete Pensions Reliefs",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve charitable giving tax relief for a tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-get-retrieve-charitable-giving-tax-relief",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/reliefs/charitable-giving/{nino}/{taxYear}",
+  "summary": "Retrieve Charitable Giving Tax Relief",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create and amend charitable giving tax relief for a tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no income source was found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-put-create-and-amend-charitable-giving-tax-relief",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/reliefs/charitable-giving/{nino}/{taxYear}",
+  "summary": "Create and Amend Charitable Giving Tax Relief",
+  "bodies": [
+   {
+    "title": "TY 2024-25 or before",
+    "schema": {
+     "title": "TY 2024-25 or before",
+     "type": "object",
+     "properties": {
+      "giftAidPayments": {
+       "description": "An object containing Gift Aid payments made to charities for the specified tax year.",
+       "type": "object",
+       "properties": {
+        "nonUkCharities": {
+         "description": "An object containing Gift Aid payments made to charities for the specified tax year.",
+         "type": "object",
+         "properties": {
+          "charityNames": {
+           "description": "List of all the names of all non-UK charities that received Gift Aid payments. This is mandatory if amount is greater than zero. Must not be empty or contain only whitespace.",
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 75,
+            "pattern": "^[A-Za-z0-9 &'\\(\\)\\*,\\-\\./@\u00a3]{1,75}$"
+           }
+          },
+          "totalAmount": {
+           "description": "The total amount of Gift Aid payments made to non-UK charities for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+           "type": "number",
+           "multipleOf": 0.01,
+           "minimum": 0,
+           "maximum": 99999999999.99,
+           "example": 2000.99
+          }
+         },
+         "required": [
+          "totalAmount"
+         ]
+        },
+        "totalAmount": {
+         "description": "The total amount of Gift Aid payments made for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "oneOffAmount": {
+         "description": "The amount of one-off Gift Aid payments made for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "amountTreatedAsPreviousTaxYear": {
+         "description": "The amount of Gift Aid payments made within the specified tax year that should be treated as if they were made in the previous tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "amountTreatedAsSpecifiedTaxYear": {
+         "description": "The amount of Gift Aid payments brought forward from the following tax year, treated as if made in the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "gifts": {
+       "description": "An object containing gifts made to charities for the specified tax year.",
+       "type": "object",
+       "properties": {
+        "nonUkCharities": {
+         "description": "An object containing gifts made to non-UK charities for the specified tax year.",
+         "type": "object",
+         "properties": {
+          "charityNames": {
+           "description": "List of all the names of all non-UK charities that received gifts. This is mandatory if amount is greater than zero. Must not be empty or contain only whitespace.",
+           "type": "array",
+           "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 75,
+            "pattern": "^[A-Za-z0-9 &'\\(\\)\\*,\\-\\./@\u00a3]{1,75}$"
+           }
+          },
+          "totalAmount": {
+           "description": "The total value of shares, securities or land and buildings gifted to non-UK charities for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+           "type": "number",
+           "multipleOf": 0.01,
+           "minimum": 0,
+           "maximum": 99999999999.99,
+           "example": 2000.99
+          }
+         },
+         "required": [
+          "totalAmount"
+         ]
+        },
+        "landAndBuildings": {
+         "description": "The value of land and buildings gifted to charity for the specified tax year. This should include any costs of the gift or sale, such as legal or valuer's fees. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "sharesOrSecurities": {
+         "description": "The value of shares or securities gifted to charity for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      }
+     }
+    },
+    "example": {
+     "giftAidPayments": {
+      "nonUkCharities": {
+       "charityNames": [
+        "non-UK charity 1",
+        "non-UK charity 2"
+       ],
+       "totalAmount": 1000.12
+      },
+      "totalAmount": 1000.12,
+      "oneOffAmount": 1000.12,
+      "amountTreatedAsPreviousTaxYear": 1000.12,
+      "amountTreatedAsSpecifiedTaxYear": 1000.12
+     },
+     "gifts": {
+      "nonUkCharities": {
+       "charityNames": [
+        "non-UK charity 1",
+        "non-UK charity 2"
+       ],
+       "totalAmount": 1000.12
+      },
+      "landAndBuildings": 1000.12,
+      "sharesOrSecurities": 1000.12
+     }
+    }
+   },
+   {
+    "title": "TY 2025-26 onwards",
+    "schema": {
+     "title": "TY 2025-26 onwards",
+     "type": "object",
+     "properties": {
+      "giftAidPayments": {
+       "description": "An object containing Gift Aid payments made to charities for the specified tax year.",
+       "type": "object",
+       "properties": {
+        "totalAmount": {
+         "description": "The total amount of Gift Aid payments made for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "oneOffAmount": {
+         "description": "The amount of one-off Gift Aid payments made for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "amountTreatedAsPreviousTaxYear": {
+         "description": "The amount of Gift Aid payments made within the specified tax year that should be treated as if they were made in the previous tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "amountTreatedAsSpecifiedTaxYear": {
+         "description": "The amount of Gift Aid payments brought forward from the following tax year, treated as if made in the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "gifts": {
+       "description": "An object containing gifts made to charities for the specified tax year.",
+       "type": "object",
+       "properties": {
+        "landAndBuildings": {
+         "description": "The value of land and buildings gifted to charity for the specified tax year. This should include any costs of the gift or sale, such as legal or valuer's fees. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "sharesOrSecurities": {
+         "description": "The value of shares or securities gifted to charity for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "example": 2000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      }
+     }
+    },
+    "example": {
+     "giftAidPayments": {
+      "totalAmount": 1000.12,
+      "oneOffAmount": 1000.12,
+      "amountTreatedAsPreviousTaxYear": 1000.12,
+      "amountTreatedAsSpecifiedTaxYear": 1000.12
+     },
+     "gifts": {
+      "landAndBuildings": 1000.12,
+      "sharesOrSecurities": 1000.12
+     }
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete charitable giving tax relief for a tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-reliefs-delete-delete-charitable-giving-tax-relief",
+  "apiKey": "individuals-reliefs-api",
+  "api": "Individuals Reliefs",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/reliefs/charitable-giving/{nino}/{taxYear}",
+  "summary": "Delete Charitable Giving Tax Relief",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows the customer to transfer up to \u00a31,260 of their personal allowance to their spouse or civil partner. A National Insurance Number must be provided.",
+  "scenarios": [
+   {
+    "value": "DECEASED_RECIPIENT",
+    "desc": "Simulates the scenario in which the supplied spouse or civil partner has been flagged as deceased."
+   },
+   {
+    "value": "CLAIM_ALREADY_EXISTS",
+    "desc": "Simulates the scenario in which a Marriage Allowance claim already exists for the supplied NINO."
+   },
+   {
+    "value": "INVALID_REQUEST",
+    "desc": "Simulates the scenario in which a request cannot be made as the current NINO supplied is invalid."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-disclosures-post-create-marriage-allowance",
+  "apiKey": "individuals-disclosures-api",
+  "api": "Individuals Disclosures",
+  "version": "2.0",
+  "method": "POST",
+  "path": "/individuals/disclosures/marriage-allowance/{nino}",
+  "summary": "Create Marriage Allowance",
+  "bodies": [
+   {
+    "title": "Create Marriage Allowance Request",
+    "schema": {
+     "title": "Create Marriage Allowance Request",
+     "description": "Create Marriage Allowance Request",
+     "type": "object",
+     "properties": {
+      "spouseOrCivilPartnerNino": {
+       "type": "string",
+       "description": "Your spouse or civil partner's National Insurance number.",
+       "pattern": "^((?!(BG|GB|KN|NK|NT|TN|ZZ)|(D|F|I|Q|U|V)[A-Z]|[A-Z](D|F|I|O|Q|U|V))[A-Z]{2})[0-9]{6}[A-D]$",
+       "example": "AA999999A"
+      },
+      "spouseOrCivilPartnerFirstName": {
+       "type": "string",
+       "description": "Your spouse or civil partner's first name. Must not be empty or contain only whitespace.",
+       "minLength": 1,
+       "maxLength": 35,
+       "example": "John"
+      },
+      "spouseOrCivilPartnerSurname": {
+       "type": "string",
+       "description": "Your spouse or civil partner's surname. Must not be empty or contain only whitespace.",
+       "minLength": 1,
+       "maxLength": 35,
+       "example": "Smith"
+      },
+      "spouseOrCivilPartnerDateOfBirth": {
+       "type": "string",
+       "description": "The date of birth of your spouse or civil partner in the format YYYY-MM-DD.",
+       "format": "date",
+       "example": "1998-04-06"
+      }
+     },
+     "required": [
+      "spouseOrCivilPartnerSurname",
+      "spouseOrCivilPartnerNino"
+     ]
+    },
+    "example": {
+     "spouseOrCivilPartnerNino": "TC663795B",
+     "spouseOrCivilPartnerFirstName": "John",
+     "spouseOrCivilPartnerSurname": "Smith",
+     "spouseOrCivilPartnerDateOfBirth": "1987-10-18"
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to retrieve data related to disclosures, for a given tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   },
+   {
+    "value": "DYNAMIC",
+    "desc": "The following response values will change to correspond to the values submitted in the request: \u2022 submittedOn \u2022 taxYear"
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-disclosures-get-retrieve-disclosures",
+  "apiKey": "individuals-disclosures-api",
+  "api": "Individuals Disclosures",
+  "version": "2.0",
+  "method": "GET",
+  "path": "/individuals/disclosures/{nino}/{taxYear}",
+  "summary": "Retrieve Disclosures",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to create and amend data related to disclosures, for a given tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "VOLUNTARY_CLASS2_CANNOT_BE_CHANGED",
+    "desc": "Simulates the scenario where Voluntary Class 2 NICs cannot be changed."
+   },
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-disclosures-put-create-and-amend-disclosures",
+  "apiKey": "individuals-disclosures-api",
+  "api": "Individuals Disclosures",
+  "version": "2.0",
+  "method": "PUT",
+  "path": "/individuals/disclosures/{nino}/{taxYear}",
+  "summary": "Create and Amend Disclosures",
+  "bodies": [
+   {
+    "title": "Before TY 2026-27",
+    "schema": {
+     "title": "Before TY 2026-27",
+     "description": "Create and Amend Disclosures Request",
+     "type": "object",
+     "properties": {
+      "taxAvoidance": {
+       "type": "array",
+       "description": "Details of tax avoidance scheme.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "srn": {
+          "type": "string",
+          "description": "Scheme Reference Number (SRN) of the tax avoidance scheme.",
+          "example": "14211123",
+          "pattern": "^[0-9]{8}$"
+         },
+         "taxYear": {
+          "type": "string",
+          "description": "The tax year in which the expected advantage arises, in the format `YYYY-YY`",
+          "example": "2020-21"
+         }
+        },
+        "required": [
+         "srn",
+         "taxYear"
+        ]
+       }
+      },
+      "class2Nics": {
+       "type": "object",
+       "description": "Object containing the Voluntary Class 2 National Insurance Contributions toggle.",
+       "properties": {
+        "class2VoluntaryContributions": {
+         "type": "boolean",
+         "description": "Indicates whether Voluntary Class 2 contributions are to be captured. The value can only be set to true.",
+         "example": true
+        }
+       }
+      }
+     }
+    },
+    "example": {
+     "taxAvoidance": [
+      {
+       "srn": "14211123",
+       "taxYear": "2020-21"
+      }
+     ],
+     "class2Nics": {
+      "class2VoluntaryContributions": true
+     }
+    }
+   },
+   {
+    "title": "TY 2026-27 onwards",
+    "schema": {
+     "title": "TY 2026-27 onwards",
+     "description": "Create and Amend Disclosures Request",
+     "type": "object",
+     "properties": {
+      "taxAvoidance": {
+       "type": "array",
+       "description": "Details of tax avoidance scheme.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "srn": {
+          "type": "string",
+          "description": "Scheme Reference Number (SRN) of the tax avoidance scheme.",
+          "example": "14211123",
+          "pattern": "^[0-9]{8}$"
+         },
+         "taxYear": {
+          "type": "string",
+          "description": "The tax year in which the expected advantage arises, in the format `YYYY-YY`",
+          "example": "2020-21"
+         },
+         "supplementaryInformation": {
+          "type": "string",
+          "description": "[Test only] Additional information relating to counter-avoidance disclosures. Must not be empty or contain only whitespace.",
+          "example": "Additional information relating to a counter-avoidance disclosure and the circumstances being disclosed.",
+          "pattern": "^[A-Za-z0-9 &'\"()*,\\-./@\u00a3]{1,4000}$"
+         }
+        },
+        "required": [
+         "srn",
+         "taxYear"
+        ]
+       }
+      },
+      "class2Nics": {
+       "type": "object",
+       "description": "Object containing the Voluntary Class 2 National Insurance Contributions toggle.",
+       "properties": {
+        "class2VoluntaryContributions": {
+         "type": "boolean",
+         "description": "Indicates whether Voluntary Class 2 contributions are to be captured. The value can only be set to true.",
+         "example": true
+        }
+       }
+      }
+     }
+    },
+    "example": {
+     "taxAvoidance": [
+      {
+       "srn": "14211123",
+       "taxYear": "2026-27",
+       "supplementaryInformation": "Additional information relating to a counter-avoidance disclosure and the circumstances being disclosed."
+      }
+     ],
+     "class2Nics": {
+      "class2VoluntaryContributions": true
+     }
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to delete data related to disclosures, for a given tax year. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-disclosures-delete-delete-disclosures",
+  "apiKey": "individuals-disclosures-api",
+  "api": "Individuals Disclosures",
+  "version": "2.0",
+  "method": "DELETE",
+  "path": "/individuals/disclosures/{nino}/{taxYear}",
+  "summary": "Delete Disclosures",
+  "bodies": []
  }
 ]

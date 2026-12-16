@@ -996,9 +996,9 @@
     "sendAdj": "Enviar ajustes a HMRC",
     "noAdj": "No hace falta ajustar",
     "step3": "Añade todo lo demás del año",
-    "step3Body": "Antes del cálculo final, asegúrate de que HMRC tiene todos tus ingresos del año. Las desgravaciones por bienes de capital, el uso privado, los intereses del ahorro, los dividendos y Gift Aid están en la página de ajustes anuales. Después marca abajo cualquier otra cosa que tuvieras en el año. Solo hay que rellenar lo que marques.",
+    "step3Body": "Antes del cálculo final, asegúrate de que HMRC tiene todos tus ingresos del año. Las desgravaciones por bienes de capital y el uso privado de tu negocio están en la página de ajustes anuales. Después marca abajo todo lo demás que tuvieras en el año, como intereses, dividendos, pagos a pensiones o Gift Aid. Solo hay que rellenar lo que marques.",
     "goAdjustments": "Ir a los ajustes anuales",
-    "notCovered": "MTD Buddy no cubre ganancias de capital, ingresos extranjeros distintos de inmuebles ni otros ingresos no indicados aquí. Si tienes alguno, decláralo en los <hmrc>servicios en línea de HMRC</hmrc> u <sw>otro software compatible</sw> antes de la declaración final.",
+    "notCovered": "MTD Buddy no cubre ganancias de capital ni otros ingresos no indicados aquí. Si tienes alguno, decláralo en los <hmrc>servicios en línea de HMRC</hmrc> u <sw>otro software compatible</sw> antes de la declaración final.",
     "step4": "Obtén tu cálculo final de impuestos",
     "calcNote": "Este cálculo se basa solo en la información que HMRC ha recibido sobre tus ingresos y gastos de {year}. Puede cambiar si HMRC recibe más información.",
     "calcNoteAgent": "Este cálculo se basa solo en la información que HMRC ha recibido sobre los ingresos y gastos de tu cliente de {year}. Puede cambiar si HMRC recibe más información.",
@@ -1061,7 +1061,16 @@
       "pension-charges": "Ahorro para la jubilación por encima de tu límite anual",
       "losses": "Una pérdida del negocio o pérdidas de años anteriores",
       "liability": "Una pérdida del próximo año fiscal trasladada a este",
-      "other-expenses": "Pagos a sindicatos por prestaciones por fallecimiento o regalías de patentes que pagaste"
+      "other-expenses": "Pagos a sindicatos por prestaciones por fallecimiento o regalías de patentes que pagaste",
+      "uk-interest": "Intereses de cuentas en bancos o building societies del Reino Unido",
+      "uk-dividends": "Dividendos de empresas o fondos del Reino Unido",
+      "foreign-interest": "Intereses del extranjero",
+      "foreign-dividends": "Dividendos de empresas extranjeras",
+      "securities": "Intereses de gilts, bonos u otros valores",
+      "pension-reliefs": "Pagos que hiciste a una pensión privada",
+      "charity": "Donaciones con Gift Aid o regalos a organizaciones benéficas",
+      "marriage": "Transferir parte de tu Personal Allowance a tu cónyuge o pareja civil (Marriage Allowance)",
+      "class2": "Pagar National Insurance Class 2 voluntaria"
     }
   },
   "yearEndJobs": {
@@ -1108,7 +1117,12 @@
     "left": "Fecha en que te fuiste (si te fuiste)",
     "isPension": "Es una pensión de empresa, no un empleo",
     "adding": "Añadiendo…",
-    "addJob": "Añadir empleo"
+    "addJob": "Añadir empleo",
+    "studentLoan": "Préstamo estudiantil",
+    "slUg": "Préstamo estudiantil descontado (plan 1, 2, 4 o 5) (opcional)",
+    "slPg": "Préstamo de posgrado descontado (opcional)",
+    "slHint": "Aparece en tu P60 o en tu última nómina. HMRC calcula lo que aún debas según tu plan.",
+    "errStudentLoan": "Introduce los importes del préstamo en libras o déjalos vacíos."
   },
   "yePlainUi": {
     "errAmount": "introduce un importe en libras.",
@@ -1313,6 +1327,70 @@
       "carryBackLossesDecrease_incomeTax": "Reducción del impuesto sobre la renta",
       "carryBackLossesDecrease_class4": "Reducción de la National Insurance de clase 4",
       "carryBackLossesDecrease_capitalGainsTax": "Reducción del impuesto sobre ganancias de capital"
+    },
+    "securities": {
+      "intro": "Intereses de gilts del gobierno británico, bonos corporativos y pagarés. No los intereses de cuentas bancarias o de building societies.",
+      "securities_grossAmount": "Intereses antes de impuestos",
+      "securities_taxTakenOff": "Impuesto británico descontado",
+      "securities_taxTakenOff_hint": "Introduce 0 si no hay.",
+      "securities_netAmount": "Intereses después de impuestos"
+    },
+    "foreign-interest": {
+      "intro": "Intereses de cuentas bancarias o ahorros fuera del Reino Unido. Añade una entrada por país.",
+      "item_Country": "País",
+      "add_Country": "Añadir otro país",
+      "countryCode": "País de origen",
+      "amountBeforeTax": "Intereses antes de impuestos extranjeros",
+      "taxTakenOff": "Impuesto extranjero descontado",
+      "specialWithholdingTax": "Retención especial",
+      "specialWithholdingTax_hint": "Poco común: solo en algunos acuerdos de ahorro de la UE.",
+      "taxableAmount": "Importe sujeto a impuestos en el Reino Unido",
+      "taxableAmount_hint": "Normalmente el importe antes del impuesto extranjero.",
+      "foreignTaxCreditRelief": "Solicitar Foreign Tax Credit Relief por el impuesto descontado"
+    },
+    "uk-dividends": {
+      "intro": "Aparecen en tus comprobantes de dividendos o en el resumen fiscal de tu plataforma. No incluyas dividendos dentro de un ISA.",
+      "ukDividends": "Dividendos de empresas británicas",
+      "ukDividends_hint": "Incluida tu propia sociedad limitada y los planes de acciones para empleados.",
+      "otherUkDividends": "Dividendos de unit trusts, OEIC e investment trusts británicos"
+    },
+    "foreign-dividends": {
+      "intro": "Dividendos de empresas fuera del Reino Unido. Añade una entrada por país.",
+      "item_Country": "País",
+      "add_Country": "Añadir otro país",
+      "countryCode": "País de origen",
+      "amountBeforeTax": "Dividendos antes de impuestos extranjeros",
+      "taxTakenOff": "Impuesto extranjero descontado",
+      "specialWithholdingTax": "Retención especial",
+      "specialWithholdingTax_hint": "Poco común: solo en algunos acuerdos de ahorro de la UE.",
+      "taxableAmount": "Importe sujeto a impuestos en el Reino Unido",
+      "taxableAmount_hint": "Normalmente el importe antes del impuesto extranjero.",
+      "foreignTaxCreditRelief": "Solicitar Foreign Tax Credit Relief por el impuesto descontado"
+    },
+    "pension-reliefs": {
+      "intro": "Pagos que hiciste tú, por ejemplo a una pensión personal o SIPP. No incluyas lo que tu empleador descontó de tu sueldo antes de impuestos.",
+      "pensionReliefs_regularPensionContributions": "Pagos periódicos a pensiones personales",
+      "pensionReliefs_regularPensionContributions_hint": "Lo que pagaste. Tu proveedor añade la desgravación al tipo básico: no la incluyas.",
+      "pensionReliefs_oneOffPensionContributionsPaid": "Pagos puntuales a pensiones personales",
+      "pensionReliefs_oneOffPensionContributionsPaid_hint": "Ya incluidos en la línea anterior.",
+      "pensionReliefs_retirementAnnuityPayments": "Pagos a un retirement annuity contract",
+      "pensionReliefs_retirementAnnuityPayments_hint": "Pólizas antiguas contratadas antes de julio de 1988.",
+      "pensionReliefs_paymentToEmployersSchemeNoTaxRelief": "Pagos a una pensión de empresa que no recibieron desgravación",
+      "pensionReliefs_overseasPensionSchemeContributions": "Pagos a un plan de pensiones extranjero"
+    },
+    "charity": {
+      "intro": "Donaciones con Gift Aid: introduce lo que pagaste realmente. La organización recupera el impuesto al tipo básico; si pagas al tipo superior, recuperas más.",
+      "giftAidPayments_totalAmount": "Donaciones con Gift Aid del año",
+      "giftAidPayments_oneOffAmount": "De las cuales, donaciones puntuales",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear": "Donaciones que se tratan como del año fiscal anterior",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear_hint": "Solo si eliges trasladar parte hacia atrás.",
+      "giftAidPayments_amountTreatedAsSpecifiedTaxYear": "Donaciones hechas después del 5 de abril que se tratan como de este año",
+      "gifts_sharesOrSecurities": "Valor de acciones o valores donados a una organización benéfica",
+      "gifts_landAndBuildings": "Valor de terrenos o edificios donados a una organización benéfica"
+    },
+    "class2": {
+      "intro": "Si tus beneficios como autónomo estuvieron por debajo del Small Profits Threshold, puedes pagar la Class 2 voluntariamente para proteger tu pensión estatal y algunas prestaciones. Una vez que HMRC lo tiene para el año, no se puede deshacer.",
+      "class2Nics_class2VoluntaryContributions": "Quiero pagar National Insurance Class 2 voluntaria este año"
     }
   },
   "adjustmentsPage": {
@@ -1476,5 +1554,53 @@
       "whichApplies": "{label}: ¿cuál se aplica?",
       "option": "Opción {n}"
     }
+  },
+  "yeSavings": {
+    "intro": "Añade cada cuenta de banco o building society del Reino Unido que te pagó intereses, con los intereses del año. Aparecen en el extracto anual del banco. No incluyas ISAs.",
+    "notOn": "HMRC todavía no ha activado esto para MTD Buddy. Por ahora no puedes enviarlo desde aquí.",
+    "loading": "Obteniendo tus cuentas de ahorro de HMRC…",
+    "none": "HMRC todavía no tiene cuentas de ahorro tuyas.",
+    "loadingShort": "Cargando…",
+    "noAmount": "Aún sin intereses de {year}",
+    "interest": "Intereses",
+    "taxedInterest": "Intereses con impuesto descontado",
+    "addAmount": "Añadir intereses",
+    "changeAmount": "Cambiar",
+    "saved": "{name} guardada en HMRC.",
+    "added": "{name} añadida.",
+    "addBtn": "+ Añadir una cuenta",
+    "untaxedLabel": "Intereses pagados sin descontar impuestos",
+    "untaxedHint": "Casi todos los intereses bancarios se pagan así.",
+    "taxedLabel": "Intereses pagados tras descontar impuestos (opcional)",
+    "taxedHint": "Poco común: solo si el extracto muestra impuesto descontado.",
+    "accountName": "Nombre de la cuenta",
+    "namePlaceholder": "Nationwide easy saver",
+    "nameHint": "Cualquier nombre que reconozcas. Hasta 32 letras, números y signos sencillos.",
+    "zeroToRemove": "Para quitar los intereses de este año, introduce 0.",
+    "errAmount": "Introduce los intereses en libras.",
+    "errName": "Introduce un nombre de cuenta: hasta 32 letras, números y signos sencillos.",
+    "saving": "Guardando…",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "addTitle": "Añadir una cuenta de ahorro",
+    "adding": "Añadiendo…",
+    "addAccount": "Añadir cuenta"
+  },
+  "yeMarriage": {
+    "intro": "Puedes ceder £1,260 de tu Personal Allowance a tu cónyuge o pareja civil, lo que reduce su impuesto hasta £252 al año. Se envía una vez y continúa cada año hasta que se cancele.",
+    "rule1": "Tus ingresos están por debajo de tu Personal Allowance (normalmente £12,570).",
+    "rule2": "Tu cónyuge o pareja civil solo paga impuestos al tipo básico.",
+    "rule3": "Estáis casados o en pareja civil (vivir juntos no basta).",
+    "notOn": "HMRC todavía no ha activado esto para MTD Buddy. Por ahora no puedes enviarlo desde aquí.",
+    "first": "Su nombre (opcional)",
+    "surname": "Su apellido",
+    "nino": "Su número de National Insurance",
+    "dob": "Su fecha de nacimiento (opcional)",
+    "sure": "Los tres puntos anteriores son ciertos y quiero transferir parte de mi Personal Allowance.",
+    "errFields": "Introduce su apellido y un número de National Insurance válido, como QQ123456C.",
+    "errSure": "Marca la casilla para confirmar.",
+    "done": "Enviado a HMRC.",
+    "sending": "Enviando…",
+    "send": "Enviar a HMRC"
   }
 }

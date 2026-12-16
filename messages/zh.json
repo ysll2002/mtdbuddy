@@ -996,9 +996,9 @@
     "sendAdj": "把调整发送给 HMRC",
     "noAdj": "无需调整",
     "step3": "添加本年度的其他所有内容",
-    "step3Body": "在最终计算之前，确保 HMRC 掌握你本年度的全部收入。资本免税额、私人用途、储蓄利息、股息和 Gift Aid 在年度调整页面。然后在下面勾选你本年度的其他情况，只需填写勾选的部分。",
+    "step3Body": "在最终计算之前，确保 HMRC 掌握你本年度的全部收入。业务的资本免税额和私人用途在年度调整页面。然后在下面勾选你本年度的其他情况，例如利息、股息、养老金缴款或 Gift Aid，只需填写勾选的部分。",
     "goAdjustments": "前往年度调整",
-    "notCovered": "MTD Buddy 不支持资本利得、房产以外的海外收入或这里没有列出的其他收入。如有，请在最终申报前通过 <hmrc>HMRC 在线服务</hmrc>或<sw>其他兼容软件</sw>申报。",
+    "notCovered": "MTD Buddy 不支持资本利得或这里没有列出的其他收入。如有，请在最终申报前通过 <hmrc>HMRC 在线服务</hmrc>或<sw>其他兼容软件</sw>申报。",
     "step4": "获取你的最终税额计算",
     "calcNote": "此计算仅基于 HMRC 收到的你 {year} 的收入和支出信息。如 HMRC 收到更多信息，结果可能会变。",
     "calcNoteAgent": "此计算仅基于 HMRC 收到的你客户 {year} 的收入和支出信息。如 HMRC 收到更多信息，结果可能会变。",
@@ -1061,7 +1061,16 @@
       "pension-charges": "超过年度免税额的养老金储蓄",
       "losses": "业务亏损或以前年度的亏损",
       "liability": "从下一税年结转回本年的亏损",
-      "other-expenses": "为身故福利支付的工会费用，或你支付的专利使用费"
+      "other-expenses": "为身故福利支付的工会费用，或你支付的专利使用费",
+      "uk-interest": "英国银行或房屋互助会账户的利息",
+      "uk-dividends": "英国公司或基金的股息",
+      "foreign-interest": "来自海外的利息",
+      "foreign-dividends": "海外公司的股息",
+      "securities": "英国国债、债券或其他证券的利息",
+      "pension-reliefs": "你向私人养老金缴纳的款项",
+      "charity": "Gift Aid 捐款或向慈善机构的捐赠",
+      "marriage": "把部分个人免税额转给配偶或民事伴侣（婚姻免税额）",
+      "class2": "自愿缴纳第 2 类国民保险（Class 2）"
     }
   },
   "yearEndJobs": {
@@ -1108,7 +1117,12 @@
     "left": "离职日期（如已离职）",
     "isPension": "这是职业养老金，不是工作",
     "adding": "正在添加……",
-    "addJob": "添加工作"
+    "addJob": "添加工作",
+    "studentLoan": "学生贷款",
+    "slUg": "已扣的学生贷款（计划 1、2、4 或 5）（选填）",
+    "slPg": "已扣的研究生贷款（选填）",
+    "slHint": "见 P60 或最后一张工资单。HMRC 会按你的还款计划算出还需还多少学生贷款。",
+    "errStudentLoan": "学生贷款金额请填英镑数，或留空。"
   },
   "yePlainUi": {
     "errAmount": "请输入英镑金额。",
@@ -1313,6 +1327,70 @@
       "carryBackLossesDecrease_incomeTax": "所得税减少额",
       "carryBackLossesDecrease_class4": "第 4 类国民保险减少额",
       "carryBackLossesDecrease_capitalGainsTax": "资本利得税减少额"
+    },
+    "securities": {
+      "intro": "来自英国国债（gilts）、公司债券和贷款票据的利息。不包括银行或房屋互助会账户的利息。",
+      "securities_grossAmount": "税前利息",
+      "securities_taxTakenOff": "已扣的英国税款",
+      "securities_taxTakenOff_hint": "没有就填 0。",
+      "securities_netAmount": "税后利息"
+    },
+    "foreign-interest": {
+      "intro": "来自英国以外的银行账户或储蓄的利息。每个国家填一项。",
+      "item_Country": "国家",
+      "add_Country": "再添加一个国家",
+      "countryCode": "来源国家",
+      "amountBeforeTax": "利息（扣外国税之前）",
+      "taxTakenOff": "已扣的外国税款",
+      "specialWithholdingTax": "特别预扣税",
+      "specialWithholdingTax_hint": "少见：只出现在部分欧盟储蓄安排中。",
+      "taxableAmount": "在英国应税的金额",
+      "taxableAmount_hint": "通常是扣外国税之前的金额。",
+      "foreignTaxCreditRelief": "为已扣税款申请外国税收抵免（Foreign Tax Credit Relief）"
+    },
+    "uk-dividends": {
+      "intro": "股息单或投资平台的税务汇总里有这些数字。ISA 里的股息不用填。",
+      "ukDividends": "英国公司的股息",
+      "ukDividends_hint": "包括你自己的有限公司和员工持股计划。",
+      "otherUkDividends": "英国单位信托、OEIC 和投资信托的股息"
+    },
+    "foreign-dividends": {
+      "intro": "来自英国以外公司的股息。每个国家填一项。",
+      "item_Country": "国家",
+      "add_Country": "再添加一个国家",
+      "countryCode": "来源国家",
+      "amountBeforeTax": "股息（扣外国税之前）",
+      "taxTakenOff": "已扣的外国税款",
+      "specialWithholdingTax": "特别预扣税",
+      "specialWithholdingTax_hint": "少见：只出现在部分欧盟储蓄安排中。",
+      "taxableAmount": "在英国应税的金额",
+      "taxableAmount_hint": "通常是扣外国税之前的金额。",
+      "foreignTaxCreditRelief": "为已扣税款申请外国税收抵免（Foreign Tax Credit Relief）"
+    },
+    "pension-reliefs": {
+      "intro": "你自己缴纳的款项，例如个人养老金或 SIPP。雇主从税前工资里扣的不用填。",
+      "pensionReliefs_regularPensionContributions": "定期缴入个人养老金的款项",
+      "pensionReliefs_regularPensionContributions_hint": "填你实际付的钱。养老金公司加上的基本税率退税不要算进去。",
+      "pensionReliefs_oneOffPensionContributionsPaid": "一次性缴入个人养老金的款项",
+      "pensionReliefs_oneOffPensionContributionsPaid_hint": "这部分已包含在上一行里。",
+      "pensionReliefs_retirementAnnuityPayments": "缴入退休年金合同的款项",
+      "pensionReliefs_retirementAnnuityPayments_hint": "1988 年 7 月以前买的老保单。",
+      "pensionReliefs_paymentToEmployersSchemeNoTaxRelief": "缴入职业养老金但没有获得税收减免的款项",
+      "pensionReliefs_overseasPensionSchemeContributions": "缴入海外养老金计划的款项"
+    },
+    "charity": {
+      "intro": "Gift Aid 捐款：填你实际付的钱。慈善机构会另外领回基本税率的税；如果你按高税率交税，你还能多退一些。",
+      "giftAidPayments_totalAmount": "本年度的 Gift Aid 捐款",
+      "giftAidPayments_oneOffAmount": "其中一次性捐款",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear": "要算作上一税年的捐款",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear_hint": "只有你选择往回结转时才填。",
+      "giftAidPayments_amountTreatedAsSpecifiedTaxYear": "4 月 5 日之后的捐款中要算作本年的部分",
+      "gifts_sharesOrSecurities": "捐给慈善机构的股票或证券价值",
+      "gifts_landAndBuildings": "捐给慈善机构的土地或房产价值"
+    },
+    "class2": {
+      "intro": "如果你的自雇利润低于小额利润门槛（Small Profits Threshold），可以自愿缴纳第 2 类国民保险，以保住国家养老金和部分福利。HMRC 收到这一年的选择后就不能撤回。",
+      "class2Nics_class2VoluntaryContributions": "我要自愿缴纳这一年的第 2 类国民保险"
     }
   },
   "adjustmentsPage": {
@@ -1476,5 +1554,53 @@
       "whichApplies": "{label}：适用哪一种？",
       "option": "选项 {n}"
     }
+  },
+  "yeSavings": {
+    "intro": "添加每个付你利息的英国银行或房屋互助会账户，并填上这一年的利息。银行的年度对账单上有。ISA 账户不用填。",
+    "notOn": "HMRC 还没为 MTD Buddy 开通这一项，暂时不能从这里提交。",
+    "loading": "正在从 HMRC 获取你的储蓄账户…",
+    "none": "HMRC 还没有你的储蓄账户。",
+    "loadingShort": "加载中…",
+    "noAmount": "还没有 {year} 的利息",
+    "interest": "利息",
+    "taxedInterest": "已扣税的利息",
+    "addAmount": "填写利息",
+    "changeAmount": "修改",
+    "saved": "{name} 已保存到 HMRC。",
+    "added": "已添加 {name}。",
+    "addBtn": "+ 添加账户",
+    "untaxedLabel": "未扣税的利息",
+    "untaxedHint": "几乎所有银行利息都是这样支付的。",
+    "taxedLabel": "已扣税后支付的利息（选填）",
+    "taxedHint": "少见：只有对账单上显示扣了税才填。",
+    "accountName": "账户名称",
+    "namePlaceholder": "例如 Nationwide easy saver",
+    "nameHint": "你能认出的任何名字即可。最多 32 个英文字母、数字和简单标点。",
+    "zeroToRemove": "要删除这一年的利息，请填 0。",
+    "errAmount": "请用英镑填写利息。",
+    "errName": "请填写账户名称：最多 32 个英文字母、数字和简单标点。",
+    "saving": "正在保存…",
+    "save": "保存",
+    "cancel": "取消",
+    "addTitle": "添加储蓄账户",
+    "adding": "正在添加…",
+    "addAccount": "添加账户"
+  },
+  "yeMarriage": {
+    "intro": "你可以把 £1,260 的个人免税额转给配偶或民事伴侣，对方每年最多少交 £252 税。只需提交一次，之后每年自动延续，直到取消。",
+    "rule1": "你的收入低于个人免税额（通常是 £12,570）。",
+    "rule2": "配偶或民事伴侣只按基本税率交税。",
+    "rule3": "你们已结婚或已登记民事伴侣关系（同居不算）。",
+    "notOn": "HMRC 还没为 MTD Buddy 开通这一项，暂时不能从这里提交。",
+    "first": "对方的名字（选填）",
+    "surname": "对方的姓",
+    "nino": "对方的国民保险号",
+    "dob": "对方的出生日期（选填）",
+    "sure": "以上三点都属实，我要转出部分个人免税额。",
+    "errFields": "请填写对方的姓和有效的国民保险号，例如 QQ123456C。",
+    "errSure": "请先勾选确认框。",
+    "done": "已提交给 HMRC。",
+    "sending": "正在提交…",
+    "send": "提交给 HMRC"
   }
 }

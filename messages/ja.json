@@ -996,9 +996,9 @@
     "sendAdj": "調整を HMRC に送信",
     "noAdj": "調整は不要",
     "step3": "年度のその他すべてを追加",
-    "step3Body": "最終計算の前に、HMRC が年度の所得をすべて把握していることを確認してください。資本控除、私的使用、預金利息、配当、Gift Aid は年次調整ページにあります。その後、年度中にあったものを下でチェックしてください。チェックした項目だけ入力が必要です。",
+    "step3Body": "最終計算の前に、HMRC が年度の所得をすべて把握していることを確認してください。事業の資本控除と私的使用は年次調整ページにあります。その後、利息、配当、年金の払込、Gift Aid など、年度中にあったものを下でチェックしてください。チェックした項目だけ入力が必要です。",
     "goAdjustments": "年次調整へ",
-    "notCovered": "MTD Buddy は譲渡所得、不動産以外の海外所得、ここにないその他の所得には対応していません。該当する場合は、最終申告の前に <hmrc>HMRC オンラインサービス</hmrc>または<sw>他の対応ソフト</sw>で申告してください。",
+    "notCovered": "MTD Buddy は譲渡所得や、ここにないその他の所得には対応していません。該当する場合は、最終申告の前に <hmrc>HMRC オンラインサービス</hmrc>または<sw>他の対応ソフト</sw>で申告してください。",
     "step4": "最終の税額計算を取得",
     "calcNote": "この計算は、HMRC が受け取った {year} のあなたの収入と経費の情報だけに基づいています。HMRC がさらに情報を受け取ると変わる場合があります。",
     "calcNoteAgent": "この計算は、HMRC が受け取った {year} のクライアントの収入と経費の情報だけに基づいています。HMRC がさらに情報を受け取ると変わる場合があります。",
@@ -1061,7 +1061,16 @@
       "pension-charges": "年間限度額を超えた年金拠出",
       "losses": "事業の損失、または過去の年度の損失",
       "liability": "翌年度から当年度へ繰り戻した損失",
-      "other-expenses": "死亡給付のための労働組合への支払い、または支払った特許使用料"
+      "other-expenses": "死亡給付のための労働組合への支払い、または支払った特許使用料",
+      "uk-interest": "英国の銀行・住宅金融組合口座の利息",
+      "uk-dividends": "英国の会社やファンドからの配当",
+      "foreign-interest": "海外からの利息",
+      "foreign-dividends": "海外の会社からの配当",
+      "securities": "英国国債（ギルト）、債券などの証券の利息",
+      "pension-reliefs": "個人年金に自分で払い込んだ金額",
+      "charity": "Gift Aid 付きの寄付、または慈善団体への寄贈",
+      "marriage": "個人控除の一部を配偶者・シビルパートナーに移す（Marriage Allowance）",
+      "class2": "任意で Class 2 国民保険を払う"
     }
   },
   "yearEndJobs": {
@@ -1108,7 +1117,12 @@
     "left": "退職日（退職した場合）",
     "isPension": "これは仕事ではなく企業年金です",
     "adding": "追加中…",
-    "addJob": "勤務先を追加"
+    "addJob": "勤務先を追加",
+    "studentLoan": "学生ローン",
+    "slUg": "差し引かれた学生ローン（プラン 1・2・4・5）（任意）",
+    "slPg": "差し引かれた大学院ローン（任意）",
+    "slHint": "P60 か最後の給与明細に載っています。残りの返済額は HMRC があなたのプランから計算します。",
+    "errStudentLoan": "学生ローンの金額をポンドで入力するか、空欄にしてください。"
   },
   "yePlainUi": {
     "errAmount": "ポンドで金額を入力してください。",
@@ -1313,6 +1327,70 @@
       "carryBackLossesDecrease_incomeTax": "所得税の減額",
       "carryBackLossesDecrease_class4": "クラス 4 国民保険料の減額",
       "carryBackLossesDecrease_capitalGainsTax": "譲渡所得税の減額"
+    },
+    "securities": {
+      "intro": "英国国債（ギルト）、社債、ローンノートの利息です。銀行・住宅金融組合口座の利息は含みません。",
+      "securities_grossAmount": "税引前の利息",
+      "securities_taxTakenOff": "差し引かれた英国の税",
+      "securities_taxTakenOff_hint": "なければ 0 を入れてください。",
+      "securities_netAmount": "税引後の利息"
+    },
+    "foreign-interest": {
+      "intro": "英国外の銀行口座や貯蓄からの利息です。国ごとに 1 件入れてください。",
+      "item_Country": "国",
+      "add_Country": "国を追加",
+      "countryCode": "受け取った国",
+      "amountBeforeTax": "外国税控除前の利息",
+      "taxTakenOff": "差し引かれた外国税",
+      "specialWithholdingTax": "特別源泉徴収税",
+      "specialWithholdingTax_hint": "まれです。一部の EU 貯蓄制度だけ。",
+      "taxableAmount": "英国で課税される金額",
+      "taxableAmount_hint": "通常は外国税控除前の金額です。",
+      "foreignTaxCreditRelief": "差し引かれた税について外国税額控除（Foreign Tax Credit Relief）を申請する"
+    },
+    "uk-dividends": {
+      "intro": "配当通知書や取引プラットフォームの税金サマリーに載っています。ISA 内の配当は除きます。",
+      "ukDividends": "英国の会社からの配当",
+      "ukDividends_hint": "自分の会社や従業員持株制度からの配当も含みます。",
+      "otherUkDividends": "英国のユニットトラスト・OEIC・投資信託からの配当"
+    },
+    "foreign-dividends": {
+      "intro": "英国外の会社からの配当です。国ごとに 1 件入れてください。",
+      "item_Country": "国",
+      "add_Country": "国を追加",
+      "countryCode": "受け取った国",
+      "amountBeforeTax": "外国税控除前の配当",
+      "taxTakenOff": "差し引かれた外国税",
+      "specialWithholdingTax": "特別源泉徴収税",
+      "specialWithholdingTax_hint": "まれです。一部の EU 貯蓄制度だけ。",
+      "taxableAmount": "英国で課税される金額",
+      "taxableAmount_hint": "通常は外国税控除前の金額です。",
+      "foreignTaxCreditRelief": "差し引かれた税について外国税額控除（Foreign Tax Credit Relief）を申請する"
+    },
+    "pension-reliefs": {
+      "intro": "個人年金や SIPP など、自分で払い込んだ分です。雇用主が税引前の給与から差し引いた分は除きます。",
+      "pensionReliefs_regularPensionContributions": "個人年金への定期的な払込",
+      "pensionReliefs_regularPensionContributions_hint": "実際に払った額です。年金会社が上乗せする基本税率分の還付は含めません。",
+      "pensionReliefs_oneOffPensionContributionsPaid": "個人年金への一時的な払込",
+      "pensionReliefs_oneOffPensionContributionsPaid_hint": "上の行にすでに含まれている分です。",
+      "pensionReliefs_retirementAnnuityPayments": "退職年金契約（retirement annuity contract）への払込",
+      "pensionReliefs_retirementAnnuityPayments_hint": "1988 年 7 月より前に契約した古い保険です。",
+      "pensionReliefs_paymentToEmployersSchemeNoTaxRelief": "税の控除を受けていない職場年金への払込",
+      "pensionReliefs_overseasPensionSchemeContributions": "海外の年金制度への払込"
+    },
+    "charity": {
+      "intro": "Gift Aid の寄付：実際に払った額を入れてください。慈善団体が基本税率分を別に受け取り、高税率の方はさらに還付を受けられます。",
+      "giftAidPayments_totalAmount": "その年の Gift Aid 付き寄付",
+      "giftAidPayments_oneOffAmount": "うち一回限りの寄付",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear": "前の税年に行ったものとして扱う寄付",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear_hint": "一部を前年に繰り戻す場合だけ。",
+      "giftAidPayments_amountTreatedAsSpecifiedTaxYear": "4 月 5 日より後の寄付のうち、この年のものとして扱う分",
+      "gifts_sharesOrSecurities": "慈善団体に贈った株式・証券の価値",
+      "gifts_landAndBuildings": "慈善団体に贈った土地・建物の価値"
+    },
+    "class2": {
+      "intro": "自営業の利益が Small Profits Threshold を下回った場合、国の年金や一部の給付を守るために Class 2 を任意で払えます。HMRC がその年の分を受け取ると取り消せません。",
+      "class2Nics_class2VoluntaryContributions": "この年の Class 2 国民保険を任意で払う"
     }
   },
   "adjustmentsPage": {
@@ -1476,5 +1554,53 @@
       "whichApplies": "{label}：どれに該当しますか？",
       "option": "選択肢 {n}"
     }
+  },
+  "yeSavings": {
+    "intro": "利息が付いた英国の銀行・住宅金融組合の口座ごとに、その年の利息を入れてください。銀行の年間明細に載っています。ISA は除きます。",
+    "notOn": "HMRC はまだ MTD Buddy でこの項目を有効にしていません。今はここから送れません。",
+    "loading": "HMRC から預金口座を取得しています…",
+    "none": "HMRC にはまだあなたの預金口座がありません。",
+    "loadingShort": "読み込み中…",
+    "noAmount": "{year} の利息はまだありません",
+    "interest": "利息",
+    "taxedInterest": "税引後の利息",
+    "addAmount": "利息を入れる",
+    "changeAmount": "変更",
+    "saved": "{name} を HMRC に保存しました。",
+    "added": "{name} を追加しました。",
+    "addBtn": "+ 口座を追加",
+    "untaxedLabel": "税を引かれずに支払われた利息",
+    "untaxedHint": "銀行の利息はほぼすべてこの形です。",
+    "taxedLabel": "税を引いた後に支払われた利息（任意）",
+    "taxedHint": "まれです。明細に税の控除がある場合だけ。",
+    "accountName": "口座名",
+    "namePlaceholder": "Nationwide easy saver",
+    "nameHint": "自分で分かる名前で構いません。英数字と簡単な記号で 32 文字まで。",
+    "zeroToRemove": "この年の利息を消すには 0 を入れてください。",
+    "errAmount": "利息をポンドで入力してください。",
+    "errName": "口座名を入力してください（英数字と簡単な記号で 32 文字まで）。",
+    "saving": "保存中…",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "addTitle": "預金口座を追加",
+    "adding": "追加中…",
+    "addAccount": "口座を追加"
+  },
+  "yeMarriage": {
+    "intro": "個人控除のうち £1,260 を配偶者・シビルパートナーに移せます。相手の税金が年に最大 £252 下がります。一度送れば、取り消すまで毎年続きます。",
+    "rule1": "あなたの所得が個人控除額（通常 £12,570）より少ない。",
+    "rule2": "配偶者・シビルパートナーは基本税率でしか課税されていない。",
+    "rule3": "結婚しているかシビルパートナーシップを結んでいる（同居だけでは不可）。",
+    "notOn": "HMRC はまだ MTD Buddy でこの項目を有効にしていません。今はここから送れません。",
+    "first": "相手の名（任意）",
+    "surname": "相手の姓",
+    "nino": "相手の国民保険番号",
+    "dob": "相手の生年月日（任意）",
+    "sure": "上の 3 点はすべて当てはまり、個人控除の一部を移したい。",
+    "errFields": "相手の姓と、QQ123456C のような有効な国民保険番号を入力してください。",
+    "errSure": "先に確認のチェックを入れてください。",
+    "done": "HMRC に送りました。",
+    "sending": "送信中…",
+    "send": "HMRC に送る"
   }
 }

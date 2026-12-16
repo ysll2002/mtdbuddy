@@ -996,9 +996,9 @@
     "sendAdj": "조정을 HMRC에 보내기",
     "noAdj": "조정 필요 없음",
     "step3": "올해의 나머지 모두 추가",
-    "step3Body": "최종 계산 전에 HMRC가 올해 소득을 모두 갖고 있는지 확인하세요. 자본 공제, 사적 사용, 예금 이자, 배당, Gift Aid는 연간 조정 페이지에 있습니다. 그다음 올해 해당한 항목을 아래에서 체크하세요. 체크한 항목만 입력하면 됩니다.",
+    "step3Body": "최종 계산 전에 HMRC가 올해 소득을 모두 갖고 있는지 확인하세요. 사업의 자본 공제와 사적 사용은 연간 조정 페이지에 있습니다. 그다음 이자, 배당, 연금 납입, Gift Aid 등 올해 해당한 항목을 아래에서 체크하세요. 체크한 항목만 입력하면 됩니다.",
     "goAdjustments": "연간 조정으로 이동",
-    "notCovered": "MTD Buddy는 양도소득, 부동산 외 해외 소득, 여기에 없는 기타 소득을 지원하지 않습니다. 해당하면 최종 신고 전에 <hmrc>HMRC 온라인 서비스</hmrc>나 <sw>다른 호환 소프트웨어</sw>로 신고하세요.",
+    "notCovered": "MTD Buddy는 양도소득이나 여기에 없는 기타 소득을 지원하지 않습니다. 해당하면 최종 신고 전에 <hmrc>HMRC 온라인 서비스</hmrc>나 <sw>다른 호환 소프트웨어</sw>로 신고하세요.",
     "step4": "최종 세액 계산 받기",
     "calcNote": "이 계산은 HMRC가 받은 귀하의 {year} 수입과 지출 정보만을 바탕으로 합니다. HMRC가 추가 정보를 받으면 바뀔 수 있습니다.",
     "calcNoteAgent": "이 계산은 HMRC가 받은 고객의 {year} 수입과 지출 정보만을 바탕으로 합니다. HMRC가 추가 정보를 받으면 바뀔 수 있습니다.",
@@ -1061,7 +1061,16 @@
       "pension-charges": "연간 한도를 넘은 연금 저축",
       "losses": "사업 손실 또는 이전 연도 손실",
       "liability": "다음 과세연도에서 올해로 소급한 손실",
-      "other-expenses": "사망 급여를 위한 노조 납부금 또는 지급한 특허 사용료"
+      "other-expenses": "사망 급여를 위한 노조 납부금 또는 지급한 특허 사용료",
+      "uk-interest": "영국 은행 또는 주택금융조합 계좌 이자",
+      "uk-dividends": "영국 회사 또는 펀드의 배당금",
+      "foreign-interest": "해외 이자",
+      "foreign-dividends": "해외 회사의 배당금",
+      "securities": "영국 국채(길트), 채권 등 증권 이자",
+      "pension-reliefs": "개인연금에 직접 납입한 금액",
+      "charity": "Gift Aid 기부 또는 자선단체 기증",
+      "marriage": "개인공제 일부를 배우자 또는 시민 동반자에게 이전 (Marriage Allowance)",
+      "class2": "자발적으로 Class 2 국민보험 납부"
     }
   },
   "yearEndJobs": {
@@ -1108,7 +1117,12 @@
     "left": "퇴사일(퇴사한 경우)",
     "isPension": "직장이 아니라 직장 연금입니다",
     "adding": "추가 중…",
-    "addJob": "직장 추가"
+    "addJob": "직장 추가",
+    "studentLoan": "학자금 대출",
+    "slUg": "공제된 학자금 대출 (플랜 1, 2, 4, 5) (선택)",
+    "slPg": "공제된 대학원 대출 (선택)",
+    "slHint": "P60 또는 마지막 급여명세서에 있습니다. 남은 상환액은 HMRC가 플랜에 따라 계산합니다.",
+    "errStudentLoan": "학자금 대출 금액을 파운드로 입력하거나 비워 두세요."
   },
   "yePlainUi": {
     "errAmount": "파운드 금액을 입력하세요.",
@@ -1313,6 +1327,70 @@
       "carryBackLossesDecrease_incomeTax": "소득세 감소액",
       "carryBackLossesDecrease_class4": "클래스 4 국민보험 감소액",
       "carryBackLossesDecrease_capitalGainsTax": "양도소득세 감소액"
+    },
+    "securities": {
+      "intro": "영국 국채(길트), 회사채, 대출 어음의 이자입니다. 은행·주택금융조합 계좌 이자는 제외합니다.",
+      "securities_grossAmount": "세전 이자",
+      "securities_taxTakenOff": "공제된 영국 세금",
+      "securities_taxTakenOff_hint": "없으면 0을 입력하세요.",
+      "securities_netAmount": "세후 이자"
+    },
+    "foreign-interest": {
+      "intro": "영국 밖 은행 계좌나 저축에서 받은 이자입니다. 국가마다 하나씩 추가하세요.",
+      "item_Country": "국가",
+      "add_Country": "국가 추가",
+      "countryCode": "받은 국가",
+      "amountBeforeTax": "외국 세금 공제 전 이자",
+      "taxTakenOff": "공제된 외국 세금",
+      "specialWithholdingTax": "특별 원천징수세",
+      "specialWithholdingTax_hint": "드뭅니다. 일부 EU 저축 제도에만 해당.",
+      "taxableAmount": "영국에서 과세되는 금액",
+      "taxableAmount_hint": "보통 외국 세금 공제 전 금액입니다.",
+      "foreignTaxCreditRelief": "공제된 세금에 대해 외국납부세액공제(Foreign Tax Credit Relief) 신청"
+    },
+    "uk-dividends": {
+      "intro": "배당 통지서나 투자 플랫폼의 세금 요약에 나옵니다. ISA 안의 배당금은 제외합니다.",
+      "ukDividends": "영국 회사의 배당금",
+      "ukDividends_hint": "본인 회사와 직원 주식 제도의 배당금도 포함합니다.",
+      "otherUkDividends": "영국 유닛 트러스트·OEIC·투자신탁의 배당금"
+    },
+    "foreign-dividends": {
+      "intro": "영국 밖 회사의 배당금입니다. 국가마다 하나씩 추가하세요.",
+      "item_Country": "국가",
+      "add_Country": "국가 추가",
+      "countryCode": "받은 국가",
+      "amountBeforeTax": "외국 세금 공제 전 배당금",
+      "taxTakenOff": "공제된 외국 세금",
+      "specialWithholdingTax": "특별 원천징수세",
+      "specialWithholdingTax_hint": "드뭅니다. 일부 EU 저축 제도에만 해당.",
+      "taxableAmount": "영국에서 과세되는 금액",
+      "taxableAmount_hint": "보통 외국 세금 공제 전 금액입니다.",
+      "foreignTaxCreditRelief": "공제된 세금에 대해 외국납부세액공제(Foreign Tax Credit Relief) 신청"
+    },
+    "pension-reliefs": {
+      "intro": "개인연금이나 SIPP 등 직접 납입한 금액입니다. 고용주가 세전 급여에서 공제한 금액은 제외합니다.",
+      "pensionReliefs_regularPensionContributions": "개인연금 정기 납입액",
+      "pensionReliefs_regularPensionContributions_hint": "실제로 낸 금액입니다. 연금사가 더해 주는 기본세율 환급분은 넣지 마세요.",
+      "pensionReliefs_oneOffPensionContributionsPaid": "개인연금 일시 납입액",
+      "pensionReliefs_oneOffPensionContributionsPaid_hint": "위 줄에 이미 포함된 금액입니다.",
+      "pensionReliefs_retirementAnnuityPayments": "퇴직연금 계약(retirement annuity contract) 납입액",
+      "pensionReliefs_retirementAnnuityPayments_hint": "1988년 7월 이전에 가입한 오래된 보험입니다.",
+      "pensionReliefs_paymentToEmployersSchemeNoTaxRelief": "세금 감면을 받지 못한 직장연금 납입액",
+      "pensionReliefs_overseasPensionSchemeContributions": "해외 연금 제도 납입액"
+    },
+    "charity": {
+      "intro": "Gift Aid 기부: 실제로 낸 금액을 입력하세요. 자선단체가 기본세율만큼 세금을 따로 돌려받고, 고세율 납세자는 더 돌려받습니다.",
+      "giftAidPayments_totalAmount": "올해 Gift Aid 기부액",
+      "giftAidPayments_oneOffAmount": "그중 일회성 기부",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear": "지난 과세연도에 한 것으로 처리할 기부",
+      "giftAidPayments_amountTreatedAsPreviousTaxYear_hint": "일부를 이전 연도로 넘기기로 한 경우만.",
+      "giftAidPayments_amountTreatedAsSpecifiedTaxYear": "4월 5일 이후 기부 중 올해로 처리할 금액",
+      "gifts_sharesOrSecurities": "자선단체에 기증한 주식·증권 가치",
+      "gifts_landAndBuildings": "자선단체에 기증한 토지·건물 가치"
+    },
+    "class2": {
+      "intro": "자영업 이익이 Small Profits Threshold보다 적었다면 국가연금과 일부 수당을 지키기 위해 Class 2를 자발적으로 낼 수 있습니다. HMRC가 그해 선택을 받으면 되돌릴 수 없습니다.",
+      "class2Nics_class2VoluntaryContributions": "올해 Class 2 국민보험을 자발적으로 내겠습니다"
     }
   },
   "adjustmentsPage": {
@@ -1476,5 +1554,53 @@
       "whichApplies": "{label}: 어느 쪽에 해당하나요?",
       "option": "옵션 {n}"
     }
+  },
+  "yeSavings": {
+    "intro": "이자를 받은 영국 은행·주택금융조합 계좌마다 그해 이자를 추가하세요. 은행 연간 명세서에 나옵니다. ISA는 제외합니다.",
+    "notOn": "HMRC가 아직 MTD Buddy에서 이 항목을 열지 않았습니다. 지금은 여기서 보낼 수 없습니다.",
+    "loading": "HMRC에서 저축 계좌를 가져오는 중…",
+    "none": "HMRC에 아직 저축 계좌가 없습니다.",
+    "loadingShort": "불러오는 중…",
+    "noAmount": "{year} 이자가 아직 없습니다",
+    "interest": "이자",
+    "taxedInterest": "세금 공제된 이자",
+    "addAmount": "이자 입력",
+    "changeAmount": "변경",
+    "saved": "{name}을(를) HMRC에 저장했습니다.",
+    "added": "{name}을(를) 추가했습니다.",
+    "addBtn": "+ 계좌 추가",
+    "untaxedLabel": "세금 공제 없이 받은 이자",
+    "untaxedHint": "은행 이자는 거의 다 이렇게 지급됩니다.",
+    "taxedLabel": "세금을 공제한 후 받은 이자 (선택)",
+    "taxedHint": "드뭅니다. 명세서에 세금 공제가 표시된 경우만.",
+    "accountName": "계좌 이름",
+    "namePlaceholder": "Nationwide easy saver",
+    "nameHint": "알아볼 수 있는 아무 이름이나 괜찮습니다. 영문자·숫자·간단한 기호 32자까지.",
+    "zeroToRemove": "올해 이자를 지우려면 0을 입력하세요.",
+    "errAmount": "이자를 파운드로 입력하세요.",
+    "errName": "계좌 이름을 입력하세요 (영문자·숫자·간단한 기호 32자까지).",
+    "saving": "저장 중…",
+    "save": "저장",
+    "cancel": "취소",
+    "addTitle": "저축 계좌 추가",
+    "adding": "추가 중…",
+    "addAccount": "계좌 추가"
+  },
+  "yeMarriage": {
+    "intro": "개인공제 중 £1,260를 배우자 또는 시민 동반자에게 넘길 수 있으며, 상대의 세금이 연 최대 £252 줄어듭니다. 한 번만 보내면 취소할 때까지 매년 이어집니다.",
+    "rule1": "본인 소득이 개인공제액(보통 £12,570)보다 적습니다.",
+    "rule2": "배우자 또는 시민 동반자가 기본세율로만 세금을 냅니다.",
+    "rule3": "결혼했거나 시민 동반자 관계입니다 (동거만으로는 안 됩니다).",
+    "notOn": "HMRC가 아직 MTD Buddy에서 이 항목을 열지 않았습니다. 지금은 여기서 보낼 수 없습니다.",
+    "first": "상대방 이름 (선택)",
+    "surname": "상대방 성",
+    "nino": "상대방 국민보험 번호",
+    "dob": "상대방 생년월일 (선택)",
+    "sure": "위 세 가지가 모두 사실이며 개인공제 일부를 이전하고 싶습니다.",
+    "errFields": "상대방 성과 QQ123456C 같은 올바른 국민보험 번호를 입력하세요.",
+    "errSure": "먼저 확인란을 체크하세요.",
+    "done": "HMRC에 보냈습니다.",
+    "sending": "보내는 중…",
+    "send": "HMRC에 보내기"
   }
 }
