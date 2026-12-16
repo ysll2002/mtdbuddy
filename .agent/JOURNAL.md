@@ -20,6 +20,11 @@
 - 收到 App 删号邮件（12-15 23:41）。查 production：账号是 owner 用安卓 APK 测试注册的（example.com 邮箱，注册后 9 分钟申请删除），只有 profile + 1 条 analytics 事件，无记录 / 申报 / HMRC 连接。**owner 明确同意后**删除了这 2 行（事务内，已复核为 0）。测试地址收不到信，没有发确认邮件。统计时这个注册不算。
 - 发现：删号全靠手动，没有脚本和步骤。BACKLOG 新增 stg-027。
 
+## 2026-12-16（owner 对话 · 隐私政策上线）
+
+- owner：「两个都做，隐私政策改成16+」。从 main 单独开分支（staging 还有 5 个未上线提交，不整体合）：cherry-pick #202 + 最低年龄 18→16（/privacy 第 8 节、/terms 第 3 节）→ PR #203 合进 main（owner 明确批准），#204 同步 staging。curl 核对线上已更新。A-8 done；A-15 只剩 owner 点提交审核。
+- 另一会话（PR #200）已从 production 删掉 App 删号流程用的测试账号；BACKLOG stg-027 删号脚本。
+
 ## 2026-12-15（owner 对话 · Play 账号）
 
 - owner：Google Play 开发者账号注册成功（A-3 ✅）。组织账号，不用走个人账号的 12 人 × 14 天封闭测试。下一步可以在 Play Console 建 App（A-3 已写明填法），agent 打开 Play Console 一看，App 已经建好了（Draft，包名 `com.mtdbuddy.app`，App ID 4973365369652044348），不用再填。Android 正式上架仍等 A-7 演示账号、A-8 隐私政策、A-9 SDST/`MOBILE_HMRC_ENABLED`。
