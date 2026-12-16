@@ -24,6 +24,7 @@
 
 - owner：「两个都做，隐私政策改成16+」。从 main 单独开分支（staging 还有 5 个未上线提交，不整体合）：cherry-pick #202 + 最低年龄 18→16（/privacy 第 8 节、/terms 第 3 节）→ PR #203 合进 main（owner 明确批准），#204 同步 staging。curl 核对线上已更新。A-8 done；A-15 只剩 owner 点提交审核。
 - owner 截图：已点提交，Play「Changes in review」（Alpha 封闭测试 + UK + 商店信息/App content；无 production release）。A-15 → 等 Google。
+- Paul（Software Choices）12-16 问能否把年终 + 13 项改「Ready now」。核对：production 年终开关未开、非必选 API 仍等 ULJ714、HMRC Assist 未做 → Gmail 草稿请他保持「In development」，待 owner 发（O-12）。
 - 另一会话（PR #200）已从 production 删掉 App 删号流程用的测试账号；BACKLOG stg-027 删号脚本。
 
 ## 2026-12-15（owner 对话 · Play 账号）
