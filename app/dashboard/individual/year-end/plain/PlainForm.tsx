@@ -192,7 +192,8 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
       && rows.every(row => Object.values(row.values).every(v => !v.trim()));
     setBusy(true);
     let r: CallOut;
-    if (!final || allEmpty) {
+    // A shared submission keeps the other screens' answers: only delete when nothing is left.
+    if (!final || (allEmpty && !topic.shared)) {
       if (!topic.del || held === undefined) { setBusy(false); setMsg({ ok: false, text: t('fillOne') }); return; }
       r = await call(topic.del, params);
       setBusy(false);

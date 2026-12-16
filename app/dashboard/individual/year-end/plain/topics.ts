@@ -34,6 +34,9 @@ export type Topic = {
   groups?: string[];
   /** HMRC only takes it once the tax year has ended. */
   needsYearEnd?: boolean;
+  /** Several plain screens share this HMRC submission: clearing this screen
+   *  keeps the other screens' answers, and only deletes when nothing is left. */
+  shared?: boolean;
 };
 
 const propertyAllowances = (prefix: string, uk: boolean): Field[] => [
@@ -200,5 +203,110 @@ export const LIABILITY: Topic = {
     { path: 'carryBackLossesDecrease.incomeTax', kind: 'money', label: 'Lower Income Tax' },
     { path: 'carryBackLossesDecrease.class4', kind: 'money', label: 'Lower Class 4 National Insurance' },
     { path: 'carryBackLossesDecrease.capitalGainsTax', kind: 'money', label: 'Lower Capital Gains Tax' },
+  ],
+};
+
+// Interest and dividends. UK bank and building society interest is per
+// account (plain/UkSavings.tsx); the rest is one yearly submission each.
+
+const foreignIncome = (what: string): Field[] => [
+  { path: 'countryCode', kind: 'country', label: 'Country it came from', required: true },
+  { path: 'amountBeforeTax', kind: 'money', label: `${what} before any foreign tax` },
+  { path: 'taxTakenOff', kind: 'money', label: 'Foreign tax taken off' },
+  { path: 'specialWithholdingTax', kind: 'money', label: 'Special withholding tax', hint: 'Rare: only from some EU savings arrangements.' },
+  { path: 'taxableAmount', kind: 'money', label: 'Amount taxable in the UK', required: true, hint: 'Usually the amount before foreign tax.' },
+  { path: 'foreignTaxCreditRelief', kind: 'bool', always: true, label: 'Claim Foreign Tax Credit Relief for the tax taken off' },
+];
+
+export const SECURITIES_INTEREST: Topic = {
+  key: 'securities', title: 'Interest from gilts, bonds or other securities',
+  intro: 'Interest from UK government gilts, corporate bonds and loan notes. Not interest from a bank or building society account.',
+  get: 'individuals-savings-income-get-retrieve-savings-income',
+  put: 'individuals-savings-income-put-create-and-amend-savings-income',
+  del: 'individuals-savings-income-delete-delete-savings-income',
+  shared: true, groups: ['securities'],
+  fields: [
+    { path: 'securities.grossAmount', kind: 'money', label: 'Interest before tax' },
+    { path: 'securities.taxTakenOff', kind: 'money', label: 'UK tax taken off', hint: 'Enter 0 if none.' },
+    { path: 'securities.netAmount', kind: 'money', label: 'Interest after tax' },
+  ],
+};
+
+export const FOREIGN_INTEREST: Topic = {
+  key: 'foreign-interest', title: 'Interest from abroad',
+  intro: 'Interest from bank accounts or savings outside the UK. Add one entry for each country.',
+  get: 'individuals-savings-income-get-retrieve-savings-income',
+  put: 'individuals-savings-income-put-create-and-amend-savings-income',
+  del: 'individuals-savings-income-delete-delete-savings-income',
+  shared: true,
+  list: { path: 'foreignInterest', item: 'Country', add: 'Add another country', fields: foreignIncome('Interest') },
+};
+
+export const UK_DIVIDENDS: Topic = {
+  key: 'uk-dividends', title: 'Dividends from UK companies',
+  intro: 'Your dividend vouchers or your platform’s tax summary show these. Leave out dividends paid inside an ISA.',
+  get: 'individuals-dividends-income-get-retrieve-a-uk-dividends-income-annual-summary',
+  put: 'individuals-dividends-income-put-create-and-amend-a-uk-dividends-income-annual-summary',
+  del: 'individuals-dividends-income-delete-delete-a-uk-dividends-income-annual-summary',
+  fields: [
+    { path: 'ukDividends', kind: 'money', label: 'Dividends from UK companies', hint: 'Including your own limited company and employee share schemes.' },
+    { path: 'otherUkDividends', kind: 'money', label: 'Dividends from UK unit trusts, OEICs and investment trusts' },
+  ],
+};
+
+export const FOREIGN_DIVIDENDS: Topic = {
+  key: 'foreign-dividends', title: 'Dividends from companies abroad',
+  intro: 'Dividends from companies outside the UK. Add one entry for each country.',
+  get: 'individuals-dividends-income-get-retrieve-dividends-income',
+  put: 'individuals-dividends-income-put-create-and-amend-dividends-income',
+  del: 'individuals-dividends-income-delete-delete-dividends-income',
+  shared: true,
+  list: { path: 'foreignDividend', item: 'Country', add: 'Add another country', fields: foreignIncome('Dividends') },
+};
+
+// Reliefs and disclosures.
+
+export const PENSION_RELIEFS: Topic = {
+  key: 'pension-reliefs', title: 'Payments into a private pension',
+  intro: 'Payments you made yourself, for example into a personal pension or SIPP. Leave out payments your employer took from your pay before tax.',
+  get: 'individuals-reliefs-get-retrieve-pensions-reliefs',
+  put: 'individuals-reliefs-put-create-and-amend-pensions-reliefs',
+  del: 'individuals-reliefs-delete-delete-pensions-reliefs',
+  groups: ['pensionReliefs'],
+  fields: [
+    { path: 'pensionReliefs.regularPensionContributions', kind: 'money', label: 'Regular payments into personal pensions', hint: 'What you paid. Your provider adds basic-rate tax relief: don’t include it.' },
+    { path: 'pensionReliefs.oneOffPensionContributionsPaid', kind: 'money', label: 'One-off payments into personal pensions', hint: 'Already included in the line above.' },
+    { path: 'pensionReliefs.retirementAnnuityPayments', kind: 'money', label: 'Payments into a retirement annuity contract', hint: 'Older policies taken out before July 1988.' },
+    { path: 'pensionReliefs.paymentToEmployersSchemeNoTaxRelief', kind: 'money', label: 'Payments into a workplace pension that got no tax relief' },
+    { path: 'pensionReliefs.overseasPensionSchemeContributions', kind: 'money', label: 'Payments into an overseas pension scheme' },
+  ],
+};
+
+export const CHARITY: Topic = {
+  key: 'charity', title: 'Gift Aid and gifts to charity',
+  intro: 'Gift Aid donations: enter what you actually paid. The charity claims basic-rate tax back on top; if you pay higher-rate tax you get more back.',
+  get: 'individuals-reliefs-get-retrieve-charitable-giving-tax-relief',
+  put: 'individuals-reliefs-put-create-and-amend-charitable-giving-tax-relief',
+  del: 'individuals-reliefs-delete-delete-charitable-giving-tax-relief',
+  groups: ['giftAidPayments', 'gifts'],
+  fields: [
+    { path: 'giftAidPayments.totalAmount', kind: 'money', label: 'Gift Aid donations in the year' },
+    { path: 'giftAidPayments.oneOffAmount', kind: 'money', label: 'Of which one-off donations' },
+    { path: 'giftAidPayments.amountTreatedAsPreviousTaxYear', kind: 'money', label: 'Donations to treat as made last tax year', hint: 'Only if you choose to carry some back.' },
+    { path: 'giftAidPayments.amountTreatedAsSpecifiedTaxYear', kind: 'money', label: 'Donations made after 5 April to treat as made this year' },
+    { path: 'gifts.sharesOrSecurities', kind: 'money', label: 'Value of shares or securities given to charity' },
+    { path: 'gifts.landAndBuildings', kind: 'money', label: 'Value of land or buildings given to charity' },
+  ],
+};
+
+export const CLASS2_VOLUNTARY: Topic = {
+  key: 'class2', title: 'Voluntary Class 2 National Insurance',
+  intro: 'If your self-employed profits were below the Small Profits Threshold, you can pay Class 2 voluntarily to protect your State Pension and some benefits. Once HMRC has this for the year, it cannot be taken back.',
+  get: 'individuals-disclosures-get-retrieve-disclosures',
+  put: 'individuals-disclosures-put-create-and-amend-disclosures',
+  del: 'individuals-disclosures-delete-delete-disclosures',
+  shared: true,
+  fields: [
+    { path: 'class2Nics.class2VoluntaryContributions', kind: 'bool', label: 'I want to pay voluntary Class 2 National Insurance for this year' },
   ],
 };
