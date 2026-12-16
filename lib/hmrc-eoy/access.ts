@@ -119,3 +119,9 @@ export function anyEoyApproved(): boolean {
   if (!IS_HMRC_PRODUCTION) return true;
   return (process.env.HMRC_PRODUCTION_EOY_APIS ?? '').split(',').some(x => x.trim() !== '');
 }
+
+/** UK property quarterly updates on the task list: approved by HMRC for the live API? */
+export function propertyQuarterlyApproved(): boolean {
+  if (!IS_HMRC_PRODUCTION) return true;
+  return (process.env.HMRC_PRODUCTION_EOY_APIS ?? '').split(',').map(x => x.trim()).includes('property-business-api');
+}

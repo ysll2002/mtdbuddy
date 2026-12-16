@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { currentSession } from '@/lib/mobile-session';
 import { getValidToken, fraudHeaders } from '@/lib/hmrc';
 
 // Sandbox on purpose: the Test Fraud Prevention Headers API is sandbox-only.
@@ -9,7 +9,9 @@ import { HMRC_SANDBOX_BASE as SANDBOX } from '@/lib/hmrc-env';
 // with the exact headers our regular API paths would send, so we can see
 // what HMRC's rule engine returns without touching a real MTD endpoint.
 export async function GET() {
-  const session = await auth();
+  // currentSession(): the app runs this too (/api/mobile/v1/hmrc/test-fph),
+  // to check the mobile header set against HMRC's validator.
+  const session = await currentSession();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const fphHeaders = await fraudHeaders();

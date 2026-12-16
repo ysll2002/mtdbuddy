@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 // MTD Buddy brand colours (same as mtdbuddy.com).
 export const colors = {
   bg: '#FDFCF8',
@@ -15,3 +16,6 @@ export const colors = {
 
 export const radius = { sm: 10, md: 14, lg: 20 };
 export const space = (n: number) => n * 4;
+
+// Headings use a serif face: Georgia on iOS, the system serif (Noto Serif) on Android.
+export const serif = Platform.select({ ios: 'Georgia', default: 'serif' });

@@ -1,52 +1,51 @@
-import { quartersForTaxYear, taxYearStartFor, type QuarterDeadline } from '@shared/mtd-dates';
-export { quartersForTaxYear, taxYearStartFor, nextQuarterDeadline, daysUntil } from '@shared/mtd-dates';
-export type { QuarterDeadline } from '@shared/mtd-dates';
+import { intlLocale, type Locale } from '@/i18n';
+export { periodHasEnded, submissionOpensOn, ukToday } from '@shared/period';
 
-export const gbp = (n: number) =>
-  new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(n);
+// Money and dates. Money is always pounds; dates are UK tax dates shown in the
+// reader's language.
 
-export function isoDate(d: Date): string {
-  return d.toISOString().slice(0, 10);
+export function gbp(n: number, locale: Locale = 'en'): string {
+  return new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency: 'GBP' }).format(n);
 }
 
-export function fmtDate(iso: string): string {
-  const d = new Date(`${iso}T12:00:00Z`);
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+/** "2027-01-05" → "5 January 2027" (or the same in the reader's language). */
+export function fmtDate(iso: string, locale: Locale = 'en', opts: { month?: 'long' | 'short'; year?: boolean } = {}): string {
+  const d = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
+  return d.toLocaleDateString(intlLocale(locale), {
+    day: 'numeric', month: opts.month ?? 'long', ...(opts.year === false ? {} : { year: 'numeric' }), timeZone: 'UTC',
+  });
 }
 
-// HMRC tax year string used by /submit-quarter, e.g. "2026-27".
-export function hmrcTaxYear(q: QuarterDeadline): string {
-  return `${q.taxYearStart}-${String(q.taxYearStart + 1).slice(-2)}`;
+/** HMRC tax year ("2026-27") for a period that ends on `periodEnd`. */
+export function taxYearForEnd(periodEnd: string): string {
+  const [y, m, d] = periodEnd.split('-').map(Number);
+  const start = m > 4 || (m === 4 && d >= 6) ? y : y - 1;
+  return `${start}-${String((start + 1) % 100).padStart(2, '0')}`;
 }
 
-export function quarterByStart(start: string): QuarterDeadline | null {
-  const y = Number(start.slice(0, 4));
-  for (const ty of [y - 1, y]) {
-    const q = quartersForTaxYear(ty).find(x => isoDate(x.periodStart) === start);
-    if (q) return q;
-  }
-  return null;
+/** More than ~3 months between start and end (a quarter is 91–92 days). */
+export function spansMoreThanAQuarter(start?: string, end?: string): boolean {
+  if (!start || !end) return false;
+  return (new Date(end).getTime() - new Date(start).getTime()) / 86400000 > 100;
 }
 
-// Quarters of the current tax year up to and including the current one.
-export function currentYearQuarters(now = new Date()): QuarterDeadline[] {
-  return quartersForTaxYear(taxYearStartFor(now)).filter(q => q.periodStart <= now);
+export function daysUntil(iso: string): number {
+  return Math.ceil((new Date(iso).getTime() - Date.now()) / 86400000);
 }
 
-export const EXPENSE_LABELS: Record<string, string> = {
-  costOfGoods: 'Cost of goods',
-  staffCosts: 'Staff costs',
-  travelCosts: 'Travel',
-  premisesRunningCosts: 'Premises',
-  adminCosts: 'Admin and office',
-  advertisingCosts: 'Advertising',
-  professionalFees: 'Professional fees',
-  otherExpenses: 'Other expenses',
-};
+export const num = (v: string | undefined) => { const n = parseFloat((v ?? '').replace(/,/g, '') || '0'); return Number.isFinite(n) ? n : 0; };
+export const round2 = (n: number) => Math.round(n * 100) / 100;
+export const sameMoney = (a: number, b: number) => Math.abs(a - b) < 0.005;
 
-export const CATEGORY_LABELS = {
-  unreviewed: 'To sort',
-  business_income: 'Business income',
-  business_expense: 'Business expense',
-  personal: 'Personal',
-} as const;
+// Self-employment expense categories, in the order HMRC lists them.
+export const EXPENSE_KEYS = [
+  'costOfGoods', 'staffCosts', 'travelCosts', 'premisesRunningCosts',
+  'adminCosts', 'advertisingCosts', 'professionalFees', 'otherExpenses',
+] as const;
+
+// UK property buckets (same keys as lib/records.ts on the website).
+export const PROPERTY_IN = ['rent', 'premiumsOfLeaseGrant', 'reversePremiums', 'otherIncome', 'rentARoom'] as const;
+export const PROPERTY_OUT = [
+  'premisesRunningCosts', 'repairsAndMaintenance', 'financialCosts', 'professionalFees',
+  'costOfServices', 'travelCosts', 'residentialFinancialCost', 'other',
+] as const;

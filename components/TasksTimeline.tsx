@@ -123,7 +123,9 @@ function taskTitle(task: Task, t: T, locale: string): string {
 function taskSubtitle(task: Task, t: T, locale: string): string | null {
   const date = fmtDate(task.dueDate, locale);
   switch (task.type) {
-    case 'quarterly_mtd': return task.taxYear ? t('subQuarterly', { taxYear: task.taxYear }) : null;
+    case 'quarterly_mtd':
+      if (!task.taxYear) return null;
+      return task.incomeSource === 'uk-property' ? t('subProperty', { taxYear: task.taxYear }) : t('subQuarterly', { taxYear: task.taxYear });
     case 'sa_filing':     return task.taxYear ? t('subSaFiling', { taxYear: task.taxYear, date }) : null;
     case 'vat_return':    return t('subVat', { date });
     default:
@@ -256,7 +258,7 @@ function isFirstOfYear(task: Task, all: Task[]): boolean {
   // A first update that is just the first quarter (6 Apr – 5 Jul) has no
   // earlier months to explain.
   const longerThanAQuarter = new Date(task.periodEnd!).getTime() - new Date(task.periodStart!).getTime() > 120 * 86400000;
-  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
+  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
 }
 
 /** A Self Assessment payment card with no amount: only a date, shown when

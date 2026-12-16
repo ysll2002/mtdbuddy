@@ -391,6 +391,7 @@
       "titlePoa2": "2차 예납",
       "titleBalancing": "정산 납부",
       "subQuarterly": "MTD ITSA · 과세연도 {taxYear}",
+      "subProperty": "MTD ITSA · 영국 부동산 · 과세연도 {taxYear}",
       "subSaFiling": "과세연도 {taxYear} · 기한 {date}",
       "subVat": "Making Tax Digital · VAT · 기한 {date}",
       "subPayment": "Self Assessment {taxYear} · 마감 {date} · 청구서가 있는 경우에만 — HMRC 계정에서 확인하세요",
@@ -744,6 +745,15 @@
     "notEndedBody": "이번 제출은 {start}부터 {end}까지의 모든 내역을 합산한 것입니다. HMRC는 {opens}부터 접수합니다. 그때까지 기록을 계속 추가하세요. 아래 금액이 함께 업데이트됩니다.",
     "includesEarlier": "HMRC가 이번 제출을 올해 첫 제출로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 따로 소급해 제출할 것은 없습니다.",
     "soFar": "지금까지의 금액입니다. 지금 확인하거나 수정할 수 있고, {opens}부터 제출할 수 있습니다."
+  },
+  "propertyQuarter": {
+    "badge": "영국 부동산 업데이트 · {year}",
+    "intro": "영국 부동산 기록에서 금액을 채웠습니다. 확인하고 틀린 것은 고친 다음 검토하고 제출하세요.",
+    "doneBody": "영국 부동산 업데이트를 HMRC에 제출했습니다.",
+    "ytdIntro": "HMRC는 {from}부터 {to}까지 올해 누적 영국 부동산 합계를 받습니다. MTD Buddy가 기록에서 합산합니다.",
+    "sendTotals": "이 합계가 영국 부동산 업데이트로 HMRC에 제출됩니다.",
+    "totalIncome": "총수입",
+    "needFigures": "먼저 금액을 하나 이상 입력하세요."
   },
   "records": {
     "loadFailed": "기록을 불러올 수 없습니다. 페이지를 새로고침하세요.",

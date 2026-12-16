@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
-import { auth } from '@/auth';
+import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { taxYearFor, paymentReminders, paymentTasksFromHmrc } from '@/lib/tax-tasks';
+import { propertyQuarterlyApproved } from '@/lib/hmrc-eoy/access';
 
 export type TaskType =
   | 'quarterly_mtd'
@@ -36,6 +37,8 @@ export type Task = {
   // A charge HMRC still shows as owed that fell due more than a year ago,
   // before the window the task list covers. Shown in its own group.
   earlier?: boolean;
+  // Quarterly updates: which income source. Missing means self-employment.
+  incomeSource?: 'uk-property';
 };
 
 // Self Assessment Accounts is used against the live API only once HMRC has
@@ -66,7 +69,9 @@ function fmtPeriod(start: string, end: string): string {
 }
 
 export async function GET() {
-  const session = await auth();
+  // currentSession(), not auth(): the app (/api/mobile/v1/hmrc/tasks) runs
+  // this same handler for its task list.
+  const session = await currentSession();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const profileId = session.user.profileId;
@@ -126,6 +131,37 @@ export async function GET() {
             taxYear,
           });
         }
+      }
+    }
+
+    // ── UK property quarterly obligations ────────────────────────────────────
+    // Only once HMRC has approved Property Business for the live API. Someone
+    // with no UK property business gets no obligations (or an HMRC error),
+    // which leaves the list as it was.
+    if (nino && propertyQuarterlyApproved()) {
+      try {
+        const propObs = await getObligations(nino, token, 'uk-property');
+        for (const ob of propObs) {
+          if (ob.periodKey === '#001') continue;
+          const taxYear = taxYearFor(new Date(ob.periodEndDate));
+          tasks.push({
+            id:            `property-quarterly-${ob.periodStartDate}-${ob.periodEndDate}`,
+            type:          'quarterly_mtd',
+            incomeSource:  'uk-property',
+            title:         `UK property update · ${fmtPeriod(ob.periodStartDate, ob.periodEndDate)}`,
+            subtitle:      `MTD ITSA · UK property · Tax year ${taxYear}`,
+            dueDate:       ob.dueDate,
+            status:        taskStatus(ob.dueDate, ob.status === 'Fulfilled'),
+            completedDate: ob.receivedDate,
+            actionHref:    `/dashboard/individual/property-quarter?start=${ob.periodStartDate}&end=${ob.periodEndDate}`,
+            periodStart:   ob.periodStartDate,
+            periodEnd:     ob.periodEndDate,
+            periodKey:     ob.periodKey,
+            taxYear,
+          });
+        }
+      } catch (err) {
+        console.warn('[tasks] UK property obligations unavailable:', err instanceof Error ? err.message.slice(0, 200) : err);
       }
     }
 

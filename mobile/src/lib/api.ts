@@ -1,6 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 import { API_BASE } from './config';
 import { collectDevice } from './device';
+import { currentLocale, translate } from '@/i18n';
 
 const TOKEN_KEY = 'mtdbuddy.token';
 let token: string | null = null;
@@ -17,8 +18,10 @@ export async function saveToken(t: string | null) {
 }
 export function setUnauthorisedHandler(fn: () => void) { onUnauthorised = fn; }
 
+// `data` is the server's whole error body, so a screen can say more than the
+// message (e.g. PERIOD_NOT_ENDED carries the dates, HMRC_REJECTED HMRC's code).
 export class ApiError extends Error {
-  constructor(public status: number, public code: string, message: string) { super(message); }
+  constructor(public status: number, public code: string, message: string, public data: any = null) { super(message); }
 }
 
 // Every call carries the bearer token and fresh device data (for HMRC's
@@ -26,7 +29,9 @@ export class ApiError extends Error {
 export async function api<T>(path: string, init: { method?: string; body?: unknown; query?: Record<string, string> } = {}): Promise<T> {
   const qs = init.query ? `?${new URLSearchParams(init.query)}` : '';
   const device = await collectDevice();
-  const res = await fetch(`${API_BASE}/api/mobile/v1${path}${qs}`, {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/api/mobile/v1${path}${qs}`, {
     method: init.method ?? 'GET',
     headers: {
       Accept: 'application/json',
@@ -35,27 +40,33 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
       'x-mtdbuddy-device': encodeURIComponent(JSON.stringify(device)),
     },
     body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
-  });
+    });
+  } catch {
+    throw new ApiError(0, 'network', translate(currentLocale(), 'app', 'errNetwork'));
+  }
   let data: any = null;
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
     if (res.status === 401 && token) onUnauthorised?.();
     const code = data?.code ?? data?.error ?? `http_${res.status}`;
-    throw new ApiError(res.status, String(code), friendly(String(code), data?.detail ?? data?.error));
+    throw new ApiError(res.status, String(code), friendly(String(code), data?.detail ?? data?.error), data);
   }
   return data as T;
 }
 
+// Our own codes get a message in the app's language; anything else shows the
+// server's message (HMRC's own wording is kept as HMRC wrote it).
 const MESSAGES: Record<string, string> = {
-  period_filed: 'That date is in a quarter you have already sent to HMRC, so it can\'t be changed.',
-  records_locked: 'Some of these records are in a quarter already sent to HMRC, so they can\'t be changed.',
-  no_records: 'There are no records for this quarter yet.',
-  figures_do_not_match_records: 'Your records changed while you were reviewing. Please check the totals again.',
-  unauthorised: 'Please sign in again.',
+  period_filed: 'errPeriodFiled',
+  records_locked: 'errPeriodFiled',
+  figures_do_not_match_records: 'errMismatch',
+  unauthorised: 'errSignInAgain',
 };
 
 function friendly(code: string, fallback?: string): string {
-  return MESSAGES[code] ?? (typeof fallback === 'string' && fallback ? fallback : 'Something went wrong. Please try again.');
+  const key = MESSAGES[code];
+  if (key) return translate(currentLocale(), 'app', key);
+  return typeof fallback === 'string' && fallback ? fallback : translate(currentLocale(), 'app', 'errGeneric');
 }
 
 // ─── Types returned by the server ────────────────────────────────────────────
@@ -78,7 +89,22 @@ export type QuarterTotals = {
   turnover: number;
   expenses: Record<string, number>;
   unreviewed: number;
-  yearToDate: { turnover: number; expenses: Record<string, number> } | null;
+  yearToDate: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } | null;
+};
+export type TaskStatus = 'completed' | 'overdue' | 'due_soon' | 'upcoming';
+export type Task = {
+  id: string;
+  type: 'quarterly_mtd' | 'sa_filing' | 'payment_balancing' | 'payment_poa1' | 'payment_poa2' | 'payment_other' | 'vat_return';
+  title: string; subtitle: string; dueDate: string; status: TaskStatus;
+  completedDate?: string; actionHref?: string; periodStart?: string; periodEnd?: string;
+  periodKey?: string; taxYear?: string; amount?: number; source?: 'hmrc' | 'reminder';
+  earlier?: boolean; incomeSource?: 'uk-property';
+};
+export type TasksResponse = { tasks: Task[]; payments: 'hmrc' | 'reminder'; sandbox: boolean };
+export type PropertyTotals = {
+  taxYear: string; cumulative: boolean;
+  period: { income: Record<string, number>; expenses: Record<string, number>; unreviewed: number };
+  yearToDate: { fromDate: string; toDate: string; income: Record<string, number>; expenses: Record<string, number> };
 };
 export type Filing = {
   id?: string; tax_year: string; filing_type: string; income_source: string | null;

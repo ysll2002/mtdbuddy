@@ -391,6 +391,7 @@
       "titlePoa2": "第 2 回予定納税",
       "titleBalancing": "精算納税",
       "subQuarterly": "MTD ITSA · 課税年度 {taxYear}",
+      "subProperty": "MTD ITSA · 英国の不動産 · 課税年度 {taxYear}",
       "subSaFiling": "課税年度 {taxYear} · 期限 {date}",
       "subVat": "Making Tax Digital · VAT · 期限 {date}",
       "subPayment": "Self Assessment {taxYear} · 期限 {date} · 請求がある場合のみ — HMRC アカウントで確認してください",
@@ -744,6 +745,15 @@
     "notEndedBody": "この提出は {start} から {end} までのすべてを合計したものです。HMRC は {opens} から受け付けます。それまで記録を追加し続けてください。下の数字は自動で更新されます。",
     "includesEarlier": "HMRC はこれを今年最初の提出としているため、{start} 以降のすべてが含まれます。別途さかのぼって提出するものはありません。",
     "soFar": "現在の数字です。今のうちに確認・修正でき、{opens} から提出できます。"
+  },
+  "propertyQuarter": {
+    "badge": "英国不動産の更新 · {year}",
+    "intro": "英国不動産の記録から金額を入力済みです。確認して、間違いがあれば修正し、確認して送信してください。",
+    "doneBody": "英国不動産の更新を HMRC に送信しました。",
+    "ytdIntro": "HMRC が受け取るのは、{from} から {to} までの今年度の英国不動産の累計です。MTD Buddy が記録から合計します。",
+    "sendTotals": "これらの合計が英国不動産の更新として HMRC に送信されます。",
+    "totalIncome": "収入合計",
+    "needFigures": "まず金額を1つ以上入力してください。"
   },
   "records": {
     "loadFailed": "記録を読み込めませんでした。ページを再読み込みしてください。",
