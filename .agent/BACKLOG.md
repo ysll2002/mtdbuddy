@@ -54,6 +54,7 @@
 | stg-024 | 修季度提醒邮件从未发出（daily 用 ?secret= 调 mtd-reminder，后者只认 header → 401） | proposed（PR 已开） | MEDIUM（真发邮件） | production email_sends 出现 mtd-reminder:2026-Q3 行（~1-20） | `agent/2026-12-09-window-open-email` / [PR #193](https://github.com/ysll2002/mtdbuddy/pull/193) | 12-09 agent 发现：production email_sends 0 行。和 stg-018(b) 同一个 PR |
 | stg-026 | 季度没结束时填的数字能保存（之前根本不保存，提示却说「现在就可以填」） | proposed（PR 已开） | MEDIUM（不碰 HMRC API；记录仍是数字链接来源） | 已授权 HMRC 的用户中有记录的：3/18 → 1-06 前 ≥8 | `agent/2026-12-10-quarter-save-early` / [PR #194](https://github.com/ysll2002/mtdbuddy/pull/194) | 分析日报 12-10 建议 ②：两个新用户都打开季度页但没填。查代码发现 notEnded 时没有任何保存路径。改成「先保存这些数字」按钮，记录日期用今天（API 不收未来日期）。复盘：1-06 看 monitoring.sql Q2 的 has_figures |
 | stg-025 | HMRC 授权半途放弃的埋点（Connect 点击、回调成功/失败） | proposed | HIGH（动 HMRC 回调） | 卡在授权的 5 人能看到在哪一步失败 | — | 分析日报 12-08/12-09 P1。Vercel Hobby 日志只留 1 小时，只能靠埋点。要 sandbox 实测，排下一个 PR 额度 |
+| stg-027 | 删号脚本 + 步骤：App / 网站删号请求 → 检查已申报季度（法律要求保留的部分）→ 删其余数据 → 给用户的确认邮件草稿 | proposed | MEDIUM（production 写入，每次执行仍要 owner 同意） | 一条命令出删除预览，确认后执行，30 天内完成 | — | 2026-12-16 第一次删号（owner 的测试号）是手动 SQL。App 上架前要有；顺带解决隐私政策「6 年 vs 30 天」（A-8） |
 
 ## Owner 的长期禁区 / 已否决方向
 
