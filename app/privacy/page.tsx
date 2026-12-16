@@ -179,7 +179,7 @@ export default function Privacy() {
           {/* 8 */}
           <section>
             <H2>8. Children</H2>
-            <P>Our service is not directed at anyone under the age of 18. We do not knowingly collect data from minors.</P>
+            <P>Our service is not directed at anyone under the age of 16. We do not knowingly collect data from children under 16. If you believe a child under 16 has given us personal data, email privacy@mtdbuddy.com and we will delete it.</P>
           </section>
 
           {/* 9 */}

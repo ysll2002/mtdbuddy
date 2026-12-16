@@ -29,7 +29,7 @@ export default function Terms() {
           Terms of Service
         </h1>
         <p style={{ color: '#6B6256', fontSize: '0.875rem', marginBottom: '3rem' }}>
-          Last updated: 14 November 2026 &nbsp;·&nbsp; Effective: 14 November 2026
+          Last updated: 15 December 2026 &nbsp;·&nbsp; Effective: 15 December 2026
         </p>
 
         <div style={{ color: '#4A4035', lineHeight: 1.8 }} className="space-y-10">
@@ -68,7 +68,7 @@ export default function Terms() {
             <H2>3. Eligibility</H2>
             <P>To use MTD Buddy you must:</P>
             <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="space-y-1">
-              <li>Be at least 18 years old</li>
+              <li>Be at least 16 years old</li>
               <li>Be a UK resident or have UK tax obligations</li>
               <li>Be registered for Self Assessment with HMRC</li>
               <li>Have a valid Government Gateway account</li>
