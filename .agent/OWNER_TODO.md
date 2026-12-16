@@ -39,7 +39,6 @@
 | A-13 | Play「App content」：12-15 **10/10 全部完成**（Actioned 页显示 10 项）。隐私政策、广告 No、广告 ID No、政府 No、健康 No、金融功能「无」、内容分级 PEGI 3 / Everyone（联系邮箱 hello@）、登录信息（owner 填了演示账号）、目标受众 16-17 + 18+（owner 填的）、数据安全（已正式提交：姓名[可选]、邮箱、NI 号、财务数字、设备 ID；后三项声明与 HMRC 共享）。以后 app 收集的数据有变化要回来改数据安全 | — | done |
 | A-14 | Play 内部测试：12-15 已上传 `mtdbuddy-1.0.0-1.aab`（versionCode 1 / 1.0.0，API 24+，target 36，上传密钥 Finance Panda Limited 签名），release「1.0.0 (1) – first internal test」+ en-US 说明，**存为草稿未发布**。唯一警告：没设测试者。**你要做**：① 告诉我测试者邮箱（Google 账号，最多 100 个），我建名单；② 在 Releases Review 页点「Save and publish」（内部测试不用 Google 审核，几分钟可用）。这个 AAB 的上传密钥现在已绑定，**务必备份 `~/.mtdbuddy-keys/`** | 5 分钟 | 等 owner |
 | A-15 | 公开上架，走「封闭测试先过审」。**12-16 owner 已提交，Google 审核中**（Publishing overview「Changes in review」：Alpha「1.0.0 (1) – closed test」+ production 国家 UK + 商店信息和 App content；没有 production release，过审不会公开）。新 App 一般几天到一周。过审后：① 你从 Play 装 Alpha 版试；② SDST 回了 → 开 `MOBILE_HMRC_ENABLED`（A-9）→ 开 managed publishing → 把 Alpha 版本推到 production。审核要是被拒，把邮件转给我 | — | 等 Google |
-| O-12 | 回 Paul（Software Choices）。**Gmail 草稿 12-16 晚已更新，你看一下再发**：除 HMRC Assist 外 13 项全部 Ready now（年终、UK/国外利息、UK/国外分红、Employment、State Pension、私人养老金供款、慈善、Student Loan、Marriage Allowance、自愿 Class 2、HICBC）；HMRC Assist 不列；另告知支持 UK property（季度 + 年终）。建议发之前先在 mtdbuddy.com 登录走一遍年终第 3 步 | 2 分钟 | 等 owner 发 |
 
 
 ## 需要你决定

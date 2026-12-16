@@ -15,6 +15,10 @@
 
 ---
 
+## 2026-12-16（owner 对话 · 回 Paul 已发）
+**今日执行**：owner 已把回 Paul（Software Choices）的邮件发出：除 HMRC Assist 外 13 项请标 Ready now，另告知支持 UK property（季度+年终）。O-12 关闭。
+**下一步**：等 Paul 回复 / Software Choices 页面更新；更新后核对列表是否和产品一致。
+
 ## 2026-12-16（owner 对话 · 年终补表单上线）
 
 - owner：「Release now」→ 先改 Vercel production `HMRC_PRODUCTION_EOY_APIS`，加 individuals-savings-income-api、individuals-dividends-income-api、individuals-reliefs-api、individuals-disclosures-api；再开 [PR #208](https://github.com/ysll2002/mtdbuddy/pull/208)（staging→main）并合并，得到 `41075de`。部署 READY，在改 env 之后创建，所以带上了新 key。冒烟：/、/login、/register、/privacy 200；年终页 307；/api/hmrc/eoy 401；15 分钟内无运行时错误。#209 同步回 staging，内容一致。无迁移。
