@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { TrendingUp, TrendingDown, CheckCircle2, ChevronRight, Info, PenLine, Upload } from 'lucide-react';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import ShareAfterFiling from '@/components/ShareAfterFiling';
 import { CsvImport } from '@/app/dashboard/reconcile/RecordsClient';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
 import { periodHasEnded, submissionOpensOn } from '@/lib/period';
@@ -276,6 +277,7 @@ function QuarterForm() {
           <p className="text-sm mb-8" style={{ color: '#4A4035' }}>
             {t('doneBody')}
           </p>
+          {!clientId && <div className="w-full mb-8"><ShareAfterFiling where="quarter" /></div>}
           {clientId ? (
             <Link href={backHref}
               className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full font-semibold text-sm"

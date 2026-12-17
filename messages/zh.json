@@ -1602,5 +1602,14 @@
     "done": "已提交给 HMRC。",
     "sending": "正在提交…",
     "send": "提交给 HMRC"
+  },
+  "shareFiling": {
+    "title": "身边还有人要报税吗？",
+    "body": "MTD Buddy 对个人免费。如果朋友或家人也要交这些申报，把链接发给他们就行。链接里不含你的任何税务信息。",
+    "message": "我刚用 MTD Buddy 把 Making Tax Digital 申报交给了 HMRC，个人免费：",
+    "share": "分享",
+    "copy": "复制消息",
+    "copied": "已复制",
+    "copyPrompt": "复制这条消息："
   }
 }

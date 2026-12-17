@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { type VatObligation } from '@/lib/hmrc';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import ShareAfterFiling from '@/components/ShareAfterFiling';
 
 type VatBoxes = {
   vatDueSales: number;
@@ -129,6 +130,7 @@ function VatReturn() {
           ? t('alreadyFiledBody', { from: selected?.start ?? '', to: selected?.end ?? '' })
           : t('submittedBody', { from: selected?.start ?? '', to: selected?.end ?? '' })}
       </p>
+      {!clientId && !alreadyFiled && <div className="w-full mb-8"><ShareAfterFiling where="vat" /></div>}
       <Link href={backHref} className="px-6 py-2.5 rounded-full text-sm font-medium" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
         {t('backToFiling')}
       </Link>
