@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import ShareAfterFiling from '@/components/ShareAfterFiling';
 import { periodHasEnded, submissionOpensOn } from '@/lib/period';
 import { PROPERTY_INCOME_BUCKETS, PROPERTY_EXPENSE_BUCKETS } from '@/lib/records';
 
@@ -165,6 +166,7 @@ function PropertyQuarterForm() {
           <h1 style={{ ...display, fontSize: '1.75rem', fontWeight: 700, marginBottom: '0.5rem' }}>{t('doneTitle')}</h1>
           <p className="text-sm mb-2" style={{ color: '#6B6256' }}>{fmtDate(start)} – {fmtDate(end)}</p>
           <p className="text-sm mb-8" style={{ color: '#4A4035' }}>{tp('doneBody')}</p>
+          <div className="w-full mb-8"><ShareAfterFiling where="property" /></div>
           <Link href="/dashboard/individual" className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full font-semibold text-sm" style={btnDark}>
             {t('backToSa')} <ChevronRight size={14} />
           </Link>

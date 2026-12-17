@@ -1602,5 +1602,14 @@
     "done": "Enviado a HMRC.",
     "sending": "Enviando…",
     "send": "Enviar a HMRC"
+  },
+  "shareFiling": {
+    "title": "¿Conoces a alguien más que tenga que declarar?",
+    "body": "MTD Buddy es gratis para particulares. Si un amigo o familiar también tiene que enviar estas actualizaciones, mándale el enlace. No incluye nada sobre tus impuestos.",
+    "message": "Acabo de enviar mi actualización de Making Tax Digital a HMRC con MTD Buddy. Es gratis para particulares:",
+    "share": "Compartir",
+    "copy": "Copiar mensaje",
+    "copied": "Copiado",
+    "copyPrompt": "Copia este mensaje:"
   }
 }
