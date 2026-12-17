@@ -4,6 +4,11 @@
 
 **最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-17）
+- **PR #210 报税成功后「推荐给朋友」卡片已合 staging `07d8d4b`**，待 owner 说发布再上 production（目标 1-06 前）。staging 领先 production 这一个 PR。
+- 12-17 owner 否决为免费个人用户买广告：M5 / stg-019 取消、O-3 删除。个人端只走零成本渠道。
+- 12-17 Paul（Software Choices）回信已发（O-12 关闭）。
+
 ## 最新（2026-12-13）
 - **原生 App 重做：[PR #199](https://github.com/ysll2002/mtdbuddy/pull/199)**（**已合 staging `684c003`**，staging 部署成功）。App 改成和网站个人端同一套流程：首页是任务列表（/api/hmrc/tasks，含年中加入说明框）、季度申报、UK 房产申报（PR #198）、CSV 导入。没有 Records 页（PR #183），7 种语言，商店文案和隐私答卷在 `mobile/store/`。
   - HMRC sandbox 实测（本地 server + staging 库 + iOS 模拟器）：自雇累计 PUT 204，房产累计 PUT 204，都存了调整记录。手机 FPH 验证只剩 `gov-client-public-port` 报错（SDST 2026-ZDU134 在问）。
