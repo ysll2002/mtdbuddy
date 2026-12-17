@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import ShareAfterFiling from '@/components/ShareAfterFiling';
 import OtherIncome from './OtherIncome';
 
 // Year-end final declaration for MTD Income Tax, for an individual or, with
@@ -430,10 +431,13 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
       <Card>
         <StepHeading n={5} title={mode === 'amend' ? t('step5Amend') : t('step5')} />
         {declared ? (
+          <>
           <div role="status" className="p-4 rounded-xl text-sm" style={{ backgroundColor: '#E7F0E8', color: '#2F4A31', lineHeight: 1.6 }}>
             <p className="font-semibold mb-1">{mode === 'amend' ? t('amendDone') : t('fdDone')}{sandbox ? ' (sandbox)' : ''}.</p>
             <p>{t('declaredMeta', { when: new Date(declared.submittedAt).toLocaleString(locale), id: declared.calculationId })}</p>
           </div>
+          {!isAgent && mode !== 'amend' && <div className="mt-4"><ShareAfterFiling where="final" /></div>}
+          </>
         ) : !calc ? (
           <Note>{t('runCalcFirst')}</Note>
         ) : !canDeclare ? (

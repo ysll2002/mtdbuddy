@@ -1602,5 +1602,14 @@
     "done": "HMRC に送りました。",
     "sending": "送信中…",
     "send": "HMRC に送る"
+  },
+  "shareFiling": {
+    "title": "申告が必要な知り合いはいますか？",
+    "body": "MTD Buddy は個人の方は無料です。友人やご家族も同じ申告が必要なら、リンクを送ってください。あなたの税務情報は一切含まれません。",
+    "message": "MTD Buddy で Making Tax Digital の申告を HMRC に送りました。個人は無料です：",
+    "share": "共有",
+    "copy": "メッセージをコピー",
+    "copied": "コピーしました",
+    "copyPrompt": "このメッセージをコピーしてください："
   }
 }
