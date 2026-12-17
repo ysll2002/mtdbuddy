@@ -17,7 +17,8 @@
 
 ## 2026-12-17（owner 对话 · 推荐卡片）
 **今日执行**：PR #210「报税成功后推荐给朋友」卡片：季度/房产/VAT/最终申报成功页，只对个人，原生分享 + WhatsApp + 复制，7 种语言，链接只带 UTM（friend / 渠道 / after_<页面>）。本地 + staging 库 + sandbox：房产 PUT 204（e9171705…），share_copy 事件入库。已合 staging `07d8d4b`。文案去掉了没有依据的「多数用户是朋友介绍来的」。
-**下一步**：owner 说发布后上 production（1-06 前）；窗口期看 after_filing 分享数和 utm_source=friend 注册数（stg-030）。
+**发布**：owner「Release now」→ PR #211 合 main `ea495a0`，READY，冒烟通过，0 运行时错误；#212 同步回 staging。
+**下一步**：窗口期看 after_filing 分享数和 utm_source=friend 注册数（stg-030）。
 
 ## 2026-12-17（owner 对话 · 取消广告测试）
 **决定**：owner 指出个人免费、买广告算不平账。M5 / stg-019 取消，O-3 删除，写进长期禁区。个人端只走零成本渠道；付费获客只考虑代理端。

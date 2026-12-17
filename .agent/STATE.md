@@ -5,7 +5,7 @@
 **最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-17）
-- **PR #210 报税成功后「推荐给朋友」卡片已合 staging `07d8d4b`**，待 owner 说发布再上 production（目标 1-06 前）。staging 领先 production 这一个 PR。
+- **Production = main `ea495a0`**（2026-12-17 owner「Release now」：PR #211 发布 #210 报税成功后「推荐给朋友」卡片；#212 同步回 staging，无内容差异；无迁移、无 env 改动）。冒烟：/、/login、/register、/privacy 200，dashboard 307，/api/hmrc/eoy 401；15 分钟内 0 运行时错误。
 - 12-17 owner 否决为免费个人用户买广告：M5 / stg-019 取消、O-3 删除。个人端只走零成本渠道。
 - 12-17 Paul（Software Choices）回信已发（O-12 关闭）。
 

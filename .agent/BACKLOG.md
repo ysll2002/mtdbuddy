@@ -57,7 +57,7 @@
 | stg-027 | 删号脚本 + 步骤：App / 网站删号请求 → 检查已申报季度（法律要求保留的部分）→ 删其余数据 → 给用户的确认邮件草稿 | proposed | MEDIUM（production 写入，每次执行仍要 owner 同意） | 一条命令出删除预览，确认后执行，30 天内完成 | — | 2026-12-16 第一次删号（owner 的测试号）是手动 SQL。App 上架前要有；顺带解决隐私政策「6 年 vs 30 天」（A-8） |
 | stg-028 | 旧「年度调整」页去掉储蓄/分红/Gift Aid，只留业务调整（资本免税额、私人用途）；这些已由年终第 3 步的新表单（PR #207）负责 | proposed | HIGH（HMRC 调用） | 旧页不再绕过 production 开关；Gift Aid 不再覆盖整个慈善提交 | — | 2026-12-16 发现：/api/hmrc/adjustments 无 productionAllows |
 | stg-029 | 年终页并发刷新 token：目录 GET 和首批 HMRC 调用同时 refresh，偶发「HMRC token refresh failed」，刷新页面即好 | proposed | HIGH（HMRC auth 代码） | getValidToken 同一用户串行 / 复用进行中的刷新；sandbox 实测 | — | 2026-12-16 PR #207 测试时出现一次 |
-| stg-030 | 报税成功页「推荐给朋友」卡片（个人端零成本获客） | shipped（staging，待上 production） | LOW | 1-06→2-07 窗口：after_filing 分享点击 ≥ 成功申报数的 10%；utm_source=friend 带来 ≥1 个注册 | `feat/share-after-filing` / [PR #210](https://github.com/ysll2002/mtdbuddy/pull/210)（已合 staging `07d8d4b`） | 2026-12-17 owner 选「Start with sharing」。季度/房产/VAT/最终申报成功页，只给个人。原生分享/WhatsApp/复制，7 种语言。链接只带 UTM。指标看 daily-metrics shares.by_tool_channel（tool=after_filing）+ register_completed 的 utm_source=friend。sandbox 实测房产 PUT 204 + share_copy 入库。要赶 1-06 前上 production |
+| stg-030 | 报税成功页「推荐给朋友」卡片（个人端零成本获客） | shipped（production `ea495a0`，2026-12-17） | LOW | 1-06→2-07 窗口：after_filing 分享点击 ≥ 成功申报数的 10%；utm_source=friend 带来 ≥1 个注册 | `feat/share-after-filing` / [PR #210](https://github.com/ysll2002/mtdbuddy/pull/210)（已合 staging `07d8d4b`） | 2026-12-17 owner 选「Start with sharing」。季度/房产/VAT/最终申报成功页，只给个人。原生分享/WhatsApp/复制，7 种语言。链接只带 UTM。指标看 daily-metrics shares.by_tool_channel（tool=after_filing）+ register_completed 的 utm_source=friend。sandbox 实测房产 PUT 204 + share_copy 入库。要赶 1-06 前上 production |
 
 ## Owner 的长期禁区 / 已否决方向
 
