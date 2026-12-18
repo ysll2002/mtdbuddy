@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+import EmailReminderToggle from './EmailReminderToggle';
 
 export default async function SettingsPage() {
   const t = await getTranslations('settings');
@@ -10,21 +11,7 @@ export default async function SettingsPage() {
       <p style={{ color: '#6B6256', marginBottom: '2rem' }}>{t('subtitle')}</p>
 
       <div className="space-y-4">
-        {[
-          { title: t('emailTitle'), desc: t('emailDesc'), enabled: true },
-          { title: t('twoFaTitle'), desc: t('twoFaDesc'), enabled: false },
-          { title: t('shareTitle'), desc: t('shareDesc'), enabled: false },
-        ].map(setting => (
-          <div key={setting.title} className="flex items-center justify-between p-5 rounded-2xl" style={{ backgroundColor: '#F0EBE1', border: '1px solid #DDD5C8' }}>
-            <div>
-              <p className="font-semibold text-sm" style={{ color: '#1C1208' }}>{setting.title}</p>
-              <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{setting.desc}</p>
-            </div>
-            <div style={{ width: '44px', height: '24px', borderRadius: '12px', backgroundColor: setting.enabled ? '#A04E1C' : '#DDD5C8', flexShrink: 0, cursor: 'pointer', position: 'relative' }}>
-              <div style={{ position: 'absolute', top: '3px', left: setting.enabled ? '23px' : '3px', width: '18px', height: '18px', borderRadius: '50%', backgroundColor: '#FDFCF8', transition: 'left 0.2s' }} />
-            </div>
-          </div>
-        ))}
+        <EmailReminderToggle />
       </div>
     </div>
   );

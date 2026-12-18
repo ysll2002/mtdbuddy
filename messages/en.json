@@ -584,10 +584,7 @@
     "subtitle": "Your account preferences",
     "emailTitle": "Email reminders",
     "emailDesc": "Get reminders before tax deadlines",
-    "twoFaTitle": "Two-step sign-in",
-    "twoFaDesc": "Add an extra layer of security",
-    "shareTitle": "Usage data",
-    "shareDesc": "Help improve MTD Buddy with anonymous usage data"
+    "saveFailed": "Couldn't save. Please try again."
   },
   "agentHome": {
     "unavailableTitle": "Agent clients",

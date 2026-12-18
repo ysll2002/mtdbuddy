@@ -584,10 +584,7 @@
     "subtitle": "アカウントの設定",
     "emailTitle": "メールリマインダー",
     "emailDesc": "申告期限の前にお知らせを受け取る",
-    "twoFaTitle": "2 段階認証",
-    "twoFaDesc": "セキュリティを強化する",
-    "shareTitle": "利用データ",
-    "shareDesc": "匿名の利用データで MTD Buddy の改善に協力する"
+    "saveFailed": "保存できませんでした。もう一度お試しください。"
   },
   "agentHome": {
     "unavailableTitle": "代理人のクライアント",

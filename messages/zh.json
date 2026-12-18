@@ -584,10 +584,7 @@
     "subtitle": "账户偏好设置",
     "emailTitle": "邮件提醒",
     "emailDesc": "在报税截止前收到提醒",
-    "twoFaTitle": "两步验证登录",
-    "twoFaDesc": "增加一层安全保护",
-    "shareTitle": "使用数据",
-    "shareDesc": "用匿名使用数据帮助改进 MTD Buddy"
+    "saveFailed": "保存失败，请重试。"
   },
   "agentHome": {
     "unavailableTitle": "代理客户",

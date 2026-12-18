@@ -584,10 +584,7 @@
     "subtitle": "Preferencias de tu cuenta",
     "emailTitle": "Recordatorios por email",
     "emailDesc": "Recibe avisos antes de los plazos",
-    "twoFaTitle": "Inicio de sesión en dos pasos",
-    "twoFaDesc": "Añade una capa extra de seguridad",
-    "shareTitle": "Datos de uso",
-    "shareDesc": "Ayuda a mejorar MTD Buddy con datos anónimos"
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
   },
   "agentHome": {
     "unavailableTitle": "Clientes del agente",
