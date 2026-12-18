@@ -15,6 +15,9 @@
 
 ---
 
+## 2026-12-18（owner 对话 · HMRC 订阅确认）
+**HMRC**：HMRC 来信正式确认已发 6 个 production 订阅：Property Business 6.0、BISS 3.0、Employments 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0。和 12-16 owner 在 Developer Hub 看到的一致，production `HMRC_PRODUCTION_EOY_APIS` 12-16 已包含，无需改动。Individuals Pensions Income 2.0 仍未发（国外养老金表单在 production 仍挡着）。
+
 ## 2026-12-17（owner 对话 · 推荐卡片）
 **今日执行**：PR #210「报税成功后推荐给朋友」卡片：季度/房产/VAT/最终申报成功页，只对个人，原生分享 + WhatsApp + 复制，7 种语言，链接只带 UTM（friend / 渠道 / after_<页面>）。本地 + staging 库 + sandbox：房产 PUT 204（e9171705…），share_copy 事件入库。已合 staging `07d8d4b`。文案去掉了没有依据的「多数用户是朋友介绍来的」。
 **发布**：owner「Release now」→ PR #211 合 main `ea495a0`，READY，冒烟通过，0 运行时错误；#212 同步回 staging。
