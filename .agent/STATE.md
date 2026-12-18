@@ -5,7 +5,7 @@
 **最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-18）
-- staging 领先 production：PR #213 设置页（邮件提醒开关能用了，去掉两步登录/使用数据），合 staging `3ca1266`，等 owner 说发布。
+- **Production = main `f259194`**（2026-12-18 owner「Release now」：PR #214 发布 #213 设置页——邮件提醒开关能用了，去掉两步登录/使用数据；#215 同步回 staging，无内容差异；无迁移/env）。冒烟：/、/login、/register、/privacy 200，/dashboard/settings 307，/api/profile/reminders 401；15 分钟内 0 运行时错误。
 
 ## 最新（2026-12-17）
 - **Production = main `ea495a0`**（2026-12-17 owner「Release now」：PR #211 发布 #210 报税成功后「推荐给朋友」卡片；#212 同步回 staging，无内容差异；无迁移、无 env 改动）。冒烟：/、/login、/register、/privacy 200，dashboard 307，/api/hmrc/eoy 401；15 分钟内 0 运行时错误。
