@@ -15,6 +15,9 @@
 
 ---
 
+## 2026-12-18（owner 对话 · 设置页开关）
+**今日执行**：owner 发现设置页三个开关都不工作（原来只是画出来的）。[PR #213](https://github.com/ysll2002/mtdbuddy/pull/213)：邮件提醒接上 profiles.reminder_opt_out（新 /api/profile/reminders，和退订链接、提醒 cron 用同一列）；按 owner 要求去掉「两步登录」和「使用数据」。本地 + staging 库实测：关掉刷新后仍是关，打开后库里 false。已合 staging `3ca1266`，未上 production。
+
 ## 2026-12-18（owner 对话 · HMRC 订阅确认）
 **HMRC**：HMRC 来信正式确认已发 6 个 production 订阅：Property Business 6.0、BISS 3.0、Employments 2.0、State Benefits 2.0、Charges 3.0、Expenses 3.0。和 12-16 owner 在 Developer Hub 看到的一致，production `HMRC_PRODUCTION_EOY_APIS` 12-16 已包含，无需改动。Individuals Pensions Income 2.0 仍未发（国外养老金表单在 production 仍挡着）。
 
