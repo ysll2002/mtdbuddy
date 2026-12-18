@@ -4,6 +4,10 @@
 
 **最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-18，增长 agent）
+- **agent 改成增长 agent（RUNBOOK v3）**：目标到 2027-03-18 近 30 天新注册 10,000（起点 17）、近 30 天收入 £10,000（起点 £0，没有收款功能）。台账 `EXPERIMENTS.md`、预算 `BUDGET.md`（£5,000，已花 £0）、日报 `reports/`。12-18 状态：用户 🟢（17 = 计划线 17），收入 🟢（计划线 £0；01-08 要能收钱，靠 O-16 Stripe）。
+- 定时任务 12-13 起每天卡在工具批准、没跑完（O-15）。
+
 ## 最新（2026-12-18）
 - **Production = main `f259194`**（2026-12-18 owner「Release now」：PR #214 发布 #213 设置页——邮件提醒开关能用了，去掉两步登录/使用数据；#215 同步回 staging，无内容差异；无迁移/env）。冒烟：/、/login、/register、/privacy 200，/dashboard/settings 307，/api/profile/reminders 401；15 分钟内 0 运行时错误。
 
