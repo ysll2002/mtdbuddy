@@ -13,6 +13,7 @@
 | O-10 | 审并合 [PR #194](https://github.com/ysll2002/mtdbuddy/pull/194)：季度还没结束时，用户填的数字现在能「先保存」。之前填了也不保存，离开页面就没了，可 dashboard 上写着「现在就可以填数字」 | 18 个已授权用户只有 3 个有数字；1-06 能直接提交的人越多，M4 越稳。可以和 #193 一起发 production | 10 分钟 | 12-20 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-7 | 发出 Gmail 草稿：SDST 追问（在 12-08「mid-year」邮件串里，已起草好）——自雇累计更新能否在期末前 10 天提前报；一次较晚的累计更新能否关闭之前漏报的期 | 如果能提前 10 天，年中加入的用户 12-26 就能报，不用等 1-06；第二问决定逾期用户要报一次还是两次 | 2 分钟 | 12-11 | open |
+| O-14 | 回 HMRC（ULJ714 线程，Gillian Tait）：问 Individuals Pensions Income 2.0 为什么没发。**Gmail 草稿 12-18 已建，你看一下再发**。6 个已确认，只缺这一个；国外养老金表单在 production 靠它 | 1 分钟 | 等 owner 发 |
 
 ## App 上架清单（iOS + Android，PR #199、#200）
 
@@ -67,7 +68,6 @@
 ## 已完成
 
 | O-11 | 发小红书笔记 5「英国MTD报税时间表📅一篇记全」：图在 `marketing/xiaohongshu/note5/`（01–06 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节。图和正文都没有网址 | owner 12-13 要求；1 月 31 日、2 月 7 日两个截止日前，接住「MTD 什么时候交」的搜索 | 5 分钟 | 12-16 | done（12-13 agent 在 owner 的浏览器里代发，owner 拖图） |
-| O-14 | 回 HMRC（ULJ714 线程，Gillian Tait）：问 Individuals Pensions Income 2.0 为什么没发。**Gmail 草稿 12-18 已建，你看一下再发**。6 个已确认，只缺这一个；国外养老金表单在 production 靠它 | 1 分钟 | 等 owner 发 |
 - 2026-12-15 Google Play 开发者账号注册完成（A-3）✅ 下一步在 Play Console「Create app」
 - 2026-12-13 Play Console 组织账号已开（A-3 前半），等身份 / 网站 / trader 验证
 - 2026-12-13 D-U-N-S 号 225150509（A-1）✅ 下一步 A-2 Apple、A-3 Play 都可以开了
