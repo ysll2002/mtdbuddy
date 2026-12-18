@@ -584,10 +584,7 @@
     "subtitle": "계정 환경설정",
     "emailTitle": "이메일 알림",
     "emailDesc": "세금 마감 전에 알림 받기",
-    "twoFaTitle": "2단계 로그인",
-    "twoFaDesc": "보안을 한 단계 강화",
-    "shareTitle": "사용 데이터",
-    "shareDesc": "익명 사용 데이터로 MTD Buddy 개선에 도움 주기"
+    "saveFailed": "저장하지 못했습니다. 다시 시도해 주세요."
   },
   "agentHome": {
     "unavailableTitle": "대리인 고객",

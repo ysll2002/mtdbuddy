@@ -584,10 +584,7 @@
     "subtitle": "Préférences du compte",
     "emailTitle": "Rappels par e-mail",
     "emailDesc": "Recevez des rappels avant les échéances",
-    "twoFaTitle": "Connexion en deux étapes",
-    "twoFaDesc": "Ajoutez une sécurité supplémentaire",
-    "shareTitle": "Données d’utilisation",
-    "shareDesc": "Aidez à améliorer MTD Buddy avec des données anonymes"
+    "saveFailed": "Enregistrement impossible. Veuillez réessayer."
   },
   "agentHome": {
     "unavailableTitle": "Clients de l’agent",
