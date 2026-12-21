@@ -32,7 +32,7 @@
       "title1": "MTD ITSA is here.",
       "title2": "File quarterly to HMRC",
       "title3": "for free.",
-      "subtitle": "From April 2026, self-employed sole traders earning over £50k must send quarterly updates to HMRC. MTD Buddy does it in minutes — and files your VAT returns too.",
+      "subtitle": "From April 2026, self-employed sole traders earning over £50k must send quarterly updates to HMRC — and from April 2027, everyone earning over £30k. MTD Buddy does it in minutes — and files your VAT returns too.",
       "subtitleEmph": "No subscription, no filing fee — MTD Buddy is free to use.",
       "badgeFree": "Free to use",
       "badgeNoCard": "No card to sign up",
@@ -577,7 +577,12 @@
     "a4": "Returns you've already sent",
     "error": "Error",
     "cta": "Sign in with HMRC Government Gateway →",
-    "privacy": "You type your details on HMRC's site — MTD Buddy never sees your password."
+    "privacy": "You type your details on HMRC's site — MTD Buddy never sees your password.",
+    "next": "What happens next",
+    "n1": "You sign in on HMRC's own website (gov.uk) with your Government Gateway user ID.",
+    "n2": "HMRC asks whether to give MTD Buddy permission. Click \"Give permission\".",
+    "n3": "You come straight back here. It takes about 2 minutes.",
+    "n4": "Connecting sends nothing to HMRC. A return is only sent when you press Send."
   },
   "settings": {
     "title": "Settings",
@@ -741,7 +746,9 @@
     "notEndedOpens": "You can send this from {opens}",
     "notEndedBody": "This update covers everything from {start} to {end}, added up. HMRC accepts it from {opens}. Until then, keep adding records. The figures below update as you go.",
     "includesEarlier": "HMRC made this your first update of the year, so everything since {start} is included in it. There is nothing to catch up separately.",
-    "soFar": "Your figures so far. You can check or change them now and send them from {opens}."
+    "soFar": "Your figures so far. You can change them now and save them, then send them from {opens}.",
+    "saveNow": "Save these figures for now",
+    "savedForLater": "Saved. Your figures are kept here, ready to send from {opens}."
   },
   "propertyQuarter": {
     "badge": "UK property update · {year}",

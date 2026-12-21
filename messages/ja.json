@@ -32,7 +32,7 @@
       "title1": "MTD ITSA の時代へ。",
       "title2": "HMRC へ四半期申告",
       "title3": "無料で。",
-      "subtitle": "2026年4月から、年収5万ポンドを超える個人事業主は HMRC に四半期ごとの更新を送る必要があります。MTD Buddy なら数分で完了 — VAT 申告にも対応しています。",
+      "subtitle": "2026年4月から、年収5万ポンドを超える個人事業主は HMRC に四半期ごとの更新を送る必要があります。2027年4月からは年収3万ポンド超の人も対象です。MTD Buddy なら数分で完了 — VAT 申告にも対応しています。",
       "subtitleEmph": "サブスクも申告ごとの手数料もなし —— MTD Buddy は無料です。",
       "badgeFree": "無料",
       "badgeNoCard": "登録にカード不要",
@@ -577,7 +577,12 @@
     "a4": "提出済みの申告",
     "error": "エラー",
     "cta": "HMRC Government Gateway でサインイン →",
-    "privacy": "ログイン情報は HMRC のサイトで入力します。MTD Buddy がパスワードを見ることはありません。"
+    "privacy": "ログイン情報は HMRC のサイトで入力します。MTD Buddy がパスワードを見ることはありません。",
+    "next": "このあとの流れ",
+    "n1": "HMRC の公式サイト（gov.uk）で Government Gateway のユーザー ID でログインします。",
+    "n2": "HMRC が MTD Buddy に許可を与えるか尋ねます。「Give permission」を押してください。",
+    "n3": "そのままここに戻ります。約 2 分です。",
+    "n4": "接続しただけでは HMRC に何も送信されません。申告は「送信」を押したときだけ送られます。"
   },
   "settings": {
     "title": "設定",
@@ -741,7 +746,9 @@
     "notEndedOpens": "{opens} から提出できます",
     "notEndedBody": "この提出は {start} から {end} までのすべてを合計したものです。HMRC は {opens} から受け付けます。それまで記録を追加し続けてください。下の数字は自動で更新されます。",
     "includesEarlier": "HMRC はこれを今年最初の提出としているため、{start} 以降のすべてが含まれます。別途さかのぼって提出するものはありません。",
-    "soFar": "現在の数字です。今のうちに確認・修正でき、{opens} から提出できます。"
+    "soFar": "現時点の金額です。今のうちに修正して保存し、{opens} から送信できます。",
+    "saveNow": "この金額をいったん保存",
+    "savedForLater": "保存しました。金額はここに保存され、{opens} からそのまま送信できます。"
   },
   "propertyQuarter": {
     "badge": "英国不動産の更新 · {year}",

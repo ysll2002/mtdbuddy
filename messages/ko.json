@@ -32,7 +32,7 @@
       "title1": "MTD ITSA 시대.",
       "title2": "HMRC에 분기 신고",
       "title3": "무료로.",
-      "subtitle": "2026년 4월부터 연 소득 5만 파운드를 넘는 개인사업자는 HMRC에 분기별 업데이트를 보내야 합니다. MTD Buddy로 몇 분이면 끝나고, VAT 신고도 함께 처리합니다.",
+      "subtitle": "2026년 4월부터 연 소득 5만 파운드를 넘는 개인사업자는 HMRC에 분기별 업데이트를 보내야 하며, 2027년 4월부터는 연 소득 3만 파운드 초과자도 대상입니다. MTD Buddy로 몇 분이면 끝나고, VAT 신고도 함께 처리합니다.",
       "subtitleEmph": "구독료도, 건당 수수료도 없습니다 —— MTD Buddy는 무료입니다.",
       "badgeFree": "무료",
       "badgeNoCard": "가입 시 카드 불필요",
@@ -577,7 +577,12 @@
     "a4": "이미 보낸 신고",
     "error": "오류",
     "cta": "HMRC Government Gateway로 로그인 →",
-    "privacy": "로그인 정보는 HMRC 사이트에서 직접 입력하며, MTD Buddy는 비밀번호를 볼 수 없습니다."
+    "privacy": "로그인 정보는 HMRC 사이트에서 직접 입력하며, MTD Buddy는 비밀번호를 볼 수 없습니다.",
+    "next": "다음 단계",
+    "n1": "HMRC 공식 웹사이트(gov.uk)에서 Government Gateway 사용자 ID로 로그인합니다.",
+    "n2": "HMRC가 MTD Buddy에 권한을 줄지 묻습니다. \"Give permission\"을 누르세요.",
+    "n3": "바로 여기로 돌아옵니다. 약 2분 걸립니다.",
+    "n4": "연결만으로는 HMRC에 아무것도 제출되지 않습니다. 신고는 '보내기'를 누를 때만 제출됩니다."
   },
   "settings": {
     "title": "설정",
@@ -741,7 +746,9 @@
     "notEndedOpens": "{opens}부터 제출할 수 있습니다",
     "notEndedBody": "이번 제출은 {start}부터 {end}까지의 모든 내역을 합산한 것입니다. HMRC는 {opens}부터 접수합니다. 그때까지 기록을 계속 추가하세요. 아래 금액이 함께 업데이트됩니다.",
     "includesEarlier": "HMRC가 이번 제출을 올해 첫 제출로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 따로 소급해 제출할 것은 없습니다.",
-    "soFar": "지금까지의 금액입니다. 지금 확인하거나 수정할 수 있고, {opens}부터 제출할 수 있습니다."
+    "soFar": "지금까지의 금액입니다. 지금 수정하고 저장해 두었다가 {opens}부터 제출할 수 있습니다.",
+    "saveNow": "지금 금액 저장하기",
+    "savedForLater": "저장했습니다. 금액은 여기에 보관되며 {opens}부터 바로 제출할 수 있습니다."
   },
   "propertyQuarter": {
     "badge": "영국 부동산 업데이트 · {year}",

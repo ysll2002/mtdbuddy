@@ -121,11 +121,16 @@ export default async function Home() {
           and, by September, in the past — a tax product showing a stale
           statutory deadline on its homepage. It now comes from the same
           computed source as the hero pill, so it cannot drift again. */}
-      <div style={{ backgroundColor: '#1C1208', padding: '0.6rem 1rem', textAlign: 'center' }}>
-        <p style={{ color: '#FDFCF8', fontSize: '0.875rem', fontWeight: 600, margin: 0 }}>
+      {/* 2026-12-09: on a phone this bar wrapped to four lines and, with the
+          header, pushed the hero buttons below the first screen. Facebook
+          visitors (all mobile) left at 0% scroll. The status sentence now
+          shows from `sm` up only; the HMRC recognised badge in the hero still
+          says it on mobile. */}
+      <div className="py-1.5 sm:py-2.5 px-4" style={{ backgroundColor: '#1C1208', textAlign: 'center' }}>
+        <p className="text-xs sm:text-sm" style={{ color: '#FDFCF8', fontWeight: 600, margin: 0 }}>
           <span style={{ color: '#E8895A' }}>{t('announcement.live')}</span>{' '}
           {nextDeadline && <>{t('announcement.nextUpdate', { date: nextDeadline.deadlineLabel })} </>}
-          <span style={{ color: '#4B6A4E' }}>{t('announcement.status')}</span>
+          <span className="hidden sm:inline" style={{ color: '#4B6A4E' }}>{t('announcement.status')}</span>
         </p>
       </div>
 
@@ -134,14 +139,17 @@ export default async function Home() {
       <main id="main-content" className="flex-grow">
 
         {/* ── Hero ── */}
-        <section className="relative pt-12 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
+        <section className="relative pt-8 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
           <div className="absolute top-0 right-0 w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] rounded-full opacity-10 pointer-events-none" style={{ background: 'radial-gradient(circle, #A04E1C 0%, transparent 70%)', transform: 'translate(30%, -30%)' }} />
 
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
             <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
-              <div className="flex-1 min-w-0">
+              {/* 2026-12-09: flex column so the CTAs can sit right under the
+                  headline on phones (order-1) and keep their place after the
+                  badges from `sm` up (order-2). */}
+              <div className="flex-1 min-w-0 flex flex-col items-start">
                 {nextDeadline && (
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium mb-6 sm:mb-8" style={{ border: '1px solid #A04E1C40', color: '#A04E1C', backgroundColor: '#F0EBE1' }}>
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium mb-5 sm:mb-8" style={{ border: '1px solid #A04E1C40', color: '#A04E1C', backgroundColor: '#F0EBE1' }}>
                     <span className="w-1.5 h-1.5 rounded-full animate-pulse inline-block" style={{ backgroundColor: '#A04E1C' }} />
                     {t('hero.pill', { days: daysToNext, date: nextDeadline.deadlineLabel })}
                   </div>
@@ -153,11 +161,11 @@ export default async function Home() {
                   <em style={{ color: '#A04E1C', fontStyle: 'italic' }}>{t('hero.title3')}</em>
                 </h1>
 
-                <p className="text-base sm:text-xl leading-relaxed mb-6" style={{ color: '#4A4035', maxWidth: '520px' }}>
+                <p className="order-2 sm:order-1 text-base sm:text-xl leading-relaxed mb-6" style={{ color: '#4A4035', maxWidth: '520px' }}>
                   {t('hero.subtitle')} <strong style={{ color: '#1C1208' }}>{t('hero.subtitleEmph')}</strong>
                 </p>
 
-                <div className="mb-5">
+                <div className="order-2 sm:order-1 mb-5">
                   <HmrcRecognisedBadge
                     title={t('hero.badgeHmrc')}
                     subtitle={t('hero.badgeHmrcSub')}
@@ -165,7 +173,7 @@ export default async function Home() {
                   />
                 </div>
 
-                <div className="flex items-center gap-3 mb-7 flex-wrap">
+                <div className="order-2 sm:order-1 flex items-center gap-3 mb-7 flex-wrap">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold" style={{ backgroundColor: '#4B6A4E', color: '#FDFCF8' }}>
                     {t('hero.badgeFree')}
                   </span>
@@ -193,7 +201,7 @@ export default async function Home() {
                 {/* 2026-11-28: the hero splits by audience — one entry for
                     sole traders, one for accounting firms (firm outreach began
                     2026-11-27). The deadline checker drops to a text link. */}
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="order-1 sm:order-2 self-stretch flex flex-col sm:flex-row gap-3 mb-6 sm:mb-0">
                   <TrackedCta
                     href={session && !isAgent ? '/dashboard' : '/register'}
                     placement="home_hero_individual"
@@ -214,7 +222,7 @@ export default async function Home() {
                   </TrackedCta>
                 </div>
 
-                <p className="mt-4 text-sm">
+                <p className="order-3 mt-4 text-sm">
                   <TrackedCta
                     href="/mtd-deadline-checker"
                     placement="home_hero_checker_link"
@@ -224,7 +232,7 @@ export default async function Home() {
                   </TrackedCta>
                 </p>
 
-                <a href="#services" className="inline-block mt-4 text-sm font-medium" style={{ color: '#6B6256', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                <a href="#services" className="order-3 inline-block mt-4 text-sm font-medium" style={{ color: '#6B6256', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
                   {t('hero.ctaSecondary')}
                 </a>
               </div>

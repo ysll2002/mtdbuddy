@@ -32,7 +32,7 @@
       "title1": "MTD ITSA 来了。",
       "title2": "向 HMRC 季度申报",
       "title3": "完全免费。",
-      "subtitle": "从 2026 年 4 月起，年收入超过 5 万英镑的个体经营者必须每季度向 HMRC 上报数据。MTD Buddy 几分钟内搞定，还能帮你申报 VAT。",
+      "subtitle": "从 2026 年 4 月起，年收入超过 5 万英镑的个体经营者必须每季度向 HMRC 上报数据；2027 年 4 月起，年收入超过 3 万英镑的人也要加入。MTD Buddy 几分钟内搞定，还能帮你申报 VAT。",
       "subtitleEmph": "无订阅费，也无单次申报费 —— MTD Buddy 免费使用。",
       "badgeFree": "免费使用",
       "badgeNoCard": "注册无需信用卡",
@@ -577,7 +577,12 @@
     "a4": "你已提交的申报",
     "error": "错误",
     "cta": "用 HMRC Government Gateway 登录 →",
-    "privacy": "你的账号信息直接在 HMRC 网站输入，MTD Buddy 永远看不到你的密码。"
+    "privacy": "你的账号信息直接在 HMRC 网站输入，MTD Buddy 永远看不到你的密码。",
+    "next": "接下来会发生什么",
+    "n1": "你会在 HMRC 自己的网站（gov.uk）上用 Government Gateway 用户 ID 登录。",
+    "n2": "HMRC 会问你是否授权 MTD Buddy，点「Give permission」。",
+    "n3": "然后直接回到这里，大约 2 分钟。",
+    "n4": "连接本身不会向 HMRC 提交任何东西。只有你按「发送」时才会提交申报。"
   },
   "settings": {
     "title": "设置",
@@ -741,7 +746,9 @@
     "notEndedOpens": "{opens} 起可以提交",
     "notEndedBody": "这次提交累计 {start} 到 {end} 的全部收支。HMRC 从 {opens} 起接收。在那之前请继续录入记录，下面的数字会随之更新。",
     "includesEarlier": "HMRC 把这一期定为你今年的第一次提交，{start} 以来的全部收支都包含在里面，不需要单独补交。",
-    "soFar": "这是目前的数字。现在可以核对或修改，{opens} 起提交。"
+    "soFar": "这是目前的数字。现在就可以修改并保存，{opens} 起再提交。",
+    "saveNow": "先保存这些数字",
+    "savedForLater": "已保存。数字会留在这里，{opens} 起就能直接提交。"
   },
   "propertyQuarter": {
     "badge": "英国房产更新 · {year}",

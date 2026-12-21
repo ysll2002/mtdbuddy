@@ -32,7 +32,7 @@
       "title1": "MTD ITSA ya llegó.",
       "title2": "A HMRC cada trimestre",
       "title3": "totalmente gratis.",
-      "subtitle": "Desde abril de 2026, los autónomos que ganan más de 50.000 £ deben enviar actualizaciones trimestrales a HMRC. MTD Buddy lo hace en minutos y también presenta tus declaraciones de IVA.",
+      "subtitle": "Desde abril de 2026, los autónomos que ganan más de 50.000 £ deben enviar actualizaciones trimestrales a HMRC, y desde abril de 2027 también quienes ganan más de 30.000 £. MTD Buddy lo hace en minutos y también presenta tus declaraciones de IVA.",
       "subtitleEmph": "Sin suscripción y sin coste por declaración — MTD Buddy es gratis.",
       "badgeFree": "Gratis",
       "badgeNoCard": "Sin tarjeta para registrarte",
@@ -577,7 +577,12 @@
     "a4": "Declaraciones que ya enviaste",
     "error": "Error",
     "cta": "Iniciar sesión con HMRC Government Gateway →",
-    "privacy": "Escribes tus datos en el sitio de HMRC: MTD Buddy nunca ve tu contraseña."
+    "privacy": "Escribes tus datos en el sitio de HMRC: MTD Buddy nunca ve tu contraseña.",
+    "next": "Qué pasa ahora",
+    "n1": "Inicias sesión en la web de HMRC (gov.uk) con tu ID de usuario de Government Gateway.",
+    "n2": "HMRC te pregunta si das permiso a MTD Buddy. Pulsa \"Give permission\".",
+    "n3": "Vuelves directamente aquí. Tarda unos 2 minutos.",
+    "n4": "Conectar no envía nada a HMRC. Una declaración solo se envía cuando pulsas Enviar."
   },
   "settings": {
     "title": "Ajustes",
@@ -741,7 +746,9 @@
     "notEndedOpens": "Puedes enviarlo a partir del {opens}",
     "notEndedBody": "Este envío incluye todo lo del {start} al {end}, sumado. HMRC lo acepta a partir del {opens}. Hasta entonces, sigue añadiendo registros. Las cifras de abajo se actualizan a medida que lo haces.",
     "includesEarlier": "HMRC ha hecho de este tu primer envío del año, así que todo desde el {start} está incluido. No hay nada que recuperar por separado.",
-    "soFar": "Tus cifras hasta ahora. Puedes revisarlas o cambiarlas ya y enviarlas a partir del {opens}."
+    "soFar": "Tus cifras hasta ahora. Puedes cambiarlas y guardarlas ya, y enviarlas a partir del {opens}.",
+    "saveNow": "Guardar estas cifras por ahora",
+    "savedForLater": "Guardado. Tus cifras se quedan aquí, listas para enviar a partir del {opens}."
   },
   "propertyQuarter": {
     "badge": "Actualización de inmuebles en el Reino Unido · {year}",

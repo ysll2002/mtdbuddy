@@ -1,0 +1,253 @@
+import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { Resend } from 'resend';
+import { quartersForTaxYear, taxYearStartFor, type QuarterDeadline } from '@/lib/mtd-dates';
+import { unsubscribeUrl, unsubscribeApiUrl } from '@/lib/unsubscribe';
+import { MAIL_FROM } from '@/lib/brand';
+import type { CronResult } from '@/lib/mtd-reminder';
+
+// "Your MTD update can be sent now" — one email on the day a quarterly period
+// closes (e.g. 6 January for the period ending 5 January).
+//
+// Why (2026-12-09): HMRC only accepts an update once its period has ended. The
+// existing reminder goes out 10–18 days before the deadline (~20 January for
+// the 7 February deadline), so on the day the window opens nobody hears from
+// us. In January 2027 this is the first window most of our users can file in
+// at all (people who joined mid-year have no earlier period), and getting the
+// first real submissions through is milestone M4.
+//
+// Who gets it: individual accounts that have completed the HMRC connection
+// (hmrc_connections.access_token is set) and have not opted out of reminders.
+// Agents are left out: their clients' periods differ and they use the firm
+// dashboard.
+//
+// Same safety rules as lib/mtd-reminder.ts: opt-out respected, unsubscribe
+// link + one-click header in every message, and a claim row in email_sends per
+// (address, campaign) before sending so a repeated cron run cannot double-mail.
+
+/** Days after the period ends during which the email may go out. The daily
+ *  cron runs every morning, so day 1 is the normal case; days 2–3 cover a
+ *  missed run. Dedupe stops a second send. */
+const SEND_WINDOW_DAYS = { first: 1, last: 3 };
+
+const UNIQUE_VIOLATION = '23505';
+const MISSING_RELATION = new Set(['PGRST205', '42P01', '42703']);
+const DAY_MS = 86_400_000;
+
+/** The quarter whose period closed 1–3 days before `now`, if any. */
+export function justOpenedQuarter(now: Date = new Date()): QuarterDeadline | null {
+  const start = taxYearStartFor(now);
+  const candidates = [...quartersForTaxYear(start - 1), ...quartersForTaxYear(start)];
+  for (const q of candidates) {
+    // periodEnd is 23:59:59.999 on the last day; +1 ms is 00:00 on the day the
+    // window opens.
+    const opens = q.periodEnd.getTime() + 1;
+    const days = Math.floor((now.getTime() - opens) / DAY_MS) + 1;
+    if (days >= SEND_WINDOW_DAYS.first && days <= SEND_WINDOW_DAYS.last) return q;
+  }
+  return null;
+}
+
+type Recipient = { email: string; name: string | null };
+
+async function recipients(): Promise<{ list: Recipient[] } | { error: CronResult }> {
+  const conns = await supabase
+    .from('hmrc_connections')
+    .select('user_id')
+    .not('access_token', 'is', null);
+  if (conns.error) {
+    console.error('[window-open] failed to read hmrc_connections', conns.error);
+    return { error: { status: 500, body: { error: 'Failed to read HMRC connections' } } };
+  }
+  const ids = Array.from(new Set((conns.data ?? []).map(r => r.user_id).filter(Boolean)));
+  if (ids.length === 0) return { list: [] };
+
+  const profiles = await supabase
+    .from('profiles')
+    .select('email, name, account_type')
+    .in('id', ids)
+    .eq('reminder_opt_out', false)
+    .not('email', 'is', null);
+  if (profiles.error) {
+    if (MISSING_RELATION.has(profiles.error.code ?? '')) {
+      console.error('[window-open] profiles.reminder_opt_out missing. Refusing to send.');
+      return { error: { status: 503, body: { error: 'Opt-out column missing; refusing to send without it' } } };
+    }
+    console.error('[window-open] failed to read profiles', profiles.error);
+    return { error: { status: 500, body: { error: 'Failed to read profiles' } } };
+  }
+
+  const list = (profiles.data ?? [])
+    .filter(p => p.account_type !== 'agent')
+    .map(p => ({ email: (p.email ?? '').trim(), name: p.name }))
+    .filter(p => p.email);
+  return { list };
+}
+
+/**
+ * @param opts.dryRun  count recipients and return the subject line, send nothing
+ * @param opts.now     only honoured with dryRun, to preview a future window
+ */
+export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date } = {}): Promise<CronResult> {
+  const now = opts.dryRun && opts.now ? opts.now : new Date();
+  const quarter = justOpenedQuarter(now);
+  if (!quarter) {
+    return { status: 200, body: { skipped: true, reason: 'No quarterly period closed in the last 3 days' } };
+  }
+
+  const campaign = `window-open:${quarter.taxYearStart}-${quarter.key}`;
+  const subject = windowOpenSubject(quarter);
+
+  const r = await recipients();
+  if ('error' in r) return r.error;
+
+  if (opts.dryRun) {
+    return {
+      status: 200,
+      body: { dryRun: true, campaign, subject, period: quarter.periodLabel, deadline: quarter.deadlineLabel, recipients: r.list.length },
+    };
+  }
+
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  let sent = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  for (const { email, name } of r.list) {
+    const claim = await supabase.from('email_sends').insert({ email, campaign, status: 'sent' });
+    if (claim.error) {
+      if (claim.error.code === UNIQUE_VIOLATION) { skipped++; continue; }
+      if (MISSING_RELATION.has(claim.error.code ?? '')) {
+        console.error('[window-open] email_sends missing. Refusing to send.');
+        return { status: 503, body: { error: 'Send log missing; refusing to send without dedupe' } };
+      }
+      console.error('[window-open] could not claim send', claim.error);
+      failed++;
+      continue;
+    }
+
+    let optOutUrl: string;
+    let optOutPostUrl: string;
+    try {
+      optOutUrl = unsubscribeUrl(email);
+      optOutPostUrl = unsubscribeApiUrl(email);
+    } catch (err) {
+      console.error('[window-open] cannot build unsubscribe link', err);
+      await supabase.from('email_sends').delete().eq('email', email).eq('campaign', campaign);
+      return { status: 503, body: { error: 'UNSUBSCRIBE_SECRET not configured; refusing to send' } };
+    }
+
+    try {
+      const res = await resend.emails.send({
+        from: MAIL_FROM,
+        to: email,
+        subject,
+        headers: {
+          'List-Unsubscribe': `<${optOutPostUrl}>, <mailto:hello@mtdbuddy.com?subject=Unsubscribe>`,
+          'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+        },
+        html: windowOpenHtml({ firstName: firstNameOf(name), quarter, optOutUrl }),
+      });
+      if (res.error) throw new Error(res.error.message);
+      sent++;
+    } catch (err) {
+      failed++;
+      const message = err instanceof Error ? err.message : String(err);
+      console.error(`[window-open] send failed: ${message}`);
+      await supabase
+        .from('email_sends')
+        .update({ status: 'failed', error: message.slice(0, 500) })
+        .eq('email', email)
+        .eq('campaign', campaign);
+    }
+  }
+
+  return {
+    status: 200,
+    body: { ok: true, campaign, period: quarter.periodLabel, deadline: quarter.deadlineLabel, recipients: r.list.length, sent, skipped, failed },
+  };
+}
+
+/** "Lin" from "Lin Li"; nothing usable (empty, or an email address) → "there". */
+export function firstNameOf(name: string | null): string {
+  const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
+  if (!first || first.includes('@')) return 'there';
+  return first.replace(/[<>&"]/g, '');
+}
+
+function periodEndLabel(q: QuarterDeadline): string {
+  const d = q.periodEnd;
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+export function windowOpenSubject(q: QuarterDeadline): string {
+  return `You can now send your MTD update to HMRC — due ${q.deadlineLabel}`;
+}
+
+export function windowOpenHtml({
+  firstName,
+  quarter,
+  optOutUrl,
+}: {
+  firstName: string;
+  quarter: QuarterDeadline;
+  optOutUrl: string;
+}): string {
+  const ended = periodEndLabel(quarter);
+  const taxYearStartLabel = `6 April ${quarter.taxYearStart}`;
+  return `<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#F0EBE1;font-family:'DM Sans',Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F0EBE1;padding:40px 20px">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#FDFCF8;border-radius:16px;border:1px solid #DDD5C8;overflow:hidden">
+        <tr>
+          <td style="background:#1C1208;padding:28px 40px">
+            <p style="margin:0;font-size:22px;font-weight:700;color:#A04E1C;font-family:Georgia,serif">MTD Buddy</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:40px">
+            <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">
+              Hi ${firstName}, your MTD update can be sent now.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              The period ending <strong>${ended}</strong> has closed, so HMRC now accepts your
+              quarterly update for it. It is due by <strong>${quarter.deadlineLabel}</strong>.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              The update covers your income and expenses from ${taxYearStartLabel} up to ${ended}.
+              If this is your first update, the earlier months are included in it. There is nothing
+              separate to catch up on.
+            </p>
+            <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
+              Check your figures, then send. It takes a few minutes.
+            </p>
+            <a href="https://mtdbuddy.com/dashboard/individual"
+              style="display:inline-block;background:#A04E1C;color:#FDFCF8;text-decoration:none;font-size:14px;font-weight:600;padding:14px 28px;border-radius:50px">
+              Open my dashboard →
+            </a>
+            <p style="margin:24px 0 0;font-size:14px;color:#6B6256;line-height:1.6">
+              Not sure about a figure, or stuck on a step? Reply to this email and we will help you
+              one to one.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:20px 40px;border-top:1px solid #F0EBE1">
+            <p style="margin:0 0 6px;font-size:12px;color:#6B6256">
+              MTD Buddy is a product of Finance Panda Limited · <a href="https://mtdbuddy.com" style="color:#6B6256">mtdbuddy.com</a>
+            </p>
+            <p style="margin:0;font-size:12px;color:#6B6256">
+              You are receiving this because your MTD Buddy account is connected to HMRC.
+              <a href="${optOutUrl}" style="color:#6B6256;text-decoration:underline">Unsubscribe from deadline reminders</a>.
+            </p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}

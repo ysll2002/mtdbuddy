@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
-import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import NotifyMeForm from '@/components/NotifyMeForm';
 import { Check, X, Sparkles, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
+import TrackedCta from '@/components/TrackedCta';
+import TrackedAnchor from '@/components/TrackedAnchor';
 import SiteFooter from '@/components/SiteFooter';
 import { OFFER_JSONLD, PRICE_DISPLAY, PRICE_MODEL, TYPICAL_ANNUAL_COST } from '@/lib/pricing';
 
@@ -33,7 +34,8 @@ type CompRow = { feature: string; included: boolean; note?: string };
 
 const included: CompRow[] = [
   { feature: 'MTD ITSA quarterly updates (self-employment)', included: true },
-  { feature: 'Year-end Self Assessment return / final declaration (SA100, SA105)', included: false, note: 'Not available in MTD Buddy yet' },
+  { feature: 'MTD ITSA year-end final declaration', included: true },
+  { feature: 'UK property income (landlords): quarterly updates and year-end', included: true },
   { feature: 'MTD VAT returns', included: true },
   { feature: 'CT600 Corporation Tax filing', included: false, note: 'Filed through HMRC\'s Corporation Tax Online service, not the MTD APIs' },
   { feature: 'Limited company P&L and Balance Sheet', included: false, note: 'Not offered at the moment' },
@@ -72,12 +74,11 @@ export default async function PricingPage() {
     brand: { '@type': 'Organization', name: 'Finance Panda Limited' },
     url: 'https://mtdbuddy.com',
     // Shares one Offer with the SoftwareApplication node in lib/site-entity.ts.
-    // PreOrder, not InStock: the app is usable today but HMRC filing is still
-    // waiting on production approval, so the thing this page offers is not yet
-    // something a visitor can do.
+    // InStock since 2026-12-21 (E-261221-01): HMRC production access was
+    // granted on 2026-11-11, so filing is something a visitor can do today.
     offers: {
       ...OFFER_JSONLD,
-      availability: 'https://schema.org/PreOrder',
+      availability: 'https://schema.org/InStock',
       url: 'https://mtdbuddy.com/register',
     },
   };
@@ -99,7 +100,7 @@ export default async function PricingPage() {
         name: 'What is included?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Every HMRC submission type we support — quarterly MTD ITSA updates and VAT returns — plus CSV statement import, AI expense categorisation and the categorisation chat. There is no paid tier. The year-end Self Assessment return (final declaration) and property income are not available in MTD Buddy yet. Corporation Tax (CT600) is not supported.',
+          text: 'Every HMRC submission type we support — quarterly MTD ITSA updates for self-employment and UK property, the year-end final declaration, and VAT returns — plus CSV statement import, AI expense categorisation and the categorisation chat. Filing your own tax is free. Corporation Tax (CT600) is not supported.',
         },
       },
       {
@@ -115,7 +116,7 @@ export default async function PricingPage() {
         name: 'How is it free?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'MTD Buddy is built by Finance Panda Limited and is not yet monetised. HMRC filing is still going through production approval; getting the software used and the filings right matters more right now than charging for them. If that changes, existing accounts will be told before anything does.',
+          text: 'Filing your own tax with MTD Buddy is free and stays free. MTD Buddy is HMRC recognised software built by Finance Panda Limited. We plan to charge accounting firms and bookkeepers who file for clients, not individuals filing for themselves.',
         },
       },
       {
@@ -166,7 +167,7 @@ export default async function PricingPage() {
                   <span style={{ fontFamily: display, fontSize: 'clamp(3rem, 8vw, 4.5rem)', fontWeight: 700, color: '#FDFCF8', lineHeight: 1 }}>{PRICE_DISPLAY}</span>
                   <span className="text-base font-medium" style={{ color: '#A89D90' }}>/ filing</span>
                 </div>
-                <p style={{ color: '#A89D90', fontSize: '0.875rem' }}>No subscription, no per-filing fee. There is no paid tier to upgrade to.</p>
+                <p style={{ color: '#A89D90', fontSize: '0.875rem' }}>No subscription, no per-filing fee. Filing your own tax stays free.</p>
               </div>
 
               {/* features */}
@@ -188,11 +189,41 @@ export default async function PricingPage() {
                     </li>
                   ))}
                 </ul>
-                <Link href={ctaHref} className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full font-semibold text-sm transition-all" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
+                <TrackedCta href={ctaHref} placement="pricing_card" className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full font-semibold text-sm transition-all" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
                   Get started free <ArrowRight size={16} />
-                </Link>
+                </TrackedCta>
                 <p className="text-center text-xs mt-3" style={{ color: '#6B6256' }}>No card required · Nothing to pay</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+
+        {/* ── For accounting firms (E-261221-07 / E-261221-09) ──
+            Revenue experiment: measure intent from firms before Stripe exists.
+            The wording is a plan, not a price list: nothing here may promise a
+            figure the owner has not set. */}
+        <section className="pb-16 sm:pb-20">
+          <div className="max-w-lg mx-auto px-4 sm:px-6">
+            <div className="rounded-3xl px-6 sm:px-8 py-6 sm:py-8" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E8E2DA' }}>
+              <p className="text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: '#6B6256' }}>For accounting firms and bookkeepers</p>
+              <h2 style={{ fontFamily: display, fontSize: '1.5rem', fontWeight: 700, color: '#1C1208', lineHeight: 1.25, marginBottom: '0.75rem' }}>
+                File MTD for your clients from one dashboard
+              </h2>
+              <ul className="space-y-2 mb-6 text-sm" style={{ color: '#4A4035' }}>
+                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>Free during early access, for as many clients as you add.</span></li>
+                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>A paid plan for firms is planned for 2027: your first 5 clients stay free, then a small monthly fee per client.</span></li>
+                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>We will tell you the price at least 30 days before any charge starts. Your clients&apos; data stays yours.</span></li>
+              </ul>
+              <TrackedCta href="/agent/register?utm_source=pricing&utm_medium=site&utm_campaign=exp-e-261221-07" placement="pricing_firms"
+                className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full font-semibold text-sm"
+                style={{ backgroundColor: '#1C1208', color: '#FDFCF8' }}>
+                Register your firm <ArrowRight size={16} />
+              </TrackedCta>
+              <TrackedAnchor href="mailto:hello@mtdbuddy.com?subject=MTD%20Buddy%20walkthrough%20for%20our%20firm" placement="pricing_firm_demo" exp="E-261221-09"
+                className="block text-center text-sm mt-3 underline" style={{ color: '#A04E1C' }}>
+                Or ask for a 15-minute walkthrough
+              </TrackedAnchor>
             </div>
           </div>
         </section>
@@ -266,7 +297,7 @@ export default async function PricingPage() {
                 },
                 {
                   q: 'What is included?',
-                  a: 'Every HMRC submission type we support — quarterly MTD ITSA updates and VAT returns — plus CSV statement import, AI expense categorisation and the categorisation chat. There is no paid tier, so nothing is held back. Corporation Tax (CT600) is not supported: it is filed through HMRC\'s older Corporation Tax Online service, not the MTD APIs.',
+                  a: 'Every HMRC submission type we support — quarterly MTD ITSA updates for self-employment and UK property, the year-end final declaration, and VAT returns — plus CSV statement import, AI expense categorisation and the categorisation chat. Nothing is held back for individuals. Corporation Tax (CT600) is not supported: it is filed through HMRC\'s older Corporation Tax Online service, not the MTD APIs.',
                 },
                 {
                   q: 'Do I need a credit card to sign up?',
@@ -274,7 +305,7 @@ export default async function PricingPage() {
                 },
                 {
                   q: 'How is it free? What is the catch?',
-                  a: 'MTD Buddy is built by Finance Panda Limited and is not monetised. HMRC filing is still going through production approval; getting the software used and the filings right matters more right now than charging for them. Your data is not sold or shared — see /trust and /privacy for exactly what is stored and who it goes to. If the pricing ever changes, existing accounts will be told before it does.',
+                  a: 'Filing your own tax is free and stays free. MTD Buddy is HMRC recognised software built by Finance Panda Limited; we plan to charge accounting firms and bookkeepers who file for clients, not individuals. Your data is not sold or shared — see /trust and /privacy for exactly what is stored and who it goes to.',
                 },
                 {
                   q: 'Does MTD Buddy work for limited companies?',
@@ -317,9 +348,9 @@ export default async function PricingPage() {
             <p style={{ color: '#A89D90', fontSize: '1rem', maxWidth: '460px', margin: '0 auto 2rem' }}>
               Sign up free — no card required, nothing to pay. MTD ITSA quarterly updates and VAT returns, all included.
             </p>
-            <Link href={ctaHref} className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm transition-all" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
+            <TrackedCta href={ctaHref} placement="pricing_bottom" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm transition-all" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
               Get started free <ArrowRight size={16} />
-            </Link>
+            </TrackedCta>
           </div>
         </section>
 

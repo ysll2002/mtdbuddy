@@ -32,7 +32,7 @@
       "title1": "MTD ITSA est arrivé.",
       "title2": "À HMRC chaque trimestre",
       "title3": "gratuitement.",
-      "subtitle": "Depuis avril 2026, les travailleurs indépendants gagnant plus de 50 000 £ doivent envoyer des mises à jour trimestrielles à HMRC. MTD Buddy s'en charge en quelques minutes — et dépose aussi vos déclarations de TVA.",
+      "subtitle": "Depuis avril 2026, les travailleurs indépendants gagnant plus de 50 000 £ doivent envoyer des mises à jour trimestrielles à HMRC — et dès avril 2027, tous ceux qui gagnent plus de 30 000 £. MTD Buddy s'en charge en quelques minutes — et dépose aussi vos déclarations de TVA.",
       "subtitleEmph": "Sans abonnement et sans frais par déclaration — MTD Buddy est gratuit.",
       "badgeFree": "Gratuit",
       "badgeNoCard": "Sans carte à l'inscription",
@@ -577,7 +577,12 @@
     "a4": "Déclarations déjà envoyées",
     "error": "Erreur",
     "cta": "Se connecter avec HMRC Government Gateway →",
-    "privacy": "Vous saisissez vos identifiants sur le site de HMRC : MTD Buddy ne voit jamais votre mot de passe."
+    "privacy": "Vous saisissez vos identifiants sur le site de HMRC : MTD Buddy ne voit jamais votre mot de passe.",
+    "next": "Ce qui se passe ensuite",
+    "n1": "Vous vous connectez sur le site de HMRC (gov.uk) avec votre identifiant Government Gateway.",
+    "n2": "HMRC vous demande d'autoriser MTD Buddy. Cliquez sur « Give permission ».",
+    "n3": "Vous revenez directement ici. Cela prend environ 2 minutes.",
+    "n4": "La connexion n'envoie rien à HMRC. Une déclaration n'est envoyée que lorsque vous appuyez sur Envoyer."
   },
   "settings": {
     "title": "Paramètres",
@@ -741,7 +746,9 @@
     "notEndedOpens": "Vous pourrez l'envoyer à partir du {opens}",
     "notEndedBody": "Cette mise à jour couvre tout ce qui va du {start} au {end}, additionné. HMRC l'accepte à partir du {opens}. D'ici là, continuez d'ajouter vos enregistrements : les chiffres ci-dessous se mettent à jour.",
     "includesEarlier": "HMRC en a fait votre première mise à jour de l'année : tout ce qui date d'après le {start} y est inclus. Il n'y a rien à rattraper séparément.",
-    "soFar": "Vos chiffres à ce jour. Vous pouvez les vérifier ou les modifier dès maintenant et les envoyer à partir du {opens}."
+    "soFar": "Vos montants à ce jour. Vous pouvez les modifier et les enregistrer dès maintenant, puis les envoyer à partir du {opens}.",
+    "saveNow": "Enregistrer ces montants pour l’instant",
+    "savedForLater": "Enregistré. Vos montants restent ici, prêts à être envoyés à partir du {opens}."
   },
   "propertyQuarter": {
     "badge": "Mise à jour immobilier au Royaume-Uni · {year}",
