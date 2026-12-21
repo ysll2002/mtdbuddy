@@ -12,7 +12,7 @@
 | O-16 | **开 Stripe 账号**（用 Finance Panda Limited，你本人接受条款），然后把密钥放进 Vercel 项目 `mtdbuddy` 的环境变量：测试密钥 `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` 放 Preview（staging），正式密钥放 Production。密钥别发给我、别贴进对话 | 收入目标的前提是能收钱，现在网站上没有任何收款功能。计划线要求 1-08 能在 production 收钱；收款代码我先用测试模式在 staging 做好 | 30 分钟 | 2027-01-05 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-7 | 发出 Gmail 草稿：SDST 追问（在 12-08「mid-year」邮件串里，已起草好）——自雇累计更新能否在期末前 10 天提前报；一次较晚的累计更新能否关闭之前漏报的期 | 如果能提前 10 天，年中加入的用户 12-26 就能报，不用等 1-06；第二问决定逾期用户要报一次还是两次 | 2 分钟 | 12-11 | open |
-| O-14 | 回 HMRC（ULJ714 线程，Gillian Tait）：问 Individuals Pensions Income 2.0 为什么没发。**Gmail 草稿 12-18 已建，你看一下再发**。6 个已确认，只缺这一个；国外养老金表单在 production 靠它 | 1 分钟 | 等 owner 发 |
+| O-17 | ① 发出 Gmail 草稿（ULJ714 线程，12-21 建好）：请 HMRC 给 production 应用加 **Individual Calculations (MTD) 9.0**。② 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
 
 ## App 上架清单（iOS + Android，PR #199、#200）
 
@@ -65,6 +65,8 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 你 12-10 已回信确认，等 HMRC 加。加完之后，我起草给 用户 Paul 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
 
 ## 已完成
+
+- 2026-12-18 O-14 已发：回 HMRC 问 Individuals Pensions Income 2.0（ULJ714 线程，等回复）。
 
 - 2026-12-18 O-7（PR #193）、O-8（PR #192）、O-10（PR #194）不再需要你审：v3 起增长 agent 自己合并上线（实验台账 E-261218-Q1…Q3）。D-1 作废：v3 起 agent 可以合 staging 和 main。
 

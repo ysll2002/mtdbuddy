@@ -14,6 +14,14 @@
 > ```
 
 ---
+## 2026-12-21（owner 对话：HMRC API 变更通知）
+
+- owner 转来 HMRC 12-15 的 MTD API 变更通知。逐条对照 main `f259194` 的代码：现在没有东西会坏（Reliefs 已是 v3；Capital Gains、Other Income 没用；BSAS 删掉的 `residentialFinancialCostAmount` 没用；其余是新增字段）。
+- 唯一要做的：Individual Calculations v8 进入 deprecated，我们试算和最终申报都在用 v8 → 新建 stg-031（3-20 前换 v9）。
+- 12-18 的 O-14（问 Pensions Income 2.0）owner 已发。新建 Gmail 草稿（同一 ULJ714 线程）请 HMRC 给 production 加 Individual Calculations 9.0 → O-17（还要 owner 给 sandbox 应用订阅 9.0）。
+- 顺带发现：12-19、12-20 的定时运行都在晚上 20:45 左右才开始，然后被停掉，没有写出日报；12-21 这次正在跑。
+
+---
 ## 2026-12-18（owner 对话：改成增长 agent）
 
 - owner 把每日 agent 改成**增长 agent**：3 个月内（到 2027-03-18）近 30 天新注册 10,000、近 30 天收入 £10,000；每天 10 个 idea → 实验 → 保留 / 舍弃；每天日报（离目标多远、on/off track、所有 idea 进展）；授权自己合 main、上 production、发产品邮件、读任何数据。追加：总预算 £5,000，可以开账户，可以用 MTD Buddy 的 X、小红书、Instagram、Reddit。

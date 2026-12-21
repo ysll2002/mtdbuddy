@@ -4,6 +4,12 @@
 
 **最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-21，HMRC API 变更通知）
+- HMRC 12-15 通知（John Morris）：production 上线一批 API 改动，sandbox 也有一批；退役 Capital Gains v2、Reliefs v2，**Individual Calculations v8 进入 deprecated**。
+- 对照代码（main `f259194`）：**现在没有东西会坏**。Reliefs 早已用 v3（10 月修过），不用 Capital Gains / Other Income，BSAS 被删的 `residentialFinancialCostAmount` 我们没用；Property v6、SE v5、BSAS v7、SA Accounts v4、Tax Liability v1 的改动都是新增字段。
+- **要做的**：`lib/hmrc.ts` 的 triggerCalculation / getCalculation / submitFinalDeclaration 和 `lib/hmrc-eoy/catalog.json` 的 individual-calculations-api 都是 **v8.0**，要换 v9.0（stg-031）。HMRC 代码，按 HIGH 处理：先拿到 9.0 权限（O-17），2-08 冻结期之后做，sandbox 测通，**2027-03-20 前上 production**（4-06 最终申报开放）。
+- O-14（问 Pensions Income 2.0）owner 12-18 已发，等 HMRC。
+
 ## 最新（2026-12-18，增长 agent）
 - **agent 改成增长 agent（RUNBOOK v3）**：目标到 2027-03-18 近 30 天新注册 10,000（起点 17）、近 30 天收入 £10,000（起点 £0，没有收款功能）。台账 `EXPERIMENTS.md`、预算 `BUDGET.md`（£5,000，已花 £0）、日报 `reports/`。12-18 状态：用户 🟢（17 = 计划线 17），收入 🟢（计划线 £0；01-08 要能收钱，靠 O-16 Stripe）。
 - 定时任务 12-13 起每天卡在工具批准、没跑完（O-15）。
