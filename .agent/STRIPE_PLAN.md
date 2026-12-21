@@ -5,7 +5,7 @@
 
 ## 已建好的（Stripe 测试模式，2026-12-21）
 - 商品 `prod_VqvfFSAS6OF5EG`「MTD Buddy for accounting firms」，税类 `txcd_10103001`（SaaS 业务用）。
-- 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`，lookup_key `firm_per_client_monthly_v1`：GBP，按月，graduated tiered，1–5 个客户 £0，第 6 个起 £3.00。`tax_behavior` 先不设（unspecified），等 D-6；设了就不能改，到时候新建价格。
+- 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`，lookup_key `firm_per_client_monthly_v1`：GBP，按月，graduated tiered，1–5 个客户 £0，第 6 个起 £3.00。`tax_behavior` = exclusive（D-6：公司有 VAT 登记，£3 不含 VAT，Stripe 加 20%）。Tax 设置默认值已设：exclusive + txcd_10103001；head office 和英国登记等 owner 在后台填（O-19）。
 - 代码里用 lookup_key 取价格，不写死 ID；正式环境建同样 lookup_key 的价格。
 
 ## 收谁的钱
@@ -22,7 +22,7 @@
 | 免费阶段 | Freemium：5 个客户以内不要卡 | 降低代理所注册门槛 |
 | 管理订阅 | Stripe Customer Portal（换卡、看发票、到期取消） | 零代码；数量由我们的 App 通过 API 同步，不让客户在门户里改 |
 | 催收 | Smart Retries + 自动邮件 | Stripe 后台设置，不写代码 |
-| 税 | 先只开「阈值监控」，商品税类 SaaS（业务用） | 要看 Finance Panda 有没有 VAT 登记（D-5） |
+| 税 | Stripe Tax 收英国 20% VAT（价格不含税），商品税类 SaaS（业务用） | owner 12-21 确认公司有 VAT 登记（D-6） |
 | 发票 | Stripe 发票 + 品牌（logo、颜色、页脚） | 订阅自动出发票，在 Stripe 后台对账 |
 
 ## 代码怎么做（staging 先，测试模式）
@@ -44,7 +44,7 @@
   - B：第 6 个客户起 **£3 / 客户 / 月**（GROWTH_PLAN 的上限）。
   - C：B + 按年付 **£30 / 客户 / 年**（约 17% 折扣）。
   - 参考：要做到 £10k / 月，按 £3 算约需 3,400 个付费客户，按 £2 算约 5,000 个。现在代理客户是 0。
-- **D-6 VAT**：Finance Panda Limited 有没有 VAT 登记？有的话，Stripe Tax 直接开英国 20% VAT 收取，价格写成「不含 VAT」；没有就先只开阈值监控。
+- **D-6 VAT**：✅ owner 2026-12-21：有 VAT 登记 → £3 不含 VAT，Stripe Tax 收英国 20% VAT。原问题：Finance Panda Limited 有没有 VAT 登记？有的话，Stripe Tax 直接开英国 20% VAT 收取，价格写成「不含 VAT」；没有就先只开阈值监控。
 
 ## 要 owner 本人做的
 - 在 Vercel 项目 `mtdbuddy` 的 **Preview** 环境加 `STRIPE_SECRET_KEY`（测试模式的 sk_test_…）。`STRIPE_WEBHOOK_SECRET` 等我把 staging webhook 建好后再加。**密钥不要贴进对话。**
