@@ -34,6 +34,7 @@
 - owner 问「现在用户能报税吗」：查 production hmrc_obligation_log，6 个有记录的用户都只有 6 Apr–5 Jan（2-07 截止）和 6 Apr–5 Apr（5-07 截止）两期，所以 1-06 前交不了 ITSA 季度更新。**例外待查**：12-21 有 1 个用户的义务期是 6 Apr–21 Dec（2-07 截止），明天看是哪类业务、12-22 起能不能交。
 - owner 提醒「不是可以提前 10 天么」→ 核实属实：GOV.UK 季度更新指南写明可以在期末前最多 10 天提交（前提是之后不会再有新收支）。我们产品（PR #144）要等期末后才让提交 → BACKLOG stg-032，目标 12-26 前上线。今天 X 第 2 条「can't send it early」说错了，更正要 owner 点头；Reddit 草稿已改。广告建议仍是 1-05 开投（假期流量低），但「12-26 起能交」可以写进文案。
 - owner：X 第 2 条「不用改，先这样」→ 不更正、不删。以后的 X / 小红书文案按 10 天提前提交的口径写。
+- owner 贴出 HMRC Software Choices 当前条目：自雇 / UK 房产 / 代理 / 免费 / VAT / 无障碍 4 项 / 年终其他收入（利息、分红、就业、State Pension、养老金供款、慈善、Marriage Allowance、Class 2、Student Loan、HICBC）都是 Ready now。In development：私人养老金收入、合伙收入、CIS、资本利得。Not included：日历季度、bridging、国外房产季度、HMRC Assist。核对：Ready now 各项都在 production 有对应功能（但 12-16 上线的年终表单还没有真实用户用过）；**合伙、CIS、资本利得在 BACKLOG 里没有任何计划**，写着 In development 有「描述不准确」风险。
 
 ---
 ## 2026-12-18（owner 对话：改成增长 agent）
