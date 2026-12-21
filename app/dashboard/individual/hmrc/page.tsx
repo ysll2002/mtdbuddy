@@ -2,6 +2,7 @@ import { auth } from '@/auth';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { HMRC_API_BASE } from '@/lib/hmrc-env';
+import TrackedAnchor from '@/components/TrackedAnchor';
 
 export default async function HmrcConnectPage({ searchParams }: { searchParams: Promise<{ error?: string; detail?: string; status?: string }> }) {
   const t = await getTranslations('connectHmrc');
@@ -61,11 +62,26 @@ export default async function HmrcConnectPage({ searchParams }: { searchParams: 
         </div>
       )}
 
-      <a href={authUrl}
+      {/* E-261221-02: a new user on 2026-12-21 opened this page twice and left
+          without clicking. Say what the HMRC side looks like before they go. */}
+      <div className="p-5 rounded-2xl mb-6" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E8E2DA' }}>
+        <p className="text-sm font-semibold mb-3" style={{ color: '#1C1208' }}>{t('next')}</p>
+        <ol className="space-y-2">
+          {[t('n1'), t('n2'), t('n3'), t('n4')].map((item, i) => (
+            <li key={item} className="flex items-start gap-3 text-sm" style={{ color: '#4A4035' }}>
+              <span className="flex-shrink-0 inline-flex items-center justify-center rounded-full text-xs font-semibold"
+                style={{ width: '1.25rem', height: '1.25rem', backgroundColor: '#F0EBE1', color: '#A04E1C', marginTop: '1px' }}>{i + 1}</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <TrackedAnchor href={authUrl} placement="hmrc_connect_page" exp="E-261221-02"
         className="inline-block w-full text-center py-3.5 rounded-xl font-medium text-sm"
         style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', textDecoration: 'none' }}>
         {t('cta')}
-      </a>
+      </TrackedAnchor>
 
       <p className="text-xs text-center mt-4" style={{ color: '#6B6256' }}>
         {t('privacy')}
