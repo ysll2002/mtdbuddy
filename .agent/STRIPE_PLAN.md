@@ -3,6 +3,11 @@
 > 2026-12-21 用 Stripe 官方插件的 `stripe_implementation_planner` 生成（guide `iguide_61Vybj5hd5tujeJTO41AB6LL0MpPQ`，Stripe 账户「MTD Buddy sandbox」，测试模式）。
 > 这个文件会镜像到 GitHub：不写密钥、不写用户信息。
 
+## 已建好的（Stripe 测试模式，2026-12-21）
+- 商品 `prod_VqvfFSAS6OF5EG`「MTD Buddy for accounting firms」，税类 `txcd_10103001`（SaaS 业务用）。
+- 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`，lookup_key `firm_per_client_monthly_v1`：GBP，按月，graduated tiered，1–5 个客户 £0，第 6 个起 £3.00。`tax_behavior` 先不设（unspecified），等 D-6；设了就不能改，到时候新建价格。
+- 代码里用 lookup_key 取价格，不写死 ID；正式环境建同样 lookup_key 的价格。
+
 ## 收谁的钱
 - **只收会计所 / 代理账号**（account_type = agent）。个人报税永久免费（owner 2026-11-26），个人账号永远看不到付费入口。
 - 计价单位：**每个已授权客户每月**。前 5 个客户 £0，第 6 个起按客户收费（Stripe「graduated tiered」价格，数量 = 已授权客户数）。
@@ -34,7 +39,7 @@
 6. **上线**：正式密钥由 owner 放进 Vercel Production；webhook 地址 `https://mtdbuddy.com/api/stripe/webhook`（staging 用 `https://staging.mtdbuddy.com/api/stripe/webhook`）。
 
 ## 要 owner 定的
-- **D-5 价格**（选一个，以后可以按实验调）：
+- **D-5 价格**：✅ owner 2026-12-21 定 **£3 / 客户 / 月**（第 6 个起）。原选项：
   - A：第 6 个客户起 **£2 / 客户 / 月**。
   - B：第 6 个客户起 **£3 / 客户 / 月**（GROWTH_PLAN 的上限）。
   - C：B + 按年付 **£30 / 客户 / 年**（约 17% 折扣）。
