@@ -36,6 +36,7 @@
 - owner：X 第 2 条「不用改，先这样」→ 不更正、不删。以后的 X / 小红书文案按 10 天提前提交的口径写。
 - owner 贴出 HMRC Software Choices 当前条目：自雇 / UK 房产 / 代理 / 免费 / VAT / 无障碍 4 项 / 年终其他收入（利息、分红、就业、State Pension、养老金供款、慈善、Marriage Allowance、Class 2、Student Loan、HICBC）都是 Ready now。In development：私人养老金收入、合伙收入、CIS、资本利得。Not included：日历季度、bridging、国外房产季度、HMRC Assist。核对：Ready now 各项都在 production 有对应功能（但 12-16 上线的年终表单还没有真实用户用过）；**合伙、CIS、资本利得在 BACKLOG 里没有任何计划**，写着 In development 有「描述不准确」风险。
 - owner：「现在就把 cis 和合伙收入做了」→ [PR #219](https://github.com/ysll2002/mtdbuddy/pull/219) 合 staging：年终第 3 步新增 CIS（承包商报的只读，自己补报的可增改删，税年结束后才能补报）和合伙收入（2026-27 起，SA104 常用格子，按 UTR 一条）。catalog 只拼进 CIS Deductions 3.0 + Individuals Partner Income 1.0，其他 API 没重新生成。本地 + staging 库 + sandbox：8 个端点全 2xx（owner 中途给 sandbox 应用订阅了这两个 API；修了合伙利润三项必须一起填的 400）。证据 `hmrc/2026-12-cis-partner/`。Partner Income 1.0 HMRC 还没在 production 发布。O-17 草稿加上了 CIS 3.0。production 没发（今天已发过一次，随下次日常发布）→ BACKLOG stg-033。
+- owner：「今晚单独发」→ PR #220 合 main `c85e86f`，READY，冒烟通过，30 分钟 0 运行时错误；#221 同步回 staging。
 
 ---
 ## 2026-12-18（owner 对话：改成增长 agent）

@@ -4,6 +4,9 @@
 
 **最后更新：2026-12-21（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-21 晚，owner 对话）
+- **Production = main `c85e86f`**（PR #220 发布 #219：年终第 3 步 CIS 扣税 + 合伙收入；#221 同步回 staging；无迁移 / env）。冒烟：/、/login、/register、/privacy、/pricing 200，/dashboard、年终页 307，/api/hmrc/eoy 401；30 分钟内 0 运行时错误。两个 API 在 production 被 `HMRC_PRODUCTION_EOY_APIS` 挡着（用户看到「HMRC 还没开通」）。CIS 3.0 订阅申请在 O-17 草稿里；Partner Income 1.0 HMRC 还没在 production 发布。
+
 ## 最新（2026-12-21，HMRC API 变更通知）
 - HMRC 12-15 通知（John Morris）：production 上线一批 API 改动，sandbox 也有一批；退役 Capital Gains v2、Reliefs v2，**Individual Calculations v8 进入 deprecated**。
 - 对照代码（main `f259194`）：**现在没有东西会坏**。Reliefs 早已用 v3（10 月修过），不用 Capital Gains / Other Income，BSAS 被删的 `residentialFinancialCostAmount` 我们没用；Property v6、SE v5、BSAS v7、SA Accounts v4、Tax Liability v1 的改动都是新增字段。
