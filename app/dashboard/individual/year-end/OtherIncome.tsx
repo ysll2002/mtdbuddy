@@ -8,6 +8,8 @@ import StateBenefits from './plain/StateBenefits';
 import ForeignProperty from './plain/ForeignProperty';
 import UkSavings from './plain/UkSavings';
 import MarriageAllowance from './plain/MarriageAllowance';
+import Cis from './plain/Cis';
+import Partnership from './plain/Partnership';
 import {
   UK_PROPERTY, EXPENSES, OTHER_EXPENSES, FOREIGN_PENSIONS, CHILD_BENEFIT, WINTER_FUEL,
   PENSION_CHARGES, LOSSES, LIABILITY, SECURITIES_INTEREST, FOREIGN_INTEREST, UK_DIVIDENDS,
@@ -39,6 +41,8 @@ const ITEMS: Item[] = [
     render: ({ taxYear, qs, clientId }) => taxYear < '2025-26'
       ? <Detailed taxYear={taxYear} clientId={clientId} only={['foreign-property']} olderForms />
       : <ForeignProperty taxYear={taxYear} qs={qs} /> },
+  { key: 'partnership', fromYear: '2026-27', render: ({ taxYear, qs }) => <Partnership taxYear={taxYear} qs={qs} /> },
+  { key: 'cis', render: ({ taxYear, qs }) => <Cis taxYear={taxYear} qs={qs} /> },
   { key: 'benefits',
     render: ({ taxYear, qs }) => <StateBenefits taxYear={taxYear} qs={qs} /> },
   { key: 'pensions', render: p => <PlainForm topic={FOREIGN_PENSIONS} {...p} /> },
@@ -62,7 +66,7 @@ const ITEMS: Item[] = [
 
 // What HMRC's detailed forms cover beyond the plain screens.
 const DETAILED_SECTIONS = ['uk-property', 'foreign-property', 'historic-fhl', 'employment', 'expenses', 'pensions', 'benefits',
-  'savings', 'dividends', 'reliefs', 'disclosures', 'losses', 'charges', 'liability'];
+  'savings', 'dividends', 'reliefs', 'disclosures', 'losses', 'charges', 'liability', 'cis', 'partner'];
 
 function Detailed({ taxYear, clientId, only, olderForms }: { taxYear: string; clientId?: string; only: string[]; olderForms?: boolean }) {
   const t = useTranslations('yearEnd');

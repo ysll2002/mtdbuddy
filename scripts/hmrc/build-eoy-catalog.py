@@ -25,7 +25,9 @@ self-employment-business-api 5.0 main
 individuals-savings-income-api 2.0 main
 individuals-dividends-income-api 2.0 main
 individuals-reliefs-api 3.0 main
-individuals-disclosures-api 2.0 main""".splitlines()]
+individuals-disclosures-api 2.0 main
+cis-deductions-api 3.0 main
+individuals-partner-income-api 1.0 main""".splitlines()]
 import tempfile
 out=tempfile.mkdtemp()
 for name,v,br in specs:
@@ -44,7 +46,7 @@ for name,v,br in specs:
   print(name,len(seen))
 
 root=out
-out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','lib','hmrc-eoy','catalog.json')
+out=os.environ.get('EOY_CATALOG_OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','lib','hmrc-eoy','catalog.json')
 APIS={'individual-losses-api':('Individual Losses','7.0'),
 'individuals-tax-liability-adjustments-api':('Individuals Tax Liability Adjustments','1.0'),
 'self-assessment-bsas-api':('Business Source Adjustable Summary','7.0'),
@@ -61,7 +63,9 @@ APIS={'individual-losses-api':('Individual Losses','7.0'),
 'individuals-savings-income-api':('Individuals Savings Income','2.0'),
 'individuals-dividends-income-api':('Individuals Dividends Income','2.0'),
 'individuals-reliefs-api':('Individuals Reliefs','3.0'),
-'individuals-disclosures-api':('Individuals Disclosures','2.0')}
+'individuals-disclosures-api':('Individuals Disclosures','2.0'),
+'cis-deductions-api':('CIS Deductions','3.0'),
+'individuals-partner-income-api':('Individuals Partner Income','1.0')}
 # APIs where only some endpoints belong in the year-end workspace. The
 # Self Employment Business period/cumulative endpoints are the in-year product
 # (lib/hmrc.ts); only its annual submission is year-end.
