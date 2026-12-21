@@ -30,6 +30,7 @@
 - Gmail：没有用户来信；HMRC 只发来 MTD IT 12 月 release note（通知，不用回）。**分析日报 12-19 起没收到。**
 - 待办：E-261221-06 邮件 12-22 先在 staging 发测试号；1-05 前给 window-open 邮件在 staging 真发一次看渲染；定价页用浏览器看一眼。
 - owner「全部批准」P-1 P-2 A-1 S-1。X thread 发出 2/3 条（第 3 条带链接被 X 新账号 graduated access 拦下）；Reddit 内置浏览器无权访问 → owner 本人发；Google 登录没完成（passkey 被拒）→ Ads 还没开。
+- owner：「今天先不开 Ads」→ S-1 / A-1 暂缓，BUDGET 已批准未花回到 £0，要开需重新点头。
 
 ---
 ## 2026-12-18（owner 对话：改成增长 agent）
