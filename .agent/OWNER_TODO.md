@@ -9,7 +9,7 @@
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
 | O-15 | **让定时任务「MTD Buddy 增长 agent · 每日实验」能无人值守运行**：在 Claude 桌面 App 打开这个定时任务的页面 → 点 **Run now**，跑的过程中弹出的每个工具批准都点允许（批准会存在任务上，以后自动生效）。还卡的话，在同一页面 Edit 里把权限模式改成 **Auto** | 12-13 到 12-18 每天的定时运行都卡在「等待批准」（Supabase 查询 / Bash），约 48 分钟后被停掉，**等于这几天 agent 没干完活**。12-21：08:40 那次中途停了，13:40 那次跑完并上了 production。新的增长 agent 要自己合代码、上 production，卡在批准上就一步也走不动。注意：这次运行会把 PR #192、#193、#194 发到 production | 第一次约 15 分钟（跟着点允许） | **今天** | open |
-| O-16 | **开 Stripe 账号**（用 Finance Panda Limited，你本人接受条款），然后把密钥放进 Vercel 项目 `mtdbuddy` 的环境变量：测试密钥 `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` 放 Preview（staging），正式密钥放 Production。密钥别发给我、别贴进对话 | 收入目标的前提是能收钱，现在网站上没有任何收款功能。计划线要求 1-08 能在 production 收钱；收款代码我先用测试模式在 staging 做好 | 30 分钟 | 2027-01-05 | open |
+| O-16 | **开 Stripe 账号**（用 Finance Panda Limited，你本人接受条款），然后把密钥放进 Vercel 项目 `mtdbuddy` 的环境变量：测试密钥 `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` 放 Preview（staging），正式密钥放 Production。密钥别发给我、别贴进对话 | 收入目标的前提是能收钱，现在网站上没有任何收款功能。计划线要求 1-08 能在 production 收钱；收款代码我先用测试模式在 staging 做好 | 30 分钟 | 2027-01-05 | in progress（12-21：Stripe 插件已装并授权 sandbox 账户，方案在 `agent/STRIPE_PLAN.md`；剩下：owner 把测试 `STRIPE_SECRET_KEY` 放进 Vercel Preview） |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-7 | 发出 Gmail 草稿：SDST 追问（在 12-08「mid-year」邮件串里，已起草好）——自雇累计更新能否在期末前 10 天提前报；一次较晚的累计更新能否关闭之前漏报的期 | 如果能提前 10 天，年中加入的用户 12-26 就能报，不用等 1-06；第二问决定逾期用户要报一次还是两次 | 2 分钟 | 12-11 | open |
 | O-17 | ① 发出 Gmail 草稿（ULJ714 线程，12-21 建好）：请 HMRC 给 production 应用加 **Individual Calculations (MTD) 9.0** 和 **CIS Deductions (MTD) 3.0**（12-21 晚草稿已更新，附 CIS 4 个端点的 sandbox 时间和 correlation id）。② 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
@@ -46,6 +46,8 @@
 | # | 问题 | 我的推荐 | 截止 |
 |---|---|---|---|
 | D-4 | **能不能对个人收一部分钱？**（核心的季度申报继续免费）。你 11-26 定过「个人永久免费」，收入只从代理所来；但代理所按每个客户每月 £2–3，£10k/月要约 4,000 个付费客户，现在代理客户是 0。在这条禁区下，收入目标基本只能天天 🔴 | **允许 agent 试个人付费附加项，核心申报永远免费。**比如多业务 / 房东 + 自雇合并、优先支持、年度报告导出，£3–5/月或按年付；先在定价页测点击意向，有人点再接 Stripe。你说「不行」，我就只做代理所这条线，日报照实显示收入落后 | 12-22 |
+| D-5 | **代理所价格**：第 6 个已授权客户起每个客户每月收多少？A £2 / B £3 / C £3 + 按年 £30。方案见 `agent/STRIPE_PLAN.md` | Stripe 价格要在测试模式里先建；定价页要写具体数字，开始收费前 30 天通知 | **推荐 B**（GROWTH_PLAN 上限，以后可降不好涨） | 12-23 |
+| D-6 | **Finance Panda Limited 有没有 VAT 登记？** | 有：Stripe Tax 开英国 20% VAT，价格写「不含 VAT」；没有：先只开阈值监控 | 照实回答即可 | 12-23 |
 | D-3 | production 现在要不要打开年终功能？HMRC 12-09 已把 BSAS、Losses、Tax Liability Adjustments 加到 production。要开得改 Vercel 的 `HMRC_PRODUCTION_EOY_APIS`，加上这三个 key 和 `year-end` | **先不开，2027-03 再开。**2026-27 税年 4 月 6 日才结束，现在开了用户也提交不了，只会看到 HMRC 报错。3 月我先做 staging 演练，再请你改变量，并在 production 冒烟一遍。另外：12-10 已查清，因为这个变量 12-06 起非空，production 年终页显示的是「最终申报暂不可用」说明 + 其他收入表单，里面的调用全部被挡住，不会发到 HMRC。不算故障，3 月打开时我顺手把判断改成只看年终 API | 12-20 |
 | D-2 | 2 月之前还请波兰语、罗马尼亚语兼职吗？（11-26 决定过先请） | **先不请，推迟到 2-15 复盘之后。**界面现在没有这两种语言，请来的人没东西可推；1 月最该花钱的地方是申报截止前的搜索广告。这 £1,300 先留着不动 | 12-14 |
 
