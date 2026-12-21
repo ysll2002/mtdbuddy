@@ -33,6 +33,7 @@ const TRADE_RE = /^.{1,30}$/;
 type Q = { key: string; path: string[]; trade?: boolean; negative?: boolean };
 const MONEY: Q[] = [
   { key: 'profit',       path: ['tradingOrProfessionalProfits', 'shareOfProfitOrLoss'], trade: true, negative: true },
+  { key: 'adjusted',     path: ['tradingOrProfessionalProfits', 'adjustedProfit'], trade: true },
   { key: 'taxable',      path: ['tradingOrProfessionalProfits', 'shareOfTaxableProfit'], trade: true },
   { key: 'loss',         path: ['tradingOrProfessionalLosses', 'adjustedLoss'], trade: true },
   { key: 'cis',          path: ['taxPaidAndDeductions', 'shareOfCisDeductionsByContractors'] },
@@ -101,7 +102,7 @@ export default function Partnership({ taxYear, qs }: { taxYear: string; qs: stri
       {cat && !allowed && <p className="text-sm mb-3 p-3 rounded-lg" style={ui.note}>{t('notOn')}</p>}
       {msg && <p role="status" className="text-sm mb-3 p-3 rounded-lg" style={{ backgroundColor: msg.ok ? '#E2EDE2' : '#FEE2E2', color: msg.ok ? '#2F5232' : '#991B1B' }}>{msg.text}</p>}
       {list === null && <p className="text-sm" style={{ color: '#6B6256' }}>{t('loading')}</p>}
-      {list !== null && list.length === 0 && <p className="text-sm mb-3" style={{ color: '#4A4035' }}>{t('none', { year: taxYear })}</p>}
+      {list !== null && list.length === 0 && msg?.ok !== false && <p className="text-sm mb-3" style={{ color: '#4A4035' }}>{t('none', { year: taxYear })}</p>}
 
       <div className="flex flex-col gap-3">
         {list?.map(p => {
@@ -181,6 +182,9 @@ function PartnerForm({ existing, busy, onSave, onCancel }: {
       if (v === null || (!q.negative && v < 0)) { setErr(t('errAmount', { field: t(`q.${q.key}`) })); return; }
       nums[q.key] = v;
     }
+    // HMRC takes the trading profit as a set: all three figures, or none.
+    const trio = ['profit', 'adjusted', 'taxable'];
+    if (trio.some(k => nums[k] !== undefined) && !trio.every(k => nums[k] !== undefined)) { setErr(t('errProfitSet')); return; }
     const tradeHas = MONEY.some(q => q.trade && nums[q.key] !== undefined);
     if ((tradeHas || td) && !TRADE_RE.test(td)) { setErr(t('errTrade')); return; }
     if (start && end && start > end) { setErr(t('errDates')); return; }

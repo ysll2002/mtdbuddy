@@ -91,7 +91,7 @@ export default function Cis({ taxYear, qs }: { taxYear: string; qs: string }) {
       {cat && !allowed && <p className="text-sm mb-3 p-3 rounded-lg" style={ui.note}>{t('notOn')}</p>}
       {msg && <p role="status" className="text-sm mb-3 p-3 rounded-lg" style={{ backgroundColor: msg.ok ? '#E2EDE2' : '#FEE2E2', color: msg.ok ? '#2F5232' : '#991B1B' }}>{msg.text}</p>}
       {list === null && <p className="text-sm" style={{ color: '#6B6256' }}>{t('loading')}</p>}
-      {list !== null && list.length === 0 && <p className="text-sm mb-3" style={{ color: '#4A4035' }}>{t('none', { year: taxYear })}</p>}
+      {list !== null && list.length === 0 && msg?.ok !== false && <p className="text-sm mb-3" style={{ color: '#4A4035' }}>{t('none', { year: taxYear })}</p>}
 
       <div className="flex flex-col gap-3">
         {list?.map(c => {
@@ -163,11 +163,14 @@ export default function Cis({ taxYear, qs }: { taxYear: string; qs: string }) {
 type Row = { from: string; to: string; deduction: number; materials: number | null; gross: number | null };
 type Draft = { from: string; deduction: string; materials: string; gross: string };
 
-function MonthsForm({ months, initial, busy, submitLabel, onSave, onCancel, children }: {
+function MonthsForm({ months: taxYearMonths, initial, busy, submitLabel, onSave, onCancel, children }: {
   months: { from: string; to: string }[]; initial: Month[]; busy: boolean; submitLabel: string;
   onSave: (rows: Row[]) => void; onCancel: () => void; children?: React.ReactNode;
 }) {
   const t = useTranslations('yeCis');
+  // Months HMRC already holds stay selectable even if they fall outside this
+  // tax year's list, so changing one amount never moves it to another month.
+  const months = [...taxYearMonths, ...initial.filter(i => !taxYearMonths.some(m => m.from === i.from)).map(i => ({ from: i.from, to: i.to }))];
   const blank = (): Draft => ({ from: months.find(m => !initial.some(i => i.from === m.from))?.from ?? months[0].from, deduction: '', materials: '', gross: '' });
   const [rows, setRows] = useState<Draft[]>(initial.length
     ? initial.map(m => ({ from: m.from, deduction: String(m.deduction), materials: m.materials !== undefined ? String(m.materials) : '', gross: m.gross !== undefined ? String(m.gross) : '' }))

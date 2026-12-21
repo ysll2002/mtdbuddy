@@ -1676,6 +1676,7 @@
     "tradePlaceholder": "Services du bâtiment",
     "q": {
       "profit": "Votre part du bénéfice ou de la perte",
+      "adjusted": "Votre part du bénéfice ajusté",
       "taxable": "Votre part du bénéfice imposable",
       "loss": "Votre part de la perte",
       "cis": "Votre part des retenues CIS",
@@ -1686,6 +1687,7 @@
     },
     "h": {
       "profit": "Avant ajustements. Mettez un signe moins devant une perte.",
+      "adjusted": "Après ajustements fiscaux, avant les pertes des années précédentes. 0 en cas de perte.",
       "taxable": "Après ajustements : le montant sur lequel vous payez l'impôt.",
       "loss": "Après ajustements, si la société a fait une perte.",
       "cis": "Impôt retenu par des donneurs d'ordre sur les paiements à la société.",
@@ -1706,6 +1708,7 @@
     "errDates": "La date de sortie doit être postérieure à la date d'entrée.",
     "saving": "Enregistrement…",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "errProfitSet": "Remplissez les trois cases de bénéfice (bénéfice ou perte, bénéfice ajusté, bénéfice imposable), ou laissez-les toutes vides."
   }
 }

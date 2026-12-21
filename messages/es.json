@@ -1676,6 +1676,7 @@
     "tradePlaceholder": "Servicios de construcción",
     "q": {
       "profit": "Su parte del beneficio o pérdida",
+      "adjusted": "Su parte del beneficio ajustado",
       "taxable": "Su parte del beneficio imponible",
       "loss": "Su parte de la pérdida",
       "cis": "Su parte de las retenciones CIS",
@@ -1686,6 +1687,7 @@
     },
     "h": {
       "profit": "Antes de ajustes. Ponga un signo menos delante de una pérdida.",
+      "adjusted": "Tras los ajustes fiscales, antes de pérdidas de años anteriores. 0 si hubo pérdida.",
       "taxable": "Después de ajustes: la cifra por la que paga impuestos.",
       "loss": "Después de ajustes, si la sociedad tuvo pérdidas.",
       "cis": "Impuesto que los contratistas retuvieron de pagos a la sociedad.",
@@ -1706,6 +1708,7 @@
     "errDates": "La fecha de salida debe ser posterior a la de entrada.",
     "saving": "Guardando…",
     "save": "Guardar",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "errProfitSet": "Rellene las tres casillas de beneficio (beneficio o pérdida, beneficio ajustado, beneficio imponible) o deje las tres vacías."
   }
 }

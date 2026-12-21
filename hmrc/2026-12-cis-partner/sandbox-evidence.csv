@@ -1,0 +1,10 @@
+timestamp_utc,api,version,method,endpoint,http_status,correlation_id,note
+2026-12-21T20:52:37Z,CIS Deductions,3.0,GET,/individuals/deductions/cis/{nino}/current-position/2025-26/all,200,d0f3dc42-9b1f-4b0e-b4fd-25f9e5116351,Retrieve (plain screen load)
+2026-12-21T20:53:05Z,CIS Deductions,3.0,POST,/individuals/deductions/cis/{nino}/amendments,200,3bd2950b-a710-4aba-bbc4-1a392c5b67d4,Create: one contractor one tax month 2025-26
+2026-12-21T20:53:54Z,CIS Deductions,3.0,PUT,/individuals/deductions/cis/{nino}/amendments/{submissionId},204,559056ae-69fc-4c01-aab3-3cad750b3f1c,Amend customer months
+2026-12-21T20:54:03Z,CIS Deductions,3.0,DELETE,/individuals/deductions/cis/{nino}/amendments/{submissionId}/2025-26,204,58e08553-0485-4ab8-8037-1cbb80e5fde7,Delete customer submission
+2026-12-21T20:54:20Z,Individuals Partner Income,1.0,GET,/individuals/partner-income/{nino}/2026-27/partnership,200,b2927b7f-dc69-423f-8621-0c4cf0394db5,List all
+2026-12-21T20:54:21Z,Individuals Partner Income,1.0,GET,/individuals/partner-income/{nino}/2026-27/partnership/{partnershipUtr},200,297aa683-38c6-43fd-a38b-9e058611b18f,Retrieve
+2026-12-21T20:55:47Z,Individuals Partner Income,1.0,PUT,/individuals/partner-income/{nino}/2026-27/partnership,204,67bd20f4-bc54-476a-9a61-968e2f09fca7,Create (new partnership with trade and loss)
+2026-12-21T20:56:00Z,Individuals Partner Income,1.0,PUT,/individuals/partner-income/{nino}/2026-27/partnership,204,fff8141d-c8ec-4bd5-b210-d3d91445fedf,Amend (existing partnership; unasked fields sent back unchanged)
+2026-12-21T20:56:09Z,Individuals Partner Income,1.0,DELETE,/individuals/partner-income/{nino}/2026-27/partnership/{partnershipUtr},204,8f55b1b3-dd42-46a1-9c65-0237459ea120,Delete

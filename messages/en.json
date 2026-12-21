@@ -1676,6 +1676,7 @@
     "tradePlaceholder": "Building services",
     "q": {
       "profit": "Your share of the profit or loss",
+      "adjusted": "Your share of the adjusted profit",
       "taxable": "Your share of taxable profit",
       "loss": "Your share of the loss",
       "cis": "Your share of CIS deductions",
@@ -1686,6 +1687,7 @@
     },
     "h": {
       "profit": "Before adjustments. Put a minus sign in front of a loss.",
+      "adjusted": "After tax adjustments, before losses from earlier years. 0 if there was a loss.",
       "taxable": "After adjustments: the figure you pay tax on.",
       "loss": "After adjustments, if the partnership made a loss.",
       "cis": "Tax contractors took off payments to the partnership.",
@@ -1706,6 +1708,7 @@
     "errDates": "The date you left must be after the date you joined.",
     "saving": "Saving…",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "errProfitSet": "Fill in all three profit boxes (profit or loss, adjusted profit, taxable profit), or leave all three empty."
   }
 }
