@@ -42,6 +42,7 @@
 - owner 定价：**£3 / 客户 / 月，第 6 个已授权客户起**（memory `easytax-firm-pricing`）。Stripe 测试模式已建商品 `prod_VqvfFSAS6OF5EG` 和 graduated 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`（lookup_key firm_per_client_monthly_v1，tax_behavior 等 D-6）。Vercel Preview 还没有 STRIPE 变量。BACKLOG stg-034。
 - owner：公司有 VAT 登记 → 价格改为 tax_behavior=exclusive（£3 + 20% VAT），Stripe Tax 默认值设为 exclusive + txcd_10103001。sandbox 里 head office 和英国登记都是空的 → O-19（owner 在 Stripe 后台填地址、加 UK 登记、填 VAT 号）。
 - owner 问 agent 能否代设 Stripe / Vercel：Stripe 的 VAT 设置 agent 用接口做（需要 owner 给公司地址和 VAT 号）；密钥 agent 不读、不搬（安全规则）。owner 已自己把测试 `STRIPE_SECRET_KEY` 加进 Vercel Preview（agent 核对过变量名）。
+- owner 给了地址「12 box tree house」，让 agent 在 Gmail 查 VAT 号：在 11-27 Zoho 发票 PDF 的收票方信息里找到完整地址（London SW6 2PT）和 VAT 号 GB350799667。用 Stripe 接口在 sandbox 设好 head office 和英国 VAT 登记，Stripe Tax 变 active；税类 txcd_10103001 核对为「SaaS – business use」。账户 VAT 号的接口不开放 → O-19 剩这一步。
 
 ---
 ## 2026-12-18（owner 对话：改成增长 agent）

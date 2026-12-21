@@ -5,7 +5,7 @@
 
 ## 已建好的（Stripe 测试模式，2026-12-21）
 - 商品 `prod_VqvfFSAS6OF5EG`「MTD Buddy for accounting firms」，税类 `txcd_10103001`（SaaS 业务用）。
-- 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`，lookup_key `firm_per_client_monthly_v1`：GBP，按月，graduated tiered，1–5 个客户 £0，第 6 个起 £3.00。`tax_behavior` = exclusive（D-6：公司有 VAT 登记，£3 不含 VAT，Stripe 加 20%）。Tax 设置默认值已设：exclusive + txcd_10103001；head office 和英国登记等 owner 在后台填（O-19）。
+- 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`，lookup_key `firm_per_client_monthly_v1`：GBP，按月，graduated tiered，1–5 个客户 £0，第 6 个起 £3.00。`tax_behavior` = exclusive（D-6：公司有 VAT 登记，£3 不含 VAT，Stripe 加 20%）。Tax 设置默认值已设：exclusive + txcd_10103001；12-21 已用接口设好 head office（12 Box Tree House, London SW6 2PT）和英国 VAT 登记 `taxreg_1UpEM7AB6LL0MpPQCq5rafu3`，Stripe Tax 状态 active；发票上的公司 VAT 号（GB350799667）要在后台加（O-19）。
 - 代码里用 lookup_key 取价格，不写死 ID；正式环境建同样 lookup_key 的价格。
 
 ## 收谁的钱
