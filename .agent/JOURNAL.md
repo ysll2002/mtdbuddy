@@ -41,6 +41,7 @@
 - owner 装好 Stripe 插件并授权（只授权了测试账户「MTD Buddy sandbox」）。stripe_implementation_planner 方案：托管 Checkout、graduated tiered（1–5 个客户 £0）、freemium、Customer Portal、Smart Retries、税先阈值监控。写成 `agent/STRIPE_PLAN.md`；新增 D-5（价格）、D-6（VAT 登记）。
 - owner 定价：**£3 / 客户 / 月，第 6 个已授权客户起**（memory `easytax-firm-pricing`）。Stripe 测试模式已建商品 `prod_VqvfFSAS6OF5EG` 和 graduated 价格 `price_1UpDogAB6LL0MpPQ29EOIk4M`（lookup_key firm_per_client_monthly_v1，tax_behavior 等 D-6）。Vercel Preview 还没有 STRIPE 变量。BACKLOG stg-034。
 - owner：公司有 VAT 登记 → 价格改为 tax_behavior=exclusive（£3 + 20% VAT），Stripe Tax 默认值设为 exclusive + txcd_10103001。sandbox 里 head office 和英国登记都是空的 → O-19（owner 在 Stripe 后台填地址、加 UK 登记、填 VAT 号）。
+- owner 问 agent 能否代设 Stripe / Vercel：Stripe 的 VAT 设置 agent 用接口做（需要 owner 给公司地址和 VAT 号）；密钥 agent 不读、不搬（安全规则）。owner 已自己把测试 `STRIPE_SECRET_KEY` 加进 Vercel Preview（agent 核对过变量名）。
 
 ---
 ## 2026-12-18（owner 对话：改成增长 agent）
