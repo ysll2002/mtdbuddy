@@ -20439,5 +20439,1198 @@
   "path": "/individuals/disclosures/{nino}/{taxYear}",
   "summary": "Delete Disclosures",
   "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to retrieve a customer's latest CIS deductions data and whether it was submitted by a contractor or user. A National Insurance number, tax year and source must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "DYNAMIC",
+    "desc": "The following response values will change to correspond to the values submitted in the request: &bull; fromDate &bull; toDate &bull; deductionFromDate &bull; deductionToDate &bull; submissionDate &bul"
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "cis-deductions-get-retrieve-cis-deductions-for-subcontractor",
+  "apiKey": "cis-deductions-api",
+  "api": "CIS Deductions",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/deductions/cis/{nino}/current-position/{taxYear}/{source}",
+  "summary": "Retrieve CIS Deductions for Subcontractor",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to create a customer\u2019s CIS deductions that have been previously populated. A National Insurance number must be provided. **This endpoint can only be used after the tax year has ended.**",
+  "scenarios": [
+   {
+    "value": "DUPLICATE_SUBMISSION",
+    "desc": "Simulates the scenario where CIS deductions already exists for this tax year."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "cis-deductions-post-create-cis-deductions-for-subcontractor",
+  "apiKey": "cis-deductions-api",
+  "api": "CIS Deductions",
+  "version": "3.0",
+  "method": "POST",
+  "path": "/individuals/deductions/cis/{nino}/amendments",
+  "summary": "Create CIS Deductions for Subcontractor",
+  "bodies": [
+   {
+    "title": "Variant 1",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "fromDate": {
+       "description": "CIS tax year start date. The minimum tax year is 2020-21. The minimum tax year in Sandbox is 2019-20.\n\nMust conform to the format `YYYY-MM-DD`",
+       "type": "string",
+       "format": "date",
+       "example": "2020-04-06"
+      },
+      "toDate": {
+       "description": "CIS tax year end date. The minimum tax year is 2020-21. The minimum tax year in Sandbox is 2019-20.\n\nMust conform to the format `YYYY-MM-DD`",
+       "type": "string",
+       "format": "date",
+       "example": "2021-04-05"
+      },
+      "contractorName": {
+       "description": "The name of the contractor the subcontractor worked for. Must not be empty or contain only whitespace.",
+       "pattern": "^.{1,105}$",
+       "type": "string",
+       "example": "Some Contractor"
+      },
+      "employerRef": {
+       "description": "A unique identifier, the contractor reference number.",
+       "pattern": "^[0-9]{3}\\/[^ ].{0,9}$",
+       "type": "string",
+       "example": "123/AB56797"
+      },
+      "periodData": {
+       "description": "List of deductions. At least one item is required.",
+       "type": "array",
+       "items": {
+        "title": "item",
+        "type": "object",
+        "properties": {
+         "deductionAmount": {
+          "description": "The amount of tax deducted by the contractor. This value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99,
+          "example": 5000.99
+         },
+         "deductionFromDate": {
+          "description": "The From date when the deduction was made within the CIS tax year period.\n\nMust conform to the format `YYYY-MM-DD`",
+          "type": "string",
+          "format": "date",
+          "example": "2020-07-06"
+         },
+         "deductionToDate": {
+          "description": "The To date when the deduction was made within the CIS tax year period.\n\nMust conform to the format `YYYY-MM-DD`",
+          "type": "string",
+          "format": "date",
+          "example": "2020-08-05"
+         },
+         "costOfMaterials": {
+          "description": "The cost of materials incurred under CIS. This value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99,
+          "example": 5000.99
+         },
+         "grossAmountPaid": {
+          "description": "The gross amount paid under CIS. This value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99,
+          "example": 5000.99
+         }
+        },
+        "required": [
+         "deductionAmount",
+         "deductionFromDate",
+         "deductionToDate"
+        ]
+       }
+      }
+     },
+     "required": [
+      "periodData",
+      "fromDate",
+      "toDate",
+      "contractorName",
+      "employerRef"
+     ]
+    },
+    "example": {
+     "fromDate": "2020-04-06",
+     "toDate": "2021-04-05",
+     "contractorName": "ContractorA",
+     "employerRef": "123/AB56797",
+     "periodData": [
+      {
+       "deductionAmount": 355.0,
+       "deductionFromDate": "2020-06-06",
+       "deductionToDate": "2020-07-05",
+       "costOfMaterials": 35.0,
+       "grossAmountPaid": 1457.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to amend a customer\u2019s CIS deductions data that has been previously populated. A National Insurance number and submission ID must be provided.",
+  "scenarios": [
+   {
+    "value": "UNALIGNED_DEDUCTIONS_PERIOD",
+    "desc": "Simulates the scenario where the deductions periods do not align with the tax year supplied."
+   },
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where the CIS deduction was not found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "cis-deductions-put-amend-cis-deductions-for-subcontractor",
+  "apiKey": "cis-deductions-api",
+  "api": "CIS Deductions",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/deductions/cis/{nino}/amendments/{submissionId}",
+  "summary": "Amend CIS Deductions for Subcontractor",
+  "bodies": [
+   {
+    "title": "Variant 1",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "periodData": {
+       "description": "List of deductions. At least one item is required.",
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "deductionAmount": {
+          "description": "The amount of tax deducted by the contractor. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99,
+          "example": 5000.99
+         },
+         "deductionFromDate": {
+          "description": "The From date when the deduction was made within the CIS tax year period.\n\nMust conform to the format `YYYY-MM-DD`",
+          "type": "string",
+          "format": "date",
+          "example": "2020-04-06"
+         },
+         "deductionToDate": {
+          "description": "The To date when the deduction was made within the CIS tax year period.\n\nMust conform to the format `YYYY-MM-DD`",
+          "type": "string",
+          "format": "date",
+          "example": "2020-04-05"
+         },
+         "costOfMaterials": {
+          "description": "The cost of materials incurred under CIS. This value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99,
+          "example": 5000.99
+         },
+         "grossAmountPaid": {
+          "description": "The gross amount paid under CIS. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "type": "number",
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99,
+          "example": 5000.99
+         }
+        },
+        "required": [
+         "deductionAmount",
+         "deductionFromDate",
+         "deductionToDate"
+        ]
+       }
+      }
+     },
+     "required": [
+      "periodData"
+     ]
+    },
+    "example": {
+     "periodData": [
+      {
+       "deductionAmount": 355.0,
+       "deductionFromDate": "2020-06-06",
+       "deductionToDate": "2020-07-05",
+       "costOfMaterials": 35.0,
+       "grossAmountPaid": 1457.0
+      },
+      {
+       "deductionAmount": 355.0,
+       "deductionFromDate": "2020-07-06",
+       "deductionToDate": "2020-08-05",
+       "costOfMaterials": 35.0,
+       "grossAmountPaid": 1457.0
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint allows a developer to remove a customer\u2019s CIS deductions data that has been previously populated. A National Insurance number, submission ID and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where the CIS deduction was not found."
+   },
+   {
+    "value": "TAX_YEAR_NOT_SUPPORTED",
+    "desc": "Simulates the scenario where the tax year is not supported."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "cis-deductions-delete-delete-cis-deductions-for-subcontractor",
+  "apiKey": "cis-deductions-api",
+  "api": "CIS Deductions",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/deductions/cis/{nino}/amendments/{submissionId}/{taxYear}",
+  "summary": "Delete CIS Deductions for Subcontractor",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve a list of all partner income submissions. A National Insurance number and tax year must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful list."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-partner-income-get-list-all-partner-income-submissions",
+  "apiKey": "individuals-partner-income-api",
+  "api": "Individuals Partner Income",
+  "version": "1.0",
+  "method": "GET",
+  "path": "/individuals/partner-income/{nino}/{taxYear}/partnership",
+  "summary": "List All Partner Income Submissions",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to create or amend partner income. A National Insurance number and tax year must be provided. Note: The partnership UTR in the request body is used to identify the submission for both creation and amendment.",
+  "scenarios": [
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-partner-income-put-create-or-amend-partner-income",
+  "apiKey": "individuals-partner-income-api",
+  "api": "Individuals Partner Income",
+  "version": "1.0",
+  "method": "PUT",
+  "path": "/individuals/partner-income/{nino}/{taxYear}/partnership",
+  "summary": "Create or Amend Partner Income",
+  "bodies": [
+   {
+    "title": "Variant 1",
+    "schema": {
+     "type": "object",
+     "properties": {
+      "partnershipUtr": {
+       "description": "A Unique Taxpayer Reference (UTR) for the partnership. If you are a partner in a foreign partnership, you will not have a partnership reference, so submit your personal UTR.",
+       "type": "string",
+       "example": "4564564564",
+       "pattern": "^[0-9]{10}$"
+      },
+      "partnershipName": {
+       "description": "The name of the partnership. Must not be empty or contain only whitespace.",
+       "type": "string",
+       "example": "ABC Partnership",
+       "pattern": "^.{1,105}$"
+      },
+      "startDate": {
+       "description": "The date the individual joined the partnership during the tax year.\n\nMust conform to the format `YYYY-MM-DD`",
+       "type": "string",
+       "format": "date",
+       "example": "2026-06-24"
+      },
+      "endDate": {
+       "description": "The date the individual left the partnership during the tax year.\n\nMust conform to the format `YYYY-MM-DD`",
+       "type": "string",
+       "format": "date",
+       "example": "2026-07-24"
+      },
+      "cashBasis": {
+       "description": "Indicates whether the partnership used cash basis (money actually received and paid out) to calculate its trading and professional income and expenses.",
+       "type": "boolean",
+       "example": true
+      },
+      "partnershipTrades": {
+       "description": "An array containing details of the partnership's trades.",
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "type": "object",
+        "properties": {
+         "tradeDescription": {
+          "description": "A description of the partnership trade or profession. This description must be unique for each trade reported. Validation is case-insensitive.  Must not be empty or contain only whitespace.",
+          "type": "string",
+          "example": "Consultancy Services",
+          "pattern": "^.{1,30}$"
+         },
+         "tradingOrProfessionalProfits": {
+          "description": "Object containing details of the individual's share of the partnership's trading or professional profits.",
+          "type": "object",
+          "properties": {
+           "shareOfProfitOrLoss": {
+            "description": "The individual's share of the partnership's trading or professional profit or loss. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": -99999999999.99,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "basisAdjustment": {
+            "description": "If your basis period is not the same as your accounting period, enter the adjustment needed to arrive at the profit or loss for the basis period. If the adjustment needs to be taken off the profit figure, this should be negative. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": -99999999999.99,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "accountingAdjustment": {
+            "description": "The adjustment for change of accounting practice. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "foreignTaxClaimedDeduction": {
+            "description": "The foreign tax claimed as deduction only if Foreign Tax Credit Relief is not claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "adjustedProfit": {
+            "description": "The individual's share of the partnership's profit of the year, after all statutory adjustments have been applied. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "transitionProfitArisingThisYear": {
+            "description": "The amount of transition profit treated as arising in the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "lossesBroughtForwardTransitionProfit": {
+            "description": "The amount of losses brought forward from earlier years set off against the tax year's amount of transition profit. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "lossesBroughtForwardAdjustedProfit": {
+            "description": "The amount of losses brought forward from earlier years set off against the tax year's adjusted profit. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "profitAfterBroughtForwardLosses": {
+            "description": "The taxable profit remaining after deducting losses brought forward from earlier years, excluding the amount of transition profit treated as arising in the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "otherBusinessIncome": {
+            "description": "Any other business income received as a partner that was not included in the partnership accounts. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "shareOfTaxableProfit": {
+            "description": "The individual's share of total taxable profit from the partnership's business for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           }
+          },
+          "required": [
+           "shareOfProfitOrLoss",
+           "adjustedProfit",
+           "shareOfTaxableProfit"
+          ]
+         },
+         "tradingOrProfessionalLosses": {
+          "description": "Object containing details of the individual's share of the partnership's trading or professional losses.",
+          "type": "object",
+          "properties": {
+           "adjustedLoss": {
+            "description": "The individual's share of the partnership's loss of the year, after all statutory adjustments have been applied. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "currentYearLossAppliedToGeneralIncome": {
+            "description": "The amount of the current tax year's loss set off against the individual's other income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "lossesCarriedBack": {
+            "description": "The amount of loss to be carried back to previous years and set off against income or capital gains. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           },
+           "carryForwardLosses": {
+            "description": "The total amount of losses to carry forward after all other set-offs, including unused losses brought forward. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "multipleOf": 0.01,
+            "example": 5000.99
+           }
+          }
+         }
+        },
+        "required": [
+         "tradeDescription"
+        ]
+       }
+      },
+      "nationalInsuranceContributions": {
+       "description": "Object containing details of Class 2 and Class 4 National Insurance contributions (NICs).",
+       "type": "object",
+       "properties": {
+        "voluntaryClass2Nics": {
+         "description": "Indicate whether the individual wants to pay Class 2 NICs voluntarily to protect entitlement to certain benefits if profits are below the Small Profits Threshold.",
+         "type": "boolean",
+         "example": true
+        },
+        "class4Exemption": {
+         "description": "Indicate whether the individual is exempt from paying Class 4 NICs.",
+         "type": "boolean",
+         "example": true
+        },
+        "adjustmentToProfitsForClass4": {
+         "description": "The adjustment to the individual's profits specifically used to calculate Class 4 NICs. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "untaxedSavingsIncome": {
+       "description": "Object containing details of the individual's share of the partnership's untaxed savings income and related adjustments.",
+       "type": "object",
+       "properties": {
+        "shareOfUkUntaxedSavingsIncome": {
+         "description": "The individual's share of UK untaxed savings income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "untaxedSavingsIncomeAdjustment": {
+         "description": "The adjustment to UK untaxed savings income, including any adjustment for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "adjustedUkSavingsIncome": {
+         "description": "The total adjusted UK savings income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfForeignUntaxedSavingsIncome": {
+         "description": "The individual's share of foreign untaxed savings income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "foreignUntaxedSavingsIncomeAdjustment": {
+         "description": "The adjustment to foreign untaxed savings income, including any adjustment for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "totalForeignTaxTakenOff": {
+         "description": "The total amount of foreign tax deducted where Foreign Tax Credit Relief is not being claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "adjustedForeignSavingsIncome": {
+         "description": "The total adjusted foreign savings income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "totalUntaxedSavingsIncome": {
+         "description": "The total amount of untaxed savings income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "ukPropertyIncome": {
+       "description": "Object containing details of the individual's share of the partnership's UK property income and related adjustments.",
+       "type": "object",
+       "properties": {
+        "shareOfProfitOrLoss": {
+         "description": "The individual's share of the partnership's UK property profit or loss. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "profitOrLossAdjustment": {
+         "description": "The adjustment to UK property profit or loss, including any adjustment for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "lossesBroughtForward": {
+         "description": "The amount of UK property losses brought forward from earlier years set off against the tax year's profits. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "currentYearLossAppliedToGeneralIncome": {
+         "description": "The amount of the current tax year's UK property loss set off against the individual's other income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "carryForwardLosses": {
+         "description": "The total amount of UK property losses to carry forward after all other set-offs, including unused losses brought forward. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTaxableProfit": {
+         "description": "The individual's share of total taxable profit from the UK property business for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "residentialPropertyFinanceCosts": {
+         "description": "The individual's share of the partnership's residential property finance costs for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "residentialPropertyFinanceCostsBroughtForward": {
+         "description": "The unused residential property finance costs brought forward from earlier years. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "otherUntaxedUkIncome": {
+       "description": "Object containing details of the individual's share of the partnership's other untaxed UK income and related adjustments.",
+       "type": "object",
+       "properties": {
+        "shareOfOtherUntaxedUkIncome": {
+         "description": "The individual's share of other untaxed UK income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "otherUntaxedUkIncomeAdjustment": {
+         "description": "The adjustment to other untaxed UK income, including any adjustment for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "lossesBroughtForward": {
+         "description": "The amount of losses brought forward from earlier years set off against the tax year's other untaxed UK income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTaxableProfit": {
+         "description": "The individual's share of total taxable profit from other untaxed UK income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfLoss": {
+         "description": "The individual's share of loss from other untaxed UK income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "otherUntaxedUkIncomeLossAdjustment": {
+         "description": "The adjustment to the individual's share of loss from other untaxed UK income for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "carryForwardLosses": {
+         "description": "The total amount of other untaxed UK income losses to carry forward after all other set-offs, including unused losses brought forward. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "offshoreFundsIncome": {
+       "description": "Object containing details of the individual's share of the partnership's income from offshore funds and related adjustments.",
+       "type": "object",
+       "properties": {
+        "shareOfOffshoreFundsIncome": {
+         "description": "The individual's share of income from offshore funds. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "offshoreFundsIncomeAdjustment": {
+         "description": "The adjustment to income from offshore funds, including any adjustment for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "totalForeignTaxTakenOff": {
+         "description": "The total amount of foreign tax deducted where Foreign Tax Credit Relief is not being claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTaxableIncome": {
+         "description": "The individual's share of total taxable income from offshore funds for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "otherUntaxedForeignIncome": {
+       "description": "Object containing details of the individual's share of the partnership's other untaxed foreign income and related adjustments.",
+       "type": "object",
+       "properties": {
+        "shareOfOtherUntaxedForeignIncome": {
+         "description": "The individual's share of other untaxed foreign income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "otherUntaxedForeignIncomeAdjustment": {
+         "description": "The adjustment to other untaxed foreign income, including any adjustment for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "lossesBroughtForward": {
+         "description": "The amount of losses brought forward from earlier years set off against the tax year's other untaxed foreign income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "totalForeignTaxTakenOff": {
+         "description": "The total amount of foreign tax deducted where Foreign Tax Credit Relief is not being claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTaxableProfit": {
+         "description": "The individual's share of total taxable profit from other untaxed foreign income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfLoss": {
+         "description": "The individual's share of loss from other untaxed foreign income for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "otherUntaxedForeignIncomeLossesAdjustment": {
+         "description": "The adjustment to the individual's share of loss from other untaxed foreign income for the tax year. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "carryForwardLosses": {
+         "description": "The total amount of other untaxed foreign income losses to carry forward after all other set-offs, including unused losses brought forward. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "residentialPropertyFinanceCosts": {
+         "description": "The individual's share of the partnership's residential property finance costs for the tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "residentialPropertyFinanceCostsBroughtForward": {
+         "description": "The unused residential property finance costs brought forward from earlier years. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "totalUntaxedIncomeExcludingSavings": {
+       "description": "Object containing details of the individual's share of the partnership's total untaxed income, excluding savings income.",
+       "type": "object",
+       "properties": {
+        "shareOfTotalUntaxedIncomeExcludingSavings": {
+         "description": "The individual's share of the partnership's total untaxed income, excluding savings income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       },
+       "required": [
+        "shareOfTotalUntaxedIncomeExcludingSavings"
+       ]
+      },
+      "taxedIncomeAndDividendIncome": {
+       "description": "Object containing details of the individual's share of the partnership's dividend income and taxed income.",
+       "type": "object",
+       "properties": {
+        "shareOfDividendIncome": {
+         "description": "The individual's share of dividend income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "dividendIncomeForeignTaxTakenOff": {
+         "description": "The amount of foreign tax deducted from dividend income where Foreign Tax Credit Relief is not being claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "totalDividendIncome": {
+         "description": "The total amount of dividend income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTaxedIncome": {
+         "description": "The individual's share of taxed income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "taxedIncomeForeignTaxTakenOff": {
+         "description": "The amount of foreign tax deducted from taxed income where Foreign Tax Credit Relief is not being claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "totalTaxedIncome": {
+         "description": "The total amount of taxed income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfOtherTaxedIncome": {
+         "description": "The individual's share of other taxed income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "otherTaxedIncomeForeignTaxTakenOff": {
+         "description": "The amount of foreign tax deducted from other taxed income where Foreign Tax Credit Relief is not being claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      },
+      "totalTaxedAndUntaxedIncome": {
+       "description": "Object containing details of the individual's share of the partnership's total taxed and untaxed income.",
+       "type": "object",
+       "properties": {
+        "shareOfTotalTaxedAndUntaxedIncome": {
+         "description": "The individual's share of the total taxed and untaxed income from the partnership. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       },
+       "required": [
+        "shareOfTotalTaxedAndUntaxedIncome"
+       ]
+      },
+      "taxPaidAndDeductions": {
+       "description": "Object containing details of the individual's share of the partnership's tax paid and deductions.",
+       "type": "object",
+       "properties": {
+        "shareOfIncomeTaxTakenOffPartnershipIncome": {
+         "description": "The individual's share of income tax deducted from partnership income. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfCisDeductionsByContractors": {
+         "description": "The individual's share of Construction Industry Scheme (CIS) deductions made by contractors. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTaxTakenOffTradingIncome": {
+         "description": "The individual's share of any tax deducted from trading income (excluding CIS deductions). The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        },
+        "shareOfTotalTaxTakenOff": {
+         "description": "The individual's share of total tax deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "type": "number",
+         "minimum": 0,
+         "maximum": 99999999999.99,
+         "multipleOf": 0.01,
+         "example": 5000.99
+        }
+       }
+      }
+     },
+     "required": [
+      "partnershipUtr",
+      "partnershipName"
+     ]
+    },
+    "example": {
+     "partnershipUtr": "4564564564",
+     "partnershipName": "ABC Partnership",
+     "startDate": "2026-06-24",
+     "endDate": "2026-07-24",
+     "cashBasis": true,
+     "partnershipTrades": [
+      {
+       "tradeDescription": "Consultancy Services",
+       "tradingOrProfessionalProfits": {
+        "shareOfProfitOrLoss": 5000.99,
+        "basisAdjustment": 5000.99,
+        "accountingAdjustment": 5000.99,
+        "foreignTaxClaimedDeduction": 5000.99,
+        "adjustedProfit": 5000.99,
+        "transitionProfitArisingThisYear": 5000.99,
+        "lossesBroughtForwardTransitionProfit": 5000.99,
+        "lossesBroughtForwardAdjustedProfit": 5000.99,
+        "profitAfterBroughtForwardLosses": 5000.99,
+        "otherBusinessIncome": 5000.99,
+        "shareOfTaxableProfit": 5000.99
+       },
+       "tradingOrProfessionalLosses": {
+        "adjustedLoss": 5000.99,
+        "currentYearLossAppliedToGeneralIncome": 5000.99,
+        "lossesCarriedBack": 5000.99,
+        "carryForwardLosses": 5000.99
+       }
+      }
+     ],
+     "nationalInsuranceContributions": {
+      "voluntaryClass2Nics": true,
+      "class4Exemption": true,
+      "adjustmentToProfitsForClass4": 5000.99
+     },
+     "untaxedSavingsIncome": {
+      "shareOfUkUntaxedSavingsIncome": 5000.99,
+      "untaxedSavingsIncomeAdjustment": 5000.99,
+      "adjustedUkSavingsIncome": 5000.99,
+      "shareOfForeignUntaxedSavingsIncome": 5000.99,
+      "foreignUntaxedSavingsIncomeAdjustment": 5000.99,
+      "totalForeignTaxTakenOff": 5000.99,
+      "adjustedForeignSavingsIncome": 5000.99,
+      "totalUntaxedSavingsIncome": 5000.99
+     },
+     "ukPropertyIncome": {
+      "shareOfProfitOrLoss": 5000.99,
+      "profitOrLossAdjustment": 5000.99,
+      "lossesBroughtForward": 5000.99,
+      "currentYearLossAppliedToGeneralIncome": 5000.99,
+      "carryForwardLosses": 5000.99,
+      "shareOfTaxableProfit": 5000.99,
+      "residentialPropertyFinanceCosts": 5000.99,
+      "residentialPropertyFinanceCostsBroughtForward": 5000.99
+     },
+     "otherUntaxedUkIncome": {
+      "shareOfOtherUntaxedUkIncome": 5000.99,
+      "otherUntaxedUkIncomeAdjustment": 5000.99,
+      "lossesBroughtForward": 5000.99,
+      "shareOfTaxableProfit": 5000.99,
+      "shareOfLoss": 5000.99,
+      "otherUntaxedUkIncomeLossAdjustment": 5000.99,
+      "carryForwardLosses": 5000.99
+     },
+     "offshoreFundsIncome": {
+      "shareOfOffshoreFundsIncome": 5000.99,
+      "offshoreFundsIncomeAdjustment": 5000.99,
+      "totalForeignTaxTakenOff": 5000.99,
+      "shareOfTaxableIncome": 5000.99
+     },
+     "otherUntaxedForeignIncome": {
+      "shareOfOtherUntaxedForeignIncome": 5000.99,
+      "otherUntaxedForeignIncomeAdjustment": 5000.99,
+      "lossesBroughtForward": 5000.99,
+      "totalForeignTaxTakenOff": 5000.99,
+      "shareOfTaxableProfit": 5000.99,
+      "shareOfLoss": 5000.99,
+      "otherUntaxedForeignIncomeLossesAdjustment": 5000.99,
+      "carryForwardLosses": 5000.99,
+      "residentialPropertyFinanceCosts": 5000.99,
+      "residentialPropertyFinanceCostsBroughtForward": 5000.99
+     },
+     "totalUntaxedIncomeExcludingSavings": {
+      "shareOfTotalUntaxedIncomeExcludingSavings": 5000.99
+     },
+     "taxedIncomeAndDividendIncome": {
+      "shareOfDividendIncome": 5000.99,
+      "dividendIncomeForeignTaxTakenOff": 5000.99,
+      "totalDividendIncome": 5000.99,
+      "shareOfTaxedIncome": 5000.99,
+      "taxedIncomeForeignTaxTakenOff": 5000.99,
+      "totalTaxedIncome": 5000.99,
+      "shareOfOtherTaxedIncome": 5000.99,
+      "otherTaxedIncomeForeignTaxTakenOff": 5000.99
+     },
+     "totalTaxedAndUntaxedIncome": {
+      "shareOfTotalTaxedAndUntaxedIncome": 5000.99
+     },
+     "taxPaidAndDeductions": {
+      "shareOfIncomeTaxTakenOffPartnershipIncome": 5000.99,
+      "shareOfCisDeductionsByContractors": 5000.99,
+      "shareOfTaxTakenOffTradingIncome": 5000.99,
+      "shareOfTotalTaxTakenOff": 5000.99
+     }
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve partner income. A National Insurance number, tax year and partnership UTR must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-partner-income-get-retrieve-partner-income",
+  "apiKey": "individuals-partner-income-api",
+  "api": "Individuals Partner Income",
+  "version": "1.0",
+  "method": "GET",
+  "path": "/individuals/partner-income/{nino}/{taxYear}/partnership/{partnershipUtr}",
+  "summary": "Retrieve Partner Income",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete partner income. A National Insurance number, tax year and partnership UTR must be provided.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-partner-income-delete-delete-partner-income",
+  "apiKey": "individuals-partner-income-api",
+  "api": "Individuals Partner Income",
+  "version": "1.0",
+  "method": "DELETE",
+  "path": "/individuals/partner-income/{nino}/{taxYear}/partnership/{partnershipUtr}",
+  "summary": "Delete Partner Income",
+  "bodies": []
  }
 ]
