@@ -22,6 +22,15 @@
 - 顺带发现：12-19、12-20 的定时运行都在晚上 20:45 左右才开始，然后被停掉，没有写出日报；12-21 这次正在跑。
 
 ---
+## 2026-12-21（增长 agent）
+
+- 08:40 的运行写好了 10 个 idea（E-261221-01…10），把 #192/#193/#194 合进 staging，改了定价页 / HMRC 连接页，但中途停了，没提交、没写日报。13:40 的运行接着做：tsc 通过 → [PR #216](https://github.com/ysll2002/mtdbuddy/pull/216) 合 staging → [PR #217](https://github.com/ysll2002/mtdbuddy/pull/217) 上 production `b37a2aa` → #218 同步回 staging。冒烟通过，没有新报错。
+- 数字：近 30 天真实注册 14，计划线 21，🔴；收入 £0，🟡。近 7 天访客 159，注册 3，申报 0。近 24 小时 HMRC 没有 4xx/5xx。
+- 等点头的草稿：`marketing/reddit/2026-12-21-first-mtd-update.md`（P-1）、`marketing/x/2026-12-21-january-window.md`（P-2）、`marketing/ads/2026-12-21-google-search-test.md`（A-1 + S-1 £140）。
+- Gmail：没有用户来信；HMRC 只发来 MTD IT 12 月 release note（通知，不用回）。**分析日报 12-19 起没收到。**
+- 待办：E-261221-06 邮件 12-22 先在 staging 发测试号；1-05 前给 window-open 邮件在 staging 真发一次看渲染；定价页用浏览器看一眼。
+
+---
 ## 2026-12-18（owner 对话：改成增长 agent）
 
 - owner 把每日 agent 改成**增长 agent**：3 个月内（到 2027-03-18）近 30 天新注册 10,000、近 30 天收入 £10,000；每天 10 个 idea → 实验 → 保留 / 舍弃；每天日报（离目标多远、on/off track、所有 idea 进展）；授权自己合 main、上 production、发产品邮件、读任何数据。追加：总预算 £5,000，可以开账户，可以用 MTD Buddy 的 X、小红书、Instagram、Reddit。

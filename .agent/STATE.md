@@ -2,13 +2,19 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-13（owner 对话 / App 子会话）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-21（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-21，HMRC API 变更通知）
 - HMRC 12-15 通知（John Morris）：production 上线一批 API 改动，sandbox 也有一批；退役 Capital Gains v2、Reliefs v2，**Individual Calculations v8 进入 deprecated**。
 - 对照代码（main `f259194`）：**现在没有东西会坏**。Reliefs 早已用 v3（10 月修过），不用 Capital Gains / Other Income，BSAS 被删的 `residentialFinancialCostAmount` 我们没用；Property v6、SE v5、BSAS v7、SA Accounts v4、Tax Liability v1 的改动都是新增字段。
 - **要做的**：`lib/hmrc.ts` 的 triggerCalculation / getCalculation / submitFinalDeclaration 和 `lib/hmrc-eoy/catalog.json` 的 individual-calculations-api 都是 **v8.0**，要换 v9.0（stg-031）。HMRC 代码，按 HIGH 处理：先拿到 9.0 权限（O-17），2-08 冻结期之后做，sandbox 测通，**2027-03-20 前上 production**（4-06 最终申报开放）。
 - O-14（问 Pensions Income 2.0）owner 12-18 已发，等 HMRC。
+
+## 最新（2026-12-21，增长 agent）
+- **Production = main `b37a2aa`**（PR #217 发布 #192 手机首屏 CTA、#193 提醒邮件修复 + 1-06 window-open 邮件、#194 季度没结束也能先存数字、#216 定价页更新 + 会计所一节 + HMRC 连接说明；#218 同步回 staging；无迁移 / env）。冒烟通过，上线后没有新的运行时错误。
+- 目标：近 30 天真实注册 **14**（原始 19，减去 5 个测试 / 自有号），计划线 21 → 🔴；收入 £0 → 🟡（1-08 要能收钱，卡在 O-16 Stripe）。近 7 天访客 159，注册 3，真实申报 0。预算已花 £0。
+- 等点头：P-1 Reddit、P-2 X、A-1 + S-1 Google Ads £140（草稿在 `marketing/`）。
+- 分析日报（07:55 云端任务）12-19 起没再收到。
 
 ## 最新（2026-12-18，增长 agent）
 - **agent 改成增长 agent（RUNBOOK v3）**：目标到 2027-03-18 近 30 天新注册 10,000（起点 17）、近 30 天收入 £10,000（起点 £0，没有收款功能）。台账 `EXPERIMENTS.md`、预算 `BUDGET.md`（£5,000，已花 £0）、日报 `reports/`。12-18 状态：用户 🟢（17 = 计划线 17），收入 🟢（计划线 £0；01-08 要能收钱，靠 O-16 Stripe）。
