@@ -577,7 +577,12 @@
     "a4": "Declaraciones que ya enviaste",
     "error": "Error",
     "cta": "Iniciar sesión con HMRC Government Gateway →",
-    "privacy": "Escribes tus datos en el sitio de HMRC: MTD Buddy nunca ve tu contraseña."
+    "privacy": "Escribes tus datos en el sitio de HMRC: MTD Buddy nunca ve tu contraseña.",
+    "next": "Qué pasa ahora",
+    "n1": "Inicias sesión en la web de HMRC (gov.uk) con tu ID de usuario de Government Gateway.",
+    "n2": "HMRC te pregunta si das permiso a MTD Buddy. Pulsa \"Give permission\".",
+    "n3": "Vuelves directamente aquí. Tarda unos 2 minutos.",
+    "n4": "Conectar no envía nada a HMRC. Una declaración solo se envía cuando pulsas Enviar."
   },
   "settings": {
     "title": "Ajustes",

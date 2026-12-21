@@ -577,7 +577,12 @@
     "a4": "你已提交的申报",
     "error": "错误",
     "cta": "用 HMRC Government Gateway 登录 →",
-    "privacy": "你的账号信息直接在 HMRC 网站输入，MTD Buddy 永远看不到你的密码。"
+    "privacy": "你的账号信息直接在 HMRC 网站输入，MTD Buddy 永远看不到你的密码。",
+    "next": "接下来会发生什么",
+    "n1": "你会在 HMRC 自己的网站（gov.uk）上用 Government Gateway 用户 ID 登录。",
+    "n2": "HMRC 会问你是否授权 MTD Buddy，点「Give permission」。",
+    "n3": "然后直接回到这里，大约 2 分钟。",
+    "n4": "连接本身不会向 HMRC 提交任何东西。只有你按「发送」时才会提交申报。"
   },
   "settings": {
     "title": "设置",

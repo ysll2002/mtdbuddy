@@ -577,7 +577,12 @@
     "a4": "Returns you've already sent",
     "error": "Error",
     "cta": "Sign in with HMRC Government Gateway →",
-    "privacy": "You type your details on HMRC's site — MTD Buddy never sees your password."
+    "privacy": "You type your details on HMRC's site — MTD Buddy never sees your password.",
+    "next": "What happens next",
+    "n1": "You sign in on HMRC's own website (gov.uk) with your Government Gateway user ID.",
+    "n2": "HMRC asks whether to give MTD Buddy permission. Click \"Give permission\".",
+    "n3": "You come straight back here. It takes about 2 minutes.",
+    "n4": "Connecting sends nothing to HMRC. A return is only sent when you press Send."
   },
   "settings": {
     "title": "Settings",

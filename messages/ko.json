@@ -577,7 +577,12 @@
     "a4": "이미 보낸 신고",
     "error": "오류",
     "cta": "HMRC Government Gateway로 로그인 →",
-    "privacy": "로그인 정보는 HMRC 사이트에서 직접 입력하며, MTD Buddy는 비밀번호를 볼 수 없습니다."
+    "privacy": "로그인 정보는 HMRC 사이트에서 직접 입력하며, MTD Buddy는 비밀번호를 볼 수 없습니다.",
+    "next": "다음 단계",
+    "n1": "HMRC 공식 웹사이트(gov.uk)에서 Government Gateway 사용자 ID로 로그인합니다.",
+    "n2": "HMRC가 MTD Buddy에 권한을 줄지 묻습니다. \"Give permission\"을 누르세요.",
+    "n3": "바로 여기로 돌아옵니다. 약 2분 걸립니다.",
+    "n4": "연결만으로는 HMRC에 아무것도 제출되지 않습니다. 신고는 '보내기'를 누를 때만 제출됩니다."
   },
   "settings": {
     "title": "설정",

@@ -577,7 +577,12 @@
     "a4": "提出済みの申告",
     "error": "エラー",
     "cta": "HMRC Government Gateway でサインイン →",
-    "privacy": "ログイン情報は HMRC のサイトで入力します。MTD Buddy がパスワードを見ることはありません。"
+    "privacy": "ログイン情報は HMRC のサイトで入力します。MTD Buddy がパスワードを見ることはありません。",
+    "next": "このあとの流れ",
+    "n1": "HMRC の公式サイト（gov.uk）で Government Gateway のユーザー ID でログインします。",
+    "n2": "HMRC が MTD Buddy に許可を与えるか尋ねます。「Give permission」を押してください。",
+    "n3": "そのままここに戻ります。約 2 分です。",
+    "n4": "接続しただけでは HMRC に何も送信されません。申告は「送信」を押したときだけ送られます。"
   },
   "settings": {
     "title": "設定",
