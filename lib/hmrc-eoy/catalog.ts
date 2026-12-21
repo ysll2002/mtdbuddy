@@ -79,6 +79,8 @@ export const PARAM_PATTERNS: Record<string, RegExp> = {
   periodId:        /^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/,
   propId:          /^[0-9a-f-]{8,36}$/i,
   typeOfBusiness:  /^(self-employment|uk-property|foreign-property)$/,
+  source:          /^(all|contractor|customer)$/,
+  partnershipUtr:  /^\d{10}$/,
 };
 
 export function buildPath(e: Endpoint, params: Record<string, string>): { path: string } | { error: string } {
@@ -181,6 +183,12 @@ export const SECTIONS: Section[] = [
   { key: 'liability', title: 'Tax liability adjustments',
     intro: 'Adjustments to the year\'s tax liability, for example from carrying back this year\'s losses. Submit carry-back losses before the final declaration. HMRC takes these for 2026-27 onwards, once the tax year has ended.',
     match: e => e.apiKey === 'individuals-tax-liability-adjustments-api' },
+  { key: 'cis', title: 'Construction Industry Scheme (CIS)',
+    intro: 'Tax contractors took off your pay as a subcontractor: what contractors reported to HMRC, and deductions you add or correct. HMRC takes your own additions once the tax year has ended.',
+    match: e => e.apiKey === 'cis-deductions-api' },
+  { key: 'partner', title: 'Partnership income',
+    intro: 'Your share of the profit, losses and other income of each partnership you are a partner in, from the partnership statement.',
+    match: e => e.apiKey === 'individuals-partner-income-api' },
   { key: 'calculations', title: 'Tax calculations',
     intro: 'List, trigger and retrieve tax calculations. The final declaration and amendments are made from the guided steps.',
     match: e => e.apiKey === 'individual-calculations-api' },
