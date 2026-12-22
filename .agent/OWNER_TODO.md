@@ -63,7 +63,7 @@
 
 - **SDST 年中加入义务确认**（12-08 已发，等回复）：回复如与首页卡片说法不一致，立刻改文案（`dashboard.tasks.nextIncludesEarlier`、`quarter.includesEarlier`）。
 
-- **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。我起草给 用户 Paul 的邮件，更新 GOV.UK finder 条目（加报税表、英国 / 海外房产、VAT 和 utm 链接），到时候由你发。
+- **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
 - 2026-12-21 O-7 已发：问 SDST 提前 10 天提交和补交旧期（工单 2026-GHG263，等回复）。
