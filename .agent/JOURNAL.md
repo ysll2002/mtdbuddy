@@ -30,7 +30,8 @@
 - HMRC 回信确认已发 Individuals Pensions Income 2.0。sandbox 复测通过后，把它加进 production 的 `HMRC_PRODUCTION_EOY_APIS` 并重新构建 main `c85e86f`，国外养老金表单开放。冒烟通过，0 运行时错误。
 - O-17 邮件（Calculations 9.0 + CIS 3.0）：删掉过时的 Pensions 那句后，owner 点头，17:47 UTC 发给 HMRC（ULJ714），等回复。sandbox 应用订阅 9.0 还要 owner 做。
 - HMRC 通知 Agent Authorisation 3.0：对照 v2 / v3 OAS 和 `lib/agent.ts`，现在不用改；立项 stg-037（2-08 后）。stg-035 标 shipped。
-- 今天 07:44 的定时运行停在等批准。
+- owner：「改规则」→ RUNBOOK 第 4.1 节配比改成拉新 ≥5 / 收入 ≥3 / 站内 ≤2。原因：前 20 个 idea 都对着两个目标，但只有 3 个直接去外面拉新访客（X、Reddit、广告），近 7 天只有 130 个访客，转化率再高也到不了 1 万。
+- 今天 07:44 的定时运行一度停在等批准，后来跑完了（见当天增长日报）。
 
 ---
 ## 2026-12-21（owner 对话：HMRC API 变更通知）
