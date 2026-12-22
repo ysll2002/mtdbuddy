@@ -8,6 +8,7 @@
 - HMRC（ULJ714，Gillian Tait）确认 **Individuals Pensions Income 2.0** 已加到 production 应用。12-10 申请的 7 个非必选 API 全部到齐。
 - **「国外养老金」表单已在 production 开放**：`HMRC_PRODUCTION_EOY_APIS` 加 `individuals-pensions-income-api`（现 18 个 key），同一 commit main `c85e86f` 全新构建（`dpl_DszN5cRLvWVMC4SmPJUnCxMJSwew`；没用 redeploy，怕沿用旧变量）。上线前 sandbox 复测 GET 200 / PUT 200（be735b71-259e-4a1c-a61f-4cf6020a3b34）/ DELETE 204。冒烟通过，0 运行时错误。**还没有人在 production 登录用过这个表单**。
 - Software Choices：Private pension income 2027-01-08 下午更新为 Ready now（HMRC Kelly，owner 12-22 已确认）。
+- **Agent Authorisation 3.0**（HMRC 12-22 通知，sandbox + production 都有）：我们用 2.0，不受影响，HMRC 没给退役日期。production 现在 2 个代理连接、0 个代理客户。迁移 = stg-037，2-08 后做。
 - production 仍挡着：CIS Deductions 3.0（12-22 17:47 UTC 已和 Calculations 9.0 一起申请，等 HMRC 回复）、Partner Income 1.0（HMRC 未发布）。
 
 ## 最新（2026-12-22，增长 agent）
