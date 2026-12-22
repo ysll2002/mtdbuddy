@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AlertTriangle, CalendarClock, CheckCircle2, ExternalLink } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import NotifyMeForm from '@/components/NotifyMeForm';
+import StartFreeCard from '@/components/StartFreeCard';
 import TrackedCta from '@/components/TrackedCta';
 import CalendarSubscribe from '@/components/CalendarSubscribe';
 import FaqSection from '@/components/FaqSection';
@@ -109,7 +109,7 @@ export default function HmrcSignedMeUpPage() {
       q: 'Do I need to buy software?',
       a:
         'You need software that can send quarterly updates to HMRC — spreadsheets alone cannot, though bridging software can carry a spreadsheet into the API. ' +
-        'Our free deadline checker will tell you what you are working to before you pay anyone anything, including us.',
+        'MTD Buddy does this free for individuals, with no subscription. Our deadline checker will tell you what you are working to first.',
     },
   ];
 
@@ -318,10 +318,7 @@ export default function HmrcSignedMeUpPage() {
             </span>
           </p>
 
-          {/* ── What we can and cannot do today ──
-              Trust goal. Saying plainly that our filing is not switched on yet
-              is worth more than a claim we would have to walk back, and the
-              /trust page exists for exactly this reason. */}
+          {/* ── What we can do today ── */}
           <div className="mt-12 pt-8" style={{ borderTop: '1px solid #E8E2DA' }}>
             <h2
               className="mb-4"
@@ -332,7 +329,7 @@ export default function HmrcSignedMeUpPage() {
             <ul className="flex flex-col gap-3 mb-6">
               {[
                 { ok: true,  text: 'Working today, free, no account: the deadline checker, the penalty calculator and the subscribable deadline calendar above.' },
-                { ok: true, text: 'Working today: sending your quarterly updates to HMRC. Our production access was approved on 11 November 2026 — you do need to be signed up for Making Tax Digital for Income Tax with HMRC first.' },
+                { ok: true, text: 'Working today: sending your quarterly updates to HMRC, for self-employment and UK property, free. You do need to be signed up for Making Tax Digital for Income Tax with HMRC first.' },
               ].map(({ ok, text }) => (
                 <li key={text} className="flex items-start gap-2.5 text-sm" style={{ color: '#4A4035', lineHeight: 1.6 }}>
                   {ok
@@ -343,11 +340,7 @@ export default function HmrcSignedMeUpPage() {
               ))}
             </ul>
 
-            <NotifyMeForm
-              source="hmrc_auto_signup"
-              heading="Tell me when filing opens"
-              blurb={`You are in the regime now and we cannot file for you yet. Leave your email and we will tell you the day HMRC approves us — nothing else, unsubscribe in one click.${due ? ` If that is after ${due.deadlineLabel}, file that update elsewhere and do not wait for us.` : ''}`}
-            />
+            <StartFreeCard placement="signed_me_up" />
 
             <p className="mt-5 text-sm" style={{ color: '#6B6256', lineHeight: 1.6 }}>
               More on what we do and do not claim:{' '}

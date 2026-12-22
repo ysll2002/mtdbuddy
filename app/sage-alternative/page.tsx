@@ -35,7 +35,7 @@ const rows: Row[] = [
   { feature: 'Typical annual cost',                   easytax: TYPICAL_ANNUAL_COST,          sage: '£144–£336+',         note: 'MTD Buddy is free however many times you file; Sage Start/Standard plans are billed monthly' },
   { feature: 'No card to sign up',                    easytax: true,             sage: false },
   { feature: 'MTD ITSA quarterly updates',            easytax: true,             sage: true },
-  { feature: 'Self Assessment (SA100, SA103, SA105)', easytax: false,             sage: true, note: 'MTD Buddy does not file the year-end return yet' },
+  { feature: 'Self Assessment year-end return', easytax: true,             sage: true, note: 'MTD Buddy files the MTD final declaration (2026/27 onwards), not the older SA100 return' },
   { feature: 'MTD VAT submission',                    easytax: true,             sage: true },
   { feature: 'CT600 Corporation Tax filing',          easytax: false,             sage: true, note: 'Not supported: CT600 is not part of the MTD APIs MTD Buddy uses' },
   { feature: 'Limited company P&L and Balance Sheet', easytax: false,             sage: true, note: 'Not offered at the moment' },
@@ -266,7 +266,7 @@ export default async function SageAlternative() {
                 },
                 {
                   q: 'Does MTD Buddy support VAT returns like Sage does?',
-                  a: 'Yes — MTD Buddy files MTD VAT returns directly to HMRC via the official Making Tax Digital API. It does not yet file the year-end Self Assessment return (final declaration), property income or CT600 Corporation Tax. For those, use other HMRC-recognised software from the list on GOV.UK.',
+                  a: 'Yes — MTD Buddy files MTD VAT returns directly to HMRC via the official Making Tax Digital API. It also files quarterly updates for UK property income, and the MTD year-end final declaration (for 2026/27, once the tax year ends). It does not file the older SA100 return, foreign property updates or CT600 Corporation Tax. For those, use other HMRC-recognised software from the list on GOV.UK.',
                 },
                 {
                   q: 'I have employees — can I use MTD Buddy instead of Sage?',
@@ -274,7 +274,7 @@ export default async function SageAlternative() {
                 },
                 {
                   q: 'What about MTD ITSA — when does it apply to me?',
-                  a: 'From 6 April 2026 if your total self-employment + property income exceeds £50,000. From 6 April 2027 if it exceeds £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. The year-end final declaration is not available in MTD Buddy yet.',
+                  a: 'From 6 April 2026 if your total self-employment + property income exceeds £50,000. From 6 April 2027 if it exceeds £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. You can also send the 2026/27 final declaration from MTD Buddy once the tax year ends on 5 April 2027.',
                 },
                 {
                   q: 'Can I import my bank statements?',

@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { Task, TaskType, TaskStatus } from '@/app/api/hmrc/tasks/route';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { trackClient } from '@/components/PageViewTracker';
 import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
 // Every string a user can see here comes from `messages/`, and every date is
@@ -390,6 +391,17 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
                     {t('errNotAuthorisedSignUp')}
                   </a>
                 </p>
+                <p className="mb-3" style={{ color: '#7F1D1D', lineHeight: 1.6 }}>
+                  {t('errNotAuthorisedWait')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => { trackClient('activation_cta_click', { placement: 'not_authorised_recheck', exp: 'E-261222-03' }); window.location.reload(); }}
+                  className="mb-3 px-5 py-2.5 rounded-full text-sm font-semibold"
+                  style={{ backgroundColor: '#1C1208', color: '#FDFCF8', border: 'none', cursor: 'pointer', minHeight: '44px' }}
+                >
+                  {t('errNotAuthorisedRecheck')}
+                </button>
                 <p style={{ color: '#7F1D1D', lineHeight: 1.6 }}>
                   {t('errNotAuthorisedElse')}{' '}
                   <Link href="/dashboard/individual" style={{ color: '#A04E1C', fontWeight: 600 }}>

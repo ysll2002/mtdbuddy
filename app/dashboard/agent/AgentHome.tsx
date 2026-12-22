@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import type { AgentClientView } from '@/lib/agent-types';
+import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT, firmMonthlyCost } from '@/lib/pricing';
 import { card, input, labelStyle, primaryBtn, secondaryBtn, h1Style, h2Style, StatusBadge, api } from './ui';
 
 type Setup = { available: boolean; firmName: string | null; arn: string | null; connected: boolean; connectedAt: string | null };
@@ -74,6 +75,8 @@ export default function AgentHome({ sandbox = false }: { sandbox?: boolean }) {
   }
 
   if (!setup) return <div className="p-4 sm:p-8" style={{ color: '#6B6256' }}>{t('loading')}</div>;
+  // Billing counts clients who have authorised the firm, for either service.
+  const authorised = clients.filter(c => c.itsa_status === 'authorised' || c.vat_status === 'authorised').length;
   const step = !setup.arn ? 1 : !setup.connected ? 2 : 3;
 
   return (
@@ -140,6 +143,15 @@ export default function AgentHome({ sandbox = false }: { sandbox?: boolean }) {
           {setup.connected
             ? <p className="text-xs mb-3" style={{ color: '#4A4035' }}>{t('signedInAs', { arn: setup.arn })} <a href="/api/agent/hmrc/connect" style={{ color: '#A04E1C' }}>{t('signInAgain')}</a></p>
             : <p className="text-xs mb-3" style={{ color: '#7A4A1E' }}>{t('signInToAdd')}</p>}
+
+          <p className="text-sm mb-4 p-3 rounded-xl" style={{ backgroundColor: '#F7F2E9', color: '#4A4035', lineHeight: 1.6 }}>
+            <strong style={{ color: '#1C1208' }}>
+              {authorised <= FIRM_FREE_CLIENTS
+                ? t('usageFree', { used: authorised, free: FIRM_FREE_CLIENTS })
+                : t('usagePaid', { used: authorised, cost: firmMonthlyCost(authorised) })}
+            </strong>{' '}
+            {t('usageNote', { free: FIRM_FREE_CLIENTS, price: FIRM_PRICE_PER_CLIENT })}
+          </p>
 
           {showAdd && <AddClient key={prefill?.userId ?? 'blank'} prefill={prefill} onDone={async (msg) => { setShowAdd(false); setPrefill(null); setStatus(msg); await load(); }} onCancel={() => { setShowAdd(false); setPrefill(null); }} />}
 

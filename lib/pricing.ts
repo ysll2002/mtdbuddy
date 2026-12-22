@@ -90,3 +90,17 @@ export const OFFER_JSONLD = {
   priceCurrency: 'GBP',
   description: 'Free to use — no subscription, no per-filing fee, no card to sign up',
 } as const;
+
+// ── Accounting firms ──
+// Set by the owner on 2026-12-21. Individuals never pay; this applies to agent
+// accounts only, per client who has authorised the firm. The same tiers exist
+// in Stripe as the price with lookup_key firm_per_client_monthly_v1.
+
+/** Clients a firm never pays for. */
+export const FIRM_FREE_CLIENTS = 5;
+/** GBP per client per month from the next client on, excluding VAT. */
+export const FIRM_PRICE_PER_CLIENT = 3;
+/** A firm's monthly cost in GBP, excluding VAT. */
+export function firmMonthlyCost(clients: number): number {
+  return Math.max(0, clients - FIRM_FREE_CLIENTS) * FIRM_PRICE_PER_CLIENT;
+}

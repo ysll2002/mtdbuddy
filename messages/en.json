@@ -107,11 +107,11 @@
       "title1": "Questions,",
       "title2": "answered.",
       "q1Q": "Does MTD Buddy support limited companies?",
-      "q1A": "Partly. MTD Buddy files MTD ITSA quarterly updates for sole traders and MTD VAT returns for VAT-registered businesses, including limited companies. It does not file Corporation Tax (CT600), company accounts or the year-end Self Assessment return yet. Pricing: free — no monthly subscription and no per-filing fee.",
+      "q1A": "Partly. MTD Buddy files MTD VAT returns for VAT-registered businesses, including limited companies. It does not file Corporation Tax (CT600) or company accounts. For sole traders and landlords it files MTD quarterly updates and the year-end final declaration. Pricing: free for individuals — no monthly subscription and no per-filing fee.",
       "q2Q": "What VAT schemes do you support?",
       "q2A": "We support Standard, Flat Rate, and Annual VAT Accounting schemes, filed directly to HMRC via MTD-compliant APIs.",
       "q3Q": "Can MTD Buddy file my year-end Self Assessment?",
-      "q3A": "Not yet. MTD Buddy files your MTD quarterly updates. The year-end final declaration, the annual SA100 return and property income are not available in MTD Buddy yet, so use HMRC's online service or other HMRC-recognised software for that step.",
+      "q3A": "Yes, for tax years inside Making Tax Digital. After your quarterly updates, MTD Buddy sends the final declaration that replaces the Self Assessment return. The 2026/27 one opens when the tax year ends on 5 April 2027. The 2025/26 return is still an ordinary SA100, so use HMRC's online service for that.",
       "q4Q": "What is the CT600 and do I need it?",
       "q4A": "CT600 is the Corporation Tax return every UK limited company must file with HMRC each year. MTD Buddy does not file it — use HMRC's Corporation Tax online service, an accountant or other software.",
       "q5Q": "Is my HMRC data safe?",
@@ -412,7 +412,9 @@
       "opensOn": "Opens {date}",
       "firstNoteTitle": "Why your first update runs from {start} to {end}",
       "firstNoteBody": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are included in this update. Standard submission opens on {opens}, and the update is due {due}. You can put in your figures now.",
-      "firstNoteBodyOpen": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are not missing and there is nothing to catch up. You can send it now (due {due})."
+      "firstNoteBodyOpen": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are not missing and there is nothing to catch up. You can send it now (due {due}).",
+      "errNotAuthorisedWait": "HMRC can take up to 72 hours to process a new sign-up. Your HMRC connection here is saved, so you don't need to connect again.",
+      "errNotAuthorisedRecheck": "I've signed up, check again"
     }
   },
   "footer": {
@@ -424,6 +426,7 @@
     "mtdSoftware": "MTD Software",
     "saSoftware": "Self Assessment Software",
     "landlordSoftware": "Landlord Tax Software",
+    "forAccountants": "For accountants",
     "allTools": "All free tools",
     "penaltyCalculator": "Penalty Calculator",
     "poaCalculator": "Payments on Account Calculator",
@@ -439,8 +442,9 @@
     "vs": "MTD Buddy vs {name}",
     "tagline": "Finance Panda Limited. Built in London.",
     "disclaimer": "MTD Buddy is a product of Finance Panda Limited. The free tools give general information about HMRC's published rules and are not tax advice. HMRC granted our production access on 11 November 2026 for MTD ITSA quarterly updates and VAT.",
-    "notifyHeading": "Be first to file",
-    "notifyBlurb": "We will email you the day MTD filing opens — nothing else, unsubscribe in one click.",
+    "startHeading": "Send your MTD updates to HMRC, free",
+    "startBlurb": "Quarterly updates, UK property and VAT returns. No subscription and no card. Your account also sends you a reminder before each deadline.",
+    "startCta": "Create a free account",
     "accessibility": "Accessibility",
     "hmrcRecognised": "MTD Buddy is HMRC-recognised software for Making Tax Digital for Income Tax.",
     "hmrcListing": "See our GOV.UK listing",
@@ -482,7 +486,11 @@
     "heroAgentLink": "Sign up as an agent",
     "firmName": "Accounting firm name",
     "firmPlaceholder": "e.g. Smith & Co Accountants",
-    "firmRequired": "Enter your firm's name."
+    "firmRequired": "Enter your firm's name.",
+    "headerAgentAbout": "What firms get",
+    "agentPitchTitle": "New to MTD Buddy?",
+    "agentPitchBody": "File quarterly updates and VAT returns for your clients from one dashboard. Your first {free} clients are free, then £{price} per client per month plus VAT.",
+    "agentPitchCta": "Register your firm →"
   },
   "filingStatus": {
     "title": "Filing to HMRC is not open yet",
@@ -663,7 +671,10 @@
       "fileUpdatesHint": "See what is due and what is done",
       "open": "Open",
       "aria": "{action} for {name}"
-    }
+    },
+    "usageFree": "{used} of {free} free clients used.",
+    "usagePaid": "{used} authorised clients: £{cost} a month plus VAT once billing starts.",
+    "usageNote": "Only clients who have authorised you count. After {free}, each is £{price} a month plus VAT. Nothing is charged today, and we will email you at least 30 days before billing starts."
   },
   "agentStatus": {
     "none": "Not requested",
@@ -1087,7 +1098,10 @@
       "class2": "Paying voluntary Class 2 National Insurance",
       "partnership": "I was a partner in a partnership",
       "cis": "Contractors took tax off my pay under the Construction Industry Scheme (CIS)"
-    }
+    },
+    "tooEarlyTitle": "The {year} year-end opens on {date}",
+    "tooEarlyBody": "HMRC only prepares the summary and final calculation once the tax year is over and your quarterly updates are in. Until then, the thing to send is your next quarterly update.",
+    "tooEarlyCta": "Go to my quarterly updates"
   },
   "yearEndJobs": {
     "employer": "Employer",

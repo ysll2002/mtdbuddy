@@ -107,11 +107,11 @@
       "title1": "你的疑问，",
       "title2": "我们解答。",
       "q1Q": "MTD Buddy 支持有限公司吗？",
-      "q1A": "部分支持。MTD Buddy 为个体户提交 MTD ITSA 季度更新，并为已注册 VAT 的企业（包括有限公司）提交 MTD VAT 申报。目前不申报公司税（CT600）、公司账目或年终 Self Assessment。价格：免费 —— 无月费，也不按次收费。",
+      "q1A": "部分支持。MTD Buddy 为已注册 VAT 的企业（包括有限公司）提交 MTD VAT 申报，但不申报公司税（CT600）或公司账目。对个体户和房东，MTD Buddy 提交 MTD 季度更新和年终最终申报。价格：个人免费 —— 无月费，也不按次收费。",
       "q2Q": "你们支持哪些 VAT 计划？",
       "q2A": "我们支持标准计划、Flat Rate 和年度 VAT 会计计划，通过 MTD 兼容 API 直接提交 HMRC。",
       "q3Q": "MTD Buddy 能提交年终 Self Assessment 吗？",
-      "q3A": "暂时不能。MTD Buddy 提交你的 MTD 季度更新。年终最终申报（final declaration）、年度 SA100 申报和房产收入目前还不支持，这一步请使用 HMRC 官网或其他 HMRC 认可的软件。",
+      "q3A": "可以，适用于已纳入 Making Tax Digital 的税年。季度更新之后，MTD Buddy 会提交取代 Self Assessment 报税表的最终申报（final declaration）。2026/27 税年的最终申报在 2027 年 4 月 5 日税年结束后开放。2025/26 税年仍是普通的 SA100，请使用 HMRC 官网提交。",
       "q4Q": "什么是 CT600？我需要吗？",
       "q4A": "CT600 是每家英国有限公司每年都要向 HMRC 提交的公司税申报表。MTD Buddy 不提交 CT600 —— 请使用 HMRC 的公司税在线服务、会计师或其他软件。",
       "q5Q": "我的 HMRC 数据安全吗？",
@@ -412,7 +412,9 @@
       "opensOn": "{date} 开放",
       "firstNoteTitle": "为什么你的第一次更新是 {start} 到 {end}",
       "firstNoteBody": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收支，也包括之前月份。常规提交从 {opens} 起开放，截止日期为 {due}。现在就可以填写数字。",
-      "firstNoteBodyOpen": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。现在就可以提交（{due} 截止）。"
+      "firstNoteBodyOpen": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。现在就可以提交（{due} 截止）。",
+      "errNotAuthorisedWait": "HMRC 处理新的报名最多要 72 小时。你在这里的 HMRC 连接已保存，不用重新连接。",
+      "errNotAuthorisedRecheck": "我已报名，再查一次"
     }
   },
   "footer": {
@@ -424,6 +426,7 @@
     "mtdSoftware": "MTD 报税软件",
     "saSoftware": "自评估报税软件",
     "landlordSoftware": "房东税务软件",
+    "forAccountants": "会计所版",
     "allTools": "全部免费工具",
     "penaltyCalculator": "罚款计算器",
     "poaCalculator": "预缴税款计算器",
@@ -439,8 +442,9 @@
     "vs": "MTD Buddy 对比 {name}",
     "tagline": "Finance Panda Limited. 伦敦出品。",
     "disclaimer": "MTD Buddy 是 Finance Panda Limited 的产品。免费工具仅提供 HMRC 公开规则的一般信息，不构成税务建议。HMRC 已于 2026 年 11 月 11 日授予我们生产环境接入权限，覆盖 MTD ITSA 季度更新和 VAT。",
-    "notifyHeading": "第一时间开始申报",
-    "notifyBlurb": "MTD 申报开放当天我们会发邮件通知你——不发其他内容，一键退订。",
+    "startHeading": "免费向 HMRC 提交你的 MTD 更新",
+    "startBlurb": "季度更新、英国房产和 VAT 申报。没有月费，不用绑卡。注册后，每个截止日前我们还会发邮件提醒你。",
+    "startCta": "免费注册",
     "accessibility": "无障碍声明",
     "hmrcRecognised": "MTD Buddy 是 HMRC 认可的 Making Tax Digital 所得税软件。",
     "hmrcListing": "查看我们在 GOV.UK 上的收录",
@@ -482,7 +486,11 @@
     "heroAgentLink": "以代理身份注册",
     "firmName": "会计事务所名称",
     "firmPlaceholder": "例如：Smith & Co Accountants",
-    "firmRequired": "请填写你的事务所名称。"
+    "firmRequired": "请填写你的事务所名称。",
+    "headerAgentAbout": "事务所版介绍",
+    "agentPitchTitle": "第一次用 MTD Buddy？",
+    "agentPitchBody": "在一个后台为所有客户提交季度更新和 VAT 申报。前 {free} 个客户免费，之后每个客户每月 £{price}（不含 VAT）。",
+    "agentPitchCta": "注册你的事务所 →"
   },
   "filingStatus": {
     "title": "还不能向 HMRC 正式申报",
@@ -663,7 +671,10 @@
       "fileUpdatesHint": "查看待办和已完成",
       "open": "打开",
       "aria": "{name}：{action}"
-    }
+    },
+    "usageFree": "免费客户已用 {used} / {free} 个。",
+    "usagePaid": "已授权客户 {used} 个：开始收费后每月 £{cost}（不含 VAT）。",
+    "usageNote": "只计算已授权你的客户。超过 {free} 个后，每个客户每月 £{price}（不含 VAT）。现在不收费，开始收费前至少提前 30 天发邮件通知你。"
   },
   "agentStatus": {
     "none": "未申请",
@@ -1087,7 +1098,10 @@
       "class2": "自愿缴纳第 2 类国民保险（Class 2）",
       "partnership": "我是合伙企业的合伙人",
       "cis": "承包商按建筑业计划（CIS）从我的报酬里扣了税"
-    }
+    },
+    "tooEarlyTitle": "{year} 税年的年终申报从 {date} 开始",
+    "tooEarlyBody": "税年结束、季度更新都交齐之后，HMRC 才会生成汇总和最终计算。在那之前，你要做的是提交下一次季度更新。",
+    "tooEarlyCta": "去看我的季度更新"
   },
   "yearEndJobs": {
     "employer": "雇主",

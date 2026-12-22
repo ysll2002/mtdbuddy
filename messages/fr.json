@@ -107,11 +107,11 @@
       "title1": "Questions,",
       "title2": "réponses.",
       "q1Q": "MTD Buddy supporte-t-il les sociétés limitées ?",
-      "q1A": "En partie. MTD Buddy dépose les mises à jour trimestrielles MTD ITSA des indépendants et les déclarations MTD TVA des entreprises assujetties, y compris les sociétés à responsabilité limitée. Il ne dépose pas encore l'impôt sur les sociétés (CT600), les comptes annuels ni la déclaration Self Assessment de fin d'année. Tarif : gratuit — sans abonnement mensuel ni frais par dépôt.",
+      "q1A": "En partie. MTD Buddy dépose les déclarations MTD TVA des entreprises assujetties, y compris les sociétés à responsabilité limitée. Il ne dépose pas l'impôt sur les sociétés (CT600) ni les comptes annuels. Pour les indépendants et les bailleurs, il dépose les mises à jour trimestrielles MTD et la déclaration finale de fin d'année. Tarif : gratuit pour les particuliers — sans abonnement mensuel ni frais par dépôt.",
       "q2Q": "Quels régimes TVA supportez-vous ?",
       "q2A": "Nous supportons les régimes Standard, Flat Rate et Annual VAT Accounting, déposés directement au HMRC via API compatibles MTD.",
       "q3Q": "MTD Buddy peut-il déposer ma Self Assessment de fin d'année ?",
-      "q3A": "Pas encore. MTD Buddy dépose vos mises à jour trimestrielles MTD. La déclaration finale de fin d'année, la déclaration annuelle SA100 et les revenus fonciers ne sont pas encore disponibles dans MTD Buddy ; pour cette étape, utilisez le service en ligne de HMRC ou un autre logiciel reconnu par HMRC.",
+      "q3A": "Oui, pour les années fiscales couvertes par Making Tax Digital. Après vos mises à jour trimestrielles, MTD Buddy envoie la déclaration finale qui remplace la déclaration Self Assessment. Celle de 2026/27 ouvre à la fin de l'année fiscale, le 5 avril 2027. Celle de 2025/26 reste un SA100 classique : utilisez le service en ligne de HMRC.",
       "q4Q": "Qu'est-ce que le CT600 et en ai-je besoin ?",
       "q4A": "Le CT600 est la déclaration d'impôt sur les sociétés que toute société britannique doit déposer chaque année auprès de HMRC. MTD Buddy ne la dépose pas — utilisez le service en ligne de HMRC, un comptable ou un autre logiciel.",
       "q5Q": "Mes données HMRC sont-elles en sécurité ?",
@@ -412,7 +412,9 @@
       "opensOn": "Ouvre le {date}",
       "firstNoteTitle": "Pourquoi votre première mise à jour va du {start} au {end}",
       "firstNoteBody": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle. Elle inclut tout depuis le {start}, y compris les mois précédents. L’envoi standard est possible à partir du {opens} et la date limite est le {due}. Vous pouvez déjà saisir vos chiffres.",
-      "firstNoteBodyOpen": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle : elle inclut tout depuis le {start}. Les mois précédents ne manquent pas et il n'y a rien à rattraper. Vous pouvez l'envoyer dès maintenant (échéance le {due})."
+      "firstNoteBodyOpen": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle : elle inclut tout depuis le {start}. Les mois précédents ne manquent pas et il n'y a rien à rattraper. Vous pouvez l'envoyer dès maintenant (échéance le {due}).",
+      "errNotAuthorisedWait": "HMRC peut mettre jusqu’à 72 heures à traiter une nouvelle inscription. Votre connexion à HMRC est enregistrée ici, inutile de vous reconnecter.",
+      "errNotAuthorisedRecheck": "Je me suis inscrit, vérifier à nouveau"
     }
   },
   "footer": {
@@ -424,6 +426,7 @@
     "mtdSoftware": "Logiciel MTD",
     "saSoftware": "Logiciel Self Assessment",
     "landlordSoftware": "Logiciel fiscal pour bailleurs",
+    "forAccountants": "Pour les comptables",
     "allTools": "Tous les outils gratuits",
     "penaltyCalculator": "Calculateur de pénalités",
     "poaCalculator": "Calculateur d'acomptes",
@@ -439,8 +442,9 @@
     "vs": "MTD Buddy face à {name}",
     "tagline": "Finance Panda Limited. Conçu à Londres.",
     "disclaimer": "MTD Buddy est un produit de Finance Panda Limited. Les outils gratuits donnent des informations générales sur les règles publiées par HMRC et ne constituent pas un conseil fiscal. HMRC a accordé notre accès de production le 11 novembre 2026 pour les mises à jour trimestrielles MTD ITSA et la TVA.",
-    "notifyHeading": "Déclarez en premier",
-    "notifyBlurb": "Nous vous écrirons le jour où la déclaration MTD ouvrira — rien d'autre, désinscription en un clic.",
+    "startHeading": "Envoyez gratuitement vos mises à jour MTD à HMRC",
+    "startBlurb": "Mises à jour trimestrielles, immobilier au Royaume-Uni et déclarations de TVA. Sans abonnement ni carte. Avec votre compte, vous recevez aussi un rappel avant chaque échéance.",
+    "startCta": "Créer un compte gratuit",
     "accessibility": "Accessibilité",
     "hmrcRecognised": "MTD Buddy est un logiciel reconnu par HMRC pour Making Tax Digital (impôt sur le revenu).",
     "hmrcListing": "Voir notre fiche sur GOV.UK",
@@ -482,7 +486,11 @@
     "heroAgentLink": "Inscrivez-vous comme agent",
     "firmName": "Nom du cabinet comptable",
     "firmPlaceholder": "ex. : Smith & Co Accountants",
-    "firmRequired": "Saisissez le nom de votre cabinet."
+    "firmRequired": "Saisissez le nom de votre cabinet.",
+    "headerAgentAbout": "Ce que les cabinets obtiennent",
+    "agentPitchTitle": "Nouveau sur MTD Buddy ?",
+    "agentPitchBody": "Envoyez les mises à jour trimestrielles et les déclarations de TVA de vos clients depuis un seul tableau de bord. Les {free} premiers clients sont gratuits, puis £{price} par client et par mois hors TVA.",
+    "agentPitchCta": "Inscrire votre cabinet →"
   },
   "filingStatus": {
     "title": "L’envoi à HMRC n’est pas encore ouvert",
@@ -663,7 +671,10 @@
       "fileUpdatesHint": "Voir ce qui est dû et ce qui est fait",
       "open": "Ouvrir",
       "aria": "{action} pour {name}"
-    }
+    },
+    "usageFree": "{used} clients gratuits utilisés sur {free}.",
+    "usagePaid": "{used} clients autorisés : £{cost} par mois hors TVA dès le début de la facturation.",
+    "usageNote": "Seuls les clients qui vous ont autorisé comptent. Au-delà de {free}, chacun coûte £{price} par mois hors TVA. Rien n’est facturé aujourd’hui, et nous vous préviendrons par e-mail au moins 30 jours avant."
   },
   "agentStatus": {
     "none": "Non demandée",
@@ -1087,7 +1098,10 @@
       "class2": "Payer volontairement la National Insurance de classe 2",
       "partnership": "J'étais associé d'une société de personnes (partnership)",
       "cis": "Des donneurs d'ordre ont retenu de l'impôt sur mes paiements (Construction Industry Scheme, CIS)"
-    }
+    },
+    "tooEarlyTitle": "La fin d’année {year} ouvre le {date}",
+    "tooEarlyBody": "HMRC ne prépare le récapitulatif et le calcul final qu’une fois l’année fiscale terminée et vos mises à jour trimestrielles envoyées. D’ici là, c’est votre prochaine mise à jour trimestrielle qu’il faut envoyer.",
+    "tooEarlyCta": "Voir mes mises à jour trimestrielles"
   },
   "yearEndJobs": {
     "employer": "Employeur",

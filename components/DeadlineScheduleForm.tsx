@@ -188,8 +188,7 @@ export default function DeadlineScheduleForm({
         )}
 
         <p className="text-xs mt-4" style={{ color: '#6B6256', lineHeight: 1.6 }}>
-          We will email you before each of these deadlines, and once when MTD filing opens in
-          MTD Buddy. Nothing else, and you can unsubscribe from any of it in one click.
+          These dates are in your inbox. Create a free account and we will also remind you before each one.
         </p>
       </div>
     );

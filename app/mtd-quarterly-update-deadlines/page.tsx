@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { AlertTriangle, CalendarClock, CheckCircle2, ExternalLink, Info } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import NotifyMeForm from '@/components/NotifyMeForm';
+import StartFreeCard from '@/components/StartFreeCard';
 import TrackedCta from '@/components/TrackedCta';
 import CalendarSubscribe from '@/components/CalendarSubscribe';
 import TrackEvent from '@/components/TrackEvent';
@@ -153,6 +153,21 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
         'Yes. A quarter with nothing in it is still a quarter you report, and a nil update is what you send. ' +
         'You cannot make your final declaration until every quarterly update for the year is in, so a skipped ' +
         'quarter blocks the end of the year rather than quietly disappearing.',
+    },
+    {
+      q: 'Can I send a quarterly update before the period ends?',
+      a:
+        'Yes, up to 10 days before, as long as you do not expect any more income or expenses in that period. ' +
+        'For the period ending 5 January 2027 that means from 26 December 2026. If something does come in ' +
+        'after you have sent it, you send the update again with the new totals. The deadline stays the same: ' +
+        '7 February 2027.',
+    },
+    {
+      q: 'I joined Making Tax Digital part-way through the year. Do I have to send the updates I missed?',
+      a:
+        'Follow the dates HMRC shows on your account. Updates are cumulative: each one carries your totals from ' +
+        '6 April to the end of the period. Someone HMRC signed up in the autumn will often see a first update ' +
+        'running from 6 April 2026 to 5 January 2027, and that one update includes the earlier months.',
     },
     {
       q: 'Does a quarterly update replace my Self Assessment tax return?',
@@ -400,7 +415,7 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
             <ul className="flex flex-col gap-3 mb-6">
               {[
                 { ok: true, text: 'Working today, free, no account: the deadline checker, the penalty calculator and the subscribable deadline calendar above.' },
-                { ok: true, text: 'Working today: sending your quarterly updates to HMRC. Our production access was approved on 11 November 2026 — you do need to be signed up for Making Tax Digital for Income Tax with HMRC first.' },
+                { ok: true, text: 'Working today: sending your quarterly updates to HMRC, for self-employment and UK property, free. You do need to be signed up for Making Tax Digital for Income Tax with HMRC first.' },
               ].map(({ ok, text }) => (
                 <li key={text} className="flex items-start gap-2.5 text-sm" style={{ color: BODY, lineHeight: 1.6 }}>
                   {ok
@@ -411,11 +426,7 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
               ))}
             </ul>
 
-            <NotifyMeForm
-              source="quarterly_deadlines"
-              heading="Tell me when filing opens"
-              blurb={`We cannot send your quarterly updates yet. Leave your email and we will tell you the day HMRC approves us — nothing else, unsubscribe in one click.${due ? ` If that is after ${due.deadlineLabel}, file that update elsewhere and do not wait for us.` : ''}`}
-            />
+            <StartFreeCard placement="deadlines" />
 
             <p className="mt-5 text-sm" style={{ color: MUTED, lineHeight: 1.6 }}>
               Related:{' '}

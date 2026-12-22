@@ -195,7 +195,7 @@ export default function ToolsPage() {
               <Link href="/tax-tips" style={{ color: '#A04E1C', textDecoration: 'underline' }}>
                 read the guides
               </Link>{' '}
-              or leave your email below — we will tell you the day filing opens and nothing else.
+              or leave your email below for a reminder before each MTD deadline.
             </p>
           </div>
         </section>
