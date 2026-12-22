@@ -16,9 +16,8 @@ import { latestRecordDate } from '@/lib/period';
 //   POST   { records: [...], source }         add records (manual or CSV import)
 //   PATCH  { ids, category?, expenseBucket?, incomeSource?, propertyBucket?, propertyId? }  re-categorise
 //   DELETE { ids }                            delete
-// Records dated in a quarter already filed with HMRC are locked (see
-// lib/records-lock.ts): they come back with locked: true, cannot be changed
-// or deleted, and new records cannot be dated in that quarter.
+// Filed records and dates are protected by lib/records-lock.ts. The response
+// marks locked records, and writes check both the API and database rules.
 // Every method takes ?clientId= to work on an agent client's records instead
 // of the user's own.
 
@@ -73,7 +72,7 @@ export async function GET(req: NextRequest) {
   ]);
   if (error) return bad('db_error', 500);
   return NextResponse.json({
-    records: (data ?? []).map(r => ({ ...r, amount: Number(r.amount), locked: inFiledPeriod(String(r.txn_date), periods, r.income_source) })),
+    records: (data ?? []).map(r => ({ ...r, amount: Number(r.amount), locked: inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id) })),
   });
 }
 
@@ -126,9 +125,8 @@ export async function POST(req: NextRequest) {
   if (source === 'manual' && future.length > 0) return bad('future_date', 422);
   const current = rows.filter(r => r.txn_date <= latest);
 
-  // Nothing new can be dated in a quarter already filed with HMRC. A line
-  // typed by hand is refused with a reason; statement lines for a filed
-  // quarter are skipped and counted.
+  // Refuse manual entries for locked dates. Skip and count statement lines
+  // dated in a locked period.
   const periods = await filedPeriods(uid, clientId);
   const inFiled = current.filter(r => inFiledPeriod(r.txn_date, periods, r.income_source));
   if (source === 'manual' && inFiled.length > 0) return bad('period_filed', 409);
@@ -170,17 +168,16 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ added: toInsert.length, duplicates: open.length - toInsert.length, filed: inFiled.length, future: future.length });
 }
 
-// Refuses a change to any record dated in a quarter already filed with HMRC.
-// Moving a record to another income source counts as a change to both: it
-// must not leave a filed quarter, nor enter one.
+// Refuse a change to a locked record. If the income source is changing,
+// apply the lock against both sources.
 async function lockedAmong(uid: string, clientId: string | null, ids: string[], newSource?: string): Promise<boolean | null> {
   const [{ data, error }, periods] = await Promise.all([
-    ownerFilter(supabase.from('business_records').select('txn_date, income_source').eq('user_id', uid), clientId).in('id', ids),
+    ownerFilter(supabase.from('business_records').select('id, txn_date, income_source').eq('user_id', uid), clientId).in('id', ids),
     filedPeriods(uid, clientId),
   ]);
   if (error) return null;
-  return (data ?? []).some(r => inFiledPeriod(String(r.txn_date), periods, r.income_source)
-    || (newSource !== undefined && inFiledPeriod(String(r.txn_date), periods, newSource)));
+  return (data ?? []).some(r => inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id)
+    || (newSource !== undefined && inFiledPeriod(String(r.txn_date), periods, newSource, r.id)));
 }
 
 export async function PATCH(req: NextRequest) {

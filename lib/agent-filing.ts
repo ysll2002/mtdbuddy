@@ -1,6 +1,7 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getBusinessDetails, submitQuarterlyUpdate, type QuarterlyData } from '@/lib/hmrc';
 import { AgentError, type AgentClient } from '@/lib/agent';
+import { saveQuarterFiling, type QuarterFilingTiming } from '@/lib/quarter-filing';
 
 // An agent's quarterly update for a client: the same HMRC call a taxpayer
 // makes, sent with the agent's token for the client's NINO and business, and
@@ -11,6 +12,7 @@ export async function submitAsAgent(
   body: QuarterlyData & { taxYear: string },
   recordIds: string[] = [],
   figures?: { taxYear: string; cumulative: boolean; send: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } },
+  filingTiming: QuarterFilingTiming = { earlySubmissionOn: null },
 ) {
   const { client, token } = ctx;
   if (!client.nino) throw new AgentError('MISSING_NINO', 400, 'This client has no National Insurance number.');
@@ -29,7 +31,7 @@ export async function submitAsAgent(
 
   const round2 = (n: number) => Math.round(n * 100) / 100;
   const totalExpenses = round2(Object.values(body.expenses ?? {}).reduce((s, v) => s + (v ?? 0), 0));
-  const { error: saveError } = await supabase.from('sa_filings').insert({
+  const { error: saveError } = await saveQuarterFiling({
     user_id:         agentUserId,
     client_id:       client.id,
     tax_year:        figures?.taxYear ?? body.taxYear,
@@ -42,7 +44,7 @@ export async function submitAsAgent(
     expenses_detail: body.expenses,
     hmrc_response:   { result, submittedAs: 'agent', cumulative: figures?.cumulative ?? false, sent },
     record_ids:      recordIds,
-  });
+  }, filingTiming);
   if (saveError && saveError.code !== '23505') console.warn('[agent-filing] sa_filings insert failed:', saveError.message);
   return { success: true, result, cumulative: figures?.cumulative ?? false, sent };
 }
