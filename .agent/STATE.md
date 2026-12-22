@@ -2,12 +2,19 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-21（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-22（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-22，owner 对话：HMRC 批准 Pensions Income 2.0）
 - HMRC（ULJ714，Gillian Tait）确认 **Individuals Pensions Income 2.0** 已加到 production 应用。12-10 申请的 7 个非必选 API 全部到齐。
 - **「国外养老金」表单已在 production 开放**：`HMRC_PRODUCTION_EOY_APIS` 加 `individuals-pensions-income-api`（现 18 个 key），同一 commit main `c85e86f` 全新构建（`dpl_DszN5cRLvWVMC4SmPJUnCxMJSwew`；没用 redeploy，怕沿用旧变量）。上线前 sandbox 复测 GET 200 / PUT 200（be735b71-259e-4a1c-a61f-4cf6020a3b34）/ DELETE 204。冒烟通过，0 运行时错误。**还没有人在 production 登录用过这个表单**。
 - production 仍挡着：CIS Deductions 3.0（等 O-17 发出）、Partner Income 1.0（HMRC 未发布）。
+
+## 最新（2026-12-22，增长 agent）
+- **Production = main `84bf2e6`**（PR #223 发布 #222；#224 同步回 staging；production 已跑迁移 `20261214_early_quarterly_submission`；无 env 改动）。冒烟通过，无运行时错误。
+- 新功能：自雇季度更新（个人 + 代理）可在期末前 10 天内提交（截至 1-05 的那期从 12-26 起），要勾「不会再有新收支」。sandbox 3 次 PUT 204，证据 `hmrc/2026-12-early-submission/`。房产还没做。**未确认**：提前交后 HMRC 是否把义务标成 Fulfilled（SDST 工单 2026-GHG263 在问）。
+- 全站文案改正：申报已开放、支持 UK 房产和年终。新页 /for-accountants。代理价格公开：前 5 个客户免费，之后 £3/客户/月 + VAT；还没开始收费，开始前至少提前 30 天通知。
+- HMRC 12-22 批了 production **Individuals Pensions Income 2.0**。`HMRC_PRODUCTION_EOY_APIS` 还没加 `individuals-pensions-income-api`，要在 1-08（GOV.UK 列表改成 Ready now）前打开。
+- 目标：近 30 天真实注册 **16**（原始 19 − 3），计划线 23 → 🟡；收入 £0 → 🟡。近 7 天访客 130、注册 5、申报 0。预算已花 £0。代理账号 1 个真实，客户 0。
 
 ## 最新（2026-12-21 晚，owner 对话）
 - **Production = main `c85e86f`**（PR #220 发布 #219：年终第 3 步 CIS 扣税 + 合伙收入；#221 同步回 staging；无迁移 / env）。冒烟：/、/login、/register、/privacy、/pricing 200，/dashboard、年终页 307，/api/hmrc/eoy 401；30 分钟内 0 运行时错误。两个 API 在 production 被 `HMRC_PRODUCTION_EOY_APIS` 挡着（用户看到「HMRC 还没开通」）。CIS 3.0 订阅申请在 O-17 草稿里；Partner Income 1.0 HMRC 还没在 production 发布。

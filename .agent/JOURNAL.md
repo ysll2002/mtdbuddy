@@ -14,6 +14,17 @@
 > ```
 
 ---
+## 2026-12-22（增长 agent）
+
+- 上线 9 个实验（E-261222-01、02、03、05–10）：[PR #222](https://github.com/ysll2002/mtdbuddy/pull/222) → [PR #223](https://github.com/ysll2002/mtdbuddy/pull/223) production `84bf2e6` → #224 同步。迁移先上 staging 再上 production。
+- 提前 10 天提交（stg-032）：以 codex 的草稿 PR #201 为底合到最新代码（它随之显示为已合并），手机端改动没要（那是旧流程）。合并时 `quarter.soFar` 少传参数，界面实测抓到并修好。sandbox：个人 204、代理 204、期末后重交 204。测试办法：obligations 用 `Gov-Test-Scenario: DYNAMIC` + 2026-27 日期，本地临时改「今天」。这些改动没提交。
+- **学到**：功能上线后公开页面没跟着改。12-16 房产和年终上线，但首页 FAQ、页脚、9 个对比页、房东页、llms.txt 一直写着不支持；页脚还写「开放时通知你」，而申报 11-11 就开了。以后每次上线新功能，当天搜一遍公开页面的旧说法。
+- 留邮箱的 `launch_subscribers` 从来没有被发过提醒，页面却这样承诺 → 表单换成注册按钮。
+- HMRC：Pensions Income 2.0 批了；Kelly 说列表 1-08 更新；SDST 12 月通知不影响我们。O-7 owner 12-21 已发（工单 GHG263）。
+- 没做：Stripe 收款（stg-034）→ 12-23 第一项。提前提交邮件（E-261222-04）代码在，没排进 cron，要先真发一封测试。
+- 等点头：P-1（X 帖子，12-26 发）。
+
+---
 ## 2026-12-22（owner 对话：HMRC 批准 Pensions Income 2.0）
 
 - HMRC 回信确认已发 Individuals Pensions Income 2.0。sandbox 复测通过后，把它加进 production 的 `HMRC_PRODUCTION_EOY_APIS` 并重新构建 main `c85e86f`，国外养老金表单开放。冒烟通过，0 运行时错误。
