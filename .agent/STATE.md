@@ -4,6 +4,11 @@
 
 **最后更新：2026-12-21（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-22，owner 对话：HMRC 批准 Pensions Income 2.0）
+- HMRC（ULJ714，Gillian Tait）确认 **Individuals Pensions Income 2.0** 已加到 production 应用。12-10 申请的 7 个非必选 API 全部到齐。
+- **「国外养老金」表单已在 production 开放**：`HMRC_PRODUCTION_EOY_APIS` 加 `individuals-pensions-income-api`（现 18 个 key），同一 commit main `c85e86f` 全新构建（`dpl_DszN5cRLvWVMC4SmPJUnCxMJSwew`；没用 redeploy，怕沿用旧变量）。上线前 sandbox 复测 GET 200 / PUT 200（be735b71-259e-4a1c-a61f-4cf6020a3b34）/ DELETE 204。冒烟通过，0 运行时错误。**还没有人在 production 登录用过这个表单**。
+- production 仍挡着：CIS Deductions 3.0（等 O-17 发出）、Partner Income 1.0（HMRC 未发布）。
+
 ## 最新（2026-12-21 晚，owner 对话）
 - **Production = main `c85e86f`**（PR #220 发布 #219：年终第 3 步 CIS 扣税 + 合伙收入；#221 同步回 staging；无迁移 / env）。冒烟：/、/login、/register、/privacy、/pricing 200，/dashboard、年终页 307，/api/hmrc/eoy 401；30 分钟内 0 运行时错误。两个 API 在 production 被 `HMRC_PRODUCTION_EOY_APIS` 挡着（用户看到「HMRC 还没开通」）。CIS 3.0 订阅申请在 O-17 草稿里；Partner Income 1.0 HMRC 还没在 production 发布。
 

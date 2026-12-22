@@ -14,6 +14,13 @@
 > ```
 
 ---
+## 2026-12-22（owner 对话：HMRC 批准 Pensions Income 2.0）
+
+- HMRC 回信确认已发 Individuals Pensions Income 2.0。sandbox 复测通过后，把它加进 production 的 `HMRC_PRODUCTION_EOY_APIS` 并重新构建 main `c85e86f`，国外养老金表单开放。冒烟通过，0 运行时错误。
+- O-17 草稿（Calculations 9.0 + CIS 3.0）还没发：删掉「Pensions Income 还在等」那句，改成感谢。
+- 今天 07:44 的定时运行停在等批准。
+
+---
 ## 2026-12-21（owner 对话：HMRC API 变更通知）
 
 - owner 转来 HMRC 12-15 的 MTD API 变更通知。逐条对照 main `f259194` 的代码：现在没有东西会坏（Reliefs 已是 v3；Capital Gains、Other Income 没用；BSAS 删掉的 `residentialFinancialCostAmount` 没用；其余是新增字段）。
