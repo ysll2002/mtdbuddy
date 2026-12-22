@@ -35,7 +35,7 @@ const rows: Row[] = [
   { feature: 'No monthly subscription',               easytax: true,               xero: false,                  note: 'MTD Buddy is pay-per-submission, not a recurring fee' },
   { feature: 'No card required to sign up',           easytax: true,               xero: false },
   { feature: 'MTD ITSA quarterly updates',            easytax: true,               xero: true },
-  { feature: 'Self Assessment (SA100, SA103, SA105)', easytax: false,               xero: true, note: 'MTD Buddy does not file the year-end return yet' },
+  { feature: 'Self Assessment year-end return', easytax: true,               xero: true, note: 'MTD Buddy files the MTD final declaration (2026/27 onwards), not the older SA100 return' },
   { feature: 'MTD VAT submission',                    easytax: true,               xero: true },
   { feature: 'CT600 Corporation Tax filing',          easytax: false,               xero: true, note: 'Not supported: CT600 is not part of the MTD APIs MTD Buddy uses' },
   { feature: 'Limited company P&L and Balance Sheet', easytax: false,               xero: true, note: 'Not offered at the moment' },
@@ -221,7 +221,7 @@ export default async function XeroAlternative() {
                 },
                 {
                   q: 'When does MTD ITSA become mandatory?',
-                  a: 'From 6 April 2026 for sole traders and landlords with income over £50,000. From 6 April 2027 for income over £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. The year-end final declaration is not available in MTD Buddy yet.',
+                  a: 'From 6 April 2026 for sole traders and landlords with income over £50,000. From 6 April 2027 for income over £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. You can also send the 2026/27 final declaration from MTD Buddy once the tax year ends on 5 April 2027.',
                 },
               ].map((item) => (
                 <details key={item.q} className="group py-4" style={{ borderBottom: '1px solid #DDD5C8' }}>

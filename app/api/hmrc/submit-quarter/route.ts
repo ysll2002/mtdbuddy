@@ -1,18 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getValidToken, submitQuarterlyUpdate, HmrcApiError, type QuarterlyData } from '@/lib/hmrc';
+import { getObligations, getValidToken, submitQuarterlyUpdate, HmrcApiError, type QuarterlyData } from '@/lib/hmrc';
 import { resolveBusinessId } from '@/lib/hmrc-business';
 import { clientFilingContext, AgentError } from '@/lib/agent';
 import { submitAsAgent } from '@/lib/agent-filing';
 import { figuresMatchRecords, quarterlyFigures } from '@/lib/records-check';
 import { ISO_DATE } from '@/lib/records';
-import { periodHasEnded, submissionOpensOn } from '@/lib/period';
+import { addDays, earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
+import { findEarlyQuarterFiling, matchesOpenQuarter, saveQuarterFiling } from '@/lib/quarter-filing';
 
 const mismatch = (reason: string) => NextResponse.json({
   error: `${reason} Reload the page to fill the figures in from your records again, then try again.`,
   code: 'figures_do_not_match_records',
 }, { status: 409 });
+
+const missingObligation = () => NextResponse.json({
+  error: 'HMRC does not show an open quarterly update with these dates. Refresh your tax tasks and try again.',
+  code: 'OPEN_QUARTER_NOT_FOUND',
+}, { status: 422 });
 
 // HMRC refused the update or could not be reached. The customer is told that
 // nothing was filed, what HMRC said (its own words and code), and a reference
@@ -42,22 +48,35 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const profileId = session.user.profileId;
-  const body: QuarterlyData & { taxYear: string } = await req.json();
-
-  // A quarter can be sent from the day after it ends (lib/period.ts). Checked
-  // before anything else, for taxpayers and agents alike, so nothing reaches
-  // HMRC for a period that is still running.
+  const body: QuarterlyData & { taxYear: string; expectsNoFurtherTransactions?: boolean; resendEarlyUpdate?: boolean } = await req.json();
+  const start = body?.periodStartDate;
   const end = body?.periodEndDate;
-  if (typeof end !== 'string' || !ISO_DATE.test(end)) {
+  if (typeof start !== 'string' || !ISO_DATE.test(start) || addDays(start, 0) !== start
+      || typeof end !== 'string' || !ISO_DATE.test(end) || addDays(end, 0) !== end || start > end) {
     return NextResponse.json({ error: 'Missing period dates.', code: 'MISSING_DATES' }, { status: 400 });
   }
-  if (!periodHasEnded(end)) {
+  const today = ukToday();
+  const ended = periodHasEnded(end, today);
+  const resending = body.resendEarlyUpdate === true;
+  const firstEarlyDate = earlySubmissionOpensOn(end);
+  const earlyOpensOn = start > firstEarlyDate ? start : firstEarlyDate;
+  const early = !resending && today >= start && isEarlySubmissionWindow(end, today);
+  if (!ended && !early) {
     const opensOn = submissionOpensOn(end);
     return NextResponse.json({
-      error: `This quarter has not ended yet. It runs to ${end}, and HMRC accepts the update for it from ${opensOn}.`,
+      error: resending
+        ? `You can resend this update from ${opensOn}, after the period ends.`
+        : `You can send this update early from ${earlyOpensOn} if you expect no further transactions, or from ${opensOn} otherwise.`,
       code: 'PERIOD_NOT_ENDED',
       periodEndDate: end,
       opensOn,
+      ...(resending ? {} : { earlyOpensOn }),
+    }, { status: 422 });
+  }
+  if (early && body.expectsNoFurtherTransactions !== true) {
+    return NextResponse.json({
+      error: 'Confirm that you expect no further transactions before sending this update early.',
+      code: 'EARLY_SUBMISSION_CONFIRMATION_REQUIRED',
     }, { status: 422 });
   }
 
@@ -69,14 +88,39 @@ export async function POST(req: NextRequest) {
   const accountType = session.user.accountType;
   if (clientId && accountType !== 'agent') return NextResponse.json({ error: 'Only agent accounts can file for clients.', code: 'AGENT_ACCOUNT_REQUIRED' }, { status: 403 });
   if (!clientId && accountType === 'agent') return NextResponse.json({ error: 'Agent accounts file for clients only.', code: 'INDIVIDUAL_ACCOUNT_REQUIRED' }, { status: 403 });
+
+  let previous: Awaited<ReturnType<typeof findEarlyQuarterFiling>>;
+  try {
+    previous = await findEarlyQuarterFiling(profileId, clientId, end);
+  } catch (err) {
+    return hmrcFailure(err);
+  }
+  if (previous && !resending) {
+    return NextResponse.json({
+      error: ended ? 'This update was sent early. Use the resend link in your tax tasks to send it again.'
+        : 'This update was already sent early. You can resend it after the period ends.',
+      code: 'EARLY_UPDATE_ALREADY_SUBMITTED',
+    }, { status: 409 });
+  }
+  if (resending && previous?.period_start !== start) {
+    return NextResponse.json({
+      error: 'There is no early update for this period to resend.',
+      code: 'EARLY_UPDATE_NOT_FOUND',
+    }, { status: 409 });
+  }
+  const filingTiming = { earlySubmissionOn: early ? today : null, previous: previous ?? undefined };
+
   if (clientId) {
     try {
       const ctx = await clientFilingContext(profileId, clientId, 'itsa');
+      if (early && ctx.client.nino && !matchesOpenQuarter(await getObligations(ctx.client.nino, ctx.token), body)) {
+        return missingObligation();
+      }
       const check = await figuresMatchRecords(profileId, ctx.client.id, body);
       if (!check.ok) return mismatch(check.reason);
       const figures = await quarterlyFigures(profileId, ctx.client.id, body.periodStartDate, body.periodEndDate);
       if (!figures.ok) return mismatch(figures.reason);
-      return NextResponse.json(await submitAsAgent(profileId, ctx, body, check.recordIds, figures));
+      return NextResponse.json(await submitAsAgent(profileId, ctx, body, check.recordIds, figures, filingTiming));
     } catch (err) {
       if (err instanceof AgentError) return NextResponse.json({ error: err.message, code: err.code }, { status: err.status });
       return hmrcFailure(err);
@@ -103,6 +147,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const token = await getValidToken(profileId);
+    if (early && !matchesOpenQuarter(await getObligations(nino, token), body)) return missingObligation();
 
     // Resolved here rather than at connect time. The OAuth callback used to
     // fetch this, and it is the one route that cannot attach a single
@@ -119,7 +164,7 @@ export async function POST(req: NextRequest) {
     const result = await submitQuarterlyUpdate(nino, businessId, { ...figures.send, taxYear: figures.taxYear }, token);
 
     const totalExpenses = Object.values(body.expenses ?? {}).reduce((s, v) => s + (v ?? 0), 0);
-    const { error: saveError } = await supabase.from('sa_filings').insert({
+    const { error: saveError } = await saveQuarterFiling({
       user_id:         profileId,
       tax_year:        figures.taxYear,
       filing_type:     'quarterly',
@@ -131,7 +176,7 @@ export async function POST(req: NextRequest) {
       expenses_detail: body.expenses,
       hmrc_response:   { result, cumulative: figures.cumulative, sent: figures.send },
       record_ids:      check.recordIds,
-    });
+    }, filingTiming);
     // HMRC has the update, so a failed local record must not read as a failed
     // filing. A resubmission of a quarter already filed is refused by the
     // unique index (23505) and changes nothing: its records are locked.

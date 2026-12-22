@@ -35,7 +35,7 @@ const rows: Row[] = [
   { feature: 'No monthly subscription',               easytax: true,               qb: false,                    note: 'MTD Buddy is pay-per-submission, not a recurring fee' },
   { feature: 'No card required to sign up',           easytax: true,               qb: false },
   { feature: 'MTD ITSA quarterly updates',            easytax: true,               qb: true },
-  { feature: 'Self Assessment (SA100, SA103, SA105)', easytax: false,               qb: true, note: 'MTD Buddy does not file the year-end return yet' },
+  { feature: 'Self Assessment year-end return', easytax: true,               qb: true, note: 'MTD Buddy files the MTD final declaration (2026/27 onwards), not the older SA100 return' },
   { feature: 'MTD VAT submission',                    easytax: true,               qb: true },
   { feature: 'CT600 Corporation Tax filing',          easytax: false,               qb: true, note: 'Not supported: CT600 is not part of the MTD APIs MTD Buddy uses' },
   { feature: 'Limited company P&L and Balance Sheet', easytax: false,               qb: true, note: 'Not offered at the moment' },
@@ -211,7 +211,7 @@ export default async function QuickBooksAlternative() {
                 },
                 {
                   q: 'Can MTD Buddy replace QuickBooks for a sole trader?',
-                  a: "If you use QuickBooks mainly for MTD ITSA quarterly updates, VAT returns and keeping your income and expense records — yes, MTD Buddy covers that. It does not file the year-end Self Assessment return yet. If you also rely on QuickBooks for invoicing or payroll, you'd pair MTD Buddy with a specialist invoicing tool (we recommend GrumpyWhales, which is free) and a payroll tool.",
+                  a: "If you use QuickBooks mainly for MTD ITSA quarterly updates, VAT returns and keeping your income and expense records — yes, MTD Buddy covers that. It also files the MTD year-end final declaration from 2026/27, but not the older SA100 return. If you also rely on QuickBooks for invoicing or payroll, you'd pair MTD Buddy with a specialist invoicing tool (we recommend GrumpyWhales, which is free) and a payroll tool.",
                 },
                 {
                   q: 'How do I migrate my QuickBooks data?',

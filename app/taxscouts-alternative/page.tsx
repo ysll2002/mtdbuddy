@@ -35,7 +35,7 @@ const rows: Row[] = [
   { feature: 'Typical annual cost',                   easytax: TYPICAL_ANNUAL_COST,            taxscouts: '£119–169+',           note: 'MTD Buddy is free however many times you file; TaxScouts: one Self Assessment filing per year' },
   { feature: 'No card to sign up',                    easytax: true,               taxscouts: false },
   { feature: 'MTD ITSA quarterly updates',            easytax: true,               taxscouts: false,                 note: 'TaxScouts focuses on annual Self Assessment; MTD Buddy is built for the new mandatory quarterly MTD cycle' },
-  { feature: 'Self Assessment (SA100, SA103, SA105)', easytax: false,               taxscouts: true, note: 'MTD Buddy does not file the year-end return yet' },
+  { feature: 'Self Assessment year-end return', easytax: true,               taxscouts: true, note: 'MTD Buddy files the MTD final declaration (2026/27 onwards), not the older SA100 return' },
   { feature: 'MTD VAT submission',                    easytax: true,               taxscouts: false },
   { feature: 'CT600 Corporation Tax filing',          easytax: false,               taxscouts: false, note: 'Not supported: CT600 is not part of the MTD APIs MTD Buddy uses' },
   { feature: 'Limited company P&L and Balance Sheet', easytax: false,               taxscouts: false, note: 'Not offered at the moment' },
@@ -265,7 +265,7 @@ export default async function TaxScoutsAlternative() {
                 },
                 {
                   q: "Can MTD Buddy handle MTD ITSA quarterly updates as well as annual Self Assessment?",
-                  a: 'Quarterly updates, yes — they are at the core of what MTD Buddy is built for. You submit four quarterly updates to HMRC each tax year, then a final declaration at year end. MTD Buddy handles the quarterly updates; the final declaration is not available in MTD Buddy yet. TaxScouts currently focuses on the annual Self Assessment return.',
+                  a: 'Quarterly updates, yes — they are at the core of what MTD Buddy is built for. You submit four quarterly updates to HMRC each tax year, then a final declaration at year end. MTD Buddy handles both: the quarterly updates now, and the 2026/27 final declaration once the tax year ends on 5 April 2027. TaxScouts currently focuses on the annual Self Assessment return.',
                 },
                 {
                   q: 'What if HMRC has a question about my filing?',
@@ -273,11 +273,11 @@ export default async function TaxScoutsAlternative() {
                 },
                 {
                   q: 'Can MTD Buddy handle VAT and Corporation Tax as well as Self Assessment?',
-                  a: 'Partly. MTD Buddy files MTD VAT returns and MTD ITSA quarterly updates directly to HMRC. It does not yet file the year-end Self Assessment return (final declaration), property income or CT600 Corporation Tax. For those, use other HMRC-recognised software from the list on GOV.UK.',
+                  a: 'Partly. MTD Buddy files MTD VAT returns and MTD ITSA quarterly updates directly to HMRC. It also files quarterly updates for UK property income, and the MTD year-end final declaration (for 2026/27, once the tax year ends). It does not file the older SA100 return, foreign property updates or CT600 Corporation Tax. For those, use other HMRC-recognised software from the list on GOV.UK.',
                 },
                 {
                   q: 'What about MTD ITSA — when does it apply to me?',
-                  a: 'From 6 April 2026 if your total self-employment + property income exceeds £50,000. From 6 April 2027 if it exceeds £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. The year-end final declaration is not available in MTD Buddy yet.',
+                  a: 'From 6 April 2026 if your total self-employment + property income exceeds £50,000. From 6 April 2027 if it exceeds £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. You can also send the 2026/27 final declaration from MTD Buddy once the tax year ends on 5 April 2027.',
                 },
                 {
                   q: 'Can I import my bank statements?',

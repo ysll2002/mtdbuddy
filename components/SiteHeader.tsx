@@ -54,8 +54,8 @@ export default function SiteHeader() {
           ) : (
             <>
               {/* Agents (accountants filing for clients) have their own
-                  sign-in; see lib/account-type.ts. */}
-              <Link href="/agent/login" className="text-sm font-medium px-4 py-2 rounded-full" style={{ color: '#1C1208', border: '1px solid #DDD5C8', textDecoration: 'none' }}>{ta('headerAgents')}</Link>
+                  accounts; the page explains the product and links their sign-in. */}
+              <Link href="/for-accountants" className="text-sm font-medium px-4 py-2 rounded-full" style={{ color: '#1C1208', border: '1px solid #DDD5C8', textDecoration: 'none' }}>{ta('headerAgents')}</Link>
               <Link href="/login"    className="text-sm font-medium" style={{ color: '#6B6256', textDecoration: 'none' }}>{t('login')}</Link>
               <Link href="/register" className="text-sm font-medium px-5 py-2.5 rounded-full" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', textDecoration: 'none' }}>{t('register')}</Link>
             </>
@@ -102,6 +102,10 @@ export default function SiteHeader() {
                 </Link>
                 <div style={{ borderTop: '1px solid #E8E2DA', marginTop: '0.25rem', paddingTop: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#6B6256' }}>{ta('headerAgents')}</span>
+                  <Link href="/for-accountants" onClick={() => setOpen(false)}
+                    style={{ color: '#4A4035', textDecoration: 'none', fontSize: '0.95rem', fontWeight: 500, padding: '0.25rem 0' }}>
+                    {ta('headerAgentAbout')}
+                  </Link>
                   <Link href="/agent/login" onClick={() => setOpen(false)}
                     style={{ color: '#4A4035', textDecoration: 'none', fontSize: '0.95rem', fontWeight: 500, padding: '0.25rem 0' }}>
                     {ta('headerAgentLogin')}

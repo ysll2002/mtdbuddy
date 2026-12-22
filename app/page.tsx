@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
-import NotifyMeForm from '@/components/NotifyMeForm';
+import StartFreeCard from '@/components/StartFreeCard';
 import TrackedCta from '@/components/TrackedCta';
 import { TOOLS } from '@/lib/tools';
 import { OFFER_JSONLD } from '@/lib/pricing';
@@ -723,13 +723,10 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ── Launch list ──
-            Registration is the only conversion the site offers today, and it
-            is a big ask while filing is not yet open. This catches the much
-            larger group who are interested but not ready to open an account. */}
+        {/* ── Free account ── */}
         <section id="notify" className="py-16 sm:py-20" style={{ backgroundColor: '#F0EBE1', borderTop: '1px solid #DDD5C8', scrollMarginTop: '1rem' }}>
           <div className="max-w-2xl mx-auto px-4 sm:px-6">
-            <NotifyMeForm source="home" />
+            <StartFreeCard placement="home" />
           </div>
         </section>
 

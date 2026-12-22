@@ -54,20 +54,22 @@ export const FULL_TEXT_LIMIT = 120;
 /**
  * What the site is, in the words we would want quoted back.
  *
- * Deliberately short and deliberately hedged: the product cannot file to HMRC
- * today, and an answer engine that tells a reader it can would send us someone
- * who bounces on arrival and trusts us less for it.
+ * Deliberately short. Keep it in step with what production can file: an answer
+ * engine repeats this, whether it undersells the product or oversells it.
  */
 export const SITE_SUMMARY = [
   'MTD Buddy is a UK tax filing and record-keeping app for self-employed sole',
   'traders, built against HMRC Making Tax Digital (MTD) APIs by Finance Panda',
-  'Limited. It files MTD ITSA quarterly updates and MTD VAT returns.',
+  'Limited. It files MTD ITSA quarterly updates for self-employment and UK',
+  'property, the MTD year-end final declaration, and MTD VAT returns. It is free',
+  'for individuals. Accounting firms can file for their clients.',
   '',
   'Status: HMRC granted production access on 11 November 2026, covering MTD ITSA',
   'quarterly updates and VAT returns. Filing is open to the public. The',
   'user must be signed up for Making Tax Digital with HMRC in their own right.',
-  'Not supported yet: the year-end final declaration (SA100), property income',
-  '(landlords) and Corporation Tax (CT600). The free calculators, the deadline',
+  'The 2026/27 final declaration can be sent once that tax year ends on 5 April',
+  '2027. Not supported: the older SA100 return, foreign property quarterly',
+  'updates and Corporation Tax (CT600). The free calculators, the deadline',
   'checker and the Tax Tips archive remain free and need no account.',
 ].join('\n');
 

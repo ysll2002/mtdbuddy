@@ -54,7 +54,7 @@ export default async function SelfAssessmentSoftware() {
         name: 'What is self assessment software?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Self assessment software is a tool that lets UK taxpayers file their Self Assessment tax return (SA100) directly to HMRC without using HMRC\'s own website or a paper form. It typically guides you through the return, calculates your tax liability, and submits the data via HMRC\'s API. Under Making Tax Digital, self-employed people also send quarterly updates through recognised software. MTD Buddy files those quarterly updates; it does not file the annual SA100 return yet.',
+          text: 'Self assessment software is a tool that lets UK taxpayers file their Self Assessment tax return (SA100) directly to HMRC without using HMRC\'s own website or a paper form. It typically guides you through the return, calculates your tax liability, and submits the data via HMRC\'s API. Under Making Tax Digital, self-employed people also send quarterly updates through recognised software. MTD Buddy files those quarterly updates and the MTD final declaration that replaces the SA100 from 2026/27. It does not file the SA100 itself.',
         },
       },
       {
@@ -78,7 +78,7 @@ export default async function SelfAssessmentSoftware() {
         name: 'Which Self Assessment pages does MTD Buddy file?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'None yet. MTD Buddy files MTD ITSA quarterly updates for self-employment and MTD VAT returns. MTD Buddy does not file the annual SA100 return, the SA105 property pages or the year-end final declaration yet; for those, use HMRC’s online service or other HMRC-recognised software.',
+          text: 'None of the SA100 forms. MTD Buddy files what replaces them under Making Tax Digital: quarterly updates for self-employment and UK property, and the year-end final declaration from 2026/27. It also files MTD VAT returns. For a 2025/26 SA100, use HMRC’s online service or other HMRC-recognised software.',
         },
       },
       {
@@ -94,7 +94,7 @@ export default async function SelfAssessmentSoftware() {
         name: 'What is MTD ITSA and how does it affect my self assessment?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'MTD ITSA (Making Tax Digital for Income Tax Self Assessment) replaces the annual SA return with four quarterly income/expense updates plus a final year-end declaration, all via recognised software. From 6 April 2026, this is mandatory if your combined self-employment and property income exceeds £50,000. The threshold drops to £30,000 from April 2027. MTD Buddy files the quarterly updates; the year-end final declaration is not available in MTD Buddy yet.',
+          text: 'MTD ITSA (Making Tax Digital for Income Tax Self Assessment) replaces the annual SA return with four quarterly income/expense updates plus a final year-end declaration, all via recognised software. From 6 April 2026, this is mandatory if your combined self-employment and property income exceeds £50,000. The threshold drops to £30,000 from April 2027. MTD Buddy files both the quarterly updates and the final declaration.',
         },
       },
       {
@@ -121,7 +121,7 @@ export default async function SelfAssessmentSoftware() {
     { feature: 'SA103 (self-employment)', easytax: false, taxcalc: true, taxfiler: true, hmrcPortal: true },
     { feature: 'SA105 (property income)', easytax: false, taxcalc: true, taxfiler: true, hmrcPortal: true },
     { feature: 'MTD ITSA quarterly updates', easytax: true, taxcalc: true, taxfiler: false, hmrcPortal: false },
-    { feature: 'MTD ITSA final declaration', easytax: false, taxcalc: true, taxfiler: false, hmrcPortal: false },
+    { feature: 'MTD ITSA final declaration', easytax: true, taxcalc: true, taxfiler: false, hmrcPortal: false },
     { feature: 'MTD VAT return', easytax: true, taxcalc: true, taxfiler: false, hmrcPortal: false },
     { feature: 'CT600 Corporation Tax', easytax: false, taxcalc: true, taxfiler: true, hmrcPortal: false },
     { feature: 'AI expense categorisation', easytax: true, taxcalc: false, taxfiler: false, hmrcPortal: false },
@@ -179,8 +179,8 @@ export default async function SelfAssessmentSoftware() {
             </p>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
-                { label: 'Annual SA filing', title: 'SA100 + supplementary pages', body: 'The annual return for the 2025/26 tax year and earlier. MTD Buddy does not file it yet — use HMRC’s online service or other HMRC-recognised software.' },
-                { label: 'Since April 2026', title: 'MTD ITSA quarterly updates', body: 'For those earning over £50,000, quarterly income and expense submissions are now mandatory. MTD Buddy files the quarterly updates; the annual final declaration is not available in MTD Buddy yet.' },
+                { label: 'Annual SA filing', title: 'SA100 + supplementary pages', body: 'The annual return for the 2025/26 tax year and earlier. MTD Buddy does not file it — use HMRC’s online service or other HMRC-recognised software.' },
+                { label: 'Since April 2026', title: 'MTD ITSA quarterly updates', body: 'For those earning over £50,000, quarterly income and expense submissions are now mandatory. MTD Buddy files the quarterly updates and the final declaration that follows them.' },
                 { label: 'Already mandatory', title: 'MTD VAT', body: 'If you are VAT-registered above £90,000 turnover, MTD VAT is already required. MTD Buddy files VAT returns directly to HMRC alongside your quarterly updates.' },
               ].map(item => (
                 <div key={item.label} className="p-5 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
@@ -200,7 +200,7 @@ export default async function SelfAssessmentSoftware() {
               What MTD Buddy files to HMRC
             </h2>
             <p className="text-base leading-relaxed mb-10" style={{ color: '#4A4035', maxWidth: '640px' }}>
-              Your MTD ITSA quarterly updates and VAT returns, and the records behind them. MTD Buddy does not file the annual SA100 return, the SA105 property pages or the year-end final declaration yet; for those, use HMRC’s online service or other HMRC-recognised software. CT600 Corporation Tax is not supported.
+              Your MTD ITSA quarterly updates and VAT returns, and the records behind them. UK property income and the MTD final declaration (2026/27 onwards) are included. MTD Buddy does not file the older SA100 return; for that, use HMRC’s online service or other HMRC-recognised software. CT600 Corporation Tax is not supported.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
@@ -342,7 +342,7 @@ export default async function SelfAssessmentSoftware() {
               {[
                 { label: '6 April 2026', title: 'MTD ITSA — £50k+ income', body: 'Sole traders and landlords with combined self-employment and property income above £50,000 must switch to quarterly MTD filing. HMRC\'s own portal will not be an option.' },
                 { label: '6 April 2027', title: 'MTD ITSA — £30k+ income', body: 'The threshold drops to £30,000. Around 1.4 million more taxpayers join the quarterly cycle.' },
-                { label: 'Five submissions per year', title: 'The new filing calendar', body: 'Q1 by 7 Aug · Q2 by 7 Nov · Q3 by 7 Feb · Q4 by 7 May · Final declaration by 31 Jan. MTD Buddy files the four quarterly updates and shows their deadlines on your dashboard; the final declaration is not available in MTD Buddy yet.' },
+                { label: 'Five submissions per year', title: 'The new filing calendar', body: 'Q1 by 7 Aug · Q2 by 7 Nov · Q3 by 7 Feb · Q4 by 7 May · Final declaration by 31 Jan. MTD Buddy files the four quarterly updates and the final declaration, and shows the deadlines on your dashboard.' },
                 { label: 'Below the threshold?', title: 'The annual SA still applies', body: 'If your income is below the MTD threshold, you keep filing annually via software. The 31 January deadline stays the same. MTD Buddy covers both routes from one account.' },
               ].map(item => (
                 <div key={item.label} className="p-5 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
@@ -408,7 +408,7 @@ export default async function SelfAssessmentSoftware() {
               {[
                 {
                   q: 'What is self assessment software?',
-                  a: 'Self assessment software is a tool that lets UK taxpayers file their SA tax return (SA100) directly to HMRC without using HMRC\'s own website or a paper form. Under Making Tax Digital, self-employed people also send quarterly updates through recognised software. MTD Buddy files those quarterly updates; it does not file the annual SA100 return yet.',
+                  a: 'Self assessment software is a tool that lets UK taxpayers file their SA tax return (SA100) directly to HMRC without using HMRC\'s own website or a paper form. Under Making Tax Digital, self-employed people also send quarterly updates through recognised software. MTD Buddy files those quarterly updates and the MTD final declaration that replaces the SA100 from 2026/27. It does not file the SA100 itself.',
                 },
                 {
                   q: 'Do I need self assessment software if I already use HMRC\'s website?',
@@ -420,7 +420,7 @@ export default async function SelfAssessmentSoftware() {
                 },
                 {
                   q: 'Which Self Assessment pages does MTD Buddy file?',
-                  a: 'None yet. MTD Buddy files MTD ITSA quarterly updates for self-employment and MTD VAT returns. MTD Buddy does not file the annual SA100 return, the SA105 property pages or the year-end final declaration yet; for those, use HMRC’s online service or other HMRC-recognised software. Corporation Tax (CT600) is not supported either.',
+                  a: 'None of the SA100 forms. MTD Buddy files what replaces them under Making Tax Digital: quarterly updates for self-employment and UK property, and the year-end final declaration from 2026/27. It also files MTD VAT returns. For a 2025/26 SA100, use HMRC’s online service or other HMRC-recognised software. Corporation Tax (CT600) is not supported either.',
                 },
                 {
                   q: 'Is MTD Buddy recognised by HMRC for self assessment?',
@@ -428,7 +428,7 @@ export default async function SelfAssessmentSoftware() {
                 },
                 {
                   q: 'What is MTD ITSA and how does it affect my self assessment?',
-                  a: 'MTD ITSA replaces the annual SA return with four quarterly updates plus a year-end final declaration, all via recognised software. From 6 April 2026, mandatory for combined self-employment and property income over £50,000. MTD Buddy files the quarterly updates; the annual final declaration is not available in MTD Buddy yet.',
+                  a: 'MTD ITSA replaces the annual SA return with four quarterly updates plus a year-end final declaration, all via recognised software. From 6 April 2026, mandatory for combined self-employment and property income over £50,000. MTD Buddy files the quarterly updates and the final declaration that follows them.',
                 },
                 {
                   q: 'Can I use MTD Buddy alongside my existing bookkeeping software?',

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { AgentClientView, AuthStatus } from '@/lib/agent-types';
 import { card, primaryBtn, secondaryBtn, h1Style, h2Style, StatusBadge, api } from '../../ui';
 import { EXPENSE_BUCKETS } from '@/lib/records';
-import { periodHasEnded, submissionOpensOn } from '@/lib/period';
+import { isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
 type ItsaOb = { periodKey: string; periodStartDate: string; periodEndDate: string; dueDate: string; receivedDate?: string; status: 'Open' | 'Fulfilled' };
 type VatOb = { periodKey: string; start: string; end: string; due: string; received?: string; status: 'O' | 'F' };
@@ -16,11 +16,12 @@ type Filing = {
   expenses_detail: Record<string, number> | null;
   hmrc_response: { result?: { periodId?: string; submissionId?: string; formBundleNumber?: string } } | null;
   submitted_at: string;
+  early_submission_on?: string | null;
 };
 
 // Dates follow the page language; set by ClientDetail on render.
 let LOCALE = 'en-GB';
-const fmt = (d: string) => new Date(d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' });
+const fmt = (d: string) => new Date(d).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const fmtTime = (d: string) => new Date(d).toLocaleString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const gbp = (v: number | string | null | undefined) =>
   `£${(Math.round(Number(v ?? 0) * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -36,6 +37,18 @@ function SubmissionToggle() {
       <span className="hidden group-open:inline">{t('hideSubmission')}</span>
     </span>
   );
+}
+
+function EarlyFilingFollowUp({ filing, clientId }: { filing: Filing; clientId: string }) {
+  const t = useTranslations('quarter');
+  if (!filing.early_submission_on || !filing.period_start || !filing.period_end) return null;
+  if (!periodHasEnded(filing.period_end)) {
+    return <p className="mt-1 text-xs" style={{ color: '#6B6256' }}>{t('earlyFollowUp')}</p>;
+  }
+  const params = new URLSearchParams({
+    clientId, taxYear: filing.tax_year, start: filing.period_start, end: filing.period_end, resend: '1',
+  });
+  return <Link href={`/dashboard/individual/quarter?${params}`} className="text-sm font-semibold" style={{ color: '#A04E1C' }}>{t('resendAction')}</Link>;
 }
 
 // The figures sent to HMRC for one filing, as they were submitted.
@@ -75,6 +88,7 @@ function taxYearOf(d: string) {
 
 export default function ClientDetail({ initial, sandbox = false }: { initial: AgentClientView; sandbox?: boolean }) {
   const t = useTranslations('agentClient');
+  const tQuarter = useTranslations('quarter');
   LOCALE = useLocale();
   const [client, setClient] = useState(initial);
   const [obs, setObs] = useState<Obligations | null>(null);
@@ -162,6 +176,7 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
   const anyAuthorised = client.itsa_status === 'authorised' || client.vat_status === 'authorised';
   const todoCount = itsaTodo.length + vatTodo.length;
   const doneCount = itsaDone.length + vatDone.length + otherFilings.length;
+  const today = ukToday();
 
   return (
     <div>
@@ -209,15 +224,19 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
                 <div className="mb-4">
                   <h3 className="text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('itsaUpdates')}</h3>
                   <ul className="space-y-2" style={{ listStyle: 'none', padding: 0 }}>
-                    {itsaTodo.map(o => (
-                      <li key={o.periodKey + o.periodStartDate} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                        <span style={{ color: '#1C1208' }}>{fmt(o.periodStartDate)} – {fmt(o.periodEndDate)} · {t('due', { date: fmt(o.dueDate) })}</span>
-                        {periodHasEnded(o.periodEndDate)
-                          ? <Link style={primaryBtn} href={`/dashboard/individual/quarter?clientId=${client.id}&taxYear=${taxYearOf(o.periodStartDate)}&start=${o.periodStartDate}&end=${o.periodEndDate}&key=${o.periodKey}`}>{t('prepareUpdate')}</Link>
-                          // Still running: it can be sent from the day after it ends (lib/period.ts).
-                          : <span className="text-xs" style={{ color: '#6B6256' }}>{t('opensOn', { date: fmt(submissionOpensOn(o.periodEndDate)) })}</span>}
-                      </li>
-                    ))}
+                    {itsaTodo.map(o => {
+                      const inEarlyWindow = o.periodStartDate <= today && isEarlySubmissionWindow(o.periodEndDate, today);
+                      return (
+                        <li key={o.periodKey + o.periodStartDate} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                          <span style={{ color: '#1C1208' }}>{fmt(o.periodStartDate)} – {fmt(o.periodEndDate)} · {t('due', { date: fmt(o.dueDate) })}</span>
+                          {inEarlyWindow || periodHasEnded(o.periodEndDate, today)
+                            ? <Link style={primaryBtn} href={`/dashboard/individual/quarter?clientId=${client.id}&taxYear=${taxYearOf(o.periodEndDate)}&start=${o.periodStartDate}&end=${o.periodEndDate}&key=${o.periodKey}`}>
+                                {inEarlyWindow ? tQuarter('earlyAction') : t('prepareUpdate')}
+                              </Link>
+                            : <span className="text-xs" style={{ color: '#6B6256' }}>{t('opensOn', { date: fmt(submissionOpensOn(o.periodEndDate)) })}</span>}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               )}
@@ -262,6 +281,7 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
                     ) : (
                       <div className="flex flex-wrap items-center gap-2">{head}<span className="text-xs" style={{ color: '#6B6256' }}>{t('outside')}</span></div>
                     )}
+                    {f && <EarlyFilingFollowUp filing={f} clientId={client.id} />}
                   </li>
                 );
               })}
@@ -283,6 +303,7 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
                     </summary>
                     <SubmittedFigures f={f} />
                   </details>
+                  <EarlyFilingFollowUp filing={f} clientId={client.id} />
                 </li>
               ))}
             </ul>

@@ -419,8 +419,8 @@ export async function sendDeadlineScheduleEmail(params: {
 
         <tr><td style="padding:20px 32px;border-top:1px solid #F0EBE1">
           <p style="margin:0 0 8px;font-size:12px;color:#9A8F83;line-height:1.6">
-            You asked us for these dates at mtdbuddy.com. We will email you before each deadline
-            above, and once when MTD filing opens in MTD Buddy. Nothing else.
+            You asked us for these dates at mtdbuddy.com. Create a free account if you also want a
+            reminder before each deadline.
           </p>
           <p style="margin:0;font-size:12px;color:#9A8F83;line-height:1.6">
             MTD Buddy is a product of Finance Panda Limited · ICO reference ZA540758<br>

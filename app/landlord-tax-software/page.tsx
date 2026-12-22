@@ -5,23 +5,23 @@ import SiteHeader from '@/components/SiteHeader';
 import { Check, X, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
 import SiteFooter from '@/components/SiteFooter';
+import TrackedCta from '@/components/TrackedCta';
 
-// Landlords and Making Tax Digital — and, honestly, what MTD Buddy does and does
-// not do for them. MTD Buddy does not file property income yet (no Property
-// Business API subscription), so this page says so plainly and points
-// landlords to HMRC's list of software that does. HMRC's Terms of Use ask for
-// an accurate description of the product; this page used to claim SA105
-// property filing, CT600 and the year-end return, none of which MTD Buddy files.
+// Landlords and Making Tax Digital: what MTD Buddy files for them.
+// UK property quarterly updates and year-end went live on 16 December 2026
+// (PR #205). Foreign property is year-end only, so quarterly updates for it are
+// listed as not covered. HMRC's Terms of Use ask for an accurate description of
+// the product: keep this page in step with what production can send.
 
 const GOV_UK_FIND_SOFTWARE = 'https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax';
 
 export const metadata: Metadata = {
-  title: pageTitle('Landlords and Making Tax Digital — What MTD Buddy Covers'),
-  description: 'Making Tax Digital for Income Tax applies to UK landlords with qualifying income over £50,000. MTD Buddy does not file property income yet — here is what it does cover, and where landlords can find software that files property income.',
+  title: pageTitle('Free MTD Software for Landlords — UK Property Updates'),
+  description: 'Send your UK property quarterly updates to HMRC free. MTD Buddy is HMRC recognised software for landlords: rent and costs from a CSV or by hand, then your update and year-end declaration.',
   alternates: { canonical: 'https://mtdbuddy.com/landlord-tax-software' },
   openGraph: {
-    title: 'Landlords and Making Tax Digital — What MTD Buddy Covers',
-    description: 'MTD Buddy does not file property income yet. What it covers, and where UK landlords can find MTD software that does.',
+    title: 'Free MTD Software for Landlords',
+    description: 'Send your UK property quarterly updates to HMRC, free. No subscription, no card.',
     url: 'https://mtdbuddy.com/landlord-tax-software',
     type: 'article',
     locale: 'en_GB',
@@ -29,19 +29,21 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Landlords and Making Tax Digital — What MTD Buddy Covers',
-    description: 'MTD Buddy does not file property income yet. What it covers, and where landlords can find software that does.',
+    title: 'Free MTD Software for Landlords',
+    description: 'Send your UK property quarterly updates to HMRC, free. No subscription, no card.',
   },
 };
 
 const display = 'var(--font-display), Playfair Display, Georgia, serif';
 
 const covers: { text: string; yes: boolean }[] = [
-  { text: 'MTD ITSA quarterly updates for self-employment income (if you also run a business or freelance)', yes: true },
+  { text: 'Quarterly updates for UK property income', yes: true },
+  { text: 'Quarterly updates for self-employment, if you also run a business or freelance', yes: true },
+  { text: 'The year-end final declaration for 2026/27, once the tax year ends on 5 April 2027', yes: true },
   { text: 'MTD VAT returns, if you are VAT-registered', yes: true },
   { text: 'Keeping your income and expense records: CSV statement import, AI categorisation', yes: true },
-  { text: 'Quarterly updates for UK or foreign property income', yes: false },
-  { text: 'The year-end final declaration or the SA100 / SA105 return', yes: false },
+  { text: 'Quarterly updates for property outside the UK', yes: false },
+  { text: 'The older SA100 / SA105 return for 2025/26 (use HMRC\'s online service)', yes: false },
   { text: 'CT600 Corporation Tax or company accounts for a buy-to-let limited company', yes: false },
   { text: 'Capital Gains Tax on selling a property', yes: false },
 ];
@@ -57,27 +59,27 @@ export default async function LandlordTaxSoftware() {
     },
     {
       q: 'Can MTD Buddy file my property income?',
-      a: 'Not yet. MTD Buddy files MTD ITSA quarterly updates for self-employment income and MTD VAT returns. It does not send quarterly updates for UK or foreign property, and it does not file the SA105 property pages or the year-end return. Use software from HMRC\'s list on GOV.UK that supports property income.',
+      a: 'Yes, for UK property. Upload a CSV bank statement or type in your rent and costs, check the totals, and MTD Buddy sends the quarterly update to HMRC. It is free for individuals. Quarterly updates for property outside the UK are not supported.',
     },
     {
       q: 'I am a landlord and also self-employed. Can I use MTD Buddy?',
-      a: 'For your self-employment, yes: MTD Buddy can send those quarterly updates. Your property income still needs software that supports it, and HMRC expects all of your income sources to be covered, so check that the combination of software you choose covers every source.',
+      a: 'Yes. HMRC treats them as two separate updates, one for your self-employment and one for your UK property. MTD Buddy shows both on your dashboard with their deadlines and sends each one.',
     },
     {
       q: 'I hold my property in a limited company. Can I use MTD Buddy?',
       a: 'Only for VAT, if the company is VAT-registered. MTD Buddy does not file CT600 Corporation Tax or prepare company accounts.',
     },
     {
-      q: 'Will MTD Buddy support landlords in future?',
-      a: 'We would like to. Until MTD Buddy can file property income, this page will say so. If you want to hear when that changes, email hello@mtdbuddy.com.',
+      q: 'I own the property jointly. What do I report?',
+      a: 'Your own share of the rent and costs. Each owner who is in Making Tax Digital sends their own updates from their own account.',
     },
   ];
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Landlords and Making Tax Digital — What MTD Buddy Covers',
-    description: 'MTD Buddy does not file property income yet. What it covers for UK landlords, and where to find MTD software that files property income.',
+    headline: 'Free MTD software for landlords',
+    description: 'How UK landlords can send Making Tax Digital quarterly updates to HMRC free with MTD Buddy.',
     author: { '@type': 'Organization', name: 'MTD Buddy' },
     publisher: { '@type': 'Organization', name: 'Finance Panda Limited' },
     mainEntityOfPage: 'https://mtdbuddy.com/landlord-tax-software',
@@ -106,19 +108,19 @@ export default async function LandlordTaxSoftware() {
         <section className="pt-12 sm:pt-16 pb-10 sm:pb-14">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <h1 style={{ fontFamily: display, fontSize: 'clamp(2rem, 5vw, 3.25rem)', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', marginBottom: '1.25rem' }}>
-              Landlords and Making Tax Digital.<br />
-              <em style={{ color: '#A04E1C', fontStyle: 'italic' }}>What MTD Buddy covers — and what it doesn&apos;t yet.</em>
+              Making Tax Digital for landlords.<br />
+              <em style={{ color: '#A04E1C', fontStyle: 'italic' }}>Send your property updates free.</em>
             </h1>
             <p className="text-base sm:text-xl leading-relaxed mb-6" style={{ color: '#4A4035', maxWidth: '680px' }}>
-              <strong style={{ color: '#1C1208' }}>MTD Buddy does not file property income yet.</strong> If you are a landlord, you will need software that supports property income for your quarterly updates and year-end return. HMRC keeps a list of compatible software on GOV.UK.
+              MTD Buddy is HMRC recognised software. Upload a bank statement or type in your rent and costs, check the totals, and send your UK property quarterly update to HMRC. No subscription and no card.
             </p>
             <div className="flex items-center gap-3 flex-wrap">
-              <a href={GOV_UK_FIND_SOFTWARE} className="inline-block px-6 py-3 rounded-full font-medium text-sm" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }} rel="noopener">
-                Find software on GOV.UK →
-              </a>
-              <a href="mailto:hello@mtdbuddy.com?subject=Landlord%20support" className="inline-block px-6 py-3 rounded-full font-medium text-sm" style={{ backgroundColor: '#FDFCF8', color: '#1C1208', border: '1.5px solid #DDD5C8' }}>
-                Tell me when MTD Buddy supports landlords
-              </a>
+              <TrackedCta href={ctaHref} placement="landlord_hero" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
+                Create a free account <ArrowRight size={16} aria-hidden />
+              </TrackedCta>
+              <Link href="/mtd-deadline-checker" className="inline-block px-6 py-3 rounded-full font-medium text-sm" style={{ backgroundColor: '#FDFCF8', color: '#1C1208', border: '1.5px solid #DDD5C8' }}>
+                Check my deadlines
+              </Link>
             </div>
           </div>
         </section>
@@ -127,7 +129,7 @@ export default async function LandlordTaxSoftware() {
         <section className="py-12 sm:py-14" style={{ backgroundColor: '#F0EBE1' }}>
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <h2 style={{ fontFamily: display, fontSize: 'clamp(1.5rem, 3.5vw, 2rem)', fontWeight: 700, marginBottom: '1.25rem' }}>
-              MTD ITSA has applied to landlords since April 2026
+              Making Tax Digital has applied to landlords since April 2026
             </h2>
             <p className="text-base leading-relaxed mb-6" style={{ color: '#4A4035', maxWidth: '680px' }}>
               Making Tax Digital for Income Tax requires UK landlords and sole traders above the income threshold to keep digital records, send quarterly income and expense updates to HMRC, and make a final declaration after the tax year — all through HMRC-compatible software.
@@ -165,8 +167,8 @@ export default async function LandlordTaxSoftware() {
               ))}
             </ul>
             <p className="text-sm mt-6" style={{ color: '#4A4035' }}>
-              If you also have self-employment income, MTD Buddy can send those quarterly updates.{' '}
-              <Link href={ctaHref} style={{ color: '#A04E1C', fontWeight: 600 }}>Get started <ArrowRight size={14} className="inline" aria-hidden /></Link>
+              You need to be signed up for Making Tax Digital for Income Tax with HMRC first. For anything marked not covered, HMRC lists{' '}
+              <a href={GOV_UK_FIND_SOFTWARE} rel="noopener" style={{ color: '#A04E1C', fontWeight: 600 }}>other compatible software on GOV.UK</a>.
             </p>
           </div>
         </section>

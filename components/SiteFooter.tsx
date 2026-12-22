@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import NotifyMeForm from './NotifyMeForm';
+import StartFreeCard from './StartFreeCard';
 import { HMRC_LISTING_URL } from '@/lib/brand';
 
 // One footer for the whole public site.
@@ -15,9 +15,8 @@ import { HMRC_LISTING_URL } from '@/lib/brand';
 // site itself never links to is one a search engine has little reason to keep
 // in its index.
 //
-// It also carries the compact launch-list capture, so every public page has a
-// low-commitment ask while filing is still closed — previously only four pages
-// did, and none of them were the pages search traffic actually lands on.
+// It also carries the free-account ask (StartFreeCard), so every public page
+// has one, including the pages search traffic actually lands on.
 
 const DISPLAY = 'var(--font-display), Playfair Display, Georgia, serif';
 
@@ -60,7 +59,7 @@ function Column({ title, links }: { title: string; links: { href: string; label:
   );
 }
 
-export default function SiteFooter({ source = 'footer' }: { source?: string }) {
+export default function SiteFooter() {
   const t = useTranslations('footer');
   const nav = useTranslations('nav');
 
@@ -68,20 +67,8 @@ export default function SiteFooter({ source = 'footer' }: { source?: string }) {
     <footer style={{ borderTop: '1px solid #2E2418', backgroundColor: '#1C1208' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
 
-        {/* Launch list. Compact on purpose: on an article or a comparison page
-            this is a footnote, not the reason the visitor came. */}
-        <div className="mb-10 sm:mb-14 max-w-2xl">
-          <div
-            className="p-4 sm:p-5 rounded-2xl"
-            style={{ backgroundColor: '#FDFCF8', border: '1px solid #2E2418' }}
-          >
-            <NotifyMeForm
-              source={source}
-              variant="compact"
-              heading={t('notifyHeading')}
-              blurb={t('notifyBlurb')}
-            />
-          </div>
+        <div className="mb-10 sm:mb-14 max-w-3xl">
+          <StartFreeCard placement="footer" />
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 mb-10">
@@ -93,6 +80,7 @@ export default function SiteFooter({ source = 'footer' }: { source?: string }) {
               { href: '/mtd-software',              label: t('mtdSoftware') },
               { href: '/self-assessment-software',  label: t('saSoftware') },
               { href: '/landlord-tax-software',     label: t('landlordSoftware') },
+              { href: '/for-accountants',           label: t('forAccountants') },
               { href: '/trust',                     label: nav('trust') },
             ]}
           />

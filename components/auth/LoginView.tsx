@@ -6,6 +6,8 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import AccountTypeTabs from '@/components/auth/AccountTypeTabs';
+import TrackedCta from '@/components/TrackedCta';
+import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT } from '@/lib/pricing';
 import {
   ACCOUNT_TYPE_COOKIE, HOME_PATH, LOGIN_PATH, REGISTER_PATH, WRONG_TYPE_ERROR, type AccountType,
 } from '@/lib/account-type';
@@ -94,6 +96,18 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
             {agent ? ta('agentLoginSubtitle') : t('subtitle')}
           </p>
         </div>
+
+        {/* New firms land here from the header and saw only a sign-in form
+            (E-261222-09: 7 visitors a week, no sign-ups). */}
+        {agent && (
+          <div className="p-5 mb-6 rounded-2xl text-sm" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8', color: '#4A4035', lineHeight: 1.6 }}>
+            <p className="font-semibold mb-1" style={{ color: '#1C1208' }}>{ta('agentPitchTitle')}</p>
+            <p className="mb-3">{ta('agentPitchBody', { free: FIRM_FREE_CLIENTS, price: FIRM_PRICE_PER_CLIENT })}</p>
+            <TrackedCta href="/agent/register?utm_source=agent-login&utm_medium=site&utm_campaign=exp-e-261222-09" placement="agent_login" className="font-semibold" style={{ color: '#A04E1C' }}>
+              {ta('agentPitchCta')}
+            </TrackedCta>
+          </div>
+        )}
 
         <div className="p-8 rounded-2xl" style={{ backgroundColor: '#F0EBE1', border: '1px solid #DDD5C8' }}>
 

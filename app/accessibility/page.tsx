@@ -151,7 +151,7 @@ export default function AccessibilityStatement() {
         </div>
       </main>
 
-      <SiteFooter source="accessibility" />
+      <SiteFooter />
     </div>
   );
 }

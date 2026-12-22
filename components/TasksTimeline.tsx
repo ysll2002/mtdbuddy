@@ -8,7 +8,8 @@ import {
 } from 'lucide-react';
 import type { Task, TaskType, TaskStatus } from '@/app/api/hmrc/tasks/route';
 import { hmrcFetch } from '@/lib/hmrc-client';
-import { periodHasEnded, submissionOpensOn } from '@/lib/period';
+import { trackClient } from '@/components/PageViewTracker';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
 // Every string a user can see here comes from `messages/`, and every date is
 // formatted in the active locale.
@@ -89,7 +90,7 @@ function gbp(n: number, locale: string): string {
 
 function fmtDate(iso: string, locale: string, withYear = true): string {
   return new Date(iso).toLocaleDateString(intlLocale(locale), {
-    day: 'numeric', month: 'short', ...(withYear ? { year: 'numeric' } : {}),
+    day: 'numeric', month: 'short', timeZone: 'UTC', ...(withYear ? { year: 'numeric' } : {}),
   });
 }
 
@@ -136,6 +137,7 @@ function taskSubtitle(task: Task, t: T, locale: string): string | null {
 
 function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
   const t = useTranslations('dashboard.tasks');
+  const tQuarter = useTranslations('quarter');
   const locale = useLocale();
   const Icon = TYPE_ICON[task.type];
   const iconColor = TYPE_COLOR[task.type];
@@ -146,10 +148,13 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
   // cannot see the account) only links to the HMRC account to check.
   const owed = isPayment && task.source === 'hmrc';
   const subtitle = taskSubtitle(task, t, locale);
-  // A quarterly update can be sent from the day after the quarter ends
-  // (lib/period.ts). Until then the card says when, instead of "Start".
-  const notYetOpen = task.type === 'quarterly_mtd' && task.status !== 'completed'
-    && !!task.periodEnd && !periodHasEnded(task.periodEnd);
+  const quarterEnd = task.type === 'quarterly_mtd' ? task.periodEnd : undefined;
+  const today = ukToday();
+  const quarterEnded = !!quarterEnd && periodHasEnded(quarterEnd, today);
+  // Early sending is built for self-employment only; property waits for the period end.
+  const canGoEarly = task.incomeSource !== 'uk-property';
+  const inEarlyWindow = canGoEarly && !!quarterEnd && !!task.periodStart && task.periodStart <= today && isEarlySubmissionWindow(quarterEnd, today);
+  const canResend = task.earlySubmitted && quarterEnded;
 
   const timing = task.completedDate
     ? t('completedOn', { date: fmtDate(task.completedDate, locale) })
@@ -188,13 +193,18 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
         </div>
         <p className="text-xs" style={{ color: '#6B6256', lineHeight: 1.5 }}>{timing}</p>
         {subtitle && <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{subtitle}</p>}
+        {task.earlySubmitted && !quarterEnded && (
+          <p className="text-xs mt-1" style={{ color: '#6B6256' }}>{tQuarter('earlyFollowUp')}</p>
+        )}
       </div>
 
       <div className="flex-shrink-0">
         {task.status === 'completed' ? (
           isPayment
             ? <span className="text-xs" style={{ color: '#6B6256' }}>{t('paid')}</span>
-            : <ChevronRight size={14} color="#6B6256" />
+            : canResend
+            ? <span className="text-xs font-semibold" style={{ color: '#A04E1C' }}>{tQuarter('resendAction')}</span>
+            : !task.earlySubmitted && <ChevronRight size={14} color="#6B6256" />
         ) : owed && sandbox ? (
           // HMRC sandbox: a made-up charge. No "Pay" button and no link to
           // the real GOV.UK payment page.
@@ -205,13 +215,13 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
           </span>
         ) : isPayment ? (
           <span className="text-xs px-3 py-1.5 rounded-full font-medium" style={{ backgroundColor: 'transparent', color: '#6B6256', border: '1px solid #DDD5C8' }}>{t('checkOwed')}</span>
-        ) : notYetOpen ? (
+        ) : quarterEnd && !quarterEnded && !inEarlyWindow ? (
           <span className="text-xs px-3 py-1.5 rounded-full font-medium" style={{ backgroundColor: 'transparent', color: '#6B6256', border: '1px solid #DDD5C8' }}>
-            {t('opensOn', { date: fmtDate(submissionOpensOn(task.periodEnd!), locale, false) })}
+            {t('opensOn', { date: fmtDate(submissionOpensOn(quarterEnd), locale, false) })}
           </span>
         ) : (
           <span className="text-xs px-3 py-1.5 rounded-full font-semibold" style={{ backgroundColor: task.status === 'overdue' ? '#EF4444' : '#1C1208', color: '#FDFCF8' }}>
-            {task.status === 'overdue' ? t('fixNow') : t('start')}
+            {inEarlyWindow ? tQuarter('earlyAction') : task.status === 'overdue' ? t('fixNow') : t('start')}
           </span>
         )}
       </div>
@@ -229,7 +239,9 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
     return <a href="https://www.gov.uk/personal-tax-account" target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', display: 'block' }}>{card}</a>;
   }
   if (task.actionHref) {
-    return <Link href={task.actionHref} style={{ textDecoration: 'none', display: 'block' }}>{card}</Link>;
+    if (task.earlySubmitted && !canResend) return <div>{card}</div>;
+    const href = canResend ? `${task.actionHref}&resend=1` : task.actionHref;
+    return <Link href={href} style={{ textDecoration: 'none', display: 'block' }}>{card}</Link>;
   }
   return <div>{card}</div>;
 }
@@ -277,17 +289,20 @@ function isDateReminder(task: Task): boolean {
  *  cannot send "6 April to today" or catch up earlier quarters (2026-12-08). */
 function FirstUpdateNote({ task }: { task: Task }) {
   const t = useTranslations('dashboard.tasks');
+  const tQuarter = useTranslations('quarter');
   const locale = useLocale();
   const start = fmtDate(task.periodStart!, locale), end = fmtDate(task.periodEnd!, locale);
   const due = fmtDate(task.dueDate, locale);
+  const ended = periodHasEnded(task.periodEnd!);
   return (
     <div className="flex items-start gap-2.5 p-4 mb-5 rounded-xl text-sm" style={{ backgroundColor: '#F3EEE6', border: '1px solid #E8E2DA', color: '#4A4035', lineHeight: 1.55 }}>
       <Info size={16} className="flex-shrink-0 mt-0.5" color="#6B6256" aria-hidden />
       <div>
         <p className="font-semibold mb-1" style={{ color: '#1C1208' }}>{t('firstNoteTitle', { start, end })}</p>
-        <p>{periodHasEnded(task.periodEnd!)
+        <p>{ended
           ? t('firstNoteBodyOpen', { start, due })
           : t('firstNoteBody', { start, opens: fmtDate(submissionOpensOn(task.periodEnd!), locale), due })}</p>
+        {!ended && task.incomeSource !== 'uk-property' && <p className="mt-1">{tQuarter('earlyAvailableOn', { date: fmtDate(earlySubmissionOpensOn(task.periodEnd!), locale) })}</p>}
       </div>
     </div>
   );
@@ -376,6 +391,17 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
                     {t('errNotAuthorisedSignUp')}
                   </a>
                 </p>
+                <p className="mb-3" style={{ color: '#7F1D1D', lineHeight: 1.6 }}>
+                  {t('errNotAuthorisedWait')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => { trackClient('activation_cta_click', { placement: 'not_authorised_recheck', exp: 'E-261222-03' }); window.location.reload(); }}
+                  className="mb-3 px-5 py-2.5 rounded-full text-sm font-semibold"
+                  style={{ backgroundColor: '#1C1208', color: '#FDFCF8', border: 'none', cursor: 'pointer', minHeight: '44px' }}
+                >
+                  {t('errNotAuthorisedRecheck')}
+                </button>
                 <p style={{ color: '#7F1D1D', lineHeight: 1.6 }}>
                   {t('errNotAuthorisedElse')}{' '}
                   <Link href="/dashboard/individual" style={{ color: '#A04E1C', fontWeight: 600 }}>

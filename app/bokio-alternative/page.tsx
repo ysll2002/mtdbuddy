@@ -48,7 +48,7 @@ const rows: Row[] = [
   { feature: 'Typical annual cost',                  easytax: TYPICAL_ANNUAL_COST,                 bokio: '£299.40 (£24.95/mo)' },
   { feature: 'No card to sign up',                   easytax: true,                    bokio: false },
   { feature: 'MTD ITSA quarterly updates',           easytax: true,                    bokio: false,                  note: 'Bokio never built MTD ITSA' },
-  { feature: 'Self Assessment (SA100, SA103, SA105)',easytax: false,                    bokio: false, note: 'MTD Buddy does not file the year-end return yet' },
+  { feature: 'Self Assessment year-end return',easytax: true,                    bokio: false, note: 'MTD Buddy files the MTD final declaration (2026/27 onwards), not the older SA100 return' },
   { feature: 'MTD VAT submission',                   easytax: true,                    bokio: true },
   { feature: 'CT600 Corporation Tax filing',         easytax: false,                    bokio: false, note: 'Not supported: CT600 is not part of the MTD APIs MTD Buddy uses' },
   { feature: 'Limited company P&L and Balance Sheet',easytax: false,                    bokio: true, note: 'Not offered at the moment' },
@@ -288,7 +288,7 @@ export default async function BokioAlternative() {
                 { q: 'Can I keep my existing invoice number sequence (e.g. INV-2024-0042)?',
                   a: 'Yes. After we import your invoice history, your next invoice continues the existing sequence rather than restarting. Tell us your preference in the migration email.' },
                 { q: 'What about MTD ITSA — when do I need it?',
-                  a: 'From 6 April 2026 if your self-employment + property income is over £50,000. From 6 April 2027 if it is over £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. The year-end final declaration is not available in MTD Buddy yet.' },
+                  a: 'From 6 April 2026 if your self-employment + property income is over £50,000. From 6 April 2027 if it is over £30,000. MTD Buddy is built on the HMRC MTD API for MTD ITSA quarterly updates. You can also send the 2026/27 final declaration from MTD Buddy once the tax year ends on 5 April 2027.' },
                 { q: 'Can I import my bank statements?',
                   a: 'Yes. Download a CSV statement from your bank\'s website or app — Barclays, Lloyds, HSBC, NatWest, Santander, Nationwide, Monzo, Starling, Revolut, Tide and most others offer one — and import it on the Records page. MTD Buddy does not connect to your bank account.' },
               ].map((item) => (

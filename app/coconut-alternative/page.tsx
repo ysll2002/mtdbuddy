@@ -37,7 +37,7 @@ const rows: Row[] = [
   { feature: 'Typical annual cost',                easytax: TYPICAL_ANNUAL_COST,          coconut: '£99.99 – £159.99' },
   { feature: 'No trial limit, no card needed',     easytax: true,           coconut: false,             note: 'Coconut is 14-day trial then paid' },
   { feature: 'MTD ITSA quarterly updates',         easytax: true,           coconut: true },
-  { feature: 'Self Assessment (SA100)',            easytax: false,           coconut: true, note: 'MTD Buddy does not file the year-end return yet' },
+  { feature: 'Self Assessment year-end return',            easytax: true,           coconut: true, note: 'MTD Buddy files the MTD final declaration (2026/27 onwards), not the older SA100 return' },
   { feature: 'VAT returns (MTD VAT)',              easytax: true,           coconut: false,             note: 'Coconut focuses on Income Tax, not VAT' },
   { feature: 'CT600 Corporation Tax',              easytax: false,           coconut: false, note: 'Not supported: CT600 is not part of the MTD APIs MTD Buddy uses' },
   { feature: 'Limited company accounts (P&L, Balance Sheet)', easytax: false, coconut: false, note: 'Not offered at the moment' },
@@ -207,9 +207,9 @@ export default async function CoconutAlternative() {
             <div style={{ borderTop: '1px solid #DDD5C8' }}>
               {[
                 { q: 'How much does MTD Buddy cost?',                       a: 'Nothing. There is no monthly subscription and no charge when you file. Connecting HMRC and importing your records is free too.' },
-                { q: 'Is MTD Buddy ready for MTD for Income Tax?',                        a: 'Yes. MTD Buddy is recognised by HMRC and sends MTD ITSA quarterly updates directly to HMRC through the official API. The year-end final declaration is not available in MTD Buddy yet.' },
+                { q: 'Is MTD Buddy ready for MTD for Income Tax?',                        a: 'Yes. MTD Buddy is recognised by HMRC and sends MTD ITSA quarterly updates directly to HMRC through the official API. You can also send the 2026/27 final declaration from MTD Buddy once the tax year ends on 5 April 2027.' },
                 { q: 'Can I migrate from Coconut?',                       a: 'Yes. Sign up free, then import CSV statements downloaded from your bank (or export your transactions from Coconut as CSV) on the Records page.' },
-                { q: 'Does MTD Buddy support Self Assessment (SA100)?',     a: 'Not yet. MTD Buddy files MTD ITSA quarterly updates for self-employment and MTD VAT returns. It does not file the annual SA100 return or its supplementary pages yet.' },
+                { q: 'Does MTD Buddy support Self Assessment (SA100)?',     a: 'Not the SA100 itself. MTD Buddy files MTD ITSA quarterly updates for self-employment and UK property, the MTD final declaration that replaces the SA100 from 2026/27, and MTD VAT returns. For a 2025/26 SA100, use HMRC\'s online service.' },
                 { q: 'Does MTD Buddy support limited companies?',           a: 'Only for VAT. MTD Buddy files MTD VAT returns for VAT-registered businesses, including limited companies. It does not file CT600 Corporation Tax or prepare company accounts.' },
                 { q: 'Will it stay free?',                                 a: 'That is the intention, and there is no paid tier today. If charges are ever introduced, account holders will be told by email at least 30 days beforehand, and nothing you have already filed would be charged for.' },
               ].map((item) => (

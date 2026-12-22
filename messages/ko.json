@@ -107,11 +107,11 @@
       "title1": "질문에",
       "title2": "답해드립니다.",
       "q1Q": "MTD Buddy는 법인을 지원하나요?",
-      "q1A": "일부 지원합니다. MTD Buddy는 개인사업자의 MTD ITSA 분기별 업데이트와 VAT 등록 사업체(유한회사 포함)의 MTD VAT 신고를 제출합니다. 법인세(CT600), 회사 결산, 연말 Self Assessment는 아직 지원하지 않습니다. 요금: 무료 — 월 구독료도, 신고당 수수료도 없습니다.",
+      "q1A": "일부 지원합니다. MTD Buddy는 VAT 등록 사업체(유한회사 포함)의 MTD VAT 신고를 제출합니다. 법인세(CT600)와 회사 결산은 제출하지 않습니다. 개인사업자와 임대인에게는 MTD 분기별 업데이트와 연말 최종 신고를 제출해 드립니다. 요금: 개인은 무료 — 월 구독료도, 신고당 수수료도 없습니다.",
       "q2Q": "지원하는 VAT 제도는?",
       "q2A": "Standard, Flat Rate, Annual VAT Accounting을 지원하며 MTD 호환 API로 HMRC에 직접 제출합니다.",
       "q3Q": "MTD Buddy로 연말 Self Assessment를 제출할 수 있나요?",
-      "q3A": "아직은 안 됩니다. MTD Buddy는 MTD 분기별 업데이트를 제출합니다. 연말 최종 신고(final declaration), 연간 SA100 신고, 부동산 소득은 아직 MTD Buddy에서 지원하지 않으므로, 이 단계는 HMRC 온라인 서비스나 HMRC가 인정한 다른 소프트웨어를 이용하세요.",
+      "q3A": "네, Making Tax Digital이 적용되는 과세연도라면 가능합니다. 분기별 업데이트를 마치면 MTD Buddy가 Self Assessment 신고를 대체하는 최종 신고(final declaration)를 제출합니다. 2026/27 과세연도분은 과세연도가 끝나는 2027년 4월 5일 이후에 제출할 수 있습니다. 2025/26 과세연도는 일반 SA100이므로 HMRC 온라인 서비스를 이용하세요.",
       "q4Q": "CT600은 무엇이며 필요한가요?",
       "q4A": "CT600은 영국의 모든 유한회사가 매년 HMRC에 제출해야 하는 법인세 신고서입니다. MTD Buddy는 CT600을 제출하지 않습니다 — HMRC 법인세 온라인 서비스, 회계사 또는 다른 소프트웨어를 이용하세요.",
       "q5Q": "HMRC 데이터는 안전한가요?",
@@ -411,8 +411,10 @@
       "earlierNote": "HMRC에는 아직 미납으로 표시되지만 납부 기한이 1년도 더 지나 이 목록의 대상 기간 이전입니다. HMRC 계정에서 확인하세요.",
       "opensOn": "{date} 오픈",
       "firstNoteTitle": "첫 업데이트가 {start}~{end}인 이유",
-      "firstNoteBody": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 이전 달이 빠진 것이 아니며 따로 소급해 제출할 것도 없습니다. HMRC는 기간이 끝난 뒤에만 제출을 받으므로 이 업데이트는 {opens}부터 제출할 수 있습니다(마감 {due}). 지금 금액을 미리 입력해 둘 수 있습니다.",
-      "firstNoteBodyOpen": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 이전 달이 빠진 것이 아니며 따로 소급해 제출할 것도 없습니다. 지금 제출할 수 있습니다(마감 {due})."
+      "firstNoteBody": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 이전 달을 포함하여 {start} 이후의 모든 내역이 포함됩니다. 일반 제출은 {opens}부터 가능하며, 마감일은 {due}입니다. 지금 금액을 입력해 둘 수 있습니다.",
+      "firstNoteBodyOpen": "HMRC가 이 기간을 첫 분기 업데이트로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 이전 달이 빠진 것이 아니며 따로 소급해 제출할 것도 없습니다. 지금 제출할 수 있습니다(마감 {due}).",
+      "errNotAuthorisedWait": "HMRC가 새 등록을 처리하는 데 최대 72시간이 걸릴 수 있습니다. HMRC 연결은 여기에 저장되어 있으므로 다시 연결할 필요가 없습니다.",
+      "errNotAuthorisedRecheck": "등록했어요. 다시 확인"
     }
   },
   "footer": {
@@ -424,6 +426,7 @@
     "mtdSoftware": "MTD 소프트웨어",
     "saSoftware": "자진신고 소프트웨어",
     "landlordSoftware": "임대인 세무 소프트웨어",
+    "forAccountants": "회계사무소용",
     "allTools": "모든 무료 도구",
     "penaltyCalculator": "가산세 계산기",
     "poaCalculator": "중간예납 계산기",
@@ -439,8 +442,9 @@
     "vs": "MTD Buddy와 {name} 비교",
     "tagline": "Finance Panda Limited. 런던에서 만들었습니다.",
     "disclaimer": "MTD Buddy는 Finance Panda Limited의 제품입니다. 무료 도구는 HMRC가 공개한 규정에 대한 일반 정보를 제공하며 세무 자문이 아닙니다. HMRC는 2026년 11월 11일 MTD ITSA 분기별 업데이트와 VAT에 대한 운영 환경 접근 권한을 부여했습니다.",
-    "notifyHeading": "가장 먼저 신고하세요",
-    "notifyBlurb": "MTD 신고가 열리는 날 이메일로 알려드립니다. 다른 메일은 보내지 않으며 한 번의 클릭으로 수신을 해지할 수 있습니다.",
+    "startHeading": "MTD 업데이트를 HMRC에 무료로 제출하세요",
+    "startBlurb": "분기별 업데이트, 영국 부동산, VAT 신고를 지원합니다. 구독료도 카드 등록도 없습니다. 계정을 만들면 마감일 전에 알림 메일도 보내드립니다.",
+    "startCta": "무료 계정 만들기",
     "accessibility": "접근성",
     "hmrcRecognised": "MTD Buddy는 소득세 Making Tax Digital을 위한 HMRC 인정 소프트웨어입니다.",
     "hmrcListing": "GOV.UK 등재 정보 보기",
@@ -482,7 +486,11 @@
     "heroAgentLink": "대리인으로 가입",
     "firmName": "회계법인 이름",
     "firmPlaceholder": "예: Smith & Co Accountants",
-    "firmRequired": "회계법인 이름을 입력하세요."
+    "firmRequired": "회계법인 이름을 입력하세요.",
+    "headerAgentAbout": "사무소용 기능 소개",
+    "agentPitchTitle": "MTD Buddy가 처음이신가요?",
+    "agentPitchBody": "한 대시보드에서 고객의 분기별 업데이트와 VAT 신고를 제출하세요. 첫 {free}명은 무료이고, 이후 고객당 월 £{price}(VAT 별도)입니다.",
+    "agentPitchCta": "사무소 등록하기 →"
   },
   "filingStatus": {
     "title": "아직 HMRC에 신고할 수 없습니다",
@@ -663,7 +671,10 @@
       "fileUpdatesHint": "해야 할 것과 완료된 것 보기",
       "open": "열기",
       "aria": "{name}: {action}"
-    }
+    },
+    "usageFree": "무료 고객 {free}명 중 {used}명 사용 중.",
+    "usagePaid": "승인된 고객 {used}명: 과금이 시작되면 월 £{cost}(VAT 별도).",
+    "usageNote": "귀하를 승인한 고객만 계산됩니다. {free}명을 넘으면 고객당 월 £{price}(VAT 별도)입니다. 지금은 과금하지 않으며, 과금 시작 최소 30일 전에 이메일로 알려드립니다."
   },
   "agentStatus": {
     "none": "요청 안 함",
@@ -737,14 +748,24 @@
       "professionalFees": "회계, 법률, 컨설팅 비용",
       "otherExpenses": "기타 공제 가능한 비용"
     },
+    "earlyAction": "조기 제출",
+    "earlyTitle": "이번 업데이트 조기 제출",
+    "earlyBody": "{end}까지 추가 거래가 예상되지 않으면 이번 업데이트를 미리 제출할 수 있습니다. 추가 거래가 예상되면 {opens}부터 제출할 수 있습니다.",
+    "earlyConfirmation": "{end}까지 추가 거래가 예상되지 않음을 확인합니다.",
+    "earlyConfirmationAgent": "고객에게 {end}까지 추가 거래가 예상되지 않음을 확인합니다.",
+    "earlyConfirmNeeded": "조기 제출을 하려면 추가 거래가 예상되지 않음을 확인하세요.",
+    "earlyAvailableOn": "기간이 끝나기 전에 추가 거래가 예상되지 않으면 {date}부터 조기 제출할 수 있습니다.",
+    "earlyFollowUp": "이 기간이 끝나기 전에 추가 거래가 발생하면 기록에 추가하세요. 기간이 끝난 뒤 업데이트를 검토하고 다시 제출할 수 있습니다.",
+    "resendAction": "검토 및 재제출",
+    "resendHelp": "다시 제출하기 전에 이 기간의 업데이트된 기록을 검토하세요.",
     "notEndedTitle": "이 분기는 아직 끝나지 않았습니다",
-    "periodNotEnded": "이 분기는 {end}까지입니다. HMRC는 {opens}부터 이 분기의 신고를 받습니다. 그때까지 기록을 계속 추가할 수 있으며, 여기 금액도 함께 업데이트됩니다.",
+    "periodNotEnded": "이 분기는 {end}에 종료됩니다. 일반 제출은 {opens}부터 가능합니다. 그동안 기록을 계속 추가할 수 있습니다.",
     "opensOn": "{date}부터 제출할 수 있습니다",
     "hmrcRejected": "HMRC가 이번 신고를 받아들이지 않아 아무것도 제출되지 않았습니다.",
     "hmrcSaid": "HMRC 응답: “{message}”{code}.",
     "hmrcRef": "저희나 HMRC에 문의할 때 참조 번호 {ref}를 알려 주세요.",
-    "notEndedOpens": "{opens}부터 제출할 수 있습니다",
-    "notEndedBody": "이번 제출은 {start}부터 {end}까지의 모든 내역을 합산한 것입니다. HMRC는 {opens}부터 접수합니다. 그때까지 기록을 계속 추가하세요. 아래 금액이 함께 업데이트됩니다.",
+    "notEndedOpens": "일반 제출은 {opens}부터 가능합니다",
+    "notEndedBody": "이 업데이트는 {start}부터 {end}까지의 모든 내역을 포함합니다. 기록을 추가하면 아래 금액이 업데이트됩니다.",
     "includesEarlier": "HMRC가 이번 제출을 올해 첫 제출로 정했기 때문에 {start} 이후의 모든 내역이 포함됩니다. 따로 소급해 제출할 것은 없습니다.",
     "soFar": "지금까지의 금액입니다. 지금 수정하고 저장해 두었다가 {opens}부터 제출할 수 있습니다.",
     "saveNow": "지금 금액 저장하기",
@@ -1077,7 +1098,10 @@
       "class2": "자발적으로 Class 2 국민보험 납부",
       "partnership": "파트너십(동업)의 파트너였다",
       "cis": "건설업 제도(CIS)에 따라 원청이 내 보수에서 세금을 공제했다"
-    }
+    },
+    "tooEarlyTitle": "{year} 과세연도 연말 신고는 {date}부터 가능합니다",
+    "tooEarlyBody": "HMRC는 과세연도가 끝나고 분기별 업데이트가 모두 제출된 뒤에야 요약과 최종 계산을 준비합니다. 그때까지는 다음 분기별 업데이트를 제출하시면 됩니다.",
+    "tooEarlyCta": "내 분기별 업데이트 보기"
   },
   "yearEndJobs": {
     "employer": "고용주",
