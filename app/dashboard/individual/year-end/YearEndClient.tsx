@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { hmrcFetch } from '@/lib/hmrc-client';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import OtherIncome from './OtherIncome';
+import { ukToday } from '@/lib/period';
 
 // Year-end final declaration for MTD Income Tax, for an individual or, with
 // clientId, an agent's authorised client (main agents only — HMRC does not
@@ -257,6 +258,14 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
   // as intent-to-finalise. The sandbox-only override covers both.
   const canDeclare = (isFinalCalc && calcErrors.length === 0) || (sandbox && !!calc && ignoreErrors);
   const isAgent = !!clientId;
+  // HMRC refuses the summary and the final calculation until the tax year is
+  // over (RULE_OBLIGATIONS_NOT_MET, RULE_TAX_YEAR_NOT_ENDED). A new customer
+  // who opened this page before sending any quarterly update got that code on
+  // 22 December 2026 (E-261222-05). The sandbox keeps the buttons for testing.
+  const yearEndsOn = `${Number(taxYear.slice(0, 4)) + 1}-04-05`;
+  const tooEarly = !sandbox && ukToday() <= yearEndsOn;
+  const opensOn = new Date(`${yearEndsOn.slice(0, 4)}-04-06T00:00:00Z`)
+    .toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const bsasSummary = (bsas?.adjustedSummaryCalculation ?? bsas?.adjustableSummaryCalculation) as Json | undefined;
   // HMRC's sandbox examples include an adjusted summary even before anything
   // is adjusted, so on this sandbox-only page "adjusted" means the customer
@@ -292,6 +301,18 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
           </div>}
         </div>
       </Card>
+
+      {tooEarly && (
+        <div role="status" className="p-4 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#FEF3C7', color: '#713F12', lineHeight: 1.6 }}>
+          <p className="font-semibold mb-1">{t('tooEarlyTitle', { year: taxYear, date: opensOn })}</p>
+          <p>{t('tooEarlyBody')}</p>
+          {!isAgent && (
+            <Link href="/dashboard/individual" className="inline-block mt-2 font-semibold" style={{ color: '#A04E1C', textDecoration: 'underline' }}>
+              {t('tooEarlyCta')}
+            </Link>
+          )}
+        </div>
+      )}
 
       {/* 1 — What HMRC holds */}
       <Card>
@@ -337,7 +358,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
         <p className="text-sm mb-4" style={{ color: '#4A4035', lineHeight: 1.6 }}>
           {t('step2Body')}
         </p>
-        <Button onClick={loadBsas} busy={busy === 'bsas'} disabled={!!busy}>{t('getSummary')}</Button>
+        <Button onClick={loadBsas} busy={busy === 'bsas'} disabled={!!busy || tooEarly}>{t('getSummary')}</Button>
         <ErrorBox text={bsasErr} />
         {bsasSummary && (
           <div className="mt-5">
@@ -408,7 +429,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
         <p className="text-xs mb-3" style={{ color: '#6B6256', lineHeight: 1.55 }}>
           {isAgent ? t('calcNoteAgent', { year: taxYear }) : t('calcNote', { year: taxYear })}
         </p>
-        <Button onClick={runCalculation} busy={busy === 'calc'} disabled={!!busy}>{mode === 'amend' ? t('calcAmend') : t('calcYear', { year: taxYear })}</Button>
+        <Button onClick={runCalculation} busy={busy === 'calc'} disabled={!!busy || tooEarly}>{mode === 'amend' ? t('calcAmend') : t('calcYear', { year: taxYear })}</Button>
         <ErrorBox text={calcErr} />
         {calc && (
           <div className="mt-5">

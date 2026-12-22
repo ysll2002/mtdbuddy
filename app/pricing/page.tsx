@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import SiteHeader from '@/components/SiteHeader';
-import NotifyMeForm from '@/components/NotifyMeForm';
+import StartFreeCard from '@/components/StartFreeCard';
 import { Check, X, Sparkles, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
 import TrackedCta from '@/components/TrackedCta';
 import TrackedAnchor from '@/components/TrackedAnchor';
 import SiteFooter from '@/components/SiteFooter';
-import { OFFER_JSONLD, PRICE_DISPLAY, PRICE_MODEL, TYPICAL_ANNUAL_COST } from '@/lib/pricing';
+import {
+  FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT, firmMonthlyCost, OFFER_JSONLD, PRICE_DISPLAY, PRICE_MODEL, TYPICAL_ANNUAL_COST,
+} from '@/lib/pricing';
 
 export const metadata: Metadata = {
   title: pageTitle('Pricing — free, no subscription, no filing fee'),
@@ -200,9 +202,9 @@ export default async function PricingPage() {
 
 
         {/* ── For accounting firms (E-261221-07 / E-261221-09) ──
-            Revenue experiment: measure intent from firms before Stripe exists.
-            The wording is a plan, not a price list: nothing here may promise a
-            figure the owner has not set. */}
+            Price set by the owner on 2026-12-21: first 5 authorised clients free,
+            then £3 per client per month plus VAT (E-261222-06). Billing is not
+            switched on yet; firms get 30 days' notice before it is. */}
         <section className="pb-16 sm:pb-20">
           <div className="max-w-lg mx-auto px-4 sm:px-6">
             <div className="rounded-3xl px-6 sm:px-8 py-6 sm:py-8" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E8E2DA' }}>
@@ -211,14 +213,17 @@ export default async function PricingPage() {
                 File MTD for your clients from one dashboard
               </h2>
               <ul className="space-y-2 mb-6 text-sm" style={{ color: '#4A4035' }}>
-                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>Free during early access, for as many clients as you add.</span></li>
-                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>A paid plan for firms is planned for 2027: your first 5 clients stay free, then a small monthly fee per client.</span></li>
-                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>We will tell you the price at least 30 days before any charge starts. Your clients&apos; data stays yours.</span></li>
+                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>{`Your first ${FIRM_FREE_CLIENTS} clients are free. From client ${FIRM_FREE_CLIENTS + 1}: £${FIRM_PRICE_PER_CLIENT} per client per month, plus VAT.`}</span></li>
+                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>{`Example: 20 clients cost £${firmMonthlyCost(20)} a month plus VAT.`}</span></li>
+                <li className="flex gap-3"><Check size={16} color="#4B6A4E" strokeWidth={2.5} className="flex-shrink-0 mt-0.5" /><span>Nothing is charged today, for any number of clients. We will email you at least 30 days before billing starts.</span></li>
               </ul>
-              <TrackedCta href="/agent/register?utm_source=pricing&utm_medium=site&utm_campaign=exp-e-261221-07" placement="pricing_firms"
+              <TrackedCta href="/agent/register?utm_source=pricing&utm_medium=site&utm_campaign=exp-e-261222-06" placement="pricing_firms"
                 className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full font-semibold text-sm"
                 style={{ backgroundColor: '#1C1208', color: '#FDFCF8' }}>
                 Register your firm <ArrowRight size={16} />
+              </TrackedCta>
+              <TrackedCta href="/for-accountants" placement="pricing_firms_more" className="block text-center text-sm mt-4 font-semibold" style={{ color: '#A04E1C' }}>
+                See what MTD Buddy does for firms
               </TrackedCta>
               <TrackedAnchor href="mailto:hello@mtdbuddy.com?subject=MTD%20Buddy%20walkthrough%20for%20our%20firm" placement="pricing_firm_demo" exp="E-261221-09"
                 className="block text-center text-sm mt-3 underline" style={{ color: '#A04E1C' }}>
@@ -328,14 +333,10 @@ export default async function PricingPage() {
           </div>
         </section>
 
-        {/* ── Launch list ── */}
+        {/* ── Free account ── */}
         <section className="py-16 sm:py-20" style={{ backgroundColor: '#F0EBE1', borderTop: '1px solid #DDD5C8' }}>
           <div className="max-w-2xl mx-auto px-4 sm:px-6">
-            <NotifyMeForm
-              source="pricing"
-              heading="Not filing yet?"
-              blurb="Not signed up for Making Tax Digital yet? Leave your email and we'll remind you before each quarterly deadline — nothing else, unsubscribe in one click."
-            />
+            <StartFreeCard placement="pricing" />
           </div>
         </section>
 

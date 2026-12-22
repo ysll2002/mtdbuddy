@@ -107,11 +107,11 @@
       "title1": "疑問に",
       "title2": "お答えします。",
       "q1Q": "MTD Buddy は有限会社に対応していますか？",
-      "q1A": "一部対応しています。MTD Buddy は個人事業主の MTD ITSA 四半期更新と、VAT 登録事業者（有限会社を含む）の MTD VAT 申告を提出します。法人税（CT600）、会社の決算書、年末の Self Assessment にはまだ対応していません。料金：無料 — 月額料金も申告ごとの手数料もありません。",
+      "q1A": "一部対応しています。MTD Buddy は、VAT 登録事業者（有限会社を含む）の MTD VAT 申告を提出します。法人税（CT600）と会社の決算書には対応していません。個人事業主と家主の方については、MTD の四半期更新と年末の最終申告を提出します。料金：個人は無料 — 月額料金も申告ごとの手数料もありません。",
       "q2Q": "対応している VAT スキームは？",
       "q2A": "Standard、Flat Rate、Annual VAT Accounting に対応し、MTD 対応 API で HMRC へ直接提出します。",
       "q3Q": "MTD Buddy で年末の Self Assessment を提出できますか？",
-      "q3A": "まだできません。MTD Buddy は MTD の四半期更新を提出します。年末の最終申告（final declaration）、年次の SA100 申告、不動産所得はまだ MTD Buddy では利用できないため、その手続きには HMRC のオンラインサービスか、HMRC が認めた他のソフトウェアをご利用ください。",
+      "q3A": "はい、Making Tax Digital の対象となる課税年度であれば可能です。四半期更新のあと、MTD Buddy が Self Assessment 申告に代わる最終申告（final declaration）を提出します。2026/27 年度分は、課税年度が終わる 2027年4月5日の後に提出できます。2025/26 年度分は通常の SA100 のため、HMRC のオンラインサービスをご利用ください。",
       "q4Q": "CT600 とは何ですか？必要ですか？",
       "q4A": "CT600 は、英国のすべての有限会社が毎年 HMRC に提出する法人税申告書です。MTD Buddy は CT600 を提出しません — HMRC の法人税オンラインサービス、会計士、または他のソフトウェアをご利用ください。",
       "q5Q": "HMRC データは安全ですか？",
@@ -411,8 +411,10 @@
       "earlierNote": "HMRC ではまだ未払いと表示されていますが、期限は1年以上前で、この一覧の対象期間より前のものです。HMRC アカウントでご確認ください。",
       "opensOn": "{date} から受付",
       "firstNoteTitle": "最初の更新が {start}〜{end} になっている理由",
-      "firstNoteBody": "HMRC はこの期間をあなたの最初の四半期更新に設定しているため、{start} 以降のすべてが含まれます。それ以前の月が抜けているわけではなく、別途さかのぼって提出するものもありません。HMRC は期間が終わってからでないと受け付けないため、この更新は {opens} から提出できます（期限 {due}）。数字は今から入力できます。",
-      "firstNoteBodyOpen": "HMRC はこの期間をあなたの最初の四半期更新に設定しているため、{start} 以降のすべてが含まれます。それ以前の月が抜けているわけではなく、別途さかのぼって提出するものもありません。今すぐ提出できます（期限 {due}）。"
+      "firstNoteBody": "HMRC はこの期間をあなたの最初の四半期更新に設定しているため、それ以前の月も含め、{start} 以降のすべてが含まれます。通常の提出は {opens} からで、期限は {due} です。数字は今から入力できます。",
+      "firstNoteBodyOpen": "HMRC はこの期間をあなたの最初の四半期更新に設定しているため、{start} 以降のすべてが含まれます。それ以前の月が抜けているわけではなく、別途さかのぼって提出するものもありません。今すぐ提出できます（期限 {due}）。",
+      "errNotAuthorisedWait": "新しい登録の処理には最大72時間かかることがあります。HMRC との接続はここに保存されているため、再接続は不要です。",
+      "errNotAuthorisedRecheck": "登録しました。もう一度確認"
     }
   },
   "footer": {
@@ -424,6 +426,7 @@
     "mtdSoftware": "MTD ソフトウェア",
     "saSoftware": "自己申告ソフトウェア",
     "landlordSoftware": "賃貸オーナー向け税務ソフト",
+    "forAccountants": "会計事務所向け",
     "allTools": "すべての無料ツール",
     "penaltyCalculator": "加算税計算ツール",
     "poaCalculator": "予定納税計算ツール",
@@ -439,8 +442,9 @@
     "vs": "MTD Buddy と {name} の比較",
     "tagline": "Finance Panda Limited. ロンドン発。",
     "disclaimer": "MTD Buddy は Finance Panda Limited の製品です。無料ツールは HMRC が公表しているルールの一般的な情報を提供するもので、税務アドバイスではありません。HMRC は 2026年11月11日に、MTD ITSA の四半期更新と VAT について当社の本番アクセスを付与しました。",
-    "notifyHeading": "誰よりも早く申告を",
-    "notifyBlurb": "MTD 申告が開始された日にメールでお知らせします。それ以外の配信はなく、ワンクリックで解除できます。",
+    "startHeading": "MTD の更新を無料で HMRC に送信",
+    "startBlurb": "四半期更新、英国不動産、VAT 申告に対応。月額料金もカード登録も不要です。アカウントを作ると、各期限の前にお知らせメールも届きます。",
+    "startCta": "無料アカウントを作成",
     "accessibility": "アクセシビリティ",
     "hmrcRecognised": "MTD Buddy は、所得税の Making Tax Digital 向けに HMRC に認められたソフトウェアです。",
     "hmrcListing": "GOV.UK の掲載ページを見る",
@@ -482,7 +486,11 @@
     "heroAgentLink": "代理人として登録",
     "firmName": "会計事務所名",
     "firmPlaceholder": "例：Smith & Co Accountants",
-    "firmRequired": "事務所名を入力してください。"
+    "firmRequired": "事務所名を入力してください。",
+    "headerAgentAbout": "事務所向けの機能",
+    "agentPitchTitle": "MTD Buddy は初めてですか？",
+    "agentPitchBody": "クライアントの四半期更新と VAT 申告を1つの画面から提出できます。最初の {free} 件は無料、その後は1件あたり月額 £{price}（VAT 別）です。",
+    "agentPitchCta": "事務所を登録 →"
   },
   "filingStatus": {
     "title": "HMRC への申告はまだ開始されていません",
@@ -663,7 +671,10 @@
       "fileUpdatesHint": "期限のあるものと完了したものを確認",
       "open": "開く",
       "aria": "{name}：{action}"
-    }
+    },
+    "usageFree": "無料枠 {free} 件のうち {used} 件を使用中。",
+    "usagePaid": "承認済みクライアント {used} 件：課金開始後は月額 £{cost}（VAT 別）。",
+    "usageNote": "あなたを承認したクライアントのみが対象です。{free} 件を超えると、1件あたり月額 £{price}（VAT 別）です。現在は無料で、課金開始の30日以上前にメールでお知らせします。"
   },
   "agentStatus": {
     "none": "未依頼",
@@ -737,14 +748,24 @@
       "professionalFees": "会計士、弁護士、コンサルタント費用",
       "otherExpenses": "その他の経費"
     },
+    "earlyAction": "早めに提出",
+    "earlyTitle": "この更新を早めに提出する",
+    "earlyBody": "{end} までに追加の取引が見込まれない場合は、この更新を早めに提出できます。追加の取引が見込まれる場合は、{opens} から提出できます。",
+    "earlyConfirmation": "{end} までに追加の取引は見込まれないことを確認しました。",
+    "earlyConfirmationAgent": "顧客に {end} までに追加の取引が見込まれないことを確認しました。",
+    "earlyConfirmNeeded": "早めに提出するには、追加の取引が見込まれないことを確認してください。",
+    "earlyAvailableOn": "期間終了まで追加の取引が見込まれない場合は、{date} から早めに提出できます。",
+    "earlyFollowUp": "期間終了までに追加の取引が発生した場合は、記録に追加してください。期間終了後に更新を確認し、再提出できます。",
+    "resendAction": "確認して再提出",
+    "resendHelp": "再提出する前に、この期間の更新後の記録を確認してください。",
     "notEndedTitle": "この四半期はまだ終わっていません",
-    "periodNotEnded": "この四半期は {end} までです。HMRC はこの四半期の申告を {opens} から受け付けます。それまでは記録を追加でき、ここの金額も更新されます。",
+    "periodNotEnded": "この四半期は {end} に終了します。通常の提出は {opens} からです。それまで記録を追加できます。",
     "opensOn": "{date} から提出できます",
     "hmrcRejected": "HMRC がこの申告を受け付けなかったため、何も提出されていません。",
     "hmrcSaid": "HMRC の回答：「{message}」{code}。",
     "hmrcRef": "当社または HMRC に問い合わせる際は、参照番号 {ref} をお伝えください。",
-    "notEndedOpens": "{opens} から提出できます",
-    "notEndedBody": "この提出は {start} から {end} までのすべてを合計したものです。HMRC は {opens} から受け付けます。それまで記録を追加し続けてください。下の数字は自動で更新されます。",
+    "notEndedOpens": "通常の提出は {opens} から",
+    "notEndedBody": "この更新は {start} から {end} までの全取引を対象とします。記録を追加すると、下の数字が更新されます。",
     "includesEarlier": "HMRC はこれを今年最初の提出としているため、{start} 以降のすべてが含まれます。別途さかのぼって提出するものはありません。",
     "soFar": "現時点の金額です。今のうちに修正して保存し、{opens} から送信できます。",
     "saveNow": "この金額をいったん保存",
@@ -1077,7 +1098,10 @@
       "class2": "任意で Class 2 国民保険を払う",
       "partnership": "パートナーシップの共同経営者（パートナー）だった",
       "cis": "建設業スキーム（CIS）で元請けに報酬から税金を差し引かれた"
-    }
+    },
+    "tooEarlyTitle": "{year} 年度の年末手続きは {date} から",
+    "tooEarlyBody": "HMRC が集計と最終計算を作成するのは、課税年度が終わり、四半期更新がすべて提出された後です。それまでは、次の四半期更新を提出してください。",
+    "tooEarlyCta": "四半期更新を見る"
   },
   "yearEndJobs": {
     "employer": "雇用主",

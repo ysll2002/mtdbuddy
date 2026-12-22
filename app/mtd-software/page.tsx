@@ -146,7 +146,7 @@ export default async function MtdSoftware() {
               Everything MTD Buddy files to HMRC
             </h2>
             <p className="text-base leading-relaxed mb-10" style={{ color: '#4A4035', maxWidth: '640px' }}>
-              Your quarterly MTD updates and VAT returns, and the records behind them, in one place. Not yet available in MTD Buddy: the year-end final declaration, property income (landlords) and CT600 Corporation Tax. For those, use other HMRC-recognised software from the list on GOV.UK.
+              Your quarterly MTD updates and VAT returns, and the records behind them, in one place. UK property income and the year-end final declaration are included. Not included: foreign property updates and CT600 Corporation Tax. For those, use other HMRC-recognised software from the list on GOV.UK.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {[
@@ -319,7 +319,7 @@ export default async function MtdSoftware() {
                 },
                 {
                   q: 'Can I use MTD Buddy for Self Assessment as well as quarterly updates?',
-                  a: 'Not yet. MTD Buddy files your MTD ITSA quarterly updates. The year-end final declaration (which replaces the annual Self Assessment return under MTD) is not available in MTD Buddy yet, and nor is property income (SA105). For the year-end step, use other HMRC-recognised software from the list on GOV.UK.',
+                  a: 'Yes, for tax years inside Making Tax Digital. MTD Buddy files your quarterly updates for self-employment and UK property, and the final declaration that replaces the annual Self Assessment return. The 2026/27 final declaration can be sent once the tax year ends on 5 April 2027. The 2025/26 return is still an ordinary SA100, which MTD Buddy does not file: use HMRC\'s online service for that one.',
                 },
                 {
                   q: 'Does MTD Buddy work for limited companies?',

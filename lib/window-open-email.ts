@@ -20,6 +20,13 @@ import type { CronResult } from '@/lib/mtd-reminder';
 // Agents are left out: their clients' periods differ and they use the firm
 // dashboard.
 //
+// There are two mailings per quarter (E-261222-04, 2026-12-22):
+//   early  2–4 days into the early window: an update can be sent up to
+//          10 days before the period ends if no more transactions are expected
+//          (lib/period.ts). Also tells people they can save figures already.
+//   open   the day after the period ends, as described above.
+// Anyone who has already sent the update for the period gets neither.
+//
 // Same safety rules as lib/mtd-reminder.ts: opt-out respected, unsubscribe
 // link + one-click header in every message, and a claim row in email_sends per
 // (address, campaign) before sending so a repeated cron run cannot double-mail.
@@ -28,6 +35,14 @@ import type { CronResult } from '@/lib/mtd-reminder';
  *  cron runs every morning, so day 1 is the normal case; days 2–3 cover a
  *  missed run. Dedupe stops a second send. */
 const SEND_WINDOW_DAYS = { first: 1, last: 3 };
+
+/** Whole days since the early window opened (10 days before the period ends) on
+ *  which the early email may go out. For the period ending 5 January 2027 the
+ *  window opens on Saturday 26 December; this sends on Monday the 28th, with
+ *  the 29th and 30th as cover for a missed run. */
+const EARLY_SEND_DAYS = { first: 2, last: 4 };
+
+export type WindowPhase = 'early' | 'open';
 
 const UNIQUE_VIOLATION = '23505';
 const MISSING_RELATION = new Set(['PGRST205', '42P01', '42703']);
@@ -47,9 +62,21 @@ export function justOpenedQuarter(now: Date = new Date()): QuarterDeadline | nul
   return null;
 }
 
+/** The quarter whose early window opened 2–4 days before `now`, if any. */
+export function earlyOpenQuarter(now: Date = new Date()): QuarterDeadline | null {
+  const start = taxYearStartFor(now);
+  for (const q of [...quartersForTaxYear(start - 1), ...quartersForTaxYear(start)]) {
+    // 00:00 on the last day of the period, less 10 days.
+    const opens = q.periodEnd.getTime() + 1 - DAY_MS - 10 * DAY_MS;
+    const days = Math.floor((now.getTime() - opens) / DAY_MS);
+    if (days >= EARLY_SEND_DAYS.first && days <= EARLY_SEND_DAYS.last) return q;
+  }
+  return null;
+}
+
 type Recipient = { email: string; name: string | null };
 
-async function recipients(): Promise<{ list: Recipient[] } | { error: CronResult }> {
+async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[] } | { error: CronResult }> {
   const conns = await supabase
     .from('hmrc_connections')
     .select('user_id')
@@ -58,7 +85,20 @@ async function recipients(): Promise<{ list: Recipient[] } | { error: CronResult
     console.error('[window-open] failed to read hmrc_connections', conns.error);
     return { error: { status: 500, body: { error: 'Failed to read HMRC connections' } } };
   }
-  const ids = Array.from(new Set((conns.data ?? []).map(r => r.user_id).filter(Boolean)));
+  // Skip anyone who has already sent this update. If the check fails, send
+  // nothing: "send your update" to someone who has sent it is worse than late.
+  const filed = await supabase
+    .from('sa_filings')
+    .select('user_id')
+    .eq('filing_type', 'quarterly')
+    .is('client_id', null)
+    .eq('period_end', quarter.periodEnd.toISOString().slice(0, 10));
+  if (filed.error) {
+    console.error('[window-open] failed to read sa_filings', filed.error);
+    return { error: { status: 500, body: { error: 'Failed to read filings' } } };
+  }
+  const done = new Set((filed.data ?? []).map(f => f.user_id));
+  const ids = Array.from(new Set((conns.data ?? []).map(r => r.user_id).filter(id => id && !done.has(id))));
   if (ids.length === 0) return { list: [] };
 
   const profiles = await supabase
@@ -85,19 +125,21 @@ async function recipients(): Promise<{ list: Recipient[] } | { error: CronResult
 
 /**
  * @param opts.dryRun  count recipients and return the subject line, send nothing
+ * @param opts.phase   'early' (before the period ends) or 'open' (after; the default)
  * @param opts.now     only honoured with dryRun, to preview a future window
  */
-export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date } = {}): Promise<CronResult> {
+export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date; phase?: WindowPhase } = {}): Promise<CronResult> {
   const now = opts.dryRun && opts.now ? opts.now : new Date();
-  const quarter = justOpenedQuarter(now);
+  const phase = opts.phase ?? 'open';
+  const quarter = phase === 'early' ? earlyOpenQuarter(now) : justOpenedQuarter(now);
   if (!quarter) {
-    return { status: 200, body: { skipped: true, reason: 'No quarterly period closed in the last 3 days' } };
+    return { status: 200, body: { skipped: true, reason: `Not a sending day for the '${phase}' email` } };
   }
 
-  const campaign = `window-open:${quarter.taxYearStart}-${quarter.key}`;
-  const subject = windowOpenSubject(quarter);
+  const campaign = `window-${phase}:${quarter.taxYearStart}-${quarter.key}`;
+  const subject = phase === 'early' ? earlyOpenSubject(quarter) : windowOpenSubject(quarter);
 
-  const r = await recipients();
+  const r = await recipients(quarter);
   if ('error' in r) return r.error;
 
   if (opts.dryRun) {
@@ -145,7 +187,7 @@ export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date } 
           'List-Unsubscribe': `<${optOutPostUrl}>, <mailto:hello@mtdbuddy.com?subject=Unsubscribe>`,
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
-        html: windowOpenHtml({ firstName: firstNameOf(name), quarter, optOutUrl }),
+        html: windowOpenHtml({ firstName: firstNameOf(name), quarter, optOutUrl, phase }),
       });
       if (res.error) throw new Error(res.error.message);
       sent++;
@@ -184,17 +226,53 @@ export function windowOpenSubject(q: QuarterDeadline): string {
   return `You can now send your MTD update to HMRC — due ${q.deadlineLabel}`;
 }
 
+export function earlyOpenSubject(q: QuarterDeadline): string {
+  return `Your next MTD update: save your figures now, due ${q.deadlineLabel}`;
+}
+
 export function windowOpenHtml({
   firstName,
   quarter,
   optOutUrl,
+  phase = 'open',
 }: {
   firstName: string;
   quarter: QuarterDeadline;
   optOutUrl: string;
+  phase?: WindowPhase;
 }): string {
   const ended = periodEndLabel(quarter);
   const taxYearStartLabel = `6 April ${quarter.taxYearStart}`;
+  const openCopy = `            <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">
+              Hi ${firstName}, your MTD update can be sent now.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              The period ending <strong>${ended}</strong> has closed, so HMRC now accepts your
+              quarterly update for it. It is due by <strong>${quarter.deadlineLabel}</strong>.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              The update covers your income and expenses from ${taxYearStartLabel} up to ${ended}.
+              If this is your first update, the earlier months are included in it. There is nothing
+              separate to catch up on.
+            </p>
+            <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
+              Check your figures, then send. It takes a few minutes.
+            </p>`;
+  const earlyCopy = `            <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">
+              Hi ${firstName}, you can get your next MTD update ready now.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              Your next quarterly update covers your income and expenses from ${taxYearStartLabel} to
+              <strong>${ended}</strong>. It is due by <strong>${quarter.deadlineLabel}</strong>.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              <strong>Put your figures in today.</strong> Type them in or upload a bank statement as a CSV.
+              MTD Buddy keeps them, and you can change them until you send.
+            </p>
+            <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
+              <strong>Finished for the period?</strong> If you don&rsquo;t expect any more income or expenses
+              before ${ended}, you can send the update now. Otherwise, send it after that date.
+            </p>`;
   return `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -209,21 +287,7 @@ export function windowOpenHtml({
         </tr>
         <tr>
           <td style="padding:40px">
-            <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">
-              Hi ${firstName}, your MTD update can be sent now.
-            </p>
-            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
-              The period ending <strong>${ended}</strong> has closed, so HMRC now accepts your
-              quarterly update for it. It is due by <strong>${quarter.deadlineLabel}</strong>.
-            </p>
-            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
-              The update covers your income and expenses from ${taxYearStartLabel} up to ${ended}.
-              If this is your first update, the earlier months are included in it. There is nothing
-              separate to catch up on.
-            </p>
-            <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
-              Check your figures, then send. It takes a few minutes.
-            </p>
+${phase === 'early' ? earlyCopy : openCopy}
             <a href="https://mtdbuddy.com/dashboard/individual"
               style="display:inline-block;background:#A04E1C;color:#FDFCF8;text-decoration:none;font-size:14px;font-weight:600;padding:14px 28px;border-radius:50px">
               Open my dashboard →

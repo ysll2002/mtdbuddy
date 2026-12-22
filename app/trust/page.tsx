@@ -134,7 +134,7 @@ export default function TrustPage() {
               </div>
               <p className="text-xs mt-4" style={{ color: '#A89D90', lineHeight: 1.6 }}>
                 We would rather tell you this up front than have you find out after handing over
-                your details. Add your email below and we will write to you the day filing opens.
+                your details. Not ready to sign up? Add your email below and we will remind you before each MTD deadline.
               </p>
             </div>
           </div>

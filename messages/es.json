@@ -107,11 +107,11 @@
       "title1": "Preguntas,",
       "title2": "respondidas.",
       "q1Q": "¿MTD Buddy soporta sociedades limitadas?",
-      "q1A": "En parte. MTD Buddy presenta las actualizaciones trimestrales de MTD ITSA para autónomos y las declaraciones de IVA (MTD VAT) para empresas registradas en el IVA, incluidas las sociedades limitadas. Todavía no presenta el Impuesto de Sociedades (CT600), las cuentas anuales ni la declaración anual de Self Assessment. Precio: gratis, sin suscripción mensual ni coste por presentación.",
+      "q1A": "En parte. MTD Buddy presenta las declaraciones de IVA (MTD VAT) de empresas registradas en el IVA, incluidas las sociedades limitadas. No presenta el Impuesto de Sociedades (CT600) ni las cuentas anuales. Para autónomos y propietarios que alquilan, presenta las actualizaciones trimestrales de MTD y la declaración final del año. Precio: gratis para particulares, sin suscripción mensual ni coste por presentación.",
       "q2Q": "¿Qué regímenes de IVA soportáis?",
       "q2A": "Soportamos los regímenes Standard, Flat Rate y Annual VAT Accounting, presentados directamente a HMRC vía APIs compatibles con MTD.",
       "q3Q": "¿Puede MTD Buddy presentar mi Self Assessment de fin de año?",
-      "q3A": "Todavía no. MTD Buddy presenta tus actualizaciones trimestrales de MTD. La declaración final de fin de año, la declaración anual SA100 y los ingresos por alquileres aún no están disponibles en MTD Buddy; para ese paso usa el servicio en línea de HMRC u otro software reconocido por HMRC.",
+      "q3A": "Sí, para los años fiscales incluidos en Making Tax Digital. Tras tus actualizaciones trimestrales, MTD Buddy envía la declaración final que sustituye a la declaración de Self Assessment. La de 2026/27 se abre cuando termina el año fiscal, el 5 de abril de 2027. La de 2025/26 sigue siendo un SA100 normal: usa el servicio en línea de HMRC.",
       "q4Q": "¿Qué es el CT600 y lo necesito?",
       "q4A": "El CT600 es la declaración del Impuesto de Sociedades que toda sociedad limitada del Reino Unido debe presentar cada año ante HMRC. MTD Buddy no lo presenta: usa el servicio en línea de HMRC, un contable u otro software.",
       "q5Q": "¿Mis datos HMRC están seguros?",
@@ -411,8 +411,10 @@
       "earlierNote": "HMRC todavía los muestra como pendientes, pero vencieron hace más de un año, antes del periodo que cubre esta lista. Revísalos en tu cuenta de HMRC.",
       "opensOn": "Se abre el {date}",
       "firstNoteTitle": "Por qué tu primera actualización va del {start} al {end}",
-      "firstNoteBody": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. HMRC solo acepta una actualización cuando termina su periodo, así que puedes enviar esta a partir del {opens} (vence el {due}). Ya puedes introducir tus cifras.",
-      "firstNoteBodyOpen": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. Ya puedes enviarla (vence el {due})."
+      "firstNoteBody": "HMRC fijó esta como tu primera actualización trimestral. Incluye todo desde el {start}, incluidos los meses anteriores. El plazo normal de envío empieza el {opens} y la fecha límite es el {due}. Ya puedes introducir tus cifras.",
+      "firstNoteBodyOpen": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. Ya puedes enviarla (vence el {due}).",
+      "errNotAuthorisedWait": "HMRC puede tardar hasta 72 horas en tramitar un alta nueva. Tu conexión con HMRC ya está guardada aquí, así que no tienes que volver a conectarte.",
+      "errNotAuthorisedRecheck": "Ya me he dado de alta, comprobar de nuevo"
     }
   },
   "footer": {
@@ -424,6 +426,7 @@
     "mtdSoftware": "Software MTD",
     "saSoftware": "Software de Self Assessment",
     "landlordSoftware": "Software fiscal para arrendadores",
+    "forAccountants": "Para contables",
     "allTools": "Todas las herramientas",
     "penaltyCalculator": "Calculadora de sanciones",
     "poaCalculator": "Calculadora de pagos a cuenta",
@@ -439,8 +442,9 @@
     "vs": "MTD Buddy frente a {name}",
     "tagline": "Finance Panda Limited. Hecho en Londres.",
     "disclaimer": "MTD Buddy es un producto de Finance Panda Limited. Las herramientas gratuitas ofrecen información general sobre las normas publicadas por HMRC y no constituyen asesoramiento fiscal. HMRC concedió nuestro acceso de producción el 11 de noviembre de 2026 para las actualizaciones trimestrales de MTD ITSA y el IVA.",
-    "notifyHeading": "Presenta el primero",
-    "notifyBlurb": "Te escribiremos el día que se abran las declaraciones MTD; nada más, y puedes darte de baja con un clic.",
+    "startHeading": "Envía gratis tus actualizaciones MTD a HMRC",
+    "startBlurb": "Actualizaciones trimestrales, alquileres en el Reino Unido y declaraciones de IVA. Sin suscripción ni tarjeta. Con tu cuenta también recibes un aviso antes de cada plazo.",
+    "startCta": "Crear cuenta gratis",
     "accessibility": "Accesibilidad",
     "hmrcRecognised": "MTD Buddy es un software reconocido por HMRC para Making Tax Digital del impuesto sobre la renta.",
     "hmrcListing": "Ver nuestra ficha en GOV.UK",
@@ -482,7 +486,11 @@
     "heroAgentLink": "Regístrese como agente",
     "firmName": "Nombre de la firma contable",
     "firmPlaceholder": "p. ej., Smith & Co Accountants",
-    "firmRequired": "Introduzca el nombre de su firma."
+    "firmRequired": "Introduzca el nombre de su firma.",
+    "headerAgentAbout": "Qué ofrece a los despachos",
+    "agentPitchTitle": "¿Es tu primera vez en MTD Buddy?",
+    "agentPitchBody": "Presenta las actualizaciones trimestrales y las declaraciones de IVA de tus clientes desde un solo panel. Los primeros {free} clientes son gratis; después, £{price} por cliente al mes más IVA.",
+    "agentPitchCta": "Registra tu despacho →"
   },
   "filingStatus": {
     "title": "Todavía no se puede presentar a HMRC",
@@ -663,7 +671,10 @@
       "fileUpdatesHint": "Mira lo pendiente y lo hecho",
       "open": "Abrir",
       "aria": "{action} para {name}"
-    }
+    },
+    "usageFree": "{used} de {free} clientes gratuitos usados.",
+    "usagePaid": "{used} clientes autorizados: £{cost} al mes más IVA cuando empiece la facturación.",
+    "usageNote": "Solo cuentan los clientes que te han autorizado. A partir de {free}, cada uno cuesta £{price} al mes más IVA. Hoy no se cobra nada y te avisaremos por correo al menos 30 días antes de empezar a facturar."
   },
   "agentStatus": {
     "none": "No solicitada",
@@ -737,14 +748,24 @@
       "professionalFees": "Contable, abogado, consultores",
       "otherExpenses": "Cualquier otro gasto deducible"
     },
+    "earlyAction": "Enviar antes",
+    "earlyTitle": "Enviar esta actualización antes de tiempo",
+    "earlyBody": "Puedes enviar esta actualización antes de tiempo si no se esperan más transacciones hasta el {end}. En caso contrario, puedes enviarla a partir del {opens}.",
+    "earlyConfirmation": "Confirmo que no espero más transacciones hasta el {end}.",
+    "earlyConfirmationAgent": "Confirmo que mi cliente no espera más transacciones hasta el {end}.",
+    "earlyConfirmNeeded": "Confirma que no se esperan más transacciones antes de enviar la actualización por adelantado.",
+    "earlyAvailableOn": "El envío anticipado está disponible a partir del {date} si no se esperan más transacciones antes de que termine el periodo.",
+    "earlyFollowUp": "Si hay más transacciones antes de que termine este periodo, añádelas a los registros. Puedes revisar y volver a enviar la actualización cuando termine el periodo.",
+    "resendAction": "Revisar y volver a enviar",
+    "resendHelp": "Revisa los registros actualizados de este periodo antes de volver a enviarlos.",
     "notEndedTitle": "Este trimestre aún no ha terminado",
-    "periodNotEnded": "Este trimestre va hasta el {end}. HMRC acepta su actualización a partir del {opens}. Hasta entonces puedes seguir añadiendo registros y las cifras se irán actualizando.",
+    "periodNotEnded": "Este trimestre termina el {end}. El plazo normal de envío empieza el {opens}. Mientras tanto, puedes seguir añadiendo registros.",
     "opensOn": "Podrás enviarlo a partir del {date}",
     "hmrcRejected": "HMRC no aceptó esta actualización, así que no se ha presentado nada.",
     "hmrcSaid": "Respuesta de HMRC: “{message}”{code}.",
     "hmrcRef": "Si nos contactas a nosotros o a HMRC, indica la referencia {ref}.",
-    "notEndedOpens": "Puedes enviarlo a partir del {opens}",
-    "notEndedBody": "Este envío incluye todo lo del {start} al {end}, sumado. HMRC lo acepta a partir del {opens}. Hasta entonces, sigue añadiendo registros. Las cifras de abajo se actualizan a medida que lo haces.",
+    "notEndedOpens": "El plazo normal de envío empieza el {opens}",
+    "notEndedBody": "Esta actualización incluye todo lo registrado del {start} al {end}. Las cifras de abajo cambian al añadir registros.",
     "includesEarlier": "HMRC ha hecho de este tu primer envío del año, así que todo desde el {start} está incluido. No hay nada que recuperar por separado.",
     "soFar": "Tus cifras hasta ahora. Puedes cambiarlas y guardarlas ya, y enviarlas a partir del {opens}.",
     "saveNow": "Guardar estas cifras por ahora",
@@ -1077,7 +1098,10 @@
       "class2": "Pagar National Insurance Class 2 voluntaria",
       "partnership": "Fui socio de una sociedad (partnership)",
       "cis": "Los contratistas me retuvieron impuestos bajo el Construction Industry Scheme (CIS)"
-    }
+    },
+    "tooEarlyTitle": "El cierre de {year} se abre el {date}",
+    "tooEarlyBody": "HMRC solo prepara el resumen y el cálculo final cuando termina el año fiscal y has enviado tus actualizaciones trimestrales. Hasta entonces, lo que toca enviar es tu próxima actualización trimestral.",
+    "tooEarlyCta": "Ir a mis actualizaciones trimestrales"
   },
   "yearEndJobs": {
     "employer": "Empleador",

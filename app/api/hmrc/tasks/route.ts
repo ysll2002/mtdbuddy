@@ -29,6 +29,7 @@ export type Task = {
   periodStart?: string;
   periodEnd?: string;
   periodKey?: string;
+  earlySubmitted?: boolean;
   taxYear?: string;
   // Payments: the amount HMRC says is outstanding ('hmrc'), or a date
   // reminder with no amount when MTD Buddy cannot see the account ('reminder').
@@ -93,7 +94,14 @@ export async function GET() {
 
     // ── MTD quarterly obligations ────────────────────────────────────────────
     if (nino) {
-      const obligations = await getObligations(nino, token);
+      const [obligations, { data: earlyFilings }] = await Promise.all([
+        getObligations(nino, token),
+        supabase.from('sa_filings').select('period_start, period_end, submitted_at')
+          .eq('user_id', profileId).is('client_id', null)
+          .eq('filing_type', 'quarterly').eq('income_source', 'self-employment')
+          .not('early_submission_on', 'is', null),
+      ]);
+      const earlyByEnd = new Map((earlyFilings ?? []).map(f => [f.period_end, f]));
       for (const ob of obligations) {
         const isFinal = ob.periodKey === '#001';
         const completed = ob.status === 'Fulfilled';
@@ -112,6 +120,8 @@ export async function GET() {
             taxYear,
           });
         } else {
+          const earlyFiling = earlyByEnd.get(ob.periodEndDate);
+          const start = earlyFiling?.period_start ?? ob.periodStartDate;
           tasks.push({
             // Obligations API 3.0 sends no periodKey for ITSA, so the id must
             // come from the dates. Keyed on periodKey, every quarter of a tax
@@ -122,9 +132,10 @@ export async function GET() {
             title:         `Quarterly Update · ${fmtPeriod(ob.periodStartDate, ob.periodEndDate)}`,
             subtitle:      `MTD ITSA · Tax year ${taxYear}`,
             dueDate:       ob.dueDate,
-            status:        taskStatus(ob.dueDate, completed),
-            completedDate: ob.receivedDate,
-            actionHref:    `/dashboard/individual/quarter?start=${ob.periodStartDate}&end=${ob.periodEndDate}`,
+            status:        taskStatus(ob.dueDate, completed || !!earlyFiling),
+            completedDate: ob.receivedDate ?? earlyFiling?.submitted_at,
+            actionHref:    `/dashboard/individual/quarter?start=${start}&end=${ob.periodEndDate}&taxYear=${taxYear}`,
+            earlySubmitted: !!earlyFiling,
             periodStart:   ob.periodStartDate,
             periodEnd:     ob.periodEndDate,
             periodKey:     ob.periodKey,
