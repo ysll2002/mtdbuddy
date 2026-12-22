@@ -10,7 +10,6 @@
 |---|---|---|---|---|---|
 | O-15 | **让定时任务「MTD Buddy 增长 agent · 每日实验」能无人值守运行**：在 Claude 桌面 App 打开这个定时任务的页面 → 点 **Run now**，跑的过程中弹出的每个工具批准都点允许（批准会存在任务上，以后自动生效）。还卡的话，在同一页面 Edit 里把权限模式改成 **Auto** | 12-13 到 12-18 每天的定时运行都卡在「等待批准」（Supabase 查询 / Bash），约 48 分钟后被停掉，**等于这几天 agent 没干完活**。12-21：08:40 那次中途停了，13:40 那次跑完并上了 production。新的增长 agent 要自己合代码、上 production，卡在批准上就一步也走不动。注意：这次运行会把 PR #192、#193、#194 发到 production | 第一次约 15 分钟（跟着点允许） | **今天** | open |
 | O-16 | **开 Stripe 账号**（用 Finance Panda Limited，你本人接受条款），然后把密钥放进 Vercel 项目 `mtdbuddy` 的环境变量：测试密钥 `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` 放 Preview（staging），正式密钥放 Production。密钥别发给我、别贴进对话 | 收入目标的前提是能收钱，现在网站上没有任何收款功能。计划线要求 1-08 能在 production 收钱；收款代码我先用测试模式在 staging 做好 | 30 分钟 | 2027-01-05 | in progress（12-21：测试 `STRIPE_SECRET_KEY` 已在 Vercel Preview（agent 核对过变量名）。剩下：webhook 建好后加 `STRIPE_WEBHOOK_SECRET`；上线前把正式密钥放 Production） |
-| M-1 | 一对一发信：帮 12-21 注册、连上 HMRC 后报错（403 → 重连后 500）就没再回来的用户。Gmail 草稿已建（主题「The HMRC error you saw on MTD Buddy」）。**owner 12-22 说自己发，agent 不要代发、不用再请批准** | 漏斗里唯一卡在「看到季度任务」的人 | 1 分钟 | 2026-12-24 | 等 owner 发（agent 每天查该用户有没有回来、连上没有） |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2026-12-28 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-17 | 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
@@ -66,6 +65,7 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
+- 2026-12-22 M-1 已发：owner 19:41 UTC 从 lin@ 发给 12-21 卡在 HMRC 报错的用户（已在 Sent 里核对）。agent 每天查有没有回信、有没有重新连上，到 12-29 为止。
 - 2026-12-22 D-4 已定：可以试个人付费附加项，所有申报永远免费；先只测意向，真收钱前再问你一次。
 - 2026-12-21 O-7 已发：问 SDST 提前 10 天提交和补交旧期（工单 2026-GHG263，等回复）。
 - 2026-12-22 HMRC 批了 Individuals Pensions Income 2.0（O-14 的结果）。
