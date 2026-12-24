@@ -74,6 +74,27 @@ export function earlyOpenQuarter(now: Date = new Date()): QuarterDeadline | null
   return null;
 }
 
+/** Which mailing to preview today: the early one on the day its window opens
+ *  (two days before customers get it), the open one on the last day of the
+ *  period (the day before). */
+export function previewPhase(now: Date = new Date()): WindowPhase | null {
+  const start = taxYearStartFor(now);
+  for (const q of [...quartersForTaxYear(start - 1), ...quartersForTaxYear(start)]) {
+    const lastDay = q.periodEnd.getTime() + 1 - DAY_MS;
+    const days = Math.floor((now.getTime() - lastDay) / DAY_MS);
+    if (days === -10) return 'early';
+    if (days === 0) return 'open';
+  }
+  return null;
+}
+
+/** Daily cron: put a real copy in our own inbox before customers get theirs. */
+export async function runPreviewCopy(): Promise<CronResult> {
+  const phase = previewPhase();
+  if (!phase) return { status: 200, body: { skipped: true, reason: 'No mailing to preview today' } };
+  return sendTestCopy(phase);
+}
+
 type Recipient = { email: string; name: string | null };
 
 async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[] } | { error: CronResult }> {
