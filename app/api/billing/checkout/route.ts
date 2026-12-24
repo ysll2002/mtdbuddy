@@ -33,9 +33,12 @@ export async function POST(req: NextRequest) {
       tax_id_collection: { enabled: true },
       customer_update: { address: 'auto', name: 'auto' },
       payment_method_collection: 'always',
+      // Always pounds. Stripe otherwise offers the visitor's local currency
+      // with a conversion fee on top, and our price is quoted in GBP.
+      adaptive_pricing: { enabled: false },
       subscription_data: { trial_period_days: FIRM_NOTICE_DAYS, metadata },
       metadata,
-      success_url: `${home}?billing=done`,
+      success_url: `${home}?billing=done&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: home,
     });
     return NextResponse.json({ url: session.url });
