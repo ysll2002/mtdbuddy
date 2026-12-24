@@ -686,7 +686,9 @@
       "pastDue": "Your last payment failed. Update your card to keep your plan.",
       "manage": "Manage billing",
       "returned": "Payment details saved. This can take a minute to show here.",
-      "failed": "Could not open the payment page. Please try again."
+      "failed": "Could not open the payment page. Please try again.",
+      "firstPayment": "First payment: {date}.",
+      "ending": "Your plan ends on {date}. You will not be charged after that."
     }
   },
   "agentStatus": {

@@ -1,19 +1,20 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { api, primaryBtn, secondaryBtn } from './ui';
 
-type Status = { enabled: boolean; live?: boolean; status?: string | null; used?: number; quantity?: number | null; canSetUp?: boolean };
+type Status = { enabled: boolean; live?: boolean; status?: string | null; used?: number; quantity?: number | null; canSetUp?: boolean; periodEnd?: string | null; ending?: boolean };
 
 /** Nothing is drawn until billing is configured and there is something to do:
  *  a firm inside the free tier never sees a payment control. */
-export default function BillingPanel({ justReturned, sessionId }: { justReturned: boolean; sessionId: string | null }) {
+export default function BillingPanel({ justReturned, sessionId, refresh }: { justReturned: boolean; sessionId: string | null; refresh: boolean }) {
   const t = useTranslations('agentHome.billing');
+  const locale = useLocale();
   const [s, setS] = useState<Status | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => { api<Status>(`/api/billing/status${sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ''}`).then(setS).catch(() => setS(null)); }, [sessionId]);
+  useEffect(() => { api<Status>(`/api/billing/status${sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : refresh ? '?refresh=1' : ''}`).then(setS).catch(() => setS(null)); }, [sessionId, refresh]);
 
   async function go(path: 'checkout' | 'portal') {
     setBusy(true); setError('');
@@ -24,6 +25,9 @@ export default function BillingPanel({ justReturned, sessionId }: { justReturned
   }
 
   if (!s?.enabled || (!s.live && !s.canSetUp)) return null;
+  const date = s.periodEnd
+    ? new Date(s.periodEnd).toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+    : null;
   const waiting = justReturned && !s.live;
 
   return (
@@ -34,7 +38,8 @@ export default function BillingPanel({ justReturned, sessionId }: { justReturned
           {waiting ? t('returned')
             : !s.live ? t('offer', { used: s.used ?? 0 })
             : s.status === 'past_due' || s.status === 'unpaid' ? t('pastDue')
-            : t('active', { used: s.quantity ?? 0 })}
+            : s.ending && date ? t('ending', { date })
+            : `${t('active', { used: s.quantity ?? 0 })}${s.status === 'trialing' && date ? ` ${t('firstPayment', { date })}` : ''}`}
         </p>
         {error && <p role="alert" className="text-sm mt-1" style={{ color: '#991B1B' }}>{error}</p>}
       </div>
