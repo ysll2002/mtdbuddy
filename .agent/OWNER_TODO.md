@@ -13,7 +13,6 @@
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2026-12-28 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-21 | **用 MTD Buddy 报你公司（Finance Panda Limited）自己的下一期 VAT**，报完告诉我。先看这一期到没到期，数字按公司真实账目填 | HMRC 的 VAT 软件名单有 474 款软件，没有我们。上榜条件是先有一次真实 VAT 申报，14 天内把 VRN 报给 HMRC；邮件我来起草（E-261224-05） | 15 分钟 | 下一期 VAT 截止前 | open |
-| O-23 | 在 Claude 的内置浏览器登录 X 和小红书创作平台（creator.xiaohongshu.com），登录好说一声 | 两个帖子 12-24 已批准，12-26 发；密码和验证码只能你填（E-261224-04） | 5 分钟 | 2026-12-26 | open |
 | O-22 | ① 在 Claude 的内置浏览器打开 https://staging.mtdbuddy.com ，登录 Vercel；② Stripe 测试后台 Developers → Webhooks 加 `https://staging.mtdbuddy.com/api/stripe/webhook`，事件选 checkout.session.completed、customer.subscription.created / updated / deleted、invoice.paid、invoice.payment_failed，把 signing secret 放进 Vercel Preview 的 `STRIPE_WEBHOOK_SECRET`。**注意**：staging 有 Vercel 登录保护，Stripe 可能进不来，到时我再看怎么放行 | 收款代码写好了，差真正走一遍付款页；登录一次后我能自己测 | 10 分钟 | 2026-12-30 | open |
 | O-17 | 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
 
@@ -67,6 +66,7 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
+- 2026-12-24 O-23 完成：X 和小红书已登录，两个帖子都定时到 12-26。
 - 2026-12-24 M-1、M-2、M-3 已批准并由 agent 发出（startups.co.uk、ICB、IAB），agent 每天查回信。IAB 回信愿意的话，1 月要讲 30 分钟。
 - 2026-12-24 O-18 不用做了：分析日报 12-23 起恢复。
 - 2026-12-22 M-1 已发：owner 19:41 UTC 从 lin@ 发给 12-21 卡在 HMRC 报错的用户（已在 Sent 里核对）。agent 每天查有没有回信、有没有重新连上，到 12-29 为止。
