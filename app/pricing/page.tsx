@@ -5,6 +5,7 @@ import StartFreeCard from '@/components/StartFreeCard';
 import { Check, X, Sparkles, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
 import TrackedCta from '@/components/TrackedCta';
+import AddonInterest from './AddonInterest';
 import TrackedAnchor from '@/components/TrackedAnchor';
 import SiteFooter from '@/components/SiteFooter';
 import {
@@ -154,6 +155,11 @@ export default async function PricingPage() {
             <p className="text-base sm:text-lg leading-relaxed mb-8 mx-auto" style={{ color: '#4A4035', maxWidth: '560px' }}>
               MTD Buddy is <strong style={{ color: '#1C1208' }}>free to use</strong>. No subscription, no charge when you file, no card needed to sign up. CSV statement import and AI categorisation are included.
             </p>
+            {/* On a phone the price card's own button is a full screen further
+                down, so the first screen had nothing to press (E-261224-09). */}
+            <TrackedCta href={ctaHref} placement="pricing_top" className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-semibold text-sm" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', minHeight: '44px' }}>
+              {session ? 'Open my dashboard' : 'Create a free account'} <ArrowRight size={16} aria-hidden />
+            </TrackedCta>
           </div>
         </section>
 
@@ -200,6 +206,8 @@ export default async function PricingPage() {
           </div>
         </section>
 
+
+        <AddonInterest />
 
         {/* ── For accounting firms (E-261221-07 / E-261221-09) ──
             Price set by the owner on 2026-12-21: first 5 authorised clients free,

@@ -88,6 +88,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // about the quarterly updates and the first-year penalty concession, and
     // the concession itself runs out on 6 April 2027.
     { url: `${base}/mtd-quarterly-update-deadlines`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/send-mtd-update-early`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/tools/mtd-client-letter`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${base}/zh/making-tax-digital`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/self-assessment-software`,  lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/for-accountants`,          lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/landlord-tax-software`,    lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },

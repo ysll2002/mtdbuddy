@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useSearchParams } from 'next/navigation';
 import type { AgentClientView } from '@/lib/agent-types';
 import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT, firmMonthlyCost } from '@/lib/pricing';
+import BillingPanel from './BillingPanel';
 import { card, input, labelStyle, primaryBtn, secondaryBtn, h1Style, h2Style, StatusBadge, api } from './ui';
 
 type Setup = { available: boolean; firmName: string | null; arn: string | null; connected: boolean; connectedAt: string | null };
@@ -152,6 +153,8 @@ export default function AgentHome({ sandbox = false }: { sandbox?: boolean }) {
             </strong>{' '}
             {t('usageNote', { free: FIRM_FREE_CLIENTS, price: FIRM_PRICE_PER_CLIENT })}
           </p>
+
+          <BillingPanel justReturned={sp.get('billing') === 'done'} />
 
           {showAdd && <AddClient key={prefill?.userId ?? 'blank'} prefill={prefill} onDone={async (msg) => { setShowAdd(false); setPrefill(null); setStatus(msg); await load(); }} onCancel={() => { setShowAdd(false); setPrefill(null); }} />}
 

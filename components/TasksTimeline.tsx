@@ -310,6 +310,7 @@ function FirstUpdateNote({ task }: { task: Task }) {
 
 export default function TasksTimeline({ showStats = true }: { showStats?: boolean } = {}) {
   const t = useTranslations('dashboard.tasks');
+  const locale = useLocale();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -345,6 +346,12 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
     t.type === 'quarterly_mtd' && t.actionHref && t.periodStart && t.periodEnd && isFirstOfYear(t, all)
       ? { ...t, actionHref: `${t.actionHref}&first=1` } : t);
   const firstUpdate = inWindow.find(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && x.actionHref?.endsWith('&first=1'));
+  // Until the period ends (or the early window opens) every card says "Opens
+  // 6 Jan", which reads as "nothing to do yet". Figures can be saved at any
+  // time, so say so with a button (E-261224-10).
+  const today = ukToday();
+  const toPrepare = inWindow.find(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && !x.earlySubmitted && x.actionHref && x.incomeSource !== 'uk-property'
+    && x.periodStart && x.periodEnd && x.periodStart <= today && !periodHasEnded(x.periodEnd, today));
   const overdue   = inWindow.filter(t => t.status === 'overdue');
   const dueSoon   = inWindow.filter(t => t.status === 'due_soon');
   const upcoming  = inWindow.filter(t => t.status === 'upcoming');
@@ -436,6 +443,22 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
 
   return (
     <div>
+      {toPrepare && (
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 mb-5 rounded-xl" style={{ backgroundColor: '#F0F5F0', border: '1px solid #C9D9C9' }}>
+          <div className="flex-1 text-sm" style={{ color: '#4A4035', lineHeight: 1.55 }}>
+            <p className="font-semibold mb-0.5" style={{ color: '#1C1208' }}>{t('prepareTitle')}</p>
+            <p>{t('prepareBody', { end: fmtDate(toPrepare.periodEnd!, locale) })}</p>
+          </div>
+          <Link
+            href={toPrepare.actionHref!}
+            onClick={() => trackClient('activation_cta_click', { placement: 'overview_save_early', exp: 'E-261224-10' })}
+            className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold flex-shrink-0"
+            style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none', minHeight: '44px' }}
+          >
+            {t('prepareCta')}
+          </Link>
+        </div>
+      )}
       {firstUpdate && <FirstUpdateNote task={firstUpdate} />}
       {sandbox && (
         <div className="flex items-start gap-2 p-3 mb-5 rounded-xl text-xs" style={{ backgroundColor: '#FEF3C7', border: '1px solid #FDE68A', color: '#92400E', lineHeight: 1.5 }}>

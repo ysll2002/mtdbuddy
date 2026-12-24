@@ -1,6 +1,6 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { Resend } from 'resend';
-import { quartersForTaxYear, taxYearStartFor, type QuarterDeadline } from '@/lib/mtd-dates';
+import { nextQuarterDeadline, quartersForTaxYear, taxYearStartFor, type QuarterDeadline } from '@/lib/mtd-dates';
 import { unsubscribeUrl, unsubscribeApiUrl } from '@/lib/unsubscribe';
 import { MAIL_FROM } from '@/lib/brand';
 import type { CronResult } from '@/lib/mtd-reminder';
@@ -72,6 +72,27 @@ export function earlyOpenQuarter(now: Date = new Date()): QuarterDeadline | null
     if (days >= EARLY_SEND_DAYS.first && days <= EARLY_SEND_DAYS.last) return q;
   }
   return null;
+}
+
+/** Which mailing to preview today: the early one on the day its window opens
+ *  (two days before customers get it), the open one on the last day of the
+ *  period (the day before). */
+export function previewPhase(now: Date = new Date()): WindowPhase | null {
+  const start = taxYearStartFor(now);
+  for (const q of [...quartersForTaxYear(start - 1), ...quartersForTaxYear(start)]) {
+    const lastDay = q.periodEnd.getTime() + 1 - DAY_MS;
+    const days = Math.floor((now.getTime() - lastDay) / DAY_MS);
+    if (days === -10) return 'early';
+    if (days === 0) return 'open';
+  }
+  return null;
+}
+
+/** Daily cron: put a real copy in our own inbox before customers get theirs. */
+export async function runPreviewCopy(): Promise<CronResult> {
+  const phase = previewPhase();
+  if (!phase) return { status: 200, body: { skipped: true, reason: 'No mailing to preview today' } };
+  return sendTestCopy(phase);
 }
 
 type Recipient = { email: string; name: string | null };
@@ -209,6 +230,22 @@ export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date; p
   };
 }
 
+/** Send one copy of the next mailing to our own inbox, so the real rendering can
+ *  be checked before customers get it. Never touches customers or email_sends. */
+export async function sendTestCopy(phase: WindowPhase): Promise<CronResult> {
+  const quarter = nextQuarterDeadline();
+  if (!quarter) return { status: 200, body: { skipped: true, reason: 'No upcoming quarter' } };
+  const to = 'hello@mtdbuddy.com';
+  const res = await new Resend(process.env.RESEND_API_KEY).emails.send({
+    from: MAIL_FROM,
+    to,
+    subject: `[Test] ${phase === 'early' ? earlyOpenSubject(quarter) : windowOpenSubject(quarter)}`,
+    html: windowOpenHtml({ firstName: 'there', quarter, optOutUrl: unsubscribeUrl(to), phase }),
+  });
+  if (res.error) return { status: 502, body: { error: res.error.message } };
+  return { status: 200, body: { ok: true, test: true, phase } };
+}
+
 /** "Lin" from "Lin Li"; nothing usable (empty, or an email address) → "there". */
 export function firstNameOf(name: string | null): string {
   const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
@@ -271,7 +308,8 @@ export function windowOpenHtml({
             </p>
             <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
               <strong>Finished for the period?</strong> If you don&rsquo;t expect any more income or expenses
-              before ${ended}, you can send the update now. Otherwise, send it after that date.
+              before ${ended}, you can send a self-employment update now. Otherwise, send it after that date.
+              Updates for rental income can be sent once the period has ended.
             </p>`;
   return `<!DOCTYPE html>
 <html>
@@ -288,7 +326,7 @@ export function windowOpenHtml({
         <tr>
           <td style="padding:40px">
 ${phase === 'early' ? earlyCopy : openCopy}
-            <a href="https://mtdbuddy.com/dashboard/individual"
+            <a href="https://mtdbuddy.com/dashboard/individual?utm_source=email&utm_medium=product&utm_campaign=window-${phase}"
               style="display:inline-block;background:#A04E1C;color:#FDFCF8;text-decoration:none;font-size:14px;font-weight:600;padding:14px 28px;border-radius:50px">
               Open my dashboard →
             </a>

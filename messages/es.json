@@ -414,7 +414,10 @@
       "firstNoteBody": "HMRC fijó esta como tu primera actualización trimestral. Incluye todo desde el {start}, incluidos los meses anteriores. El plazo normal de envío empieza el {opens} y la fecha límite es el {due}. Ya puedes introducir tus cifras.",
       "firstNoteBodyOpen": "HMRC fijó esta como tu primera actualización trimestral, así que incluye todo desde el {start}. Los meses anteriores no faltan y no hay nada que poner al día. Ya puedes enviarla (vence el {due}).",
       "errNotAuthorisedWait": "HMRC puede tardar hasta 72 horas en tramitar un alta nueva. Tu conexión con HMRC ya está guardada aquí, así que no tienes que volver a conectarte.",
-      "errNotAuthorisedRecheck": "Ya me he dado de alta, comprobar de nuevo"
+      "errNotAuthorisedRecheck": "Ya me he dado de alta, comprobar de nuevo",
+      "prepareTitle": "Introduce tus cifras ahora",
+      "prepareBody": "Tu próxima actualización llega hasta el {end}. Puedes introducir hoy tus ingresos y gastos y cambiarlos hasta que la envíes.",
+      "prepareCta": "Añadir mis cifras"
     }
   },
   "footer": {
@@ -674,7 +677,17 @@
     },
     "usageFree": "{used} de {free} clientes gratuitos usados.",
     "usagePaid": "{used} clientes autorizados: £{cost} al mes más IVA cuando empiece la facturación.",
-    "usageNote": "Solo cuentan los clientes que te han autorizado. A partir de {free}, cada uno cuesta £{price} al mes más IVA. Hoy no se cobra nada y te avisaremos por correo al menos 30 días antes de empezar a facturar."
+    "usageNote": "Solo cuentan los clientes que te han autorizado. A partir de {free}, cada uno cuesta £{price} al mes más IVA. Hoy no se cobra nada y te avisaremos por correo al menos 30 días antes de empezar a facturar.",
+    "billing": {
+      "title": "Facturación",
+      "offer": "Tienes {used} clientes autorizados. Configura el pago ahora y no se cobrará nada durante 30 días.",
+      "setUp": "Configurar el pago",
+      "active": "El pago está configurado para {used} clientes.",
+      "pastDue": "Tu último pago falló. Actualiza tu tarjeta para mantener el plan.",
+      "manage": "Gestionar facturación",
+      "returned": "Datos de pago guardados. Puede tardar un minuto en aparecer aquí.",
+      "failed": "No se pudo abrir la página de pago. Inténtalo de nuevo."
+    }
   },
   "agentStatus": {
     "none": "No solicitada",
