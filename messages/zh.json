@@ -686,7 +686,9 @@
       "pastDue": "上次付款失败，请更新银行卡以保留方案。",
       "manage": "管理账单",
       "returned": "付款信息已保存，可能要一分钟才会显示。",
-      "failed": "无法打开付款页面，请重试。"
+      "failed": "无法打开付款页面，请重试。",
+      "firstPayment": "首次扣款：{date}。",
+      "ending": "你的方案将于 {date} 结束，之后不会再扣款。"
     }
   },
   "agentStatus": {
