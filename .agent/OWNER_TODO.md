@@ -9,12 +9,23 @@
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
 | O-15 | **让定时任务「MTD Buddy 增长 agent · 每日实验」能无人值守运行**：在 Claude 桌面 App 打开这个定时任务的页面 → 点 **Run now**，跑的过程中弹出的每个工具批准都点允许（批准会存在任务上，以后自动生效）。还卡的话，在同一页面 Edit 里把权限模式改成 **Auto** | 12-13 到 12-18 每天的定时运行都卡在「等待批准」（Supabase 查询 / Bash），约 48 分钟后被停掉，**等于这几天 agent 没干完活**。12-21：08:40 那次中途停了，13:40 那次跑完并上了 production。新的增长 agent 要自己合代码、上 production，卡在批准上就一步也走不动。注意：这次运行会把 PR #192、#193、#194 发到 production | 第一次约 15 分钟（跟着点允许） | **今天** | open |
-| O-16 | **开 Stripe 账号**（用 Finance Panda Limited，你本人接受条款），然后把密钥放进 Vercel 项目 `mtdbuddy` 的环境变量：测试密钥 `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` 放 Preview（staging），正式密钥放 Production。密钥别发给我、别贴进对话 | 收入目标的前提是能收钱，现在网站上没有任何收款功能。计划线要求 1-08 能在 production 收钱；收款代码我先用测试模式在 staging 做好 | 30 分钟 | 2027-01-05 | in progress（12-21：测试 `STRIPE_SECRET_KEY` 已在 Vercel Preview（agent 核对过变量名）。12-24 收款代码已写好。剩下：O-22；1-08 前把正式密钥 `STRIPE_SECRET_KEY` 和正式 webhook 的 `STRIPE_WEBHOOK_SECRET` 放 Production，并在正式账户建同样的价格、地址和 VAT 登记，这部分到时我列清单） |
+| O-16 | **开 Stripe 账号**（用 Finance Panda Limited，你本人接受条款），然后把密钥放进 Vercel 项目 `mtdbuddy` 的环境变量：测试密钥 `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` 放 Preview（staging），正式密钥放 Production。密钥别发给我、别贴进对话 | 收入目标的前提是能收钱，现在网站上没有任何收款功能。计划线要求 1-08 能在 production 收钱；收款代码我先用测试模式在 staging 做好 | 30 分钟 | 2027-01-05 | in progress（12-21：测试 `STRIPE_SECRET_KEY` 已在 Vercel Preview（agent 核对过变量名）。**12-24 测试付款全流程走通**。剩下只有正式环境，见下面「打开收款」清单） |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2026-12-28 | open |
 | O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-21 | **用 MTD Buddy 报你公司（Finance Panda Limited）自己的下一期 VAT**，报完告诉我。先看这一期到没到期，数字按公司真实账目填 | HMRC 的 VAT 软件名单有 474 款软件，没有我们。上榜条件是先有一次真实 VAT 申报，14 天内把 VRN 报给 HMRC；邮件我来起草（E-261224-05） | 15 分钟 | 下一期 VAT 截止前 | open |
-| O-22 | ① 在 Claude 的内置浏览器打开 https://staging.mtdbuddy.com ，登录 Vercel；② Stripe 测试后台 Developers → Webhooks 加 `https://staging.mtdbuddy.com/api/stripe/webhook`，事件选 checkout.session.completed、customer.subscription.created / updated / deleted、invoice.paid、invoice.payment_failed，把 signing secret 放进 Vercel Preview 的 `STRIPE_WEBHOOK_SECRET`。**注意**：staging 有 Vercel 登录保护，Stripe 可能进不来，到时我再看怎么放行 | 收款代码写好了，差真正走一遍付款页；登录一次后我能自己测 | 10 分钟 | 2026-12-30 | open |
 | O-17 | 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
+
+## 打开收款（1-08 前，E-261221-08）
+
+按顺序做。密钥不要贴进对话。
+
+1. Stripe 切到正式账户（右上角关掉测试 / sandbox），完成账户激活：公司信息、收款银行账户、身份验证。
+2. Tax 里填公司地址，加英国 VAT 登记；发票设置里加公司 VAT 号。（和测试账户一样）
+3. 建商品「MTD Buddy for accounting firms」，税类选 SaaS business use。价格：GBP、按月、graduated，1–5 个 £0，第 6 个起 £3，不含税，**lookup key 填 `firm_per_client_monthly_v1`**（代码靠它找价格）。
+4. Settings → Billing → Customer portal：允许换卡、看发票、到期取消；**关掉「暂停」和「改数量」**。
+5. Developers → Webhooks 加 `https://mtdbuddy.com/api/stripe/webhook`，事件：checkout.session.completed、customer.subscription.created / updated / deleted、invoice.paid、invoice.payment_failed。
+6. Vercel → mtdbuddy → Environment Variables，只选 **Production**：`STRIPE_SECRET_KEY`、`STRIPE_WEBHOOK_SECRET`。
+7. 说一声，我重新部署并核对。之后事务所到第 5 个客户就会看到「设置付款」。
 
 ## App 上架清单（iOS + Android，PR #199、#200）
 
@@ -66,6 +77,7 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
+- 2026-12-24 O-22 完成：owner 登录 Vercel，并用测试卡走完付款。
 - 2026-12-24 O-23 完成：X 和小红书已登录，两个帖子都定时到 12-26。
 - 2026-12-24 M-1、M-2、M-3 已批准并由 agent 发出（startups.co.uk、ICB、IAB），agent 每天查回信。IAB 回信愿意的话，1 月要讲 30 分钟。
 - 2026-12-24 O-18 不用做了：分析日报 12-23 起恢复。
