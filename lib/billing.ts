@@ -30,7 +30,11 @@ export type BillingRow = {
   stripe_subscription_id: string | null;
   status: string | null;
   quantity: number | null;
+  current_period_end: string | null;
+  cancel_at_period_end: boolean;
 };
+
+const ROW_COLUMNS = 'profile_id, stripe_customer_id, stripe_subscription_id, status, quantity, current_period_end, cancel_at_period_end';
 
 let client: Stripe | null = null;
 export function stripe(): Stripe | null {
@@ -43,7 +47,7 @@ export function stripe(): Stripe | null {
 export async function billingRow(profileId: string): Promise<BillingRow | null> {
   const { data, error } = await supabase
     .from('billing_subscriptions')
-    .select('profile_id, stripe_customer_id, stripe_subscription_id, status, quantity')
+    .select(ROW_COLUMNS)
     .eq('profile_id', profileId)
     .maybeSingle();
   if (error) throw new Error(`billing_subscriptions: ${error.message}`);
@@ -97,7 +101,7 @@ export async function syncSubscription(s: Stripe, subscriptionId: string): Promi
 
   const { data: row, error } = await supabase
     .from('billing_subscriptions')
-    .select('profile_id, stripe_customer_id, stripe_subscription_id, status, quantity')
+    .select(ROW_COLUMNS)
     .eq('stripe_customer_id', customerId)
     .maybeSingle();
   if (error) throw new Error(`billing_subscriptions: ${error.message}`);
@@ -116,10 +120,21 @@ export async function syncSubscription(s: Stripe, subscriptionId: string): Promi
     quantity: item?.quantity ?? null,
     price_id: item?.price.id ?? null,
     current_period_end: item ? new Date(item.current_period_end * 1000).toISOString() : null,
-    cancel_at_period_end: sub.cancel_at_period_end,
+    // The portal may record a cancellation as a date instead of the flag.
+    cancel_at_period_end: sub.cancel_at_period_end || sub.cancel_at !== null,
     updated_at: new Date().toISOString(),
   }, { onConflict: 'profile_id' });
   if (writeError) throw new Error(`billing_subscriptions: ${writeError.message}`);
+}
+
+/** After Checkout: copy the new subscription, if the session is this firm's. */
+export async function syncCheckoutSession(s: Stripe, sessionId: string, profileId: string): Promise<boolean> {
+  const session = await s.checkout.sessions.retrieve(sessionId);
+  if (session.metadata?.profile_id !== profileId || session.status !== 'complete') return false;
+  const id = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
+  if (!id) return false;
+  await syncSubscription(s, id);
+  return true;
 }
 
 /** Set the Stripe quantity to the firm's authorised clients. True if changed. */
@@ -128,7 +143,12 @@ export async function syncQuantity(s: Stripe, row: BillingRow): Promise<boolean>
   const quantity = await authorisedClients(row.profile_id);
   const sub = await s.subscriptions.retrieve(row.stripe_subscription_id);
   const item = sub.items.data[0];
-  if (!item || !isLive(sub.status) || item.quantity === quantity) return false;
+  if (!item || !isLive(sub.status) || item.quantity === quantity) {
+    // Nothing to change in Stripe, but our copy may be behind (a cancellation
+    // whose webhook never arrived).
+    await syncSubscription(s, sub.id);
+    return false;
+  }
   await s.subscriptionItems.update(item.id, { quantity, proration_behavior: 'create_prorations' });
   await syncSubscription(s, sub.id);
   return true;
@@ -140,7 +160,7 @@ export async function syncAllQuantities(): Promise<{ skipped?: string; checked?:
   if (!s) return { skipped: 'Stripe is not configured' };
   const { data, error } = await supabase
     .from('billing_subscriptions')
-    .select('profile_id, stripe_customer_id, stripe_subscription_id, status, quantity')
+    .select(ROW_COLUMNS)
     .not('stripe_subscription_id', 'is', null);
   if (error) throw new Error(`billing_subscriptions: ${error.message}`);
   let changed = 0;

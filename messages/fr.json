@@ -686,7 +686,9 @@
       "pastDue": "Votre dernier paiement a échoué. Mettez à jour votre carte pour conserver votre offre.",
       "manage": "Gérer la facturation",
       "returned": "Informations de paiement enregistrées. L’affichage peut prendre une minute.",
-      "failed": "Impossible d’ouvrir la page de paiement. Veuillez réessayer."
+      "failed": "Impossible d’ouvrir la page de paiement. Veuillez réessayer.",
+      "firstPayment": "Premier paiement : {date}.",
+      "ending": "Votre offre prend fin le {date}. Rien ne sera prélevé ensuite."
     }
   },
   "agentStatus": {

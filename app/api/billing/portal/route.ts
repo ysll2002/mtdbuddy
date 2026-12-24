@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
     if (!row) return NextResponse.json({ error: 'NO_PLAN' }, { status: 404 });
     const session = await s.billingPortal.sessions.create({
       customer: row.stripe_customer_id,
-      return_url: `${req.nextUrl.origin}/dashboard/agent`,
+      return_url: `${req.nextUrl.origin}/dashboard/agent?billing=managed`,
     });
     return NextResponse.json({ url: session.url });
   } catch (err) {
