@@ -122,6 +122,10 @@ export default function ForAccountantsPage() {
 
         <section className="pb-14 sm:pb-20">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
+            <p className="text-sm sm:text-base p-5 rounded-2xl" style={{ backgroundColor: '#F0EBE1', color: '#4A4035', lineHeight: 1.6 }}>
+              Telling clients about MTD first?{' '}
+              <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Use our free client letter template</Link>. It fills in the right dates for you.
+            </p>
             <FaqSection faqs={faqs} pageUrl={CANONICAL} heading="Questions from firms" />
             <div className="mt-10">
               <TrackedCta href={REGISTER} placement="firms_bottom" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', minHeight: '44px' }}>

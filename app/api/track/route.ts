@@ -51,6 +51,8 @@ const ALLOWED = new Set([
   // site, and evidence a browser can forge is not evidence.
   'share_click',
   'share_copy',
+  // "I would pay for this" on /pricing (E-261221-10). props.addon + props.price.
+  'addon_interest',
 ]);
 
 const MAX_STR = 512;

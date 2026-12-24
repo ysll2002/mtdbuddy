@@ -9,6 +9,7 @@ import { reconcileQueue } from '@/lib/queue-reconcile';
 import { reviewEmailIsDue, sendArticleReviewEmail } from '@/lib/email';
 import { runMtdReminder, type CronResult } from '@/lib/mtd-reminder';
 import { runWindowOpenEmail } from '@/lib/window-open-email';
+import { syncAllQuantities } from '@/lib/billing';
 
 // One cron for everything that happens once a day and is not slow.
 //
@@ -223,6 +224,15 @@ export async function GET(req: NextRequest) {
   // closes (6 January for the period ending 5 January). Self-guarding on the
   // date like the reminder above.
   steps.push(await run('window-open', async () => unwrap(await runWindowOpenEmail())));
+
+  // "Save your figures now": 2–4 days into the early window (28 December for
+  // the period ending 5 January). Written on 2026-12-22 but never called from
+  // here, so it would not have gone out (found 2026-12-24).
+  steps.push(await run('window-early', async () => unwrap(await runWindowOpenEmail({ phase: 'early' }))));
+
+  // Keep each paying firm's Stripe quantity equal to its authorised clients.
+  // Does nothing until Stripe is configured.
+  steps.push(await run('billing-sync', () => syncAllQuantities()));
 
   // The editorial freeze alarm.
   //

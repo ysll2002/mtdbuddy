@@ -414,7 +414,10 @@
       "firstNoteBody": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle. Elle inclut tout depuis le {start}, y compris les mois précédents. L’envoi standard est possible à partir du {opens} et la date limite est le {due}. Vous pouvez déjà saisir vos chiffres.",
       "firstNoteBodyOpen": "Le HMRC a fixé cette période comme votre première mise à jour trimestrielle : elle inclut tout depuis le {start}. Les mois précédents ne manquent pas et il n'y a rien à rattraper. Vous pouvez l'envoyer dès maintenant (échéance le {due}).",
       "errNotAuthorisedWait": "HMRC peut mettre jusqu’à 72 heures à traiter une nouvelle inscription. Votre connexion à HMRC est enregistrée ici, inutile de vous reconnecter.",
-      "errNotAuthorisedRecheck": "Je me suis inscrit, vérifier à nouveau"
+      "errNotAuthorisedRecheck": "Je me suis inscrit, vérifier à nouveau",
+      "prepareTitle": "Saisissez vos chiffres dès maintenant",
+      "prepareBody": "Votre prochaine mise à jour va jusqu’au {end}. Vous pouvez saisir vos revenus et dépenses aujourd’hui et les modifier jusqu’à l’envoi.",
+      "prepareCta": "Saisir mes chiffres"
     }
   },
   "footer": {
@@ -674,7 +677,17 @@
     },
     "usageFree": "{used} clients gratuits utilisés sur {free}.",
     "usagePaid": "{used} clients autorisés : £{cost} par mois hors TVA dès le début de la facturation.",
-    "usageNote": "Seuls les clients qui vous ont autorisé comptent. Au-delà de {free}, chacun coûte £{price} par mois hors TVA. Rien n’est facturé aujourd’hui, et nous vous préviendrons par e-mail au moins 30 jours avant."
+    "usageNote": "Seuls les clients qui vous ont autorisé comptent. Au-delà de {free}, chacun coûte £{price} par mois hors TVA. Rien n’est facturé aujourd’hui, et nous vous préviendrons par e-mail au moins 30 jours avant.",
+    "billing": {
+      "title": "Facturation",
+      "offer": "Vous avez {used} clients autorisés. Configurez le paiement maintenant : rien ne sera prélevé pendant 30 jours.",
+      "setUp": "Configurer le paiement",
+      "active": "Le paiement est configuré pour {used} clients.",
+      "pastDue": "Votre dernier paiement a échoué. Mettez à jour votre carte pour conserver votre offre.",
+      "manage": "Gérer la facturation",
+      "returned": "Informations de paiement enregistrées. L’affichage peut prendre une minute.",
+      "failed": "Impossible d’ouvrir la page de paiement. Veuillez réessayer."
+    }
   },
   "agentStatus": {
     "none": "Non demandée",
