@@ -8,7 +8,7 @@ import { existingArticleRun } from '@/lib/editorial-run';
 import { reconcileQueue } from '@/lib/queue-reconcile';
 import { reviewEmailIsDue, sendArticleReviewEmail } from '@/lib/email';
 import { runMtdReminder, type CronResult } from '@/lib/mtd-reminder';
-import { runWindowOpenEmail } from '@/lib/window-open-email';
+import { runPreviewCopy, runWindowOpenEmail } from '@/lib/window-open-email';
 import { syncAllQuantities } from '@/lib/billing';
 
 // One cron for everything that happens once a day and is not slow.
@@ -229,6 +229,8 @@ export async function GET(req: NextRequest) {
   // the period ending 5 January). Written on 2026-12-22 but never called from
   // here, so it would not have gone out (found 2026-12-24).
   steps.push(await run('window-early', async () => unwrap(await runWindowOpenEmail({ phase: 'early' }))));
+
+  steps.push(await run('window-preview', async () => unwrap(await runPreviewCopy())));
 
   // Keep each paying firm's Stripe quantity equal to its authorised clients.
   // Does nothing until Stripe is configured.
