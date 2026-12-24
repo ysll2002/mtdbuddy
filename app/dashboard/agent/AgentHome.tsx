@@ -154,7 +154,7 @@ export default function AgentHome({ sandbox = false }: { sandbox?: boolean }) {
             {t('usageNote', { free: FIRM_FREE_CLIENTS, price: FIRM_PRICE_PER_CLIENT })}
           </p>
 
-          <BillingPanel justReturned={sp.get('billing') === 'done'} />
+          <BillingPanel justReturned={sp.get('billing') === 'done'} sessionId={sp.get('session_id')} />
 
           {showAdd && <AddClient key={prefill?.userId ?? 'blank'} prefill={prefill} onDone={async (msg) => { setShowAdd(false); setPrefill(null); setStatus(msg); await load(); }} onCancel={() => { setShowAdd(false); setPrefill(null); }} />}
 

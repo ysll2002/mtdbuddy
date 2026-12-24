@@ -122,6 +122,16 @@ export async function syncSubscription(s: Stripe, subscriptionId: string): Promi
   if (writeError) throw new Error(`billing_subscriptions: ${writeError.message}`);
 }
 
+/** After Checkout: copy the new subscription, if the session is this firm's. */
+export async function syncCheckoutSession(s: Stripe, sessionId: string, profileId: string): Promise<boolean> {
+  const session = await s.checkout.sessions.retrieve(sessionId);
+  if (session.metadata?.profile_id !== profileId || session.status !== 'complete') return false;
+  const id = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
+  if (!id) return false;
+  await syncSubscription(s, id);
+  return true;
+}
+
 /** Set the Stripe quantity to the firm's authorised clients. True if changed. */
 export async function syncQuantity(s: Stripe, row: BillingRow): Promise<boolean> {
   if (!row.stripe_subscription_id || !isLive(row.status)) return false;

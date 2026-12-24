@@ -7,13 +7,13 @@ type Status = { enabled: boolean; live?: boolean; status?: string | null; used?:
 
 /** Nothing is drawn until billing is configured and there is something to do:
  *  a firm inside the free tier never sees a payment control. */
-export default function BillingPanel({ justReturned }: { justReturned: boolean }) {
+export default function BillingPanel({ justReturned, sessionId }: { justReturned: boolean; sessionId: string | null }) {
   const t = useTranslations('agentHome.billing');
   const [s, setS] = useState<Status | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => { api<Status>('/api/billing/status').then(setS).catch(() => setS(null)); }, []);
+  useEffect(() => { api<Status>(`/api/billing/status${sessionId ? `?session_id=${encodeURIComponent(sessionId)}` : ''}`).then(setS).catch(() => setS(null)); }, [sessionId]);
 
   async function go(path: 'checkout' | 'portal') {
     setBusy(true); setError('');
