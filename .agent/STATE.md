@@ -2,7 +2,17 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-22（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-24（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-24，增长 agent）
+- **Production = main `349fec1`**（PR #227 发布 #225、#226；#228 同步回 staging）。production 已跑迁移 `20261224_billing`（加两张表）；无 env 改动。冒烟通过，0 运行时错误。
+- 目标：近 30 天真实注册 **16**，计划线 26 → 🔴 62%；收入 £0（计划线 £0）→ 🟡。近 7 天访客 148、真实注册 8、连 HMRC 7、申报 0。预算已花 £0。
+- **真实事务所账号是 0**：11-28 那个「真实」代理号是 owner 的测试号，之前的记录有误。以后统计排除 owner 自己的号和测试号，和分析日报同一口径（规则在本地 memory）。
+- **12-28 邮件**：之前没接进每日任务，已修。12-26 08:30 UTC 样信发到 hello@ → 12-27 必须看过渲染；12-28 发给已连 HMRC 的个人用户。1-05 同样先发样信，1-06 发用户。
+- **收款**：代码在 production 但关着（没有 `STRIPE_SECRET_KEY`）。差：staging 走一遍付款页（O-22）、正式密钥（O-16）。
+- 新页面：/send-mtd-update-early、/zh/making-tax-digital、/tools/mtd-client-letter。
+- **GOV.UK 的 VAT 软件名单里没有我们**（O-21）。
+- HMRC：没有新来信。等 Calculations 9.0 + CIS 3.0（ULJ714）、GHG263。12-23 没有增长 agent 的运行记录。
 
 ## 最新（2026-12-22，owner 对话：HMRC 批准 Pensions Income 2.0）
 - HMRC（ULJ714，Gillian Tait）确认 **Individuals Pensions Income 2.0** 已加到 production 应用。12-10 申请的 7 个非必选 API 全部到齐。
