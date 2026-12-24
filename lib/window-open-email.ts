@@ -1,6 +1,6 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { Resend } from 'resend';
-import { quartersForTaxYear, taxYearStartFor, type QuarterDeadline } from '@/lib/mtd-dates';
+import { nextQuarterDeadline, quartersForTaxYear, taxYearStartFor, type QuarterDeadline } from '@/lib/mtd-dates';
 import { unsubscribeUrl, unsubscribeApiUrl } from '@/lib/unsubscribe';
 import { MAIL_FROM } from '@/lib/brand';
 import type { CronResult } from '@/lib/mtd-reminder';
@@ -209,6 +209,22 @@ export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date; p
   };
 }
 
+/** Send one copy of the next mailing to our own inbox, so the real rendering can
+ *  be checked before customers get it. Never touches customers or email_sends. */
+export async function sendTestCopy(phase: WindowPhase): Promise<CronResult> {
+  const quarter = nextQuarterDeadline();
+  if (!quarter) return { status: 200, body: { skipped: true, reason: 'No upcoming quarter' } };
+  const to = 'hello@mtdbuddy.com';
+  const res = await new Resend(process.env.RESEND_API_KEY).emails.send({
+    from: MAIL_FROM,
+    to,
+    subject: `[Test] ${phase === 'early' ? earlyOpenSubject(quarter) : windowOpenSubject(quarter)}`,
+    html: windowOpenHtml({ firstName: 'there', quarter, optOutUrl: unsubscribeUrl(to), phase }),
+  });
+  if (res.error) return { status: 502, body: { error: res.error.message } };
+  return { status: 200, body: { ok: true, test: true, phase } };
+}
+
 /** "Lin" from "Lin Li"; nothing usable (empty, or an email address) → "there". */
 export function firstNameOf(name: string | null): string {
   const first = (name ?? '').trim().split(/\s+/)[0] ?? '';
@@ -271,7 +287,8 @@ export function windowOpenHtml({
             </p>
             <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
               <strong>Finished for the period?</strong> If you don&rsquo;t expect any more income or expenses
-              before ${ended}, you can send the update now. Otherwise, send it after that date.
+              before ${ended}, you can send a self-employment update now. Otherwise, send it after that date.
+              Updates for rental income can be sent once the period has ended.
             </p>`;
   return `<!DOCTYPE html>
 <html>
@@ -288,7 +305,7 @@ export function windowOpenHtml({
         <tr>
           <td style="padding:40px">
 ${phase === 'early' ? earlyCopy : openCopy}
-            <a href="https://mtdbuddy.com/dashboard/individual"
+            <a href="https://mtdbuddy.com/dashboard/individual?utm_source=email&utm_medium=product&utm_campaign=window-${phase}"
               style="display:inline-block;background:#A04E1C;color:#FDFCF8;text-decoration:none;font-size:14px;font-weight:600;padding:14px 28px;border-radius:50px">
               Open my dashboard →
             </a>

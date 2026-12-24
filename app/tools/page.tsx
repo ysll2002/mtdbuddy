@@ -198,6 +198,12 @@ export default function ToolsPage() {
               or leave your email below for a reminder before each MTD deadline.
             </p>
           </div>
+
+        <p className="mt-6 text-sm p-5 rounded-2xl" style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8', color: '#4A4035', lineHeight: 1.6 }}>
+          Accountant or bookkeeper?{' '}
+          <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Write your clients a Making Tax Digital letter</Link>
+          {' '}with the right dates already filled in.
+        </p>
         </section>
 
         <section className="mt-12" id="notify">

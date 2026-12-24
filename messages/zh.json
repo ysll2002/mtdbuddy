@@ -414,7 +414,10 @@
       "firstNoteBody": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收支，也包括之前月份。常规提交从 {opens} 起开放，截止日期为 {due}。现在就可以填写数字。",
       "firstNoteBodyOpen": "HMRC 把这一期设为你的第一次季度更新，所以它包含 {start} 以来的全部收入和支出。之前的月份没有漏掉，也不需要另外补报。现在就可以提交（{due} 截止）。",
       "errNotAuthorisedWait": "HMRC 处理新的报名最多要 72 小时。你在这里的 HMRC 连接已保存，不用重新连接。",
-      "errNotAuthorisedRecheck": "我已报名，再查一次"
+      "errNotAuthorisedRecheck": "我已报名，再查一次",
+      "prepareTitle": "现在就可以填数字",
+      "prepareBody": "下一次更新报到 {end} 为止。今天就可以填收入和支出，提交前随时能改。",
+      "prepareCta": "填写数字"
     }
   },
   "footer": {
@@ -674,7 +677,17 @@
     },
     "usageFree": "免费客户已用 {used} / {free} 个。",
     "usagePaid": "已授权客户 {used} 个：开始收费后每月 £{cost}（不含 VAT）。",
-    "usageNote": "只计算已授权你的客户。超过 {free} 个后，每个客户每月 £{price}（不含 VAT）。现在不收费，开始收费前至少提前 30 天发邮件通知你。"
+    "usageNote": "只计算已授权你的客户。超过 {free} 个后，每个客户每月 £{price}（不含 VAT）。现在不收费，开始收费前至少提前 30 天发邮件通知你。",
+    "billing": {
+      "title": "账单",
+      "offer": "你有 {used} 个已授权客户。现在设置付款，30 天内不会扣款。",
+      "setUp": "设置付款",
+      "active": "已为 {used} 个客户设置付款。",
+      "pastDue": "上次付款失败，请更新银行卡以保留方案。",
+      "manage": "管理账单",
+      "returned": "付款信息已保存，可能要一分钟才会显示。",
+      "failed": "无法打开付款页面，请重试。"
+    }
   },
   "agentStatus": {
     "none": "未申请",

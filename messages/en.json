@@ -414,7 +414,10 @@
       "firstNoteBody": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are included in this update. Standard submission opens on {opens}, and the update is due {due}. You can put in your figures now.",
       "firstNoteBodyOpen": "HMRC set this as your first quarterly update, so it includes everything since {start}. The earlier months are not missing and there is nothing to catch up. You can send it now (due {due}).",
       "errNotAuthorisedWait": "HMRC can take up to 72 hours to process a new sign-up. Your HMRC connection here is saved, so you don't need to connect again.",
-      "errNotAuthorisedRecheck": "I've signed up, check again"
+      "errNotAuthorisedRecheck": "I've signed up, check again",
+      "prepareTitle": "Put your figures in now",
+      "prepareBody": "Your next update covers up to {end}. You can type in your income and expenses today and change them until you send.",
+      "prepareCta": "Add my figures"
     }
   },
   "footer": {
@@ -674,7 +677,17 @@
     },
     "usageFree": "{used} of {free} free clients used.",
     "usagePaid": "{used} authorised clients: £{cost} a month plus VAT once billing starts.",
-    "usageNote": "Only clients who have authorised you count. After {free}, each is £{price} a month plus VAT. Nothing is charged today, and we will email you at least 30 days before billing starts."
+    "usageNote": "Only clients who have authorised you count. After {free}, each is £{price} a month plus VAT. Nothing is charged today, and we will email you at least 30 days before billing starts.",
+    "billing": {
+      "title": "Billing",
+      "offer": "You have {used} authorised clients. Set up payment now and nothing is taken for 30 days.",
+      "setUp": "Set up payment",
+      "active": "Payment is set up for {used} clients.",
+      "pastDue": "Your last payment failed. Update your card to keep your plan.",
+      "manage": "Manage billing",
+      "returned": "Payment details saved. This can take a minute to show here.",
+      "failed": "Could not open the payment page. Please try again."
+    }
   },
   "agentStatus": {
     "none": "Not requested",
