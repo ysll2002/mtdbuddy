@@ -10,7 +10,7 @@
 - 新页面：/mileage-allowance-calculator、/mtd-for-drivers、/es/making-tax-digital、/tools/mtd-client-fee-calculator、/for-accountants/demo。
 - **里程费率 2026-04-06 起是 55p（原 45p，10,000 英里内）**，费率在 `lib/mileage.ts`。11 篇旧文章显示更正提示。
 - **VAT 申报页是手填 9 个格子，不读记录**。HMRC VAT Notice 700/22 第 3.2.1 节：账在别的软件里时，手抄或复制粘贴不算数字链接。下一个要做的：从 CSV 导入 VAT 数字（stg-038），sandbox 测通再上。在那之前不推广 VAT，O-21 暂停。
-- 12-25 owner「全部批准」：X 里程费帖子已定时 12-28 10:00（英国时间）；小红书笔记 7 已定时 12-28 11:00（英国时间），审核中；LandlordZONE 表单 12-25 已由 owner 提交，等回信（到 lin@）。
+- 12-25 owner「全部批准」：X 里程费帖子已定时 12-28 10:00（英国时间）；小红书笔记 7 已定时 12-28 11:00（英国时间），审核中；LandlordZONE 表单 owner 12-25 说已提交（agent 未能核实），等回信（到 lin@）。
 - 12-26 08:30 UTC 样信发到 hello@，12-27 必须看；12-28 发用户。12-26 X 10:00、小红书 11:00 定时发，12-27 核对。
 - HMRC：没有新来信。
 
