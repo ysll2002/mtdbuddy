@@ -200,9 +200,14 @@ export default function ToolsPage() {
           </div>
 
         <p className="mt-6 text-sm p-5 rounded-2xl" style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8', color: '#4A4035', lineHeight: 1.6 }}>
+          Drive for work?{' '}
+          <Link href="/mileage-allowance-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out your mileage claim</Link>
+          {' '}at the 2026/27 rate of 55p.
+          <br />
           Accountant or bookkeeper?{' '}
           <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Write your clients a Making Tax Digital letter</Link>
-          {' '}with the right dates already filled in.
+          {' '}with the right dates already filled in, or{' '}
+          <Link href="/tools/mtd-client-fee-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>work out what to charge for MTD</Link>.
         </p>
         </section>
 

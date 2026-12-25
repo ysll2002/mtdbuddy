@@ -90,7 +90,7 @@ async function register(input: Record<string, unknown>) {
     return refuse(error.code || 'db_error', 500, 'Registration failed. Please try again.', ctx);
   }
 
-  sendWelcomeEmail(email, finalName).catch(() => {}); // non-blocking
+  sendWelcomeEmail(email, finalName, accountType).catch(() => {}); // non-blocking
 
   // Recorded server-side rather than from the browser: this is the conversion
   // event the whole funnel is measured against, and a client beacon would be

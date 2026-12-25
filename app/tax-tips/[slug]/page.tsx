@@ -254,6 +254,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </nav>
           )}
 
+          {/* The car and van rate went from 45p to 55p on 6 April 2026. Twelve
+              articles were written with the old one. */}
+          {/45p/.test(article.content) && (
+            <p className="mb-8 p-4 rounded-xl text-sm" style={{ backgroundColor: '#F5E4D8', color: '#1C1208', lineHeight: 1.6 }}>
+              <strong>The mileage rate has changed.</strong> From 6 April 2026 it is 55p a mile, not 45p, for the first 10,000 business miles in a car or van. The 45p in this article applies to miles driven before that date.{' '}
+              <Link href="/mileage-allowance-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out your claim</Link>
+            </p>
+          )}
+
           <div
             className="prose-article"
             dangerouslySetInnerHTML={{ __html: bodyHtml }}

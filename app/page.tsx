@@ -4,6 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import StartFreeCard from '@/components/StartFreeCard';
 import TrackedCta from '@/components/TrackedCta';
 import { TOOLS } from '@/lib/tools';
+import { isEarlySubmissionWindow } from '@/lib/period';
 import { OFFER_JSONLD } from '@/lib/pricing';
 import { Landmark, Sparkles, Send, CheckCircle2, Clock, ShieldCheck, Calendar, FileText, BarChart2, Receipt, Building2, User, Users, AlertTriangle, Wallet, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
@@ -74,6 +75,7 @@ export default async function Home() {
   // wrong (the statutory deadline is the 7th) and, once Q1 passed, frozen at
   // "0 days" — see lib/mtd-dates.ts.
   const nextDeadline = nextQuarterDeadline();
+  const earlyOpen = !!nextDeadline && isEarlySubmissionWindow(nextDeadline.periodEnd.toISOString().slice(0, 10));
   const daysToNext = nextDeadline ? daysUntil(nextDeadline.deadline) : 0;
 
   const faqPairs = [
@@ -153,6 +155,15 @@ export default async function Home() {
                     <span className="w-1.5 h-1.5 rounded-full animate-pulse inline-block" style={{ backgroundColor: '#A04E1C' }} />
                     {t('hero.pill', { days: daysToNext, date: nextDeadline.deadlineLabel })}
                   </div>
+                )}
+
+                {/* Only while the 10-day early window is open (E-261225-10). */}
+                {earlyOpen && (
+                  <p className="text-sm mb-5" style={{ marginTop: '-0.5rem' }}>
+                    <TrackedCta href="/send-mtd-update-early" placement="home_send_early" style={{ color: '#A04E1C', fontWeight: 600 }}>
+                      {t('hero.sendEarly')}
+                    </TrackedCta>
+                  </p>
                 )}
 
                 <h1 style={{ fontFamily: 'var(--font-display), Playfair Display, Georgia, serif', fontSize: 'clamp(1.75rem, 5vw, 2.75rem)', fontWeight: 700, lineHeight: 1.15, letterSpacing: '-0.02em', color: '#1C1208', marginBottom: '1.25rem', wordBreak: 'keep-all' }}>
