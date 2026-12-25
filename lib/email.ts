@@ -56,20 +56,38 @@ function getResend() {
   return new Resend(process.env.RESEND_API_KEY);
 }
 
-export async function sendWelcomeEmail(to: string, name: string) {
-  const firstName = name.split(' ')[0];
+type WelcomeStep = [icon: string, title: string, desc: string];
+
+const INDIVIDUAL_STEPS: WelcomeStep[] = [
+  ['📋', 'Connect your HMRC account', 'Link your Government Gateway to fetch your tax obligations automatically.'],
+  ['🧾', 'Add your income and expenses', 'Import a CSV statement from your bank or type them in — we never need your bank login.'],
+  ['📊', 'File your quarterly updates', 'Submit your MTD quarterly updates directly to HMRC.'],
+];
+
+// For accounting firms (E-261225-09). They used to get the individual steps,
+// which do not match the agent dashboard. Steps mirror AgentHome.tsx.
+const FIRM_STEPS: WelcomeStep[] = [
+  ['1️⃣', 'Enter your Agent Reference Number', 'You will find it in your HMRC agent services account. Then sign in to HMRC with the Government Gateway user ID for that account.'],
+  ['2️⃣', 'Add your first client', 'You need their National Insurance number and postcode, or their VAT number and VAT registration date.'],
+  ['3️⃣', 'Send them the HMRC link', 'They approve you once on GOV.UK. After that you can file for them. Your first 5 clients are free.'],
+];
+
+export async function sendWelcomeEmail(to: string, name: string, accountType: 'individual' | 'agent' = 'individual') {
+  const firstName = escapeHtml(name.split(' ')[0]);
+  const firm = accountType === 'agent';
+  const steps = firm ? FIRM_STEPS : INDIVIDUAL_STEPS;
 
   await getResend().emails.send({
     from: MAIL_FROM,
     to,
-    subject: 'Welcome to MTD Buddy',
+    subject: firm ? 'Add your first client to MTD Buddy' : 'Welcome to MTD Buddy',
     html: `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#F0EBE1;font-family:'DM Sans',Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#F0EBE1;padding:40px 20px">
     <tr><td align="center">
-      <table width="560" cellpadding="0" cellspacing="0" style="background:#FDFCF8;border-radius:16px;border:1px solid #DDD5C8;overflow:hidden">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#FDFCF8;border-radius:16px;border:1px solid #DDD5C8;overflow:hidden">
 
         <!-- Header -->
         <tr>
@@ -85,15 +103,11 @@ export async function sendWelcomeEmail(to: string, name: string) {
               Welcome, ${firstName}.
             </p>
             <p style="margin:0 0 24px;font-size:15px;color:#9A8F83;line-height:1.6">
-              Your MTD Buddy account is ready. Here's what you can do next:
+              ${firm ? 'Your firm’s MTD Buddy account is ready. Three steps to file for your first client:' : "Your MTD Buddy account is ready. Here's what you can do next:"}
             </p>
 
             <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px">
-              ${[
-                ['📋', 'Connect your HMRC account', 'Link your Government Gateway to fetch your tax obligations automatically.'],
-                ['🧾', 'Add your income and expenses', 'Import a CSV statement from your bank or type them in — we never need your bank login.'],
-                ['📊', 'File your quarterly updates', 'Submit your MTD quarterly updates directly to HMRC.'],
-              ].map(([icon, title, desc]) => `
+              ${steps.map(([icon, title, desc]) => `
               <tr>
                 <td style="padding:12px 0;border-bottom:1px solid #F0EBE1;vertical-align:top">
                   <table cellpadding="0" cellspacing="0">
@@ -109,10 +123,11 @@ export async function sendWelcomeEmail(to: string, name: string) {
               </tr>`).join('')}
             </table>
 
-            <a href="https://mtdbuddy.com/dashboard"
+            <a href="https://mtdbuddy.com/${firm ? 'dashboard/agent?utm_source=welcome&utm_medium=email&utm_campaign=exp-e-261225-09' : 'dashboard'}"
               style="display:inline-block;background:#C4622D;color:#FDFCF8;text-decoration:none;font-size:14px;font-weight:600;padding:14px 28px;border-radius:50px">
-              Go to Dashboard →
+              ${firm ? 'Add a client' : 'Go to Dashboard →'}
             </a>
+            ${firm ? '<p style="margin:24px 0 0;font-size:14px;color:#4A4035;line-height:1.6">Stuck on a step? Reply to this email and a person will help.</p>' : ''}
           </td>
         </tr>
 

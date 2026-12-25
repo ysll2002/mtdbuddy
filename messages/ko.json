@@ -29,6 +29,7 @@
     },
     "hero": {
       "pill": "다음 MTD ITSA 분기 신고: {date} — {days}일 남음",
+      "sendEarly": "자영업자이고 이번 기간 거래가 끝났나요? 지금 제출할 수 있습니다",
       "title1": "MTD ITSA 시대.",
       "title2": "HMRC에 분기 신고",
       "title3": "무료로.",

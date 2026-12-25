@@ -29,6 +29,7 @@
     },
     "hero": {
       "pill": "Next MTD ITSA quarterly update: {date} — {days} days to go",
+      "sendEarly": "Self-employed and finished for this period? You can send it now",
       "title1": "MTD ITSA is here.",
       "title2": "File quarterly to HMRC",
       "title3": "for free.",

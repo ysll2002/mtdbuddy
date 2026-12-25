@@ -8,6 +8,7 @@ import TrackedCta from '@/components/TrackedCta';
 import FaqSection, { type Faq } from '@/components/FaqSection';
 import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT } from '@/lib/pricing';
 import FirmCostCalculator from './FirmCostCalculator';
+import AnnualInterest from './AnnualInterest';
 
 // The page an accounting firm lands on (E-261222-07). Until 2026-12-22 "For
 // agents" in the header went straight to a sign-in form, which 7 visitors a
@@ -53,7 +54,7 @@ const faqs: Faq[] = [
   { q: 'Do I need an agent services account?', a: 'Yes. You need an HMRC agent services account and its Agent Reference Number (ARN). It is free to create on GOV.UK.' },
   { q: 'Is MTD Buddy recognised by HMRC?', a: 'Yes. MTD Buddy is HMRC recognised and appears in the GOV.UK list of software for Making Tax Digital for Income Tax.' },
   { q: 'Do my clients need their own MTD Buddy account?', a: 'No. They only need to approve your authorisation request on GOV.UK with their own Government Gateway.' },
-  { q: 'Can I see it before I sign up?', a: 'Yes. Email hello@mtdbuddy.com and we will arrange a 15-minute walkthrough.' },
+  { q: 'Can I see it before I sign up?', a: 'Yes. Look around the example dashboard at mtdbuddy.com/for-accountants/demo, or email hello@mtdbuddy.com and we will arrange a 15-minute walkthrough.' },
 ];
 
 export default function ForAccountantsPage() {
@@ -73,6 +74,9 @@ export default function ForAccountantsPage() {
             <div className="flex items-center gap-3 flex-wrap">
               <TrackedCta href={REGISTER} placement="firms_hero" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', minHeight: '44px' }}>
                 Register your firm <ArrowRight size={16} aria-hidden />
+              </TrackedCta>
+              <TrackedCta href="/for-accountants/demo" placement="firms_demo" className="inline-flex items-center px-6 py-3 rounded-full font-medium text-sm" style={{ color: '#1C1208', border: '1.5px solid #1C1208', minHeight: '44px' }}>
+                See the dashboard
               </TrackedCta>
               <Link href="/agent/login" className="inline-flex items-center px-6 py-3 rounded-full font-medium text-sm" style={{ color: '#1C1208', border: '1.5px solid #DDD5C8', minHeight: '44px' }}>
                 Agent sign in
@@ -116,6 +120,7 @@ export default function ForAccountantsPage() {
               <p className="text-sm mt-4" style={{ color: '#4A4035', lineHeight: 1.6 }}>
                 Nothing is charged today. We will email you at least 30 days before billing starts.
               </p>
+              <AnnualInterest />
             </div>
           </div>
         </section>
@@ -124,7 +129,7 @@ export default function ForAccountantsPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <p className="text-sm sm:text-base p-5 rounded-2xl" style={{ backgroundColor: '#F0EBE1', color: '#4A4035', lineHeight: 1.6 }}>
               Telling clients about MTD first?{' '}
-              <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Use our free client letter template</Link>. It fills in the right dates for you.
+              <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Use our free client letter template</Link>. It fills in the right dates for you. Setting your prices? <Link href="/tools/mtd-client-fee-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out what to charge for MTD</Link>.
             </p>
             <FaqSection faqs={faqs} pageUrl={CANONICAL} heading="Questions from firms" />
             <div className="mt-10">
