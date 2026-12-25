@@ -9,7 +9,7 @@
 - 目标：近 30 天真实注册 **16**，计划线 26 → 🔴 62%；收入 £0（计划线 £0）→ 🟡。近 7 天访客 148、真实注册 8、连 HMRC 7、申报 0。预算已花 £0。
 - **真实事务所账号是 0**：11-28 那个「真实」代理号是 owner 的测试号，之前的记录有误。以后统计排除 owner 自己的号和测试号，和分析日报同一口径（规则在本地 memory）。
 - **12-28 邮件**：之前没接进每日任务，已修。12-26 08:30 UTC 样信发到 hello@ → 12-27 必须看过渲染；12-28 发给已连 HMRC 的个人用户。1-05 同样先发样信，1-06 发用户。
-- **收款**：代码在 production 但关着（没有 `STRIPE_SECRET_KEY`）。staging 已用测试卡走通付款、账单管理、取消。只差正式账户和密钥（O-16，步骤在 OWNER_TODO「打开收款」）。
+- **收款**：代码在 production 但关着（没有 `STRIPE_SECRET_KEY`）。staging 已用测试卡走通付款、账单管理、取消。只差正式账户和密钥（O-16，步骤在 OWNER_TODO「打开收款」）。**12-25 收款已在 production 打开**：同一 commit 重新部署（`dpl_F3qsaM2wzoHAisYZdbi4NPyQh3uJ`）让密钥生效；webhook 对错误签名回 400（之前 503）；正式账户 Stripe Tax active。没测：真实付款和真实 webhook（现在没有真实事务所）。
 - 新页面：/send-mtd-update-early、/zh/making-tax-digital、/tools/mtd-client-letter。
 - **GOV.UK 的 VAT 软件名单里没有我们**（O-21）。
 - HMRC：没有新来信。等 Calculations 9.0 + CIS 3.0（ULJ714）、GHG263。12-23 没有增长 agent 的运行记录。
