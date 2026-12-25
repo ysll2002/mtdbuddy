@@ -29,6 +29,7 @@
     },
     "hero": {
       "pill": "Próxima actualización trimestral de MTD ITSA: {date} — faltan {days} días",
+      "sendEarly": "¿Eres autónomo y ya has cerrado este periodo? Ya puedes enviarlo",
       "title1": "MTD ITSA ya llegó.",
       "title2": "A HMRC cada trimestre",
       "title3": "totalmente gratis.",

@@ -29,6 +29,7 @@
     },
     "hero": {
       "pill": "次回の MTD ITSA 四半期申告：{date}（あと {days} 日）",
+      "sendEarly": "自営業の方：この期間の取引が終わっていれば、今すぐ送信できます",
       "title1": "MTD ITSA の時代へ。",
       "title2": "HMRC へ四半期申告",
       "title3": "無料で。",
