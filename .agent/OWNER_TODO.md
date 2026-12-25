@@ -11,7 +11,6 @@
 | O-15 | **定时任务无人值守**：12-25 查清了。之前每次都是 default 模式启动，读代码仓库的命令没人批准就停；owner 已改成 Auto，12-25 那次自动过了前四步。剩下会弹窗的是开本地预览，RUNBOOK 5.1 已改成无人值守时不开。看 12-26 能不能全程自动跑完 | 中断了当天就没有实验和日报 | 0 分钟（看结果） | 2026-12-26 | 观察中 |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2026-12-28 | open |
 | O-21 | **先别做（12-25 暂停）**：用 MTD Buddy 报你公司（Finance Panda Limited）的 VAT。我们的 VAT 页要手填数字，账在别的软件里时不符合 HMRC 的数字链接规定。等我做好表格导入（stg-038）再通知你。这一期 VAT 请照旧用你现在的软件报 | 上 HMRC 的 VAT 软件名单要先有一次真实 VAT 申报（E-261224-05） | 15 分钟 | 等 agent | paused |
-| O-17 | 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
 
 ## 打开收款 ✅ 2026-12-25 已打开（E-261221-08）
 
@@ -67,6 +66,7 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
+- 2026-12-25 O-17 完成：owner 登录后，agent 给 sandbox 应用订阅了 Individual Calculations 9.0，重新加载后仍在；8.0 也还订阅着。
 - 2026-12-25 O-24 完成：owner 提交了 LandlordZONE 联系表单（M-1）。回信会到 lin@，agent 每天查；对方要稿的话两天内写好 700 字。
 - 2026-12-25 O-25 完成：owner 拖图，小红书笔记 7 已定时 12-28 11:00（英国时间）。
 - 2026-12-25 核对：O-5（小红书笔记 4）早在 12-08 就发了，从待办里删掉。

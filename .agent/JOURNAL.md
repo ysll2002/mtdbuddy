@@ -21,6 +21,7 @@
 - 修错：GOV.UK 的里程费率 2026-04-06 起是 55p，我们 11 篇已发布文章还写 45p → 渲染时加更正提示。
 - 放弃的 idea：「免费 VAT 软件」落地页。写之前看代码发现 VAT 页是手填，对照 VAT Notice 700/22 可能不合规 → 立项 stg-038，暂停 O-21。
 - owner「全部批准」P-1、P-2、M-1：X 已定时 12-28 10:00（英国时间），列表里核对过；LandlordZONE 表单有 Cloudflare 人机验证，填好后由 owner 点 Submit，已提交；小红书图片由 owner 拖入（agent 不能上传），笔记 7 已定时 12-28 11:00（英国时间）。经验：小红书的定时框按北京时间算，英国时间要 +8；小红书图片文件夹起能认出内容的名字，owner 第一次拖成了笔记 6 的图。
+- O-17 完成：sandbox 应用已订阅 Individual Calculations 9.0。
 - **学到**：① 推广一个功能之前先看它实际怎么工作。② 税率类文章会过期，每年 4 月要搜一遍旧数字。③ 主 clone 的 node_modules 没有 stripe，新 worktree 要链接 `easytax-wt-g1224/node_modules`。④ 访客数要过滤 `props.bot`，12-24 早上有 56 个自动访问。
 
 ---
