@@ -95,7 +95,7 @@ export async function runPreviewCopy(): Promise<CronResult> {
   return sendTestCopy(phase);
 }
 
-type Recipient = { email: string; name: string | null };
+type Recipient = { id: string; email: string; name: string | null };
 
 async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[] } | { error: CronResult }> {
   const conns = await supabase
@@ -124,7 +124,7 @@ async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[]
 
   const profiles = await supabase
     .from('profiles')
-    .select('email, name, account_type')
+    .select('id, email, name, account_type')
     .in('id', ids)
     .eq('reminder_opt_out', false)
     .not('email', 'is', null);
@@ -139,9 +139,29 @@ async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[]
 
   const list = (profiles.data ?? [])
     .filter(p => p.account_type !== 'agent')
-    .map(p => ({ email: (p.email ?? '').trim(), name: p.name }))
+    .map(p => ({ id: p.id as string, email: (p.email ?? '').trim(), name: p.name }))
     .filter(p => p.email);
   return { list };
+}
+
+/** Has this person already saved self-employment figures for the period? They
+ *  get "your figures are saved" instead of "put your figures in" (2026-12-25).
+ *  Rental income alone does not count: it cannot be sent before the period
+ *  ends. If the check fails, fall back to the general wording. */
+async function hasSavedFigures(userId: string, quarter: QuarterDeadline): Promise<boolean> {
+  const { count, error } = await supabase
+    .from('business_records')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', userId)
+    .is('client_id', null)
+    .or('income_source.is.null,income_source.eq.self-employment')
+    .gte('txn_date', `${quarter.taxYearStart}-04-06`)
+    .lte('txn_date', quarter.periodEnd.toISOString().slice(0, 10));
+  if (error) {
+    console.error('[window-open] failed to check saved figures', error);
+    return false;
+  }
+  return (count ?? 0) > 0;
 }
 
 /**
@@ -159,14 +179,17 @@ export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date; p
 
   const campaign = `window-${phase}:${quarter.taxYearStart}-${quarter.key}`;
   const subject = phase === 'early' ? earlyOpenSubject(quarter) : windowOpenSubject(quarter);
+  const figuresSaved = (id: string) => (phase === 'early' ? hasSavedFigures(id, quarter) : Promise.resolve(false));
 
   const r = await recipients(quarter);
   if ('error' in r) return r.error;
 
   if (opts.dryRun) {
+    let withFigures = 0;
+    for (const p of r.list) if (await figuresSaved(p.id)) withFigures++;
     return {
       status: 200,
-      body: { dryRun: true, campaign, subject, period: quarter.periodLabel, deadline: quarter.deadlineLabel, recipients: r.list.length },
+      body: { dryRun: true, campaign, subject, period: quarter.periodLabel, deadline: quarter.deadlineLabel, recipients: r.list.length, withFigures },
     };
   }
 
@@ -175,7 +198,7 @@ export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date; p
   let skipped = 0;
   let failed = 0;
 
-  for (const { email, name } of r.list) {
+  for (const { id, email, name } of r.list) {
     const claim = await supabase.from('email_sends').insert({ email, campaign, status: 'sent' });
     if (claim.error) {
       if (claim.error.code === UNIQUE_VIOLATION) { skipped++; continue; }
@@ -199,16 +222,17 @@ export async function runWindowOpenEmail(opts: { dryRun?: boolean; now?: Date; p
       return { status: 503, body: { error: 'UNSUBSCRIBE_SECRET not configured; refusing to send' } };
     }
 
+    const saved = await figuresSaved(id);
     try {
       const res = await resend.emails.send({
         from: MAIL_FROM,
         to: email,
-        subject,
+        subject: saved ? earlySavedSubject(quarter) : subject,
         headers: {
           'List-Unsubscribe': `<${optOutPostUrl}>, <mailto:hello@mtdbuddy.com?subject=Unsubscribe>`,
           'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
         },
-        html: windowOpenHtml({ firstName: firstNameOf(name), quarter, optOutUrl, phase }),
+        html: windowOpenHtml({ firstName: firstNameOf(name), quarter, optOutUrl, phase, figuresSaved: saved }),
       });
       if (res.error) throw new Error(res.error.message);
       sent++;
@@ -236,14 +260,21 @@ export async function sendTestCopy(phase: WindowPhase): Promise<CronResult> {
   const quarter = nextQuarterDeadline();
   if (!quarter) return { status: 200, body: { skipped: true, reason: 'No upcoming quarter' } };
   const to = 'hello@mtdbuddy.com';
-  const res = await new Resend(process.env.RESEND_API_KEY).emails.send({
-    from: MAIL_FROM,
-    to,
-    subject: `[Test] ${phase === 'early' ? earlyOpenSubject(quarter) : windowOpenSubject(quarter)}`,
-    html: windowOpenHtml({ firstName: 'there', quarter, optOutUrl: unsubscribeUrl(to), phase }),
-  });
-  if (res.error) return { status: 502, body: { error: res.error.message } };
-  return { status: 200, body: { ok: true, test: true, phase } };
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  // The early mailing has two versions; send both.
+  const versions = phase === 'early' ? [false, true] : [false];
+  for (const figuresSaved of versions) {
+    const subject = phase === 'open' ? windowOpenSubject(quarter)
+      : figuresSaved ? earlySavedSubject(quarter) : earlyOpenSubject(quarter);
+    const res = await resend.emails.send({
+      from: MAIL_FROM,
+      to,
+      subject: `[Test] ${subject}`,
+      html: windowOpenHtml({ firstName: 'there', quarter, optOutUrl: unsubscribeUrl(to), phase, figuresSaved }),
+    });
+    if (res.error) return { status: 502, body: { error: res.error.message } };
+  }
+  return { status: 200, body: { ok: true, test: true, phase, copies: versions.length } };
 }
 
 /** "Lin" from "Lin Li"; nothing usable (empty, or an email address) → "there". */
@@ -267,16 +298,23 @@ export function earlyOpenSubject(q: QuarterDeadline): string {
   return `Your next MTD update: save your figures now, due ${q.deadlineLabel}`;
 }
 
+/** For people who have already saved figures for the period. */
+export function earlySavedSubject(q: QuarterDeadline): string {
+  return `Your MTD figures are saved: check them and send, due ${q.deadlineLabel}`;
+}
+
 export function windowOpenHtml({
   firstName,
   quarter,
   optOutUrl,
   phase = 'open',
+  figuresSaved = false,
 }: {
   firstName: string;
   quarter: QuarterDeadline;
   optOutUrl: string;
   phase?: WindowPhase;
+  figuresSaved?: boolean;
 }): string {
   const ended = periodEndLabel(quarter);
   const taxYearStartLabel = `6 April ${quarter.taxYearStart}`;
@@ -311,6 +349,25 @@ export function windowOpenHtml({
               before ${ended}, you can send a self-employment update now. Otherwise, send it after that date.
               Updates for rental income can be sent once the period has ended.
             </p>`;
+  const savedCopy = `            <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">
+              Hi ${firstName}, your figures are saved.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              You have started your quarterly update for ${taxYearStartLabel} to <strong>${ended}</strong>.
+              It is due by <strong>${quarter.deadlineLabel}</strong>. It has not been sent to HMRC yet.
+            </p>
+            <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
+              <strong>Nothing more to add before ${ended}?</strong> You can send your self-employment update
+              now. Open it from your dashboard, check the figures, tick the box to confirm, and send.
+            </p>
+            <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
+              <strong>More income or expenses to come?</strong> Add them as they happen and send after
+              ${ended}. Updates for rental income can be sent once the period has ended.
+            </p>`;
+  const saved = phase === 'early' && figuresSaved;
+  // Links to the dashboard, not the quarter page: that page needs the period's
+  // dates in its URL, and the dashboard's task card adds them.
+  const link = `https://mtdbuddy.com/dashboard/individual?utm_source=email&utm_medium=product&utm_campaign=window-${phase}${saved ? '-saved' : ''}`;
   return `<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -325,8 +382,8 @@ export function windowOpenHtml({
         </tr>
         <tr>
           <td style="padding:40px">
-${phase === 'early' ? earlyCopy : openCopy}
-            <a href="https://mtdbuddy.com/dashboard/individual?utm_source=email&utm_medium=product&utm_campaign=window-${phase}"
+${saved ? savedCopy : phase === 'early' ? earlyCopy : openCopy}
+            <a href="${link}"
               style="display:inline-block;background:#A04E1C;color:#FDFCF8;text-decoration:none;font-size:14px;font-weight:600;padding:14px 28px;border-radius:50px">
               Open my dashboard →
             </a>

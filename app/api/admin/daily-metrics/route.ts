@@ -444,6 +444,9 @@ const TOOLS: { key: string; path: string }[] = [
   { key: 'mtd_deadline',        path: '/mtd-deadline-checker' },
   { key: 'sa_penalty',          path: '/self-assessment-penalty-calculator' },
   { key: 'payments_on_account', path: '/payments-on-account-calculator' },
+  { key: 'mileage',             path: '/mileage-allowance-calculator' },
+  { key: 'client_letter',       path: '/tools/mtd-client-letter' },
+  { key: 'client_fee',          path: '/tools/mtd-client-fee-calculator' },
 ];
 
 const TOOL_PAGES = ['/tools', ...TOOLS.map(t => t.path)];
