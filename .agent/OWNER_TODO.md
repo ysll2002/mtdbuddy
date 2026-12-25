@@ -10,9 +10,7 @@
 |---|---|---|---|---|---|
 | O-15 | **定时任务无人值守**：12-25 查清了。之前每次都是 default 模式启动，读代码仓库的命令没人批准就停；owner 已改成 Auto，12-25 那次自动过了前四步。剩下会弹窗的是开本地预览，RUNBOOK 5.1 已改成无人值守时不开。看 12-26 能不能全程自动跑完 | 中断了当天就没有实验和日报 | 0 分钟（看结果） | 2026-12-26 | 观察中 |
 | O-24 | 在内置浏览器的 LandlordZONE 标签页点 **Submit**（你 12-25 已批准 M-1，内容已填好）。标签页关了就打开 https://www.landlordzone.co.uk/contact ，全文在 `marketing/outreach/2026-12-25-landlordzone.md` | 表单有人机验证，agent 不能代过（E-261225-05） | 1 分钟 | 2026-12-28 | open |
-| O-25 | 把 `marketing/xiaohongshu/note7/` 的 01–04 按顺序拖进内置浏览器的小红书「上传图文」页，然后告诉 agent，它填标题、正文并定时到 12-28 | 这个会话里 agent 不能上传图片（E-261225-06，P-2 已批准） | 2 分钟 | 2026-12-28 | open |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2026-12-28 | open |
-| O-5 | 发小红书笔记 4「错过前两次MTD季度更新？先别慌」：图在 `marketing/xiaohongshu/note4/`（01–05 按顺序上传），标题和正文在 `marketing/xiaohongshu/captions.md` 最后一节 | 正好回答用户最常见的焦虑，1 月窗口前把搜索流量接住 | 5 分钟 | 12-10 | open |
 | O-21 | **先别做（12-25 暂停）**：用 MTD Buddy 报你公司（Finance Panda Limited）的 VAT。我们的 VAT 页要手填数字，账在别的软件里时不符合 HMRC 的数字链接规定。等我做好表格导入（stg-038）再通知你。这一期 VAT 请照旧用你现在的软件报 | 上 HMRC 的 VAT 软件名单要先有一次真实 VAT 申报（E-261224-05） | 15 分钟 | 等 agent | paused |
 | O-17 | 在 Developer Hub 给 **sandbox** 应用也订阅 Individual Calculations (MTD) 9.0 | HMRC 12-15 通知 8.0 进入 deprecated（还能用，之后会退役）。我们的税款试算和最终申报都在用 8.0；2026-27 最终申报 4-06 开放，必须在那之前换到 9.0 并在 sandbox 测通，所以要先有 9.0 的权限 | 3 分钟 | 2027-01-10 | open |
 
@@ -70,6 +68,8 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
+- 2026-12-25 O-25 完成：owner 拖图，小红书笔记 7 已定时 12-28 11:00（英国时间）。
+- 2026-12-25 核对：O-5（小红书笔记 4）早在 12-08 就发了，从待办里删掉。
 - 2026-12-25 O-16 完成：Stripe 正式收款已打开。
 - 2026-12-24 O-22 完成：owner 登录 Vercel，并用测试卡走完付款。
 - 2026-12-24 O-23 完成：X 和小红书已登录，两个帖子都定时到 12-26。
