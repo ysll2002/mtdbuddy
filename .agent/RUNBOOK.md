@@ -231,7 +231,16 @@ gh pr create --base staging --title "…" --body "…"   # 写清改了什么、
 gh pr merge <N> --merge
 ```
 
-能在浏览器里看的改动，先用本地 server（`.claude/launch.json` 里有配置，或照着加一个）看一眼再合。
+**发布前检查（owner 2026-12-25 改）**：
+
+- **无人值守时**（定时任务自己启动，这次对话里 owner 还没说过话）：**不开浏览器预览**，不用 `preview_start` 和其他浏览器工具。它们每次都弹批准，没人点整次运行就停在那里（12-20、12-25 都是）。改为：
+  1. `npx tsc --noEmit -p .` 和 `npx next build` 都通过。
+  2. 在构建结果里确认新页面有生成、关键文字和日期对（静态页在 `.next/server/app/` 下）。
+  3. 合进 staging 后，等 staging 部署成功再往下走。staging 有 Vercel 登录保护，`curl` 和 `vercel curl` 都进不去，别在这上面耗时间，也不绕过它。
+  4. 上 production 后按 5.3 冒烟，并 `curl` 改过的每个页面，核对关键文字。不对就回滚。
+  5. **没人亲眼看过排版**：新页面和改动大的页面，在日报「今天上线的」里标「没看过排版」并附链接，请 owner 看一眼。登录后的页面，或者排版错了会挡住用户操作的改动，不上 production，标「排队」，等 owner 在对话里时预览过再上。
+- **owner 在对话里时**：先用本地 server（`.claude/launch.json` 里有配置，或照着加一个）看一眼再合。
+- 这条不放宽第 2.2 节：HMRC 申报代码仍要在 sandbox 端到端测通；做不到就排队。
 
 ### 5.2 上 production
 
