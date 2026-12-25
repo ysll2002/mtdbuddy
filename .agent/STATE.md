@@ -2,7 +2,17 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-24（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-25（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-25，增长 agent）
+- **Production = main `b777899`**（PR #233 发布 #232；#234 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
+- 目标：近 30 天真实注册 **15**，计划线 28 → 🔴 54%；收入 £0（计划线 £0）→ 🟡。近 7 天访客 149、注册 8、连 HMRC 7、申报 0。真实事务所 0。预算已花 £0。
+- 新页面：/mileage-allowance-calculator、/mtd-for-drivers、/es/making-tax-digital、/tools/mtd-client-fee-calculator、/for-accountants/demo。
+- **里程费率 2026-04-06 起是 55p（原 45p，10,000 英里内）**，费率在 `lib/mileage.ts`。11 篇旧文章显示更正提示。
+- **VAT 申报页是手填 9 个格子，不读记录**。HMRC VAT Notice 700/22 第 3.2.1 节：账在别的软件里时，手抄或复制粘贴不算数字链接。下一个要做的：从 CSV 导入 VAT 数字（stg-038），sandbox 测通再上。在那之前不推广 VAT，O-21 暂停。
+- 等点头：P-1（X）、P-2（小红书笔记 7）、M-1（LandlordZONE 联系表单）。
+- 12-26 08:30 UTC 样信发到 hello@，12-27 必须看；12-28 发用户。12-26 X 10:00、小红书 11:00 定时发，12-27 核对。
+- HMRC：没有新来信。
 
 ## 最新（2026-12-24，增长 agent）
 - **Production = main `6de3b08`**（PR #231 发布 #229、#230 收款修正；之前 PR #227 发布 #225、#226）。production 已跑迁移 `20261224_billing`（加两张表）；无 env 改动。冒烟通过，0 运行时错误。
