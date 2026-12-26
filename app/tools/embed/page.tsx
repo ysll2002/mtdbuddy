@@ -4,7 +4,7 @@ import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import EmbedSnippet from '@/components/EmbedSnippet';
-import { DEADLINE_EMBED_PATH, DEADLINE_EMBED_HEIGHT, deadlineEmbedSnippet } from '@/lib/embed';
+import { DEADLINE_EMBED_PATH, DEADLINE_EMBED_HEIGHT, deadlineEmbedSnippet, MILEAGE_EMBED_PATH, MILEAGE_EMBED_HEIGHT, mileageEmbedSnippet } from '@/lib/embed';
 import { getMtdStatus } from '@/lib/mtd-status';
 
 // The page that gets the widget adopted.
@@ -96,6 +96,25 @@ export default function EmbedPage() {
           <EmbedSnippet snippet={snippet} />
         </section>
 
+        <section className="mb-10">
+          <h2 className="text-lg font-semibold mb-3" style={{ color: '#1C1208' }}>
+            Or add a mileage calculator
+          </h2>
+          <p className="text-sm mb-4" style={{ color: '#5C5147', lineHeight: 1.6 }}>
+            The self-employed rate for cars and vans went from 45p to 55p a mile on 6 April 2026.
+            This works out a claim at either rate.
+          </p>
+          <iframe
+            src={MILEAGE_EMBED_PATH}
+            title="Preview: self-employed mileage calculator"
+            width="100%"
+            height={MILEAGE_EMBED_HEIGHT}
+            loading="lazy"
+            style={{ border: '1px solid #DDD5C8', borderRadius: 16, maxWidth: 560, backgroundColor: '#FDFCF8', marginBottom: 16 }}
+          />
+          <EmbedSnippet snippet={mileageEmbedSnippet('https://mtdbuddy.com')} tool="mileage" />
+        </section>
+
         <section
           className="rounded-2xl p-5 sm:p-6 mb-10"
           style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8' }}
@@ -110,7 +129,7 @@ export default function EmbedPage() {
             </li>
             <li>
               <strong style={{ color: '#1C1208' }}>Keep the link.</strong> The
-              &ldquo;Check your own MTD deadlines&rdquo; line is the price. Please do not
+              link to MTD Buddy at the bottom is the price. Please do not
               remove or hide it.
             </li>
             <li>
