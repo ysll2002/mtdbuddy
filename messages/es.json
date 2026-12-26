@@ -1502,7 +1502,20 @@
     "box8": "Valor total de entregas a estados miembros de la UE (sin IVA)",
     "box9": "Valor total de adquisiciones de estados miembros de la UE (sin IVA)",
     "submitting": "Enviando a HMRC…",
-    "submit": "Presentar la declaración de IVA a HMRC"
+    "submit": "Presentar la declaración de IVA a HMRC",
+    "csvTitle": "Importa tus cifras",
+    "csvBody": "Si llevas el IVA en una hoja de cálculo u otro programa, exporta la declaración en un archivo CSV y súbelo aquí. Necesita una fila por casilla.",
+    "csvUpload": "Subir CSV",
+    "csvReplace": "Subir otro archivo",
+    "csvTemplate": "Descargar plantilla",
+    "csvDone": "Cifras importadas de {file}. Compruébalas abajo.",
+    "csvTyping": "HMRC no permite escribir ni pegar cifras que vienen de otro programa. Sube el archivo.",
+    "csvNoBoxes": "No hemos encontrado ninguna casilla de IVA en este archivo. Usa la plantilla.",
+    "csv_missing": "Falta la casilla {n} en el archivo.",
+    "csv_repeated": "La casilla {n} aparece más de una vez en el archivo.",
+    "csv_notANumber": "El importe de la casilla {n} no es un número.",
+    "csv_wholePounds": "La casilla {n} debe estar en libras enteras.",
+    "csv_mismatch": "La casilla {n} del archivo no cuadra con las demás. Revisa tus cifras."
   },
   "reconcileChat": {
     "greeting": "¡Hola! Puedo ayudarte a clasificar movimientos. Prueba con «marca todos los pagos de Stripe como ingresos del negocio» o «todo lo de Amazon es gasto del negocio».",

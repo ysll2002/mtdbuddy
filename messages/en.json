@@ -1502,7 +1502,20 @@
     "box8": "Total value of supplies to EU member states (ex VAT)",
     "box9": "Total value of acquisitions from EU member states (ex VAT)",
     "submitting": "Submitting to HMRC…",
-    "submit": "Submit VAT return to HMRC"
+    "submit": "Submit VAT return to HMRC",
+    "csvTitle": "Import your figures",
+    "csvBody": "If you keep your VAT records in a spreadsheet or other software, export the return as a CSV file and upload it here. It needs one row for each box.",
+    "csvUpload": "Upload CSV",
+    "csvReplace": "Upload a different file",
+    "csvTemplate": "Download a template",
+    "csvDone": "Figures imported from {file}. Check them below.",
+    "csvTyping": "HMRC does not allow figures from other software to be typed or pasted in. Upload the file instead.",
+    "csvNoBoxes": "We could not find any VAT boxes in this file. Use the template.",
+    "csv_missing": "Box {n} is missing from the file.",
+    "csv_repeated": "Box {n} appears more than once in the file.",
+    "csv_notANumber": "The amount for box {n} is not a number.",
+    "csv_wholePounds": "Box {n} must be in whole pounds.",
+    "csv_mismatch": "Box {n} in the file does not match the other boxes. Check your figures."
   },
   "reconcileChat": {
     "greeting": "Hi! I can help you categorise transactions. Try \"mark all Stripe payments as business income\" or \"everything from Amazon is a business expense\".",
