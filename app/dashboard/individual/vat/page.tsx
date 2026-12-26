@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { type VatObligation } from '@/lib/hmrc';
 import { hmrcFetch } from '@/lib/hmrc-client';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
+import { VAT_CSV_TEMPLATE, parseVatCsv } from '@/lib/vat-csv';
 
 type VatBoxes = {
   vatDueSales: number;
@@ -42,6 +43,10 @@ function VatReturn() {
   const [submitted, setSubmitted] = useState(false);
   const [alreadyFiled, setAlreadyFiled] = useState(false);
   const [error, setError] = useState('');
+  // Name of the imported file, once its figures are in the boxes. While it is
+  // set the boxes are read-only: editing them would break the digital link.
+  const [imported, setImported] = useState<string | null>(null);
+  const [importError, setImportError] = useState('');
 
   useEffect(() => {
     hmrcFetch(`/api/hmrc/vat/obligations${clientQs}`)
@@ -100,6 +105,30 @@ function VatReturn() {
     }
   };
 
+  const importFile = async (file: File | undefined) => {
+    if (!file) return;
+    setImportError('');
+    const result = parseVatCsv(await file.text().catch(() => ''));
+    if ('error' in result) {
+      const e = result.error;
+      setImported(null);
+      setBoxes(EMPTY);
+      setImportError(e.code === 'noBoxes' ? t('csvNoBoxes') : t(`csv_${e.code}`, { n: e.box }));
+      return;
+    }
+    setBoxes(result.figures);
+    setImported(file.name);
+  };
+
+  const downloadTemplate = () => {
+    const url = URL.createObjectURL(new Blob([VAT_CSV_TEMPLATE], { type: 'text/csv' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'vat-return.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const field = (key: keyof VatBoxes, label: string, desc: string) => (
     <div key={key} className="flex justify-between items-start py-3" style={{ borderBottom: '1px solid #DDD5C8' }}>
       <div className="pr-4">
@@ -107,7 +136,7 @@ function VatReturn() {
         <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{desc}</p>
       </div>
       <input
-        type="number" min="0" step="0.01"
+        type="number" step="0.01" aria-label={label} readOnly={imported !== null}
         value={boxes[key]}
         onChange={e => setBoxes(prev => ({ ...prev, [key]: parseFloat(e.target.value) || 0 }))}
         style={{
@@ -160,7 +189,7 @@ function VatReturn() {
               {obligations.map(o => (
                 <button
                   key={o.periodKey}
-                  onClick={() => { setSelected(o); setBoxes(EMPTY); setSubmitted(false); }}
+                  onClick={() => { setSelected(o); setBoxes(EMPTY); setImported(null); setImportError(''); setSubmitted(false); }}
                   className="w-full text-left p-4 rounded-xl flex justify-between items-center"
                   style={{
                     backgroundColor: selected?.periodKey === o.periodKey ? '#F0EBE1' : '#FDFCF8',
@@ -187,6 +216,23 @@ function VatReturn() {
             <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #DDD5C8' }}>
               <div className="px-6 py-4" style={{ backgroundColor: '#F0EBE1', borderBottom: '1px solid #DDD5C8' }}>
                 <p className="font-semibold text-sm" style={{ color: '#1C1208' }}>{t('nineBox', { from: selected.start, to: selected.end })}</p>
+              </div>
+              <div className="px-6 py-5" style={{ borderBottom: '1px solid #DDD5C8' }}>
+                <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>{t('csvTitle')}</p>
+                <p className="text-sm mt-1 mb-3" style={{ color: '#4A4035', lineHeight: 1.6 }}>{t('csvBody')}</p>
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  <label className="inline-flex items-center px-5 rounded-full text-sm font-semibold cursor-pointer focus-within:outline focus-within:outline-2 focus-within:outline-offset-2" style={{ minHeight: '44px', border: '1.5px solid #1C1208', color: '#1C1208' }}>
+                    {imported ? t('csvReplace') : t('csvUpload')}
+                    <input type="file" accept=".csv,text/csv" className="sr-only"
+                      onChange={e => { void importFile(e.target.files?.[0]); e.target.value = ''; }} />
+                  </label>
+                  <button type="button" onClick={downloadTemplate} className="text-sm underline" style={{ color: '#A04E1C', minHeight: '44px' }}>{t('csvTemplate')}</button>
+                </div>
+                <div aria-live="polite">
+                  {imported && <p className="text-sm mt-3" style={{ color: '#2F5232', overflowWrap: 'anywhere' }}>{t('csvDone', { file: imported })}</p>}
+                  {importError && <p className="text-sm mt-3" style={{ color: '#A04E1C' }}>{importError}</p>}
+                </div>
+                {!imported && <p className="text-sm mt-3" style={{ color: '#4A4035', lineHeight: 1.6 }}>{t('csvTyping')}</p>}
               </div>
               <div className="px-6 py-2">
                 {field('vatDueSales',                  t('box', { n: 1 }), t('box1'))}

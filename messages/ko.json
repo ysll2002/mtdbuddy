@@ -1502,7 +1502,20 @@
     "box8": "EU 회원국 공급 총액(VAT 제외)",
     "box9": "EU 회원국 취득 총액(VAT 제외)",
     "submitting": "HMRC에 제출 중…",
-    "submit": "HMRC에 VAT 신고 제출"
+    "submit": "HMRC에 VAT 신고 제출",
+    "csvTitle": "숫자 가져오기",
+    "csvBody": "VAT 기록을 스프레드시트나 다른 소프트웨어에 보관한다면 신고 숫자를 CSV 파일로 내보내 여기에 업로드하세요. 칸마다 한 줄이 필요합니다.",
+    "csvUpload": "CSV 업로드",
+    "csvReplace": "다른 파일 업로드",
+    "csvTemplate": "템플릿 다운로드",
+    "csvDone": "{file}에서 숫자를 가져왔습니다. 아래에서 확인하세요.",
+    "csvTyping": "HMRC는 다른 소프트웨어의 숫자를 직접 입력하거나 붙여넣는 것을 허용하지 않습니다. 파일을 업로드하세요.",
+    "csvNoBoxes": "이 파일에서 VAT 칸을 찾지 못했습니다. 템플릿을 사용하세요.",
+    "csv_missing": "파일에 {n}번 칸이 없습니다.",
+    "csv_repeated": "파일에 {n}번 칸이 두 번 이상 있습니다.",
+    "csv_notANumber": "{n}번 칸의 금액이 숫자가 아닙니다.",
+    "csv_wholePounds": "{n}번 칸은 파운드 단위 정수여야 합니다.",
+    "csv_mismatch": "파일의 {n}번 칸이 다른 칸과 맞지 않습니다. 숫자를 확인하세요."
   },
   "reconcileChat": {
     "greeting": "안녕하세요! 거래 분류를 도와드릴게요. ‘Stripe 입금은 모두 사업 수입으로 표시’나 ‘Amazon 건은 모두 사업 지출’처럼 말해 보세요.",

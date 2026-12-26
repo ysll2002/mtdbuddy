@@ -1502,7 +1502,20 @@
     "box8": "Valeur totale des livraisons vers des États membres de l’UE (HT)",
     "box9": "Valeur totale des acquisitions auprès d’États membres de l’UE (HT)",
     "submitting": "Envoi à HMRC…",
-    "submit": "Soumettre la déclaration de TVA à HMRC"
+    "submit": "Soumettre la déclaration de TVA à HMRC",
+    "csvTitle": "Importer vos chiffres",
+    "csvBody": "Si vous tenez votre TVA dans un tableur ou un autre logiciel, exportez la déclaration en CSV et importez-la ici. Il faut une ligne par case.",
+    "csvUpload": "Importer un CSV",
+    "csvReplace": "Importer un autre fichier",
+    "csvTemplate": "Télécharger le modèle",
+    "csvDone": "Chiffres importés depuis {file}. Vérifiez-les ci-dessous.",
+    "csvTyping": "HMRC n’autorise pas à saisir ou coller des chiffres provenant d’un autre logiciel. Importez plutôt le fichier.",
+    "csvNoBoxes": "Aucune case de TVA trouvée dans ce fichier. Utilisez le modèle.",
+    "csv_missing": "La case {n} manque dans le fichier.",
+    "csv_repeated": "La case {n} apparaît plusieurs fois dans le fichier.",
+    "csv_notANumber": "Le montant de la case {n} n’est pas un nombre.",
+    "csv_wholePounds": "La case {n} doit être en livres entières.",
+    "csv_mismatch": "La case {n} du fichier ne correspond pas aux autres. Vérifiez vos chiffres."
   },
   "reconcileChat": {
     "greeting": "Bonjour ! Je peux vous aider à classer vos opérations. Essayez « marque tous les paiements Stripe comme recettes professionnelles » ou « tout ce qui vient d’Amazon est une dépense professionnelle ».",

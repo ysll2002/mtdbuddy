@@ -1502,7 +1502,20 @@
     "box8": "向欧盟成员国供货总额（不含 VAT）",
     "box9": "从欧盟成员国购入总额（不含 VAT）",
     "submitting": "正在提交给 HMRC……",
-    "submit": "向 HMRC 提交 VAT 申报"
+    "submit": "向 HMRC 提交 VAT 申报",
+    "csvTitle": "导入数字",
+    "csvBody": "如果你的 VAT 记录在表格或其他软件里，请把申报数字导出为 CSV 文件，再上传到这里。每一栏占一行。",
+    "csvUpload": "上传 CSV",
+    "csvReplace": "换一个文件",
+    "csvTemplate": "下载模板",
+    "csvDone": "已从 {file} 导入数字，请在下面核对。",
+    "csvTyping": "HMRC 不允许把其他软件里的数字手动输入或粘贴进来，请改为上传文件。",
+    "csvNoBoxes": "文件里没有找到 VAT 栏目，请使用模板。",
+    "csv_missing": "文件里缺少第 {n} 栏。",
+    "csv_repeated": "第 {n} 栏在文件里出现了多次。",
+    "csv_notANumber": "第 {n} 栏的金额不是数字。",
+    "csv_wholePounds": "第 {n} 栏必须是整数英镑。",
+    "csv_mismatch": "文件里的第 {n} 栏和其他栏对不上，请检查数字。"
   },
   "reconcileChat": {
     "greeting": "你好！我可以帮你给交易分类。试试「把所有 Stripe 收款标为营业收入」或「Amazon 的都是营业支出」。",
