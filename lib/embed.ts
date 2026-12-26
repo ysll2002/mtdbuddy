@@ -23,6 +23,35 @@ export function isEmbedPath(pathname: string | null | undefined): boolean {
 
 export const DEADLINE_EMBED_PATH = `${EMBED_PREFIX}/mtd-deadline`;
 
+/** Mileage calculator widget (E-261226-07). Taller: it has a form in it. */
+export const MILEAGE_EMBED_PATH = `${EMBED_PREFIX}/mileage`;
+export const MILEAGE_EMBED_HEIGHT = 680;
+
+export function mileageEmbedSnippet(origin: string): string {
+  return `<iframe
+  src="${origin}${MILEAGE_EMBED_PATH}"
+  title="Self-employed mileage calculator"
+  width="100%"
+  height="${MILEAGE_EMBED_HEIGHT}"
+  style="border:1px solid #DDD5C8;border-radius:16px;max-width:560px"
+  loading="lazy"
+></iframe>`;
+}
+
+/** The site doing the embedding, from the framing document's `Referer`: which
+ *  site, never which page. Our own preview on /tools/embed does not count. */
+export function embeddingHost(referer: string | null): string | null {
+  if (!referer) return null;
+  try {
+    const { hostname } = new URL(referer);
+    if (hostname === 'mtdbuddy.com' || hostname.endsWith('.mtdbuddy.com')) return null;
+    if (hostname === 'localhost' || hostname === '127.0.0.1') return null;
+    return hostname.slice(0, 120);
+  } catch {
+    return null;
+  }
+}
+
 /** Height that fits the widget's tallest state — mandate live, with a quarter
  *  name, a date and a day count — without an internal scrollbar. */
 export const DEADLINE_EMBED_HEIGHT = 190;

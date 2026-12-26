@@ -204,6 +204,12 @@ export default function ToolsPage() {
           <Link href="/mileage-allowance-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out your mileage claim</Link>
           {' '}at the 2026/27 rate of 55p.
           <br />
+          Work from home?{' '}
+          <Link href="/working-from-home-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>See what you can claim</Link>.
+          <br />
+          Not sure you need Making Tax Digital?{' '}
+          <Link href="/mtd-exemption-checker" style={{ color: '#A04E1C', fontWeight: 600 }}>Check if you are exempt</Link>.
+          <br />
           Accountant or bookkeeper?{' '}
           <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Write your clients a Making Tax Digital letter</Link>
           {' '}with the right dates already filled in, or{' '}

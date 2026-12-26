@@ -13,21 +13,23 @@ const VEHICLES: { key: Vehicle; label: string }[] = [
 ];
 const gbp = (n: number) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-export default function MileageCalculator() {
+/** `embedded`: shown inside someone else's page, where we promise to record
+ *  nothing about the reader, and where there is only room for one column. */
+export default function MileageCalculator({ embedded = false }: { embedded?: boolean }) {
   const [year, setYear] = useState<MileageYear>(2026);
   const [vehicle, setVehicle] = useState<Vehicle>('car');
   const [miles, setMiles] = useState('');
   const started = useRef(false);
   const completed = useRef(false);
 
-  const start = () => { if (!started.current) { started.current = true; trackClient('tool_started', { tool: 'mileage' }); } };
+  const start = () => { if (!embedded && !started.current) { started.current = true; trackClient('tool_started', { tool: 'mileage' }); } };
   const n = Number(miles.replace(/[^0-9.]/g, ''));
   const valid = miles.trim() !== '' && Number.isFinite(n) && n > 0;
   const claim = mileageClaim(year, vehicle, valid ? n : 0);
   const rate = MILEAGE_RATES[year][vehicle];
 
   // Counted once, when the reader leaves the miles box with an answer showing.
-  const done = () => { if (valid && !completed.current) { completed.current = true; trackClient('tool_completed', { tool: 'mileage', vehicle, year }); } };
+  const done = () => { if (!embedded && valid && !completed.current) { completed.current = true; trackClient('tool_completed', { tool: 'mileage', vehicle, year }); } };
 
   const radios = <T extends string | number>(name: string, legend: string, options: { key: T; label: string }[], value: T, set: (v: T) => void) => (
     <fieldset>
@@ -43,7 +45,7 @@ export default function MileageCalculator() {
   );
 
   return (
-    <div className="grid md:grid-cols-2 gap-6 p-5 sm:p-7 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
+    <div className={embedded ? 'grid gap-5' : 'grid md:grid-cols-2 gap-6 p-5 sm:p-7 rounded-2xl'} style={embedded ? undefined : { backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
       <form className="space-y-4" onSubmit={e => { e.preventDefault(); done(); }}>
         {radios('year', 'Tax year', YEARS, year, setYear)}
         {radios('vehicle', 'Vehicle', VEHICLES, vehicle, setVehicle)}

@@ -3,12 +3,13 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { trackClient } from '@/components/PageViewTracker';
 
-// Would an individual pay for an extra? (E-261221-10.) Interest only: nothing
+// Would an individual pay for an extra? (E-261221-10; setup_call is E-261226-10.) Interest only: nothing
 // here exists yet, nothing is charged, and no contact details are taken.
 // Filing stays free, and nothing that is free today may move into this list.
 const ADDONS = [
-  { key: 'priority_support', price: 4, name: 'Priority support', per: 'a month', body: 'A reply from a person within one working day, all year.' },
-  { key: 'annual_report', price: 9, name: 'Yearly report', per: 'a year', body: 'Your year’s income, expenses and submissions in one tidy PDF for your files or a lender.' },
+  { key: 'setup_call', exp: 'E-261226-10', price: 25, name: 'One-to-one setup', per: 'once', body: 'A 30-minute call with a person. We go through connecting to HMRC and your first quarterly update together.' },
+  { key: 'priority_support', exp: 'E-261221-10', price: 4, name: 'Priority support', per: 'a month', body: 'A reply from a person within one working day, all year.' },
+  { key: 'annual_report', exp: 'E-261221-10', price: 9, name: 'Yearly report', per: 'a year', body: 'Your year’s income, expenses and submissions in one tidy PDF for your files or a lender.' },
 ];
 
 export default function AddonInterest() {
@@ -32,7 +33,7 @@ export default function AddonInterest() {
                 <button
                   type="button"
                   disabled={done}
-                  onClick={() => { trackClient('addon_interest', { addon: a.key, price: a.price, exp: 'E-261221-10' }); setChosen(c => [...c, a.key]); }}
+                  onClick={() => { trackClient('addon_interest', { addon: a.key, price: a.price, exp: a.exp }); setChosen(c => [...c, a.key]); }}
                   className="inline-flex items-center justify-center gap-1.5 px-5 rounded-full text-sm font-semibold flex-shrink-0"
                   style={{ minHeight: '44px', border: '1.5px solid #1C1208', color: done ? '#2F5232' : '#1C1208', backgroundColor: 'transparent' }}
                 >

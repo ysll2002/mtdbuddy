@@ -15,7 +15,7 @@ export const revalidate = 3600;
 const CANONICAL = 'https://mtdbuddy.com/es/making-tax-digital';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Making Tax Digital en español: guía para autónomos | MTD Buddy' },
+  title: { absolute: 'Making Tax Digital en español: guía | MTD Buddy' },
   description: 'Making Tax Digital (MTD) en el Reino Unido, explicado en español: quién debe usarlo, cuándo empieza, las fechas límite y cómo declarar gratis.',
   alternates: { canonical: CANONICAL },
   openGraph: { type: 'article', url: CANONICAL, locale: 'es_ES', title: 'Making Tax Digital en español: guía para autónomos', description: 'Quién debe usarlo, cuándo empieza, fechas límite y cómo declarar gratis.' },

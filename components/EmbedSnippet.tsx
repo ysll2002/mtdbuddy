@@ -13,11 +13,11 @@ import { trackClient } from './PageViewTracker';
 // somebody has actually published the page they pasted it into, which can be
 // days later.
 
-export default function EmbedSnippet({ snippet }: { snippet: string }) {
+export default function EmbedSnippet({ snippet, tool = 'mtd_deadline' }: { snippet: string; tool?: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
-    trackClient('share_copy', { tool: 'mtd_deadline', channel: 'embed_snippet' });
+    trackClient('share_copy', { tool, channel: 'embed_snippet' });
     try {
       await navigator.clipboard.writeText(snippet);
       setCopied(true);
