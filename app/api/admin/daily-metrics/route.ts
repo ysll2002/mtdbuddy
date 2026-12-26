@@ -447,6 +447,8 @@ const TOOLS: { key: string; path: string }[] = [
   { key: 'mileage',             path: '/mileage-allowance-calculator' },
   { key: 'client_letter',       path: '/tools/mtd-client-letter' },
   { key: 'client_fee',          path: '/tools/mtd-client-fee-calculator' },
+  { key: 'home_office',         path: '/working-from-home-calculator' },
+  { key: 'exemption',           path: '/mtd-exemption-checker' },
 ];
 
 const TOOL_PAGES = ['/tools', ...TOOLS.map(t => t.path)];

@@ -327,7 +327,7 @@ export default async function MtdSoftware() {
                 },
                 {
                   q: 'Can I import my bank statements?',
-                  a: 'Yes. Download a CSV statement from your bank\'s website or app — Barclays, Lloyds, HSBC, NatWest, Santander, Nationwide, Monzo, Starling, Revolut, Tide and most others offer one — and import it on the Records page. MTD Buddy does not connect to your bank account.',
+                  a: 'Yes. Download a CSV statement from your bank\'s website or app — Barclays, Lloyds, HSBC, NatWest, Santander, Nationwide, Monzo, Starling, Revolut, Tide and most others offer one — and upload it when you fill in your quarterly update. MTD Buddy does not connect to your bank account.',
                 },
                 {
                   q: 'What if I already use accounting software?',
@@ -343,6 +343,29 @@ export default async function MtdSoftware() {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* Guides for one trade or language. Without these links the pages are
+            reachable only from the sitemap. */}
+        <section className="py-12 sm:py-16">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6">
+            <h2 style={{ fontFamily: display, fontSize: 'clamp(1.5rem, 3.5vw, 2rem)', fontWeight: 700, color: '#1C1208', marginBottom: '1rem' }}>Guides for your situation</h2>
+            <ul className="grid sm:grid-cols-2 gap-x-8" style={{ listStyle: 'none', padding: 0 }}>
+              {[
+                ['/how-to-sign-up-for-making-tax-digital', 'How to sign up on GOV.UK'],
+                ['/mtd-exemption-checker', 'Check if you are exempt'],
+                ['/mtd-for-cis-subcontractors', 'CIS subcontractors'],
+                ['/mtd-for-drivers', 'Taxi and delivery drivers'],
+                ['/landlord-tax-software', 'Landlords'],
+                ['/mtd-software-for-bookkeepers', 'Bookkeepers'],
+                ['/zh/making-tax-digital', '中文指南'],
+                ['/es/making-tax-digital', 'Guía en español'],
+                ['/pl/making-tax-digital', 'Poradnik po polsku'],
+              ].map(([href, label]) => (
+                <li key={href}><Link href={href} className="block py-2.5 text-sm sm:text-base font-medium" style={{ color: '#A04E1C' }}>{label}</Link></li>
+              ))}
+            </ul>
           </div>
         </section>
 

@@ -5,6 +5,7 @@ import { pageTitle } from '@/lib/seo-meta';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import TrackedCta from '@/components/TrackedCta';
+import TrackedAnchor from '@/components/TrackedAnchor';
 import FaqSection, { type Faq } from '@/components/FaqSection';
 import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT } from '@/lib/pricing';
 import FirmCostCalculator from './FirmCostCalculator';
@@ -119,6 +120,9 @@ export default function ForAccountantsPage() {
               <FirmCostCalculator />
               <p className="text-sm mt-4" style={{ color: '#4A4035', lineHeight: 1.6 }}>
                 Nothing is charged today. We will email you at least 30 days before billing starts.
+              </p>
+              <p className="text-sm mt-3" style={{ color: '#4A4035', lineHeight: 1.6 }}>
+                More than 50 clients? <TrackedAnchor href="mailto:hello@mtdbuddy.com?subject=MTD%20Buddy%20quote%20for%20our%20firm&body=Firm%20name%3A%0ANumber%20of%20MTD%20clients%3A%0ASoftware%20you%20use%20now%3A" placement="firm_quote_firms" exp="E-261226-09" className="underline font-semibold" style={{ color: '#A04E1C' }}>Email us for a quote</TrackedAnchor>.
               </p>
               <AnnualInterest />
             </div>

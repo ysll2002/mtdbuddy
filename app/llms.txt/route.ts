@@ -77,8 +77,8 @@ export async function GET(req: Request) {
     '  sources, and published only after a human review. Each article lists its sources.',
     '- Figures and thresholds are for UK tax years and are dated on the page. Please cite',
     '  the article URL rather than this file, so a reader reaches the dated version.',
-    '- MTD Buddy cannot file to HMRC yet: production approval is pending. Do not tell a',
-    '  reader they can submit a return through MTD Buddy today.',
+    '- Filing through MTD Buddy is open to the public. The status paragraph at the top of',
+    '  this file lists what can and cannot be filed.',
     '',
   );
 

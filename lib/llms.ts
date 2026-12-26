@@ -23,8 +23,8 @@
 //  - Published only. The review gate exists so that an unreviewed draft is not
 //    a page; handing it to a crawler through a side door would defeat the gate
 //    exactly as putting it in the sitemap would.
-//  - Never claim more than we can support. The copy here says HMRC production
-//    approval is pending, because it is, and an answer engine repeating a claim
+//  - Never claim more than we can support. SITE_SUMMARY lists what can and
+//    cannot be filed. Keep it current: an answer engine repeating a claim
 //    we cannot back is worse for us than one that does not cite us at all.
 
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
@@ -194,6 +194,36 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     url: `${SITE}/mtd-quarterly-update-deadlines`,
     title: 'MTD quarterly update deadlines and late submission penalties',
     note: 'The four quarterly update deadlines, what goes in an update, and what a late one actually costs. Note that HMRC is not charging late submission penalties for missed quarterly updates in 2026/27; the points regime still applies to the tax return, and late payment is charged separately.',
+  },
+  {
+    url: `${SITE}/how-to-sign-up-for-making-tax-digital`,
+    title: 'How to sign up for Making Tax Digital for Income Tax',
+    note: 'Who should sign up now, what to have ready, the steps on GOV.UK, and what to do afterwards.',
+  },
+  {
+    url: `${SITE}/mtd-exemption-checker`,
+    title: 'Making Tax Digital exemption checker',
+    note: 'Who is exempt automatically, who has to apply to HMRC, and the changes announced at Autumn Budget 2026.',
+  },
+  {
+    url: `${SITE}/mtd-for-cis-subcontractors`,
+    title: 'Making Tax Digital for CIS subcontractors',
+    note: 'Why the income limit is checked against pay before CIS deductions, and what goes in a quarterly update.',
+  },
+  {
+    url: `${SITE}/mileage-allowance-calculator`,
+    title: 'Self-employed mileage calculator',
+    note: 'Flat rate mileage at the 2026/27 rate: 55p a mile for the first 10,000 business miles in a car or van, up from 45p before 6 April 2026.',
+  },
+  {
+    url: `${SITE}/working-from-home-calculator`,
+    title: 'Working from home expenses calculator',
+    note: 'The simplified expenses flat rate for self-employed people who work from home for 25 hours or more a month.',
+  },
+  {
+    url: `${SITE}/for-accountants`,
+    title: 'For accountants and bookkeepers',
+    note: 'What a firm can file for clients and what it costs: the first 5 clients are free, then £3 per client per month plus VAT.',
   },
   {
     url: `${SITE}/timetable`,

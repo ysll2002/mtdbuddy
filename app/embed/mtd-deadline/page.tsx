@@ -3,6 +3,7 @@ import { headers } from 'next/headers';
 import { getMtdStatus } from '@/lib/mtd-status';
 import { track, EVENTS } from '@/lib/analytics';
 import { botProps } from '@/lib/bot-detection';
+import { embeddingHost } from '@/lib/embed';
 
 // The widget other people put on their own pages.
 //
@@ -26,23 +27,6 @@ export const metadata: Metadata = {
   // supposed to earn.
   robots: { index: false, follow: false },
 };
-
-/** The site doing the embedding, from the framing document's `Referer`. The
- *  default referrer policy sends the origin cross-site, which is exactly the
- *  granularity we want: which site, never which page of someone's CMS. */
-function embeddingHost(referer: string | null): string | null {
-  if (!referer) return null;
-  try {
-    const { hostname } = new URL(referer);
-    // Our own pages framing the widget — the preview on /tools/embed — are not
-    // backlinks and must not be counted as ones.
-    if (hostname === 'mtdbuddy.com' || hostname.endsWith('.mtdbuddy.com')) return null;
-    if (hostname === 'localhost' || hostname === '127.0.0.1') return null;
-    return hostname.slice(0, 120);
-  } catch {
-    return null;
-  }
-}
 
 export default async function MtdDeadlineEmbed() {
   const status = getMtdStatus();
