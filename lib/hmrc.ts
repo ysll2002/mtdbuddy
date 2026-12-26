@@ -415,11 +415,21 @@ export async function getObligations(
   token: string,
   typeOfBusiness: 'self-employment' | 'uk-property' = 'self-employment',
 ): Promise<Obligation[]> {
-  const data = await hmrcFetch(
-    `/obligations/details/${nino}/income-and-expenditure?typeOfBusiness=${typeOfBusiness}`,
-    token,
-    { headers: { Accept: 'application/vnd.hmrc.3.0+json' } },
-  );
+  let data;
+  try {
+    data = await hmrcFetch(
+      `/obligations/details/${nino}/income-and-expenditure?typeOfBusiness=${typeOfBusiness}`,
+      token,
+      { headers: { Accept: 'application/vnd.hmrc.3.0+json' } },
+    );
+  } catch (err) {
+    // HMRC answers 404 NO_OBLIGATIONS_FOUND when the person has no business of
+    // this type, e.g. a landlord with no self-employment. That is an empty
+    // list, not a failure: throwing here stopped the task list before it asked
+    // about property, so landlords saw only an error (2026-12-26).
+    if (err instanceof HmrcApiError && err.status === 404 && err.code === 'NO_OBLIGATIONS_FOUND') return [];
+    throw err;
+  }
   // Obligations API 3.0 sends status in lower case ("open" / "fulfilled").
   // Normalise it so every caller can compare against 'Open' / 'Fulfilled'.
   const allObs: Obligation[] = data.obligations?.flatMap(
