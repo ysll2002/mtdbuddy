@@ -2,7 +2,17 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-25（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-26（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-26，增长 agent）
+- **Production = main `5e994b0`**（PR #239 发布 #238；#241 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
+- 目标：近 30 天真实注册 **15**，计划线 30 → 🔴 50%；收入 £0（计划线 £0）→ 🟡。近 7 天访客 141、注册 6、连 HMRC 6、申报 0。真实事务所 0。预算已花 £0。
+- 新页面：/how-to-sign-up-for-making-tax-digital、/mtd-exemption-checker、/mtd-for-cis-subcontractors、/working-from-home-calculator、/mtd-software-for-bookkeepers、/pl/making-tax-digital、/embed/mileage。都没人看过排版。
+- llms.txt 之前一直写「不能报税」，已改。以后上新功能时也要查 `app/llms.txt/route.ts` 和 `lib/llms.ts`。
+- VAT 表格导入（stg-038）：草稿 PR #240，未合并。缺 sandbox 实测（测试账号没有 VAT 号）和浏览器预览 → O-26。worktree `easytax-wt-vatcsv`。
+- 等点头：M-1（Professional Builder 投稿，Gmail 草稿）。
+- 12-27 要做：看 hello@ 收到的两封样信（12-28 08:30 UTC 发用户，约 25 个真实用户）；核对 X 12-26 10:00、小红书 11:00 有没有发出。12-28 复盘 E-261218-Q1、E-261221-01、E-261221-02。
+- HMRC：没有新来信。production 的 Calculations 9.0 和 CIS 3.0 仍在等（ULJ714）。
 
 ## 最新（2026-12-25，增长 agent）
 - **Production = main `bc447a4`**（PR #236 发布 #235 邮件分文案 + 工具统计；之前 #233 发布 #232；#237 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
