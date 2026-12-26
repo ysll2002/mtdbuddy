@@ -88,6 +88,7 @@ export async function GET() {
   const nino = hmrc.nino ?? (process.env.HMRC_ENV !== 'production' ? 'GW460330D' : null);
   const tasks: Task[] = [];
   let paymentsSource: 'hmrc' | 'reminder' = 'reminder';
+  let propertyFailed = false;
 
   try {
     const token = await getValidToken(profileId);
@@ -172,6 +173,7 @@ export async function GET() {
           });
         }
       } catch (err) {
+        propertyFailed = true;
         console.warn('[tasks] UK property obligations unavailable:', err instanceof Error ? err.message.slice(0, 200) : err);
       }
     }
@@ -197,6 +199,17 @@ export async function GET() {
           });
         }
       } catch { /* VAT may not be set up */ }
+    }
+
+    // Connected, but HMRC lists no self-employment, UK property or VAT periods.
+    // Say so, rather than show a list with only the year-end task in it, which
+    // reads as "no quarterly updates to send".
+    if (nino && !tasks.some(t => t.type === 'quarterly_mtd' || t.type === 'sa_filing' || t.type === 'vat_return')) {
+      return NextResponse.json({
+        error: propertyFailed
+          ? 'HMRC did not return your property update periods. Please try again in a few minutes.'
+          : 'HMRC has no self-employment or UK property update periods for you yet. If you signed up for Making Tax Digital for Income Tax recently, check that each business is listed in your HMRC online account, then try again. You can also email hello@mtdbuddy.com and we will help.',
+      }, { status: 502 });
     }
 
     // ── Self Assessment payments ─────────────────────────────────────────────
