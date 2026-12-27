@@ -201,6 +201,21 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     note: 'Who should sign up now, what to have ready, the steps on GOV.UK, and what to do afterwards.',
   },
   {
+    url: `${SITE}/tax-return-january-2027-and-mtd`,
+    title: 'Making Tax Digital and the 31 January 2027 tax return',
+    note: 'People who joined in April 2026 still send a 2025/26 Self Assessment return in the usual way by 31 January 2027. MTD Buddy does not file that return; it files the 2026/27 quarterly updates.',
+  },
+  {
+    url: `${SITE}/mtd-april-2027`,
+    title: 'Making Tax Digital from April 2027 (£30,000 limit)',
+    note: 'Who starts on 6 April 2027, how qualifying income is worked out with examples, and what to do before then.',
+  },
+  {
+    url: `${SITE}/hmrc-mtd-error-messages`,
+    title: 'HMRC Making Tax Digital error messages explained',
+    note: 'What common Income Tax error codes mean for the taxpayer and how to fix each one.',
+  },
+  {
     url: `${SITE}/mtd-exemption-checker`,
     title: 'Making Tax Digital exemption checker',
     note: 'Who is exempt automatically, who has to apply to HMRC, and the changes announced at Autumn Budget 2026.',

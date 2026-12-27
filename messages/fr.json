@@ -777,6 +777,7 @@
     "notEndedTitle": "Ce trimestre n’est pas encore terminé",
     "periodNotEnded": "Ce trimestre se termine le {end}. L’envoi standard est possible à partir du {opens}. Vous pouvez continuer à ajouter des écritures d’ici là.",
     "opensOn": "Envoi possible à partir du {date}",
+    "earlyNotAcceptedYet": "HMRC n’accepte pas encore cette mise à jour : rien n’a été déclaré. Vos montants sont enregistrés. Réessayez demain, ou envoyez-la à partir du {opens}, une fois la période terminée.",
     "hmrcRejected": "HMRC n’a pas accepté cette mise à jour : rien n’a été déclaré.",
     "hmrcSaid": "Réponse de HMRC : « {message} »{code}.",
     "hmrcRef": "Si vous nous contactez ou contactez HMRC, indiquez la référence {ref}.",

@@ -26,8 +26,16 @@ export default function FeeCalculator() {
   const cost = hours * num('rate') + num('software') * 12;
   const fee = cost * (1 + num('margin') / 100);
 
+  const quote = `Making Tax Digital for Income Tax: our fee\n\nFrom your first tax year in Making Tax Digital, HMRC wants four quarterly updates and a tax return after the year ends. Our fee to prepare and send them is ${gbp(fee / 12)} a month (${gbp(fee)} a year), before VAT. It includes the software.\n\nWe will ask you for your income and expenses before each deadline: 7 August, 7 November, 7 February and 7 May.`;
+  const [copied, setCopied] = useState<'' | 'yes' | 'no'>('');
+  const copyQuote = async () => {
+    trackClient('tool_completed', { tool: 'client_fee', action: 'copy_quote', exp: 'E-261227-07' });
+    try { await navigator.clipboard.writeText(quote); setCopied('yes'); } catch { setCopied('no'); }
+  };
+
   const change = (k: Key, value: string) => {
     if (!started.current) { started.current = true; trackClient('tool_started', { tool: 'client_fee' }); }
+    setCopied('');
     setV(s => ({ ...s, [k]: value }));
   };
   const done = () => { if (started.current && !completed.current) { completed.current = true; trackClient('tool_completed', { tool: 'client_fee' }); } };
@@ -51,6 +59,10 @@ export default function FeeCalculator() {
           ))}
         </dl>
         <p className="text-xs mt-4" style={{ color: '#6B6256' }}>Before VAT. The starting numbers are examples. Replace them with your own.</p>
+        <button type="button" onClick={copyQuote} className="mt-4 px-5 rounded-full text-sm font-semibold" style={{ minHeight: '44px', border: '1.5px solid #1C1208', color: '#1C1208', backgroundColor: 'transparent' }}>
+          {copied === 'yes' ? 'Copied' : 'Copy as a quote for your client'}
+        </button>
+        {copied === 'no' && <p className="text-xs mt-2" style={{ color: '#4A4035', whiteSpace: 'pre-wrap' }}>Your browser blocked copying. Select this text instead:{'\n\n'}{quote}</p>}
       </div>
     </div>
   );

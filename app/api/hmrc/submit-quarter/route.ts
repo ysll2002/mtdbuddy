@@ -25,7 +25,22 @@ const missingObligation = () => NextResponse.json({
 // HMRC's support team can look up. The quarter page shows this in the
 // customer's language from `code`, `hmrcCode` and `hmrcMessage`; `error` is
 // the English text for any other caller.
-function hmrcFailure(err: unknown) {
+function hmrcFailure(err: unknown, periodEndDate?: string) {
+  // HMRC's early window is not open yet. Its own message does not say when to
+  // come back, so give the one date that is certain: the day after the period.
+  if (err instanceof HmrcApiError && err.code === 'RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED' && periodEndDate) {
+    const opensOn = submissionOpensOn(periodEndDate);
+    return NextResponse.json({
+      error: `HMRC is not accepting this update yet, so nothing has been filed. Your figures are saved. Try again tomorrow, or send it from ${opensOn}, after the period ends.`,
+      code: 'EARLY_NOT_ACCEPTED_YET',
+      periodEndDate,
+      opensOn,
+      hmrcStatus: err.status,
+      hmrcCode: err.code,
+      hmrcMessage: err.hmrcMessage,
+      correlationId: err.correlationId,
+    }, { status: 422 });
+  }
   if (err instanceof HmrcApiError) {
     const parts = ['HMRC did not accept this update, so nothing has been filed.'];
     if (err.hmrcMessage || err.code) parts.push(`HMRC said: "${err.hmrcMessage ?? err.code}"${err.hmrcMessage && err.code ? ` (${err.code})` : ''}.`);
@@ -123,7 +138,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(await submitAsAgent(profileId, ctx, body, check.recordIds, figures, filingTiming));
     } catch (err) {
       if (err instanceof AgentError) return NextResponse.json({ error: err.message, code: err.code }, { status: err.status });
-      return hmrcFailure(err);
+      return hmrcFailure(err, end);
     }
   }
 
@@ -184,6 +199,6 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, result, cumulative: figures.cumulative, sent: figures.send });
   } catch (err) {
-    return hmrcFailure(err);
+    return hmrcFailure(err, end);
   }
 }

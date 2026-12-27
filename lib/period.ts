@@ -29,9 +29,17 @@ export function periodHasEnded(periodEnd: string, today: string = ukToday()): bo
   return periodEnd < today;
 }
 
-/** HMRC permits early filing when no further transactions are expected. */
+/**
+ * HMRC permits early filing when no further transactions are expected.
+ * GOV.UK says "up to 10 days before the end of the update period" and does not
+ * say how the days are counted. On 26 December 2026, exactly 10 days before a
+ * period ending 5 January, HMRC refused a real update twice with
+ * RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED, so we open the day after. That
+ * HMRC accepts day 9 is inferred, not confirmed: the quarter page still has to
+ * handle the refusal (EARLY_NOT_ACCEPTED_YET).
+ */
 export function earlySubmissionOpensOn(periodEnd: string): string {
-  return addDays(periodEnd, -10);
+  return addDays(periodEnd, -9);
 }
 
 export function isEarlySubmissionWindow(periodEnd: string, today: string = ukToday()): boolean {

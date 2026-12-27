@@ -58,7 +58,7 @@ export default function SendEarlyPage() {
           </h1>
           <p className="text-base sm:text-lg" style={{ color: '#4A4035', lineHeight: 1.7 }}>
             <strong style={{ color: '#1C1208' }}>Yes, up to 10 days before the period ends</strong>, as long as you do not expect any more income or expenses in that period.
-            The update for the period ending {next.end} can go from <strong style={{ color: '#1C1208' }}>{next.early}</strong>. It is due by {next.due}.
+            For the period ending {next.end}, the first day to try is <strong style={{ color: '#1C1208' }}>{next.early}</strong>. It is due by {next.due}.
           </p>
 
           <div className="mt-8"><StartFreeCard placement="send_early" /></div>
@@ -83,6 +83,13 @@ export default function SendEarlyPage() {
               </tbody>
             </table>
           </div>
+
+          <h2 className="mt-12 mb-3" style={{ fontFamily: display, fontSize: '1.5rem', fontWeight: 700 }}>If HMRC says it is too early</h2>
+          <p style={{ color: '#4A4035', lineHeight: 1.7 }}>
+            Software may show the error <strong>&ldquo;Cannot submit data more than 10 days before end of Period&rdquo;</strong> (RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED). Nothing has been filed and there is no penalty.
+            GOV.UK does not say how the 10 days are counted. On 26 December 2026, exactly 10 days before a period ending 5 January, we saw HMRC refuse an update, so the table starts one day later.
+            If you get the error, try again the next day, or wait until the period has ended.
+          </p>
 
           <h2 className="mt-12 mb-3" style={{ fontFamily: display, fontSize: '1.5rem', fontWeight: 700 }}>When it makes sense</h2>
           <p style={{ color: '#4A4035', lineHeight: 1.7 }}>
