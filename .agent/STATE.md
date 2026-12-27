@@ -2,7 +2,17 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-26（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-27（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-27，增长 agent）
+- **Production = main `a00ae4a`**（PR #246 发布 #245；#247 同步回 staging；无迁移 / env 改动）。冒烟通过，0 运行时错误。
+- **第一次真实报税被拒**：12-26 23:47，1 位用户提交 2 次，HMRC 都回 `RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED`。那天正好是期末（1-05）前第 10 天。`lib/period.ts` 改成期末前 9 天（12-27）开放；再被拒时返回 `EARLY_NOT_ACCEPTED_YET`，页面用 7 种语言说明。**HMRC 第 9 天收不收是推断，没有证实**。sandbox 不检查真实天数。
+- 12-28 08:30 UTC 的邮件照发（约 26 人），文案改成「可以试着提交」。没有再发样信，只核对了渲染出的文字。
+- 目标：近 30 天真实注册 **17**，计划线 32 → 🔴 53%；收入 £0 → 🟡。近 7 天访客 125、注册 8、连 HMRC 7、申报成功 0。真实事务所 0。预算已花 £0。
+- 12-24 至 12-26 新做的 14 个页面，真人访客都是 0。今天又加 3 页：/tax-return-january-2027-and-mtd、/hmrc-mtd-error-messages、/mtd-april-2027。都没人看过排版。
+- 等点头：M-1（Professional Builder）、M-2（看到报错的用户）、M-3（被拒的用户）、M-4（ByteStart）、P-1（X 更正）。
+- 12-28 要做：① 先查 `hmrc_api_log` 有没有自雇 PUT，成功还是又被拒；又被拒就把开放日再往后移或关掉提前提交；② 看 08:30 邮件发了几封、退订几个；③ 核对 12-26 和 12-28 的 X、小红书定时帖；④ 复盘 E-261218-Q1、E-261221-01、E-261221-02。
+- HMRC：没有新来信。production 的 Calculations 9.0 和 CIS 3.0 仍在等（ULJ714）。
 
 ## 最新（2026-12-26，增长 agent）
 - **Production = main `064ce7f`**（21:50 PR #243 发布 #242：修复只有房产的房东看不到任务，HMRC sandbox 测过；早上 #239 发布 #238。无迁移 / env 改动）。冒烟通过，0 运行时错误。
