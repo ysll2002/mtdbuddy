@@ -10,6 +10,7 @@ import FaqSection, { type Faq } from '@/components/FaqSection';
 import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT } from '@/lib/pricing';
 import FirmCostCalculator from './FirmCostCalculator';
 import AnnualInterest from './AnnualInterest';
+import FirmAddonInterest from './FirmAddonInterest';
 
 // The page an accounting firm lands on (E-261222-07). Until 2026-12-22 "For
 // agents" in the header went straight to a sign-in form, which 7 visitors a
@@ -128,6 +129,8 @@ export default function ForAccountantsPage() {
             </div>
           </div>
         </section>
+
+        <FirmAddonInterest />
 
         <section className="pb-14 sm:pb-20">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
