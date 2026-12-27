@@ -354,6 +354,9 @@ export default async function MtdSoftware() {
             <ul className="grid sm:grid-cols-2 gap-x-8" style={{ listStyle: 'none', padding: 0 }}>
               {[
                 ['/how-to-sign-up-for-making-tax-digital', 'How to sign up on GOV.UK'],
+                ['/tax-return-january-2027-and-mtd', 'Your January 2027 tax return and MTD'],
+                ['/mtd-april-2027', 'Starting in April 2027'],
+                ['/hmrc-mtd-error-messages', 'HMRC error messages'],
                 ['/mtd-exemption-checker', 'Check if you are exempt'],
                 ['/mtd-for-cis-subcontractors', 'CIS subcontractors'],
                 ['/mtd-for-drivers', 'Taxi and delivery drivers'],

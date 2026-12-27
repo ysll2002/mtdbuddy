@@ -777,6 +777,7 @@
     "notEndedTitle": "この四半期はまだ終わっていません",
     "periodNotEnded": "この四半期は {end} に終了します。通常の提出は {opens} からです。それまで記録を追加できます。",
     "opensOn": "{date} から提出できます",
+    "earlyNotAcceptedYet": "HMRC はまだこの更新を受け付けていないため、何も提出されていません。金額は保存されています。明日もう一度試すか、期間終了後の {opens} 以降に送信してください。",
     "hmrcRejected": "HMRC がこの申告を受け付けなかったため、何も提出されていません。",
     "hmrcSaid": "HMRC の回答：「{message}」{code}。",
     "hmrcRef": "当社または HMRC に問い合わせる際は、参照番号 {ref} をお伝えください。",

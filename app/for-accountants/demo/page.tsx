@@ -5,6 +5,7 @@ import { pageTitle } from '@/lib/seo-meta';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import TrackedCta from '@/components/TrackedCta';
+import TrackedAnchor from '@/components/TrackedAnchor';
 import { getMtdStatus } from '@/lib/mtd-status';
 import { FIRM_FREE_CLIENTS } from '@/lib/pricing';
 import FirmDemo from './FirmDemo';
@@ -40,6 +41,9 @@ export default function FirmDemoPage() {
             Register your firm <ArrowRight size={16} aria-hidden />
           </TrackedCta>
         </section>
+        <p className="mt-6 text-sm sm:text-base" style={{ color: '#4A4035', lineHeight: 1.6 }}>
+          Want someone with you the first time? <TrackedAnchor href="mailto:hello@mtdbuddy.com?subject=Help%20adding%20our%20first%20clients&body=Firm%20name%3A%0ANumber%20of%20MTD%20clients%3A%0ADays%20and%20times%20that%20suit%20you%3A" placement="demo_setup_call" exp="E-261227-08" className="underline font-semibold" style={{ color: '#A04E1C' }}>Email us to book a free call</TrackedAnchor> and we will add your first 3 clients together.
+        </p>
         <p className="mt-8 text-sm" style={{ color: '#4A4035' }}>
           See <Link href="/for-accountants" style={{ color: '#A04E1C', fontWeight: 600 }}>what you can file and what it costs</Link>.
         </p>

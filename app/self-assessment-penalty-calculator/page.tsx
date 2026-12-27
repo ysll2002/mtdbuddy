@@ -16,6 +16,7 @@ import {
 } from '@/lib/sa-penalties';
 import SiteFooter from '@/components/SiteFooter';
 import ToolCrossLinks from '@/components/ToolCrossLinks';
+import JanuaryMtdLink from '@/components/JanuaryMtdLink';
 import { decodePenalty, encodePenalty, penaltyCard, toSearchParams } from '@/lib/share-results';
 
 const BASE: Metadata = {
@@ -334,6 +335,7 @@ export default async function PenaltyCalculatorPage({ searchParams }: { searchPa
           </Link>
           .
         </p>
+        <JanuaryMtdLink placement="sa_penalty" />
         <ToolCrossLinks current="sa_penalty" />
       </main>
       <SiteFooter />

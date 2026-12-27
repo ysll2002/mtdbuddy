@@ -6,6 +6,7 @@ import PaymentsOnAccountCalculator from '@/components/PaymentsOnAccountCalculato
 import { RULES_REVIEWED, HMRC_POA_URL, POA_THRESHOLD } from '@/lib/payments-on-account';
 import SiteFooter from '@/components/SiteFooter';
 import ToolCrossLinks from '@/components/ToolCrossLinks';
+import JanuaryMtdLink from '@/components/JanuaryMtdLink';
 import ShortAnswer from '@/components/ShortAnswer';
 import { decodePoa, encodePoa, poaCard, toSearchParams } from '@/lib/share-results';
 
@@ -306,6 +307,7 @@ export default async function PaymentsOnAccountPage({ searchParams }: { searchPa
           </Link>
           .
         </p>
+        <JanuaryMtdLink placement="payments_on_account" />
         <ToolCrossLinks current="payments_on_account" />
       </main>
       <SiteFooter />
