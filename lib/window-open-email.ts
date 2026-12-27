@@ -346,7 +346,8 @@ export function windowOpenHtml({
             </p>
             <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
               <strong>Finished for the period?</strong> If you don&rsquo;t expect any more income or expenses
-              before ${ended}, you can send a self-employment update now. Otherwise, send it after that date.
+              before ${ended}, you can try sending a self-employment update now: HMRC takes them up to 10 days
+              early. If HMRC says it is too soon, your figures stay saved and you can send after that date.
               Updates for rental income can be sent once the period has ended.
             </p>`;
   const savedCopy = `            <p style="margin:0 0 12px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">
@@ -357,8 +358,9 @@ export function windowOpenHtml({
               It is due by <strong>${quarter.deadlineLabel}</strong>. It has not been sent to HMRC yet.
             </p>
             <p style="margin:0 0 12px;font-size:15px;color:#4A4035;line-height:1.6">
-              <strong>Nothing more to add before ${ended}?</strong> You can send your self-employment update
-              now. Open it from your dashboard, check the figures, tick the box to confirm, and send.
+              <strong>Nothing more to add before ${ended}?</strong> You can try sending your self-employment
+              update now: HMRC takes them up to 10 days early. Open it from your dashboard, check the figures,
+              tick the box to confirm, and send. If HMRC says it is too soon, your figures stay saved.
             </p>
             <p style="margin:0 0 24px;font-size:15px;color:#4A4035;line-height:1.6">
               <strong>More income or expenses to come?</strong> Add them as they happen and send after

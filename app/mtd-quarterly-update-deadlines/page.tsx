@@ -158,7 +158,7 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
       q: 'Can I send a quarterly update before the period ends?',
       a:
         'Yes, up to 10 days before, as long as you do not expect any more income or expenses in that period. ' +
-        'For the period ending 5 January 2027 that means from 26 December 2026. If something does come in ' +
+        'For the period ending 5 January 2027, try from 27 December 2026: we saw HMRC refuse one on the 26th. If something does come in ' +
         'after you have sent it, you send the update again with the new totals. The deadline stays the same: ' +
         '7 February 2027.',
     },

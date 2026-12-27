@@ -777,6 +777,7 @@
     "notEndedTitle": "这个季度还没有结束",
     "periodNotEnded": "本期截至 {end}，常规提交从 {opens} 起开放。在此期间，你可以继续添加记录。",
     "opensOn": "{date} 起可以提交",
+    "earlyNotAcceptedYet": "HMRC 暂时还不接受这次更新，因此没有提交任何内容。你的数字已经保存。可以明天再试，或在本期结束后，从 {opens} 起提交。",
     "hmrcRejected": "HMRC 没有接受这次申报，因此没有提交任何内容。",
     "hmrcSaid": "HMRC 的回复：“{message}”{code}。",
     "hmrcRef": "联系我们或 HMRC 时，请提供参考号 {ref}。",

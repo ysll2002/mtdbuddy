@@ -42,6 +42,7 @@ function submitErrorText(data: SubmitError, t: ReturnType<typeof useTranslations
     return t('periodNotEnded', { end: fmtDate(data.periodEndDate), opens: fmtDate(data.opensOn) });
   }
   if (data.code === 'EARLY_SUBMISSION_CONFIRMATION_REQUIRED') return t('earlyConfirmNeeded');
+  if (data.code === 'EARLY_NOT_ACCEPTED_YET' && data.opensOn) return t('earlyNotAcceptedYet', { opens: fmtDate(data.opensOn) });
   if (data.code === 'HMRC_REJECTED') {
     const parts = [t('hmrcRejected')];
     const said = data.hmrcMessage ?? data.hmrcCode;

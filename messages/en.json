@@ -777,6 +777,7 @@
     "notEndedTitle": "This quarter has not ended yet",
     "periodNotEnded": "This quarter runs to {end}. Standard submission opens on {opens}. You can keep adding records in the meantime.",
     "opensOn": "You can submit from {date}",
+    "earlyNotAcceptedYet": "HMRC is not accepting this update yet, so nothing has been filed. Your figures are saved. Try again tomorrow, or send it from {opens}, after the period ends.",
     "hmrcRejected": "HMRC did not accept this update, so nothing has been filed.",
     "hmrcSaid": "HMRC said: “{message}”{code}.",
     "hmrcRef": "If you contact us or HMRC, quote reference {ref}.",
