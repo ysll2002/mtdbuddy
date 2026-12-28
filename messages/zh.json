@@ -777,6 +777,7 @@
     "notEndedTitle": "这个季度还没有结束",
     "periodNotEnded": "本期截至 {end}，常规提交从 {opens} 起开放。在此期间，你可以继续添加记录。",
     "opensOn": "{date} 起可以提交",
+    "multipleBusinesses": "HMRC 显示你有不止一个自雇生意，每个生意都要单独提交更新。MTD Buddy 暂时还不能把它们分开，因此没有向 HMRC 发送任何内容。我们正在处理这个问题。你的数字已经保存。",
     "earlyNotAcceptedYet": "HMRC 暂时还不接受这次更新，因此没有提交任何内容。你的数字已经保存。可以明天再试，或在本期结束后，从 {opens} 起提交。",
     "hmrcRejected": "HMRC 没有接受这次申报，因此没有提交任何内容。",
     "hmrcSaid": "HMRC 的回复：“{message}”{code}。",

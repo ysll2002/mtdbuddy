@@ -1,5 +1,6 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getBusinessDetails, submitQuarterlyUpdate, type QuarterlyData } from '@/lib/hmrc';
+import { submitQuarterlyUpdate, type QuarterlyData } from '@/lib/hmrc';
+import { soleSelfEmployment } from '@/lib/hmrc-business';
 import { AgentError, type AgentClient } from '@/lib/agent';
 import { saveQuarterFiling, type QuarterFilingTiming } from '@/lib/quarter-filing';
 
@@ -17,11 +18,10 @@ export async function submitAsAgent(
   const { client, token } = ctx;
   if (!client.nino) throw new AgentError('MISSING_NINO', 400, 'This client has no National Insurance number.');
 
-  let businessId = client.business_id;
-  if (!businessId) {
-    const se = (await getBusinessDetails(client.nino, token)).find(b => b.typeOfBusiness === 'self-employment');
-    businessId = se?.businessId ?? null;
-    if (!businessId) throw new AgentError('NO_SELF_EMPLOYMENT', 400, 'HMRC has no self-employment business for this client.');
+  // Throws when the client has several self-employment businesses.
+  const businessId = await soleSelfEmployment(client.nino, token);
+  if (!businessId) throw new AgentError('NO_SELF_EMPLOYMENT', 400, 'HMRC has no self-employment business for this client.');
+  if (businessId !== client.business_id) {
     await supabase.from('agent_clients').update({ business_id: businessId }).eq('id', client.id).eq('agent_user_id', agentUserId);
   }
 

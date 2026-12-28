@@ -389,7 +389,9 @@ export async function getBusinessDetails(nino: string, token: string) {
   const data = await hmrcFetch(
     `/individuals/business/details/${nino}/list`,
     token,
-    { headers: { Accept: 'application/vnd.hmrc.2.0+json' } },
+    // HMRC_SANDBOX_BUSINESS_SCENARIO=STATEFUL lists the test user's own test
+    // businesses, so several can be tested. Dropped in production.
+    { headers: { Accept: 'application/vnd.hmrc.2.0+json', ...testScenarioHeader(process.env.HMRC_SANDBOX_BUSINESS_SCENARIO) } },
   );
   return data.listOfBusinesses as {
     typeOfBusiness: string;
