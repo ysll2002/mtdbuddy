@@ -49,7 +49,7 @@ export default function April2027Page() {
         ['Tutor earning £19,000, with £13,000 of rent', '£32,000', 'Yes'],
         ['Couple sharing £50,000 of rent equally', '£25,000 each', 'No'],
       ]} /></div>
-      <p className="mt-3" style={guideText}>If a letting agent or co-owner only tells you your share after expenses, HMRC uses that figure. Some people are <Link href="/mtd-exemption-checker" style={guideLink}>exempt</Link>, whatever their income.</p>
+      <p className="mt-3" style={guideText}>If a letting agent or co-owner only tells you your share after expenses, HMRC uses that figure. See <Link href="/mtd-jointly-owned-property" style={guideLink}>joint property</Link>, or <Link href="/mtd-employed-and-self-employed" style={guideLink}>a job and a side business</Link>. Some people are <Link href="/mtd-exemption-checker" style={guideLink}>exempt</Link>, whatever their income.</p>
 
       <h2 className="mt-12 mb-3" style={guideH2}>What changes for you</h2>
       <ul className="space-y-2" style={{ ...guideText, listStyle: 'disc', paddingLeft: '1.25rem' }}>
