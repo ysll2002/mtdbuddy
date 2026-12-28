@@ -75,6 +75,7 @@ owner 2026-12-18 把 agent 改成**增长 agent**（RUNBOOK v3）：目标只有
 | stg-039 | 房产季度页加 CSV 上传（现在只能手填） | approved（12-28 发现；房东页之前写着可以上传，已改正） | MEDIUM（登录后的页面，要浏览器预览） | 房东上传 CSV → 按房产分类归好 → 数字自动填进季度页 | — | 复用 `CsvImport`，默认导入到 uk-property。手抄表格数字不算数字链接，所以表格用户现在用不了房产申报。要 owner 在对话里时预览再上 |
 | stg-040 | 报税提交失败时马上发提醒到 hello@（只含错误码和时间） | approved（分析日报 12-28 建议） | HIGH（动 submit-quarter / submit-property-quarter，要 sandbox 测） | sandbox 里失败一次 → 收到提醒；提醒里没有个人信息 | — | 12-26 的失败过了 8 小时才发现 |
 | stg-041 | 事务所替客户提交英国房产季度更新 | proposed（12-28）；等 M-5 的回信再定先后 | HIGH（HMRC 申报代码，先 sandbox） | sandbox 里事务所替有房产的客户提交成功，个人端不受影响 | — | 主动来信的事务所第一个问的就是出租房客户。现在 `submit-property-quarter` 直接拒绝 agent 账号；要接上 clientId、客户的房产 business ID、客户记录，以及季度页入口。海外房产季度更新也没有 |
+| stg-042 | **P0** 一个人有多个自雇生意时分开报 | 等 owner 同意动手（12-28，用户来信发现） | HIGH（HMRC 申报代码，先 sandbox） | ① 先上保护：HMRC 列出 1 个以上自雇时拒绝提交并说明，什么都不发；② 每个生意各自的任务、记录、季度更新，提交前显示生意名称；③ sandbox 用两个生意各报一次，数字和 business ID 都对 | — | 现在 `resolveBusinessId` 只取第一个自雇并存下来；`quarterlyFigures` 把全部自雇记录加总；任务按日期去重，不看生意。Obligations 3.0 每组都带 businessId，被 `getObligations` 丢掉了。要加 `business_records.business_id`；代理端 `submitAsAgent` 同样的问题。production 0 笔申报，还没报错过 |
 
 ## Owner 的长期禁区 / 已否决方向
 
