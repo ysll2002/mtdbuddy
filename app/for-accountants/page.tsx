@@ -136,7 +136,7 @@ export default function ForAccountantsPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <p className="text-sm sm:text-base p-5 rounded-2xl" style={{ backgroundColor: '#F0EBE1', color: '#4A4035', lineHeight: 1.6 }}>
               Telling clients about MTD first?{' '}
-              <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Use our free client letter template</Link>. It fills in the right dates for you. Setting your prices? <Link href="/tools/mtd-client-fee-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out what to charge for MTD</Link>.
+              <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Use our free client letter template</Link>. It fills in the right dates for you. Setting your prices? <Link href="/tools/mtd-client-fee-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out what to charge for MTD</Link>. New to the agent services account? <Link href="/for-accountants/authorise-mtd-clients" style={{ color: '#A04E1C', fontWeight: 600 }}>Get authorised for your clients</Link>.
             </p>
             <FaqSection faqs={faqs} pageUrl={CANONICAL} heading="Questions from firms" />
             <div className="mt-10">

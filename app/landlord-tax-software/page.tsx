@@ -17,7 +17,7 @@ const GOV_UK_FIND_SOFTWARE = 'https://www.gov.uk/guidance/find-software-thats-co
 
 export const metadata: Metadata = {
   title: pageTitle('Free MTD Software for Landlords — UK Property Updates'),
-  description: 'Send your UK property quarterly updates to HMRC free. MTD Buddy is HMRC recognised software for landlords: rent and costs from a CSV or by hand, then your update and year-end declaration.',
+  description: 'Send your UK property quarterly updates to HMRC free. MTD Buddy is HMRC recognised software for landlords: type in your rent and costs, send your update, then your year-end declaration.',
   alternates: { canonical: 'https://mtdbuddy.com/landlord-tax-software' },
   openGraph: {
     title: 'Free MTD Software for Landlords',
@@ -41,7 +41,7 @@ const covers: { text: string; yes: boolean }[] = [
   { text: 'Quarterly updates for self-employment, if you also run a business or freelance', yes: true },
   { text: 'The year-end final declaration for 2026/27, once the tax year ends on 5 April 2027', yes: true },
   { text: 'MTD VAT returns, if you are VAT-registered', yes: true },
-  { text: 'Keeping your income and expense records: CSV statement import, AI categorisation', yes: true },
+  { text: 'Keeping records of your rent and costs, typed in by type of income or expense', yes: true },
   { text: 'Quarterly updates for property outside the UK', yes: false },
   { text: 'The older SA100 / SA105 return for 2025/26 (use HMRC\'s online service)', yes: false },
   { text: 'CT600 Corporation Tax or company accounts for a buy-to-let limited company', yes: false },
@@ -59,7 +59,7 @@ export default async function LandlordTaxSoftware() {
     },
     {
       q: 'Can MTD Buddy file my property income?',
-      a: 'Yes, for UK property. Upload a CSV bank statement or type in your rent and costs, check the totals, and MTD Buddy sends the quarterly update to HMRC. It is free for individuals. Quarterly updates for property outside the UK are not supported.',
+      a: 'Yes, for UK property. Type in your rent and costs, check the totals, and MTD Buddy sends the quarterly update to HMRC. It is free for individuals. Uploading a bank statement works for self-employment, but not for property yet. Quarterly updates for property outside the UK are not supported.',
     },
     {
       q: 'I am a landlord and also self-employed. Can I use MTD Buddy?',
@@ -71,7 +71,7 @@ export default async function LandlordTaxSoftware() {
     },
     {
       q: 'I own the property jointly. What do I report?',
-      a: 'Your own share of the rent and costs. Each owner who is in Making Tax Digital sends their own updates from their own account.',
+      a: 'Your own share of the rent and costs. Each owner who is in Making Tax Digital sends their own updates from their own account. See mtdbuddy.com/mtd-jointly-owned-property for the simpler rules for joint owners.',
     },
   ];
 
@@ -112,7 +112,7 @@ export default async function LandlordTaxSoftware() {
               <em style={{ color: '#A04E1C', fontStyle: 'italic' }}>Send your property updates free.</em>
             </h1>
             <p className="text-base sm:text-xl leading-relaxed mb-6" style={{ color: '#4A4035', maxWidth: '680px' }}>
-              MTD Buddy is HMRC recognised software. Upload a bank statement or type in your rent and costs, check the totals, and send your UK property quarterly update to HMRC. No subscription and no card.
+              MTD Buddy is HMRC recognised software. Type in your rent and costs, check the totals, and send your UK property quarterly update to HMRC. No subscription and no card.
             </p>
             <div className="flex items-center gap-3 flex-wrap">
               <TrackedCta href={ctaHref} placement="landlord_hero" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8' }}>

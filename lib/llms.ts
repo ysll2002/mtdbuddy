@@ -216,6 +216,26 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     note: 'What common Income Tax error codes mean for the taxpayer and how to fix each one.',
   },
   {
+    url: `${SITE}/self-employed-spreadsheet-template`,
+    title: 'Free self-employed income and expenses spreadsheet',
+    note: 'A CSV template for sole traders with the details Making Tax Digital asks for, and how a spreadsheet can be used under the digital link rules.',
+  },
+  {
+    url: `${SITE}/mtd-jointly-owned-property`,
+    title: 'Making Tax Digital for jointly owned property',
+    note: 'Only your own share counts, each owner files separately, and joint owners may report income only each quarter and add expenses at the end of the year.',
+  },
+  {
+    url: `${SITE}/mtd-employed-and-self-employed`,
+    title: 'Making Tax Digital with a job and a side business',
+    note: 'Wages do not count towards the income limit. What does count, with examples.',
+  },
+  {
+    url: `${SITE}/for-accountants/authorise-mtd-clients`,
+    title: 'How agents get authorised for Making Tax Digital clients',
+    note: 'Moving existing Self Assessment authorisations into an agent services account, asking new clients, and main versus supporting agents.',
+  },
+  {
     url: `${SITE}/mtd-exemption-checker`,
     title: 'Making Tax Digital exemption checker',
     note: 'Who is exempt automatically, who has to apply to HMRC, and the changes announced at Autumn Budget 2026.',

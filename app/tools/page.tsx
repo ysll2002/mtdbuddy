@@ -5,7 +5,17 @@ import SiteHeader from '@/components/SiteHeader';
 import TrackEvent from '@/components/TrackEvent';
 import DeadlineScheduleForm from '@/components/DeadlineScheduleForm';
 import SiteFooter from '@/components/SiteFooter';
+import TrackedCta from '@/components/TrackedCta';
 import { TOOLS } from '@/lib/tools';
+
+const MORE_TOOLS = [
+  { key: 'template', href: '/self-employed-spreadsheet-template', name: 'Income and expenses spreadsheet', note: 'A free template for sole traders.' },
+  { key: 'mileage', href: '/mileage-allowance-calculator', name: 'Mileage calculator', note: 'Your claim at the 2026/27 rate of 55p a mile.' },
+  { key: 'home_office', href: '/working-from-home-calculator', name: 'Working from home calculator', note: 'What you can claim at the flat rate.' },
+  { key: 'exemption', href: '/mtd-exemption-checker', name: 'MTD exemption checker', note: 'Find out if you can stay out of Making Tax Digital.' },
+  { key: 'client_letter', href: '/tools/mtd-client-letter', name: 'Client letter for accountants', note: 'Tell clients about Making Tax Digital, with the right dates filled in.' },
+  { key: 'client_fee', href: '/tools/mtd-client-fee-calculator', name: 'Client fee calculator for accountants', note: 'Work out what to charge for Making Tax Digital.' },
+];
 
 // A hub for the free calculators.
 //
@@ -138,6 +148,19 @@ export default function ToolsPage() {
           ))}
         </ul>
 
+        {/* Newer tools, moved up from a paragraph near the foot (E-261228-10). */}
+        <h2 className="mt-10 mb-3 font-semibold" style={{ color: '#1C1208' }}>More free tools</h2>
+        <ul className="list-none p-0 m-0 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {MORE_TOOLS.map(t => (
+            <li key={t.href}>
+              <TrackedCta href={t.href} placement={`tools_hub_${t.key}`} className="block h-full rounded-2xl p-4" style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8', textDecoration: 'none' }}>
+                <span className="block text-sm font-semibold" style={{ color: '#A04E1C' }}>{t.name}</span>
+                <span className="block text-sm mt-1" style={{ color: '#4A4035', lineHeight: 1.55 }}>{t.note}</span>
+              </TrackedCta>
+            </li>
+          ))}
+        </ul>
+
         {/* ── For the other audience ──
             Everything above is addressed to someone who owes tax. This is
             addressed to someone who writes for people who do, and it is on the
@@ -199,22 +222,6 @@ export default function ToolsPage() {
             </p>
           </div>
 
-        <p className="mt-6 text-sm p-5 rounded-2xl" style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8', color: '#4A4035', lineHeight: 1.6 }}>
-          Drive for work?{' '}
-          <Link href="/mileage-allowance-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out your mileage claim</Link>
-          {' '}at the 2026/27 rate of 55p.
-          <br />
-          Work from home?{' '}
-          <Link href="/working-from-home-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>See what you can claim</Link>.
-          <br />
-          Not sure you need Making Tax Digital?{' '}
-          <Link href="/mtd-exemption-checker" style={{ color: '#A04E1C', fontWeight: 600 }}>Check if you are exempt</Link>.
-          <br />
-          Accountant or bookkeeper?{' '}
-          <Link href="/tools/mtd-client-letter" style={{ color: '#A04E1C', fontWeight: 600 }}>Write your clients a Making Tax Digital letter</Link>
-          {' '}with the right dates already filled in, or{' '}
-          <Link href="/tools/mtd-client-fee-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>work out what to charge for MTD</Link>.
-        </p>
         </section>
 
         <section className="mt-12" id="notify">
