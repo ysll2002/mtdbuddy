@@ -74,6 +74,7 @@ owner 2026-12-18 把 agent 改成**增长 agent**（RUNBOOK v3）：目标只有
 | stg-038 | VAT 数字从 CSV 导入（数字链接），替代手填 9 个格子 | 代码写好，草稿 PR #240，未合并（12-26）。差两步，都要 owner 在场：① 建一个有 VAT 的 sandbox 用户并在 HMRC 登录页授权，用导入的数字 POST 成功；② 用浏览器看页面 | HIGH（HMRC，先 sandbox） | 上传 CSV → 9 格自动填好 → sandbox POST 204；页面说明账在别的软件里时要用导入 | — | VAT Notice 700/22 第 3.2.1 节：手抄、复制粘贴不算数字链接。做完再恢复 O-21 和 VAT 推广 |
 | stg-039 | 房产季度页加 CSV 上传（现在只能手填） | approved（12-28 发现；房东页之前写着可以上传，已改正） | MEDIUM（登录后的页面，要浏览器预览） | 房东上传 CSV → 按房产分类归好 → 数字自动填进季度页 | — | 复用 `CsvImport`，默认导入到 uk-property。手抄表格数字不算数字链接，所以表格用户现在用不了房产申报。要 owner 在对话里时预览再上 |
 | stg-040 | 报税提交失败时马上发提醒到 hello@（只含错误码和时间） | approved（分析日报 12-28 建议） | HIGH（动 submit-quarter / submit-property-quarter，要 sandbox 测） | sandbox 里失败一次 → 收到提醒；提醒里没有个人信息 | — | 12-26 的失败过了 8 小时才发现 |
+| stg-041 | 事务所替客户提交英国房产季度更新 | proposed（12-28）；等 M-5 的回信再定先后 | HIGH（HMRC 申报代码，先 sandbox） | sandbox 里事务所替有房产的客户提交成功，个人端不受影响 | — | 主动来信的事务所第一个问的就是出租房客户。现在 `submit-property-quarter` 直接拒绝 agent 账号；要接上 clientId、客户的房产 business ID、客户记录，以及季度页入口。海外房产季度更新也没有 |
 
 ## Owner 的长期禁区 / 已否决方向
 
