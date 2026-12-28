@@ -9,6 +9,8 @@ import {
   type BusinessRecord, type RecordCategory, type ExpenseBucket, type IncomeSource, type PropertyBucket,
 } from '@/lib/records';
 import { parseCsv, guessColumns, extractRows, type ColumnMap, type StatementRow } from '@/lib/csv-statement';
+import { AssignRecords, BusinessSelect, useBusinesses } from '@/components/BusinessPicker';
+import { needsBusiness, type SelfEmployment } from '@/lib/businesses';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
 
 // The Records page: the customer's digital record for MTD. Records are added
@@ -45,7 +47,7 @@ async function send(url: string, method: 'PATCH' | 'DELETE', body: object) {
 }
 
 // PATCH in chunks, grouped by the value being set.
-async function patchGroups(url: string, groups: Map<string, string[]>, field: 'category' | 'expenseBucket' | 'incomeSource' | 'propertyBucket') {
+async function patchGroups(url: string, groups: Map<string, string[]>, field: 'category' | 'expenseBucket' | 'incomeSource' | 'propertyBucket' | 'businessId') {
   for (const [value, ids] of groups) {
     for (let i = 0; i < ids.length; i += ID_CHUNK) {
       await send(url, 'PATCH', { ids: ids.slice(i, i + ID_CHUNK), [field]: value === '' ? null : value });
@@ -56,8 +58,12 @@ async function patchGroups(url: string, groups: Map<string, string[]>, field: 'c
 export default function RecordsClient({ title, intro, clientId, headingLevel = 1 }: { title: string; intro: string; clientId?: string; headingLevel?: 1 | 2 }) {
   const t = useTranslations('records');
   const tl = useTranslations('recordLabels');
+  const tq = useTranslations('quarter');
   const locale = useLocale();
   const url = recordsUrl(clientId);
+  // Several self-employments: every record says which one it belongs to.
+  const businesses = useBusinesses(clientId) ?? [];
+  const several = businesses.length > 1;
   const [records, setRecords] = useState<BusinessRecord[]>([]);
   const [history, setHistory] = useState<BusinessRecord[][]>([]);
   const [loading, setLoading] = useState(true);
@@ -134,8 +140,13 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
   // the HMRC property category. Self-employment is the default.
   const setSource = (id: string, source: IncomeSource) => {
     if (lockedIds.has(id)) return;
-    const next = records.map(r => r.id === id ? { ...r, income_source: source, property_bucket: source === 'self-employment' ? null : r.property_bucket, property_id: source === 'foreign-property' ? r.property_id : null } : r);
+    const next = records.map(r => r.id === id ? { ...r, income_source: source, property_bucket: source === 'self-employment' ? null : r.property_bucket, property_id: source === 'foreign-property' ? r.property_id : null, business_id: source === 'self-employment' ? r.business_id : null } : r);
     commit(next, () => patchGroups(url, new Map([[source, [id]]]), 'incomeSource'));
+  };
+  const setBusiness = (id: string, businessId: string) => {
+    if (lockedIds.has(id)) return;
+    const next = records.map(r => r.id === id ? { ...r, business_id: businessId || null } : r);
+    commit(next, () => patchGroups(url, new Map([[businessId, [id]]]), 'businessId'));
   };
   const setPropertyBucket = (id: string, bucket: PropertyBucket) => {
     if (lockedIds.has(id)) return;
@@ -178,6 +189,7 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
     const byId = new Map(prev.map(r => [r.id, r]));
     const cats = new Map<string, string[]>();
     const buckets = new Map<string, string[]>();
+    const owners = new Map<string, string[]>();
     for (const r of records) {
       const before = byId.get(r.id);
       if (!before) continue;
@@ -186,10 +198,14 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
         const k = before.expense_bucket ?? '';
         buckets.set(k, [...(buckets.get(k) ?? []), r.id]);
       }
+      if ((before.business_id ?? null) !== (r.business_id ?? null)) {
+        const k = before.business_id ?? '';
+        owners.set(k, [...(owners.get(k) ?? []), r.id]);
+      }
     }
     setHistory(h => h.slice(0, -1));
     setRecords(prev);
-    patchGroups(url, cats, 'category').then(() => patchGroups(url, buckets, 'expenseBucket'))
+    patchGroups(url, cats, 'category').then(() => patchGroups(url, buckets, 'expenseBucket')).then(() => patchGroups(url, owners, 'businessId'))
       .catch(() => { setError(t('undoFailed')); load(); });
   };
 
@@ -240,8 +256,11 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
         </div>
         {error && <div role="alert" className="p-4 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B' }}>{error}</div>}
 
-        {panel === 'add' && <AddRecordForm url={url} onDone={onAdded} onCancel={() => setPanel('none')} />}
-        {panel === 'import' && <CsvImport url={url} onDone={onImported} onCancel={() => setPanel('none')} />}
+        {panel === 'add' && <AddRecordForm url={url} businesses={several ? businesses : []} onDone={onAdded} onCancel={() => setPanel('none')} />}
+        {panel === 'import' && <CsvImport url={url} onDone={onImported} onCancel={() => setPanel('none')} business={several ? { businesses } : undefined} />}
+
+        {several && <AssignRecords url={url} businesses={businesses} onSaved={load}
+          records={records.filter(r => !r.locked && needsBusiness(r, businesses.map(b => b.businessId)))} />}
 
         {sorting && (
           <div role="status" className="p-4 rounded-xl mb-4 text-sm" style={{ backgroundColor: '#F5EDDC', color: '#1C1208' }}>
@@ -349,6 +368,10 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
                         </select>
                       </label>
                     )}
+                    {several && (r.category === 'business_income' || r.category === 'business_expense') && (r.income_source ?? 'self-employment') === 'self-employment' && (
+                      <BusinessSelect businesses={businesses} value={r.business_id ?? ''} disabled={r.locked} hideLabel emptyLabel={tq('assignChoose')}
+                        label={tq('assignFor', { description: r.description })} onChange={id => setBusiness(r.id, id)} />
+                    )}
                     {(r.category === 'business_income' || r.category === 'business_expense') && (r.income_source ?? 'self-employment') !== 'self-employment' && (
                       <label className="flex items-center gap-1 text-xs" style={{ color: '#4A4035' }}>
                         <span className="sr-only">{t('propertyCatFor', { description: r.description })}</span>
@@ -420,7 +443,7 @@ function AiTag() {
   );
 }
 
-function AddRecordForm({ url, onDone, onCancel }: { url: string; onDone: (msg: string) => void; onCancel: () => void }) {
+function AddRecordForm({ url, businesses, onDone, onCancel }: { url: string; businesses: SelfEmployment[]; onDone: (msg: string) => void; onCancel: () => void }) {
   const t = useTranslations('records');
   const tl = useTranslations('recordLabels');
   const [date, setDate] = useState(today());
@@ -431,6 +454,9 @@ function AddRecordForm({ url, onDone, onCancel }: { url: string; onDone: (msg: s
   const [bucket, setBucket] = useState<ExpenseBucket | ''>('');
   const [source, setSource] = useState<IncomeSource>('self-employment');
   const [propertyBucket, setPropertyBucket] = useState<PropertyBucket | ''>('');
+  const [businessId, setBusinessId] = useState('');
+  const tq = useTranslations('quarter');
+  const needsChoice = businesses.length > 1 && kind !== 'personal' && source === 'self-employment';
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -441,6 +467,7 @@ function AddRecordForm({ url, onDone, onCancel }: { url: string; onDone: (msg: s
       setError(t('addInvalid'));
       return;
     }
+    if (needsChoice && !businessId) { setError(tq('chooseBusinessTitleRecord')); return; }
     const moneyIn = kind === 'business_income' || (kind === 'personal' && direction === 'in');
     setSaving(true); setError('');
     try {
@@ -450,6 +477,7 @@ function AddRecordForm({ url, onDone, onCancel }: { url: string; onDone: (msg: s
           date, description: description.trim(), amount: moneyIn ? value : -value, category: kind,
           expenseBucket: kind === 'business_expense' && source === 'self-employment' ? (bucket || suggestBucket(description)) : undefined,
           incomeSource: kind === 'personal' ? undefined : source,
+          businessId: needsChoice ? businessId : undefined,
           propertyBucket: kind !== 'personal' && source !== 'self-employment' ? (propertyBucket || (kind === 'business_income' ? 'rent' : 'other')) : undefined,
         }] }),
       });
@@ -492,6 +520,9 @@ function AddRecordForm({ url, onDone, onCancel }: { url: string; onDone: (msg: s
             </select>
           </label>
         )}
+        {needsChoice && (
+          <div className="sm:col-span-2"><BusinessSelect businesses={businesses} value={businessId} onChange={setBusinessId} label={tq('business')} emptyLabel={tq('assignChoose')} /></div>
+        )}
         {kind !== 'personal' && source !== 'self-employment' && (
           <label className="sm:col-span-2"><span style={labelStyle}>{t('propertyCategory')}</span>
             <select value={propertyBucket || (kind === 'business_income' ? 'rent' : 'other')} onChange={e => setPropertyBucket(e.target.value as PropertyBucket)} style={input}>
@@ -532,7 +563,11 @@ const NONE = -1;
 // told, and a statement with nothing in the quarter is refused with its date
 // span, so a wrong file or a misread date column is caught before anything is
 // saved. Without `range` (the Records page) every line is imported.
-export function CsvImport({ url, onDone, onCancel, range }: { url: string; onDone: (msg: string) => void; onCancel: () => void; range?: { start: string; end: string } }) {
+// `business`: with several self-employments, which one the lines belong to.
+// It can be left for later, for a statement that mixes them.
+export function CsvImport({ url, onDone, onCancel, range, business }: { url: string; onDone: (msg: string) => void; onCancel: () => void; range?: { start: string; end: string }; business?: { businesses: SelfEmployment[]; businessId?: string } }) {
+  const tq = useTranslations('quarter');
+  const [businessId, setBusinessId] = useState(business?.businessId ?? '');
   const t = useTranslations('records');
   const tl = useTranslations('recordLabels');
   const locale = useLocale();
@@ -584,7 +619,7 @@ export function CsvImport({ url, onDone, onCancel, range }: { url: string; onDon
       for (let i = 0; i < toImport.length; i += 2000) {
         const res = await fetch(url, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ source: 'csv', incomeSource, records: toImport.slice(i, i + 2000) }),
+          body: JSON.stringify({ source: 'csv', incomeSource, businessId: business && incomeSource === 'self-employment' && businessId ? businessId : undefined, records: toImport.slice(i, i + 2000) }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
@@ -645,6 +680,11 @@ export function CsvImport({ url, onDone, onCancel, range }: { url: string; onDon
               {INCOME_SOURCES.map(o => <option key={o.key} value={o.key}>{tl(`source.${o.key}`)}</option>)}
             </select>
           </label>
+          {business && incomeSource === 'self-employment' && (
+            <div className="mb-3" style={{ maxWidth: '20rem' }}>
+              <BusinessSelect businesses={business.businesses} value={businessId} onChange={setBusinessId} label={tq('business')} emptyLabel={tq('chooseLater')} />
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
             {colSelect(t('date'), 'date')}
             {colSelect(t('description'), 'description')}

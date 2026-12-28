@@ -4,6 +4,8 @@ import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { taxYearFor, paymentReminders, paymentTasksFromHmrc } from '@/lib/tax-tasks';
+import { listSelfEmployments } from '@/lib/hmrc-business';
+import { businessLabel, type SelfEmployment } from '@/lib/businesses';
 import { propertyQuarterlyApproved } from '@/lib/hmrc-eoy/access';
 
 export type TaskType =
@@ -40,6 +42,10 @@ export type Task = {
   earlier?: boolean;
   // Quarterly updates: which income source. Missing means self-employment.
   incomeSource?: 'uk-property';
+  // Quarterly updates, only when the person has several self-employments: each
+  // business has its own update for the same dates.
+  businessId?: string;
+  businessName?: string;
 };
 
 // Self Assessment Accounts is used against the live API only once HMRC has
@@ -95,14 +101,24 @@ export async function GET() {
 
     // ── MTD quarterly obligations ────────────────────────────────────────────
     if (nino) {
-      const [obligations, { data: earlyFilings }] = await Promise.all([
+      const [obligations, { data: earlyFilings }, listed] = await Promise.all([
         getObligations(nino, token),
-        supabase.from('sa_filings').select('period_start, period_end, submitted_at')
+        supabase.from('sa_filings').select('period_start, period_end, submitted_at, business_id')
           .eq('user_id', profileId).is('client_id', null)
           .eq('filing_type', 'quarterly').eq('income_source', 'self-employment')
           .not('early_submission_on', 'is', null),
+        // Names, and whether there is more than one. The task list still
+        // works without them.
+        listSelfEmployments(nino, token).catch((err): SelfEmployment[] => {
+          console.warn('[tasks] Business Details unavailable:', err instanceof Error ? err.message.slice(0, 200) : err);
+          return [];
+        }),
       ]);
-      const earlyByEnd = new Map((earlyFilings ?? []).map(f => [f.period_end, f]));
+      const businesses = [...listed];
+      for (const ob of obligations) {
+        if (ob.businessId && !businesses.some(b => b.businessId === ob.businessId)) businesses.push({ businessId: ob.businessId, tradingName: null });
+      }
+      const several = businesses.length > 1;
       for (const ob of obligations) {
         const isFinal = ob.periodKey === '#001';
         const completed = ob.status === 'Fulfilled';
@@ -121,21 +137,25 @@ export async function GET() {
             taxYear,
           });
         } else {
-          const earlyFiling = earlyByEnd.get(ob.periodEndDate);
+          const earlyFiling = (earlyFilings ?? []).find(f => f.period_end === ob.periodEndDate
+            && (!f.business_id || !ob.businessId || f.business_id === ob.businessId));
+          const business = several ? businesses.find(b => b.businessId === ob.businessId) : undefined;
           const start = earlyFiling?.period_start ?? ob.periodStartDate;
           tasks.push({
             // Obligations API 3.0 sends no periodKey for ITSA, so the id must
             // come from the dates. Keyed on periodKey, every quarter of a tax
             // year got the same id and the de-duplication below kept only one
             // (2026-12-06: a user saw only the quarter ending 5 April).
-            id:            `quarterly-${ob.periodStartDate}-${ob.periodEndDate}`,
+            // With several businesses the dates repeat, once per business.
+            id:            `quarterly-${ob.periodStartDate}-${ob.periodEndDate}${business ? `-${business.businessId}` : ''}`,
             type:          'quarterly_mtd',
             title:         `Quarterly Update · ${fmtPeriod(ob.periodStartDate, ob.periodEndDate)}`,
             subtitle:      `MTD ITSA · Tax year ${taxYear}`,
             dueDate:       ob.dueDate,
             status:        taskStatus(ob.dueDate, completed || !!earlyFiling),
             completedDate: ob.receivedDate ?? earlyFiling?.submitted_at,
-            actionHref:    `/dashboard/individual/quarter?start=${start}&end=${ob.periodEndDate}&taxYear=${taxYear}`,
+            actionHref:    `/dashboard/individual/quarter?start=${start}&end=${ob.periodEndDate}&taxYear=${taxYear}${business ? `&businessId=${business.businessId}` : ''}`,
+            ...(business ? { businessId: business.businessId, businessName: businessLabel(business, businesses) } : {}),
             earlySubmitted: !!earlyFiling,
             periodStart:   ob.periodStartDate,
             periodEnd:     ob.periodEndDate,

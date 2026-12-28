@@ -192,6 +192,8 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
           </span>
         </div>
         <p className="text-xs" style={{ color: '#6B6256', lineHeight: 1.5 }}>{timing}</p>
+        {/* Several self-employments: the same dates appear once per business. */}
+        {task.businessName && <p className="text-xs mt-0.5 font-semibold" style={{ color: '#1C1208', overflowWrap: 'anywhere' }}>{tQuarter('business')}: {task.businessName}</p>}
         {subtitle && <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{subtitle}</p>}
         {task.earlySubmitted && !quarterEnded && (
           <p className="text-xs mt-1" style={{ color: '#6B6256' }}>{tQuarter('earlyFollowUp')}</p>
@@ -270,7 +272,7 @@ function isFirstOfYear(task: Task, all: Task[]): boolean {
   // A first update that is just the first quarter (6 Apr – 5 Jul) has no
   // earlier months to explain.
   const longerThanAQuarter = new Date(task.periodEnd!).getTime() - new Date(task.periodStart!).getTime() > 120 * 86400000;
-  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
+  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.businessId === task.businessId && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
 }
 
 /** A Self Assessment payment card with no amount: only a date, shown when

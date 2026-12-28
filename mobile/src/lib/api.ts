@@ -82,7 +82,7 @@ export type RecordCategory = 'unreviewed' | 'business_income' | 'business_expens
 export type BusinessRecord = {
   id: string; txn_date: string; description: string; amount: number;
   category: RecordCategory; expense_bucket: string | null; source: 'manual' | 'csv';
-  income_source?: string | null; locked?: boolean;
+  income_source?: string | null; business_id?: string | null; locked?: boolean;
 };
 export type QuarterTotals = {
   period: { start: string; end: string };
@@ -99,6 +99,7 @@ export type Task = {
   completedDate?: string; actionHref?: string; periodStart?: string; periodEnd?: string;
   periodKey?: string; taxYear?: string; amount?: number; source?: 'hmrc' | 'reminder';
   earlier?: boolean; incomeSource?: 'uk-property';
+  businessId?: string; businessName?: string;
 };
 export type TasksResponse = { tasks: Task[]; payments: 'hmrc' | 'reminder'; sandbox: boolean };
 export type PropertyTotals = {
@@ -107,8 +108,8 @@ export type PropertyTotals = {
   yearToDate: { fromDate: string; toDate: string; income: Record<string, number>; expenses: Record<string, number> };
 };
 export type Filing = {
-  id?: string; tax_year: string; filing_type: string; income_source: string | null;
+  id?: string; tax_year: string; filing_type: string; income_source: string | null; business_id?: string | null;
   period_start: string | null; period_end: string | null; turnover: number | null;
   total_expenses: number | null; submitted_at: string | null;
-  hmrc_response: { result?: { submissionId?: string; [k: string]: unknown } } | null;
+  hmrc_response: { business?: { businessId: string; tradingName: string | null }; result?: { submissionId?: string; [k: string]: unknown } } | null;
 };

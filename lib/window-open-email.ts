@@ -95,6 +95,28 @@ export async function runPreviewCopy(): Promise<CronResult> {
   return sendTestCopy(phase);
 }
 
+/** People who have sent this update for one self-employment but not for all the
+ *  ones HMRC listed when they last opened their tasks (hmrc_obligation_log).
+ *  If the log cannot be read, nobody: a missed reminder is better than telling
+ *  someone to send what they have sent. */
+async function withUnsentBusiness(filed: { user_id: string; income_source: string | null; business_id: string | null }[], periodEnd: string): Promise<string[]> {
+  const sent = new Map<string, Set<string>>();
+  for (const f of filed) {
+    if ((f.income_source ?? 'self-employment') !== 'self-employment' || !f.business_id) continue;
+    sent.set(f.user_id, (sent.get(f.user_id) ?? new Set()).add(f.business_id));
+  }
+  const out: string[] = [];
+  for (const [userId, ids] of sent) {
+    const { data, error } = await supabase.from('hmrc_obligation_log').select('obligations')
+      .eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle();
+    if (error || !Array.isArray(data?.obligations)) continue;
+    const open = (data.obligations as { end?: string; status?: string; businessId?: string | null }[])
+      .some(o => o.end === periodEnd && o.status === 'Open' && !!o.businessId && !ids.has(o.businessId));
+    if (open) out.push(userId);
+  }
+  return out;
+}
+
 type Recipient = { id: string; email: string; name: string | null };
 
 async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[] } | { error: CronResult }> {
@@ -108,9 +130,11 @@ async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[]
   }
   // Skip anyone who has already sent this update. If the check fails, send
   // nothing: "send your update" to someone who has sent it is worse than late.
+  // With several self-employments each one has its own update, so they are
+  // done only when all of them are sent.
   const filed = await supabase
     .from('sa_filings')
-    .select('user_id')
+    .select('user_id, income_source, business_id')
     .eq('filing_type', 'quarterly')
     .is('client_id', null)
     .eq('period_end', quarter.periodEnd.toISOString().slice(0, 10));
@@ -119,6 +143,7 @@ async function recipients(quarter: QuarterDeadline): Promise<{ list: Recipient[]
     return { error: { status: 500, body: { error: 'Failed to read filings' } } };
   }
   const done = new Set((filed.data ?? []).map(f => f.user_id));
+  for (const id of await withUnsentBusiness(filed.data ?? [], quarter.periodEnd.toISOString().slice(0, 10))) done.delete(id);
   const ids = Array.from(new Set((conns.data ?? []).map(r => r.user_id).filter(id => id && !done.has(id))));
   if (ids.length === 0) return { list: [] };
 

@@ -8,7 +8,7 @@ import {
   submitDividendsIncome,
   submitCharitableGiving,
 } from '@/lib/hmrc';
-import { resolveBusinessId } from '@/lib/hmrc-business';
+import { BusinessError, resolveSelfEmployment } from '@/lib/hmrc-business';
 
 export async function POST(req: NextRequest) {
   const session = await auth();
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
   const { data: hmrc } = await supabase
     .from('hmrc_connections')
-    .select('nino, business_id')
+    .select('nino')
     .eq('user_id', profileId)
     .single();
 
@@ -39,13 +39,9 @@ export async function POST(req: NextRequest) {
     if (Object.values(businessAdjustments ?? {}).some(Boolean)) {
       // Resolved only when there is actually a business adjustment to submit,
       // so the rest of this route never triggers an HMRC lookup it does not
-      // need. See lib/hmrc-business.ts for why it is no longer done at connect
-      // time: this request carries device data and the callback could not.
-      const businessId = (await resolveBusinessId(profileId, nino, token, hmrc?.business_id))
-        ?? (process.env.HMRC_ENV !== 'production' ? 'XAIS12345678910' : null);
-      if (businessId) {
-        results.businessAdjustments = await submitAnnualAdjustments(nino, businessId, taxYear, businessAdjustments, token);
-      }
+      // need. With several businesses the page has to say which one.
+      const { business } = await resolveSelfEmployment(nino, token, typeof body.businessId === 'string' ? body.businessId : null);
+      results.businessAdjustments = await submitAnnualAdjustments(nino, business.businessId, taxYear, businessAdjustments, token);
     }
     // Only forward accounts that actually carry an interest figure; an empty
     // or NaN field would otherwise register an account with HMRC and then
@@ -71,6 +67,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ success: true, results });
   } catch (err) {
+    if (err instanceof BusinessError) return NextResponse.json({ error: err.message, code: err.code, businesses: err.businesses }, { status: err.status });
     const msg = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: msg }, { status: 502 });
   }

@@ -11,6 +11,8 @@ export function submitErrorText(err: unknown, t: T, locale: Locale): string {
   if (d.code === 'PERIOD_NOT_ENDED' && d.periodEndDate && d.opensOn) {
     return t('periodNotEnded', { end: fmtDate(d.periodEndDate, locale), opens: fmtDate(d.opensOn, locale) });
   }
+  if (d.code === 'BUSINESS_REQUIRED') return t('businessRequired');
+  if (d.code === 'RECORDS_NOT_ASSIGNED') return t('assignTitle', { n: Number(d.count) || 0 });
   if (d.code === 'HMRC_REJECTED') {
     const parts = [t('hmrcRejected')];
     const said = d.hmrcMessage ?? d.hmrcCode;

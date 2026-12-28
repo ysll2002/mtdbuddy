@@ -18,7 +18,7 @@ export default function ImportCsv() {
   const ta = useT('app');
   const tq = useT('quarter');
   const locale = useLocale();
-  const { start, end } = useLocalSearchParams<{ start?: string; end?: string }>();
+  const { start, end, businessId } = useLocalSearchParams<{ start?: string; end?: string; businessId?: string }>();
   const [rows, setRows] = useState<StatementRow[] | null>(null);
   const [skipped, setSkipped] = useState(0);
   const [outside, setOutside] = useState(0);
@@ -50,7 +50,7 @@ export default function ImportCsv() {
     try {
       let added = 0, duplicates = 0, filed = 0;
       for (let i = 0; i < rows.length; i += 2000) {
-        const r = await api<{ added: number; duplicates: number; filed?: number }>('/records', { method: 'POST', body: { source: 'csv', records: rows.slice(i, i + 2000) } });
+        const r = await api<{ added: number; duplicates: number; filed?: number }>('/records', { method: 'POST', body: { source: 'csv', businessId: businessId || undefined, records: rows.slice(i, i + 2000) } });
         added += r.added; duplicates += r.duplicates; filed += r.filed ?? 0;
       }
       const lines = [ta('importAdded', { added })];

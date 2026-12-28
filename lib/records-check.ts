@@ -1,6 +1,7 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { summarise, EXPENSE_BUCKET_KEYS, ISO_DATE } from '@/lib/records';
 import { ownerFilter } from '@/lib/records-owner';
+import { inScope, needsBusiness, type BusinessScope } from '@/lib/businesses';
 import { CUMULATIVE_FROM_TAX_YEAR } from '@/lib/hmrc-cumulative';
 
 // HMRC MTD-ITSA In-Year #6: what is submitted must come from the customer's
@@ -8,21 +9,24 @@ import { CUMULATIVE_FROM_TAX_YEAR } from '@/lib/hmrc-cumulative';
 // against what the records for the period add up to. Changes the customer
 // makes on the submission page are saved to the records as adjustments first,
 // so a genuine submission always matches.
+// Only the records of the business being filed count (lib/businesses.ts).
 export async function figuresMatchRecords(
   userId: string,
   clientId: string | null,
+  scope: BusinessScope,
   body: { periodStartDate?: string; periodEndDate?: string; turnover?: number; expenses?: Record<string, number | undefined> },
 ): Promise<{ ok: true; recordIds: string[] } | { ok: false; reason: string }> {
   const start = body.periodStartDate, end = body.periodEndDate;
   if (!start || !end || !ISO_DATE.test(start) || !ISO_DATE.test(end)) return { ok: false, reason: 'Missing period dates.' };
 
   const { data, error } = await ownerFilter(
-    supabase.from('business_records').select('id, description, amount, category, expense_bucket, income_source').eq('user_id', userId),
+    supabase.from('business_records').select('id, description, amount, category, expense_bucket, income_source, business_id').eq('user_id', userId),
     clientId,
   ).gte('txn_date', start).lte('txn_date', end);
   if (error) return { ok: false, reason: 'Could not read your records.' };
 
-  const totals = summarise(data ?? []);
+  const records = (data ?? []).filter(r => inScope(r, scope));
+  const totals = summarise(records);
   const close = (a: number, b: number) => Math.abs(a - b) < 0.005;
   if (!close(Number(body.turnover ?? 0), totals.turnover)) {
     return { ok: false, reason: 'The turnover does not match your records for this period.' };
@@ -33,7 +37,7 @@ export async function figuresMatchRecords(
     }
   }
   // The records this update is built from, kept with the filing.
-  return { ok: true, recordIds: (data ?? []).filter(r => (r.income_source ?? 'self-employment') === 'self-employment').map(r => r.id as string) };
+  return { ok: true, recordIds: records.map(r => r.id as string) };
 }
 
 /** "2026-07-05" → "2026-27": the tax year a date falls in (6 April to 5 April). */
@@ -51,27 +55,34 @@ export function taxYearOfDate(date: string): string {
  * the end of the quarter, added up. Earlier quarters are locked once filed
  * (records-lock.ts) and corrections are dated in the current quarter, so the
  * year-to-date totals are what was filed before plus this quarter.
+ *
+ * `scope` null adds up every self-employment record (someone whose list of
+ * businesses is not known here); a submission always passes one. `unassigned`
+ * counts records that belong to no listed business: nothing may be sent while
+ * there are any.
  */
 export async function quarterlyFigures(
   userId: string,
   clientId: string | null,
+  scope: BusinessScope | null,
   periodStartDate: string,
   periodEndDate: string,
-): Promise<{ ok: true; taxYear: string; cumulative: boolean; send: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } } | { ok: false; reason: string }> {
+): Promise<{ ok: true; taxYear: string; cumulative: boolean; unassigned: number; send: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } } | { ok: false; reason: string }> {
   if (!ISO_DATE.test(periodStartDate) || !ISO_DATE.test(periodEndDate)) return { ok: false, reason: 'Missing period dates.' };
   const taxYear = taxYearOfDate(periodEndDate);
   const cumulative = taxYear >= CUMULATIVE_FROM_TAX_YEAR;
   const from = cumulative ? `${taxYear.slice(0, 4)}-04-06` : periodStartDate;
 
   const { data, error } = await ownerFilter(
-    supabase.from('business_records').select('description, amount, category, expense_bucket, income_source').eq('user_id', userId),
+    supabase.from('business_records').select('description, amount, category, expense_bucket, income_source, business_id').eq('user_id', userId),
     clientId,
   ).gte('txn_date', from).lte('txn_date', periodEndDate);
   if (error) return { ok: false, reason: 'Could not read your records.' };
 
-  const totals = summarise(data ?? []);
+  const totals = summarise((data ?? []).filter(r => !scope || inScope(r, scope)));
   return {
     ok: true, taxYear, cumulative,
+    unassigned: scope ? (data ?? []).filter(r => needsBusiness(r, scope.known)).length : 0,
     send: { periodStartDate: from, periodEndDate, turnover: totals.turnover, expenses: totals.expenses },
   };
 }

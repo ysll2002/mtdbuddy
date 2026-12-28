@@ -4,6 +4,7 @@ import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { summarise, ISO_DATE } from '@/lib/records';
 import { AgentError } from '@/lib/agent';
 import { recordsOwner, ownerFilter } from '@/lib/records-owner';
+import { BUSINESS_ID, inScope, type BusinessScope } from '@/lib/businesses';
 import { quarterlyFigures } from '@/lib/records-check';
 
 // Compliant with HMRC MTD-ITSA production checklist In-Year #6:
@@ -24,6 +25,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'missing_period' }, { status: 400 });
   }
 
+  // ?businessId= : one of several businesses, counting only the records given
+  // to it. Without it, every self-employment record (someone with one business).
+  const businessId = searchParams.get('businessId');
+  if (businessId && !BUSINESS_ID.test(businessId)) return NextResponse.json({ error: 'invalid_business' }, { status: 400 });
+  const scope: BusinessScope | null = businessId ? { businessId, sole: false, known: [businessId] } : null;
+
   // ?clientId= : an agent adding up one of their clients' records.
   let clientId: string | null;
   try { clientId = await recordsOwner(session.user.profileId, searchParams.get('clientId')); }
@@ -34,13 +41,13 @@ export async function GET(req: NextRequest) {
 
   const { data, error } = await ownerFilter(supabase
     .from('business_records')
-    .select('description, amount, category, expense_bucket, income_source')
+    .select('description, amount, category, expense_bucket, income_source, business_id')
     .eq('user_id', session.user.profileId), clientId)
     .gte('txn_date', start)
     .lte('txn_date', end);
   if (error) return NextResponse.json({ error: 'db_error' }, { status: 500 });
 
-  const records = data ?? [];
+  const records = (data ?? []).filter(r => !scope || inScope(r, scope));
   if (records.length === 0) {
     return NextResponse.json({
       error: 'no_records',
@@ -50,7 +57,7 @@ export async function GET(req: NextRequest) {
 
   const { turnover, expenses, unreviewed } = summarise(records);
   // From 2025-26 HMRC receives the year-to-date totals, not the quarter's.
-  const ytd = await quarterlyFigures(session.user.profileId, clientId, start, end);
+  const ytd = await quarterlyFigures(session.user.profileId, clientId, scope, start, end);
   const yearToDate = ytd.ok && ytd.cumulative ? ytd.send : null;
   return NextResponse.json({
     yearToDate,

@@ -408,6 +408,8 @@ export type Obligation = {
   dueDate:         string;
   receivedDate?:   string;
   status:          'Open' | 'Fulfilled';
+  /** Which business the period belongs to: HMRC lists each one separately. */
+  businessId?:     string;
 };
 
 export async function getObligations(
@@ -433,7 +435,8 @@ export async function getObligations(
   // Obligations API 3.0 sends status in lower case ("open" / "fulfilled").
   // Normalise it so every caller can compare against 'Open' / 'Fulfilled'.
   const allObs: Obligation[] = data.obligations?.flatMap(
-    (o: { obligationDetails: (Omit<Obligation, 'status'> & { status: string })[] }) => o.obligationDetails,
+    (o: { businessId?: string; obligationDetails: (Omit<Obligation, 'status'> & { status: string })[] }) =>
+      o.obligationDetails.map(d => ({ ...d, businessId: o.businessId })),
   ).map((ob: Omit<Obligation, 'status'> & { status: string }) => ({
     ...ob,
     status: String(ob.status).toLowerCase() === 'fulfilled' ? 'Fulfilled' : 'Open',
@@ -448,7 +451,7 @@ export async function getObligations(
  * Keep the obligation dates HMRC returned, so a user's task list can be
  * checked later (2026-12-06: a user saw one "quarterly" task for
  * 6 Apr 2026 – 5 Apr 2027 and we had no way to see what HMRC had sent).
- * Only dates, period keys and status: no figures, no NINO. A row is written
+ * Only dates, period keys, business IDs and status: no figures, no NINO. A row is written
  * only when the list differs from the user's last one, so dashboard loads do
  * not pile up copies. Needs migration 20261206_hmrc_obligation_log; until it
  * is applied the insert fails quietly.
@@ -459,8 +462,8 @@ async function logObligations(obs: Obligation[]) {
     try { userId = (await currentSession())?.user?.profileId ?? null; } catch { /* outside a request */ }
     if (!userId) return;
     const obligations = obs
-      .map(o => ({ periodKey: o.periodKey, start: o.periodStartDate, end: o.periodEndDate, due: o.dueDate, status: o.status, received: o.receivedDate ?? null }))
-      .sort((a, b) => (a.end + a.periodKey).localeCompare(b.end + b.periodKey));
+      .map(o => ({ periodKey: o.periodKey, start: o.periodStartDate, end: o.periodEndDate, due: o.dueDate, status: o.status, received: o.receivedDate ?? null, businessId: o.businessId ?? null }))
+      .sort((a, b) => (a.end + a.periodKey + a.businessId).localeCompare(b.end + b.periodKey + b.businessId));
     const { data: last } = await supabase.from('hmrc_obligation_log')
       .select('obligations').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle();
     if (last && JSON.stringify(last.obligations) === JSON.stringify(obligations)) return;

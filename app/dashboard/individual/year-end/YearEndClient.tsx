@@ -3,6 +3,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { BusinessSelect } from '@/components/BusinessPicker';
+import { businessLabel, type SelfEmployment } from '@/lib/businesses';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import OtherIncome from './OtherIncome';
 import { ukToday } from '@/lib/period';
@@ -73,6 +75,7 @@ type Json = Record<string, unknown>;
 type Settled<T> = { data?: T; error?: string };
 type Overview = {
   businessId:   string;
+  businesses?:  SelfEmployment[];
   who:          string;
   isAgent:      boolean;
   obligations:  Settled<{ periodStartDate: string; periodEndDate: string; dueDate: string; status: string; receivedDate?: string }[]>;
@@ -120,6 +123,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
   taxYear: string; setTaxYear: (y: string) => void; clientId?: string; sandbox: boolean;
 }) {
   const t = useTranslations('yearEnd');
+  const tq = useTranslations('quarter');
   const locale = useLocale();
   const qs = clientId ? `?clientId=${encodeURIComponent(clientId)}` : '';
   const [mode,     setMode]     = useState<'finalise' | 'amend'>('finalise');
@@ -128,6 +132,9 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
 
   const [overview,    setOverview]    = useState<Overview | null>(null);
   const [overviewErr, setOverviewErr] = useState('');
+  // Several self-employments: totals and adjustments are per business.
+  const [businessId,  setBusinessId]  = useState('');
+  const [businesses,  setBusinesses]  = useState<SelfEmployment[]>([]);
 
   const [bsasId,      setBsasId]      = useState('');
   const [bsas,        setBsas]        = useState<Json | null>(null);
@@ -151,7 +158,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
     const r = await hmrcFetch(`/api/hmrc/year-end${qs}`, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
-      body:    JSON.stringify({ action, taxYear, mode, scenario: scenario || undefined, ...extra }),
+      body:    JSON.stringify({ action, taxYear, mode, businessId: businessId || undefined, scenario: scenario || undefined, ...extra }),
     });
     const d = await r.json().catch(() => ({ error: `Unexpected response (${r.status})` }));
     if (!r.ok || d.error) throw new Error(d.message ?? d.error ?? `Request failed (${r.status})`);
@@ -178,11 +185,20 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
     if (step === 'year' || step === 'bsas' || step === 'calc') { setCalcId(''); setCalc(null); setCalcErr(''); setAgreed(false); setIgnoreErrors(false); setDeclareErr(''); setDeclared(null); }
   }
 
-  async function loadOverview() {
+  async function loadOverview(forBusiness?: string) {
     setBusy('overview'); setOverviewErr('');
-    try { setOverview(await call('overview') as unknown as Overview); }
+    try {
+      const o = await call('overview', forBusiness ? { businessId: forBusiness } : {}) as unknown as Overview;
+      setOverview(o); setBusinessId(o.businessId); setBusinesses(o.businesses ?? []);
+    }
     catch (err) { setOverviewErr(err instanceof Error ? err.message : String(err)); }
     finally { setBusy(null); }
+  }
+
+  /** Show another business: its own totals, summary and adjustments. */
+  function switchBusiness(id: string) {
+    setBusinessId(id); setBsasId(''); setBsas(null); setBsasErr(''); setAdjust({}); setAdjustDone('');
+    void loadOverview(id);
   }
 
   async function loadBsas() {
@@ -317,10 +333,11 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
       {/* 1 — What HMRC holds */}
       <Card>
         <StepHeading n={1} title={t('step1')} />
-        <Button onClick={loadOverview} busy={busy === 'overview'} disabled={!!busy}>{t('loadHmrc')}</Button>
+        <Button onClick={() => loadOverview()} busy={busy === 'overview'} disabled={!!busy}>{t('loadHmrc')}</Button>
         <ErrorBox text={overviewErr} />
         {overview && (
           <div className="mt-5 space-y-5">
+            {businesses.length > 1 && <BusinessSelect businesses={businesses} value={businessId} onChange={switchBusiness} disabled={!!busy} label={tq('business')} />}
             <Part title={t('fdDue')} error={overview.obligations.error}>
               {overview.obligations.data?.length
                 ? overview.obligations.data.map(o => (
@@ -358,6 +375,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
         <p className="text-sm mb-4" style={{ color: '#4A4035', lineHeight: 1.6 }}>
           {t('step2Body')}
         </p>
+        {businesses.length > 1 && <p className="text-sm mb-3 font-semibold" style={{ color: '#1C1208' }}>{tq('business')}: {businessLabel(businesses.find(b => b.businessId === businessId) ?? businesses[0], businesses)}</p>}
         <Button onClick={loadBsas} busy={busy === 'bsas'} disabled={!!busy || tooEarly}>{t('getSummary')}</Button>
         <ErrorBox text={bsasErr} />
         {bsasSummary && (
