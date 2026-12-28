@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getObligations, getValidToken, submitQuarterlyUpdate, HmrcApiError, type QuarterlyData } from '@/lib/hmrc';
-import { resolveBusinessId } from '@/lib/hmrc-business';
+import { resolveBusinessId, MultipleBusinessesError } from '@/lib/hmrc-business';
 import { clientFilingContext, AgentError } from '@/lib/agent';
 import { submitAsAgent } from '@/lib/agent-filing';
 import { figuresMatchRecords, quarterlyFigures } from '@/lib/records-check';
@@ -26,6 +26,9 @@ const missingObligation = () => NextResponse.json({
 // customer's language from `code`, `hmrcCode` and `hmrcMessage`; `error` is
 // the English text for any other caller.
 function hmrcFailure(err: unknown, periodEndDate?: string) {
+  if (err instanceof MultipleBusinessesError) {
+    return NextResponse.json({ error: err.message, code: err.code }, { status: 409 });
+  }
   // HMRC's early window is not open yet. Its own message does not say when to
   // come back, so give the one date that is certain: the day after the period.
   if (err instanceof HmrcApiError && err.code === 'RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED' && periodEndDate) {
@@ -168,7 +171,7 @@ export async function POST(req: NextRequest) {
     // fetch this, and it is the one route that cannot attach a single
     // Gov-Client-* device header — see lib/hmrc-business.ts. This request came
     // from the dashboard through hmrcFetch, so it carries real device data,
-    // and the lookup only happens on the first filing for a connection.
+    // and it stops the filing if HMRC lists several businesses.
     const businessId = (await resolveBusinessId(profileId, nino, token, hmrc.business_id))
       ?? (process.env.HMRC_ENV !== 'production' ? 'XAIS12345678910' : null);
 

@@ -31,46 +31,55 @@ import { getBusinessDetails } from '@/lib/hmrc';
 // Both consumers (`/api/hmrc/submit-quarter`, `/api/hmrc/adjustments`) are
 // reached from the dashboard through `hmrcFetch`, which sets the device-data
 // header. Resolving here therefore runs inside a request that carries real
-// browser data, and the lookup happens once per connection: the answer is
-// persisted the first time and read from the row after that.
+// browser data.
+//
+// The list is asked for on every filing, not once per connection. A person can
+// have several self-employment businesses and HMRC wants a separate update for
+// each. This used to take the first one and keep it, so every business's
+// records were added together and sent under that one id (2026-12-28, reported
+// by a user with several businesses). A business can also be added later, so a
+// stored id does not show that it is still the only one.
 
 /**
- * The stored businessId, or one fetched from HMRC and stored now.
- *
- * `known` is whatever the caller already read from `hmrc_connections`, so a
- * connection that has been resolved before costs nothing and makes no HMRC
- * call at all.
- *
- * Returns null rather than throwing: a missing businessId is a 400 the caller
- * already knows how to report, and a failed lookup must not turn a filing
- * attempt into a 500.
+ * The person has more than one self-employment business, and the records do not
+ * yet say which business each one belongs to. Nothing may be sent.
  */
+export class MultipleBusinessesError extends Error {
+  readonly code = 'MULTIPLE_SELF_EMPLOYMENTS';
+  constructor(readonly count: number) {
+    super(`HMRC lists ${count} self-employment businesses, and each one needs its own update. MTD Buddy cannot keep them apart yet, so nothing has been sent to HMRC. We are working on this. Your figures are saved.`);
+    this.name = 'MultipleBusinessesError';
+  }
+}
+
+/**
+ * The id of the person's only self-employment business, or null if HMRC lists
+ * none. Throws MultipleBusinessesError when there are several, and lets a
+ * failed lookup throw: without the list we cannot tell which business the
+ * figures belong to, so the filing must stop.
+ */
+export async function soleSelfEmployment(nino: string, token: string): Promise<string | null> {
+  const list = (await getBusinessDetails(nino, token)) ?? [];
+  const ids = [...new Set(list.filter(b => b.typeOfBusiness === 'self-employment').map(b => b.businessId))];
+  if (ids.length > 1) throw new MultipleBusinessesError(ids.length);
+  return ids[0] ?? null;
+}
+
+/** As soleSelfEmployment, keeping the id on the person's own HMRC connection. */
 export async function resolveBusinessId(
   profileId: string,
   nino: string,
   token: string,
   known: string | null | undefined,
 ): Promise<string | null> {
-  if (known) return known;
-
-  try {
-    const businesses = await getBusinessDetails(nino, token);
-    const selfEmp = businesses.find(b => b.typeOfBusiness === 'self-employment');
-    const businessId = selfEmp?.businessId ?? null;
-    if (!businessId) return null;
-
-    // Persisted so the HMRC round trip happens once per connection rather than
-    // on every filing. A write failure is not fatal — we still have the value
-    // for this request, and the next one will look it up again.
+  const businessId = await soleSelfEmployment(nino, token);
+  if (businessId && businessId !== known) {
+    // A write failure is not fatal: we still have the value for this request.
     const { error } = await supabase
       .from('hmrc_connections')
       .update({ business_id: businessId })
       .eq('user_id', profileId);
     if (error) console.warn('[hmrc-business] could not persist business_id:', error.message);
-
-    return businessId;
-  } catch (err) {
-    console.warn('[hmrc-business] businessId lookup failed:', err instanceof Error ? err.message : String(err));
-    return null;
   }
+  return businessId;
 }

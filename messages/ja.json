@@ -777,6 +777,7 @@
     "notEndedTitle": "この四半期はまだ終わっていません",
     "periodNotEnded": "この四半期は {end} に終了します。通常の提出は {opens} からです。それまで記録を追加できます。",
     "opensOn": "{date} から提出できます",
+    "multipleBusinesses": "HMRC には自営業の事業が複数登録されており、事業ごとに更新の提出が必要です。MTD Buddy ではまだ事業を分けられないため、HMRC には何も送信されていません。現在対応中です。金額は保存されています。",
     "earlyNotAcceptedYet": "HMRC はまだこの更新を受け付けていないため、何も提出されていません。金額は保存されています。明日もう一度試すか、期間終了後の {opens} 以降に送信してください。",
     "hmrcRejected": "HMRC がこの申告を受け付けなかったため、何も提出されていません。",
     "hmrcSaid": "HMRC の回答：「{message}」{code}。",
