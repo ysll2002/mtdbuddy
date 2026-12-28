@@ -2,7 +2,8 @@ import { LOSSES_FROM_TAX_YEAR } from '@/lib/hmrc-eoy/catalog';
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
-import { resolveBusinessId } from '@/lib/hmrc-business';
+import { BusinessError, listSelfEmployments } from '@/lib/hmrc-business';
+import { chooseBusiness } from '@/lib/businesses';
 import { eoyContext, EoyError, yearEndApproved } from '@/lib/hmrc-eoy/access';
 import {
   getFinalDeclarationObligations,
@@ -34,7 +35,7 @@ import {
 //             intent-to-amend calculation → confirm-amendment
 //
 // One route, dispatched on `action`, because every step needs the same
-// session → NINO → token → businessId resolution.
+// session → NINO → token → business resolution.
 
 const TAX_YEAR_RE = /^\d{4}-\d{2}$/;
 
@@ -58,6 +59,8 @@ type Body = {
   action?:        string;
   taxYear?:       string;
   calculationId?: string;
+  // With several self-employments: the one to show or adjust.
+  businessId?:    string;
   adjustments?:   BsasAdjustments;
   confirmed?:     boolean;
   // finalise (default) or amend
@@ -118,14 +121,14 @@ export async function POST(req: NextRequest) {
 
   const { nino, token } = ctx;
 
-  // An agent client's businessId is stored on the client; an individual's on
-  // the connection (resolved and stored on first use). The sandbox test
-  // business is the fallback in the sandbox only.
-  const businessId = async () => {
-    const known = ctx.clientId ? ctx.businessId : await resolveBusinessId(profileId, nino, token, ctx.businessId);
-    if (known) return known;
-    if (IS_HMRC_PRODUCTION) throw new Error('No self-employment business found for this NINO.');
-    return 'XAIS12345678910';
+  // Asked of HMRC each time (lib/hmrc-business.ts). Adjustments are never sent
+  // to a business the customer has not chosen.
+  const pickBusiness = async (firstByDefault: boolean) => {
+    const list = await listSelfEmployments(nino, token);
+    const requested = typeof body.businessId === 'string' ? body.businessId : firstByDefault ? list[0]?.businessId : null;
+    const choice = chooseBusiness(list, requested);
+    if (!choice.ok) throw new BusinessError(choice.code, list);
+    return { list, businessId: choice.business.businessId };
   };
 
   try {
@@ -134,7 +137,9 @@ export async function POST(req: NextRequest) {
       // fails on its own: a missing API subscription shows as an error on that
       // card, not as a broken page.
       case 'overview': {
-        const bid = await businessId();
+        // Shows one business at a time. With several and none chosen yet it
+        // opens on the first, and returns the list so the page can switch.
+        const { list, businessId: bid } = await pickBusiness(true);
         const [obligations, biss, losses] = await Promise.all([
           settle(() => getFinalDeclarationObligations(nino, taxYear, token)),
           settle(() => getSelfEmploymentBiss(nino, taxYear, bid, token)),
@@ -144,11 +149,11 @@ export async function POST(req: NextRequest) {
             ? settle(() => getLossesAndClaims(nino, bid, taxYear, token))
             : Promise.resolve({ notCovered: true as const }),
         ]);
-        return NextResponse.json({ businessId: bid, who: ctx.label, isAgent: ctx.clientId !== null, obligations, biss, losses });
+        return NextResponse.json({ businessId: bid, businesses: list, who: ctx.label, isAgent: ctx.clientId !== null, obligations, biss, losses });
       }
 
       case 'bsas-trigger': {
-        const result = await triggerSelfEmploymentBsas(nino, taxYear, await businessId(), token);
+        const result = await triggerSelfEmploymentBsas(nino, taxYear, (await pickBusiness(false)).businessId, token);
         return NextResponse.json({ calculationId: result?.calculationId });
       }
 
@@ -225,6 +230,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Unknown action.' }, { status: 400 });
     }
   } catch (err) {
+    if (err instanceof BusinessError) return NextResponse.json({ error: err.code, message: err.message, businesses: err.businesses }, { status: err.status });
     return NextResponse.json({ error: errorMessage(err) }, { status: 502 });
   }
 }

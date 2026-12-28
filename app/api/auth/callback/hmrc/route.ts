@@ -84,12 +84,10 @@ export async function GET(req: NextRequest) {
   // reached HMRC asserting Gov-Client-Connection-Method: WEB_APP_VIA_SERVER
   // with nothing behind it — on every connect.
   //
-  // Unlike the warm-up, this one could not just be deleted: its result is
-  // persisted as `business_id` and /api/hmrc/submit-quarter and
-  // /api/hmrc/adjustments need it. `resolveBusinessId()` now does the lookup
-  // lazily from whichever of those routes needs it first. Both are reached
-  // from the dashboard through hmrcFetch, so the call is made from a request
-  // that carries real device data, and the answer is persisted once.
+  // `resolveSelfEmployment()` now does the lookup in each route that needs it
+  // (/api/hmrc/submit-quarter, /api/hmrc/adjustments). Those are reached from
+  // the dashboard through hmrcFetch, so the call carries real device data. It
+  // is made every time, not stored: someone can have several businesses.
 
   // The VAT obligations warm-up that used to sit here has been removed.
   //
@@ -135,8 +133,7 @@ export async function GET(req: NextRequest) {
     connected_at: new Date().toISOString(),
   };
   // business_id is no longer written here — see the note above. An existing
-  // value in the row is left untouched, and a connection without one gets it
-  // the first time a filing route needs it.
+  // value in the row is left untouched; filing does not use it.
 
   const { error: dbError } = await supabase
     .from('hmrc_connections')

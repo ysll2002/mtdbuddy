@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { BusinessSelect, useBusinesses } from '@/components/BusinessPicker';
 import { hmrcFetch } from '@/lib/hmrc-client';
 
 function currentTaxYear() {
@@ -70,6 +71,11 @@ export default function AdjustmentsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError]           = useState('');
 
+  // Several self-employments: the business figures below are for one of them.
+  const tq = useTranslations('quarter');
+  const businesses = useBusinesses() ?? [];
+  const [businessId, setBusinessId] = useState('');
+
   // Business adjustments
   const [overlapRelief,   setOverlapRelief]   = useState('');
   const [acctAdjustment, setAcctAdjustment]   = useState('');
@@ -89,10 +95,15 @@ export default function AdjustmentsPage() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+    if (businesses.length > 1 && !businessId && [overlapRelief, acctAdjustment, balancingCharge, goodsOwnUse].some(v => parseFloat(v || '0'))) {
+      setError(tq('businessRequired'));
+      return;
+    }
     setSubmitting(true);
 
     const payload = {
       taxYear,
+      businessId: businessId || undefined,
       businessAdjustments: {
         overlapReliefUsed:    parseFloat(overlapRelief   || '0') || undefined,
         accountingAdjustment: parseFloat(acctAdjustment  || '0') || undefined,
@@ -158,6 +169,7 @@ export default function AdjustmentsPage() {
 
       <form onSubmit={handleSubmit}>
         <Section title={t('business')}>
+          {businesses.length > 1 && <BusinessSelect businesses={businesses} value={businessId} onChange={setBusinessId} label={tq('business')} emptyLabel={tq('assignChoose')} />}
           <AmountField
             label={t('overlap')}
             hint={t('overlapHint')}

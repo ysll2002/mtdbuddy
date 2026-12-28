@@ -57,7 +57,7 @@ function taskSubtitle(task: Task, t: T, locale: Locale): string | null {
 function isFirstOfYear(task: Task, all: Task[]): boolean {
   if (task.type !== 'quarterly_mtd' || !task.periodStart || !task.periodEnd) return false;
   const longer = new Date(task.periodEnd).getTime() - new Date(task.periodStart).getTime() > 120 * 86400000;
-  return longer && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.taxYear === task.taxYear && !!x.periodEnd && x.periodEnd < task.periodEnd!);
+  return longer && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.businessId === task.businessId && x.taxYear === task.taxYear && !!x.periodEnd && x.periodEnd < task.periodEnd!);
 }
 
 const isDateReminder = (task: Task) => task.type.startsWith('payment') && task.source !== 'hmrc';
@@ -67,7 +67,7 @@ function openTask(task: Task, first: boolean, sandbox: boolean) {
   if (task.type === 'quarterly_mtd' && task.periodStart && task.periodEnd) {
     router.push({
       pathname: task.incomeSource === 'uk-property' ? '/property-quarter' : '/quarter',
-      params: { start: task.periodStart, end: task.periodEnd, ...(first ? { first: '1' } : {}) },
+      params: { start: task.periodStart, end: task.periodEnd, ...(first ? { first: '1' } : {}), ...(task.businessId ? { businessId: task.businessId } : {}) },
     });
     return;
   }
@@ -81,6 +81,7 @@ function openTask(task: Task, first: boolean, sandbox: boolean) {
 
 function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbox: boolean }) {
   const t = useT('dashboard.tasks');
+  const tq = useT('quarter');
   const ta = useT('app');
   const locale = useLocale();
   const st = STATUS_STYLE[task.status];
@@ -121,6 +122,7 @@ function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbo
         </View>
       </View>
       <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{timing}</Text>
+      {task.businessName ? <Text style={{ color: colors.ink, fontSize: 13, fontWeight: '600', lineHeight: 19 }}>{tq('business')}: {task.businessName}</Text> : null}
       {subtitle ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{subtitle}</Text> : null}
       {action ? (
         <View style={{ alignSelf: 'flex-start', marginTop: space(2.5), borderRadius: 999, paddingHorizontal: space(3), paddingVertical: space(1.5),

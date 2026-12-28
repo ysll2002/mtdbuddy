@@ -1,76 +1,59 @@
-import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getBusinessDetails } from '@/lib/hmrc';
+import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
+import { chooseBusiness, type BusinessScope, type SelfEmployment } from '@/lib/businesses';
 
-// Resolving the self-employment businessId, from a request that has a browser
-// behind it.
+// Which self-employment a request is about.
 //
-// This used to happen in `app/api/auth/callback/hmrc/route.ts`, immediately
-// after the OAuth token exchange. That is the one place in the app where
-// `fraudHeaders()` cannot populate a single Gov-Client-* device header, and it
-// is so by construction:
+// Always asked of HMRC, not read from a stored value: someone can register a
+// second business at any time, and a stored "first" businessId is how records
+// from several businesses came to be sent as one (2026-12-28).
 //
-//   - no `x-easytax-device-data` request header: lib/hmrc-client sets that on a
-//     client fetch, and the callback is reached by a top-level 302 from HMRC,
-//     so no client code of ours runs
-//   - no `hmrc_device` cookie: device-data-client writes it SameSite=Strict,
-//     and Strict is withheld on exactly this kind of cross-site top-level
-//     navigation
-//   - auth() supplies userId and nothing else
-//
-// So `getBusinessDetails()` reached HMRC with all nine device headers empty, on
-// every connect. Its sibling call on the line below — a VAT obligations warm-up
-// whose result was discarded — was removed for the same reason in f1848b4. This
-// one could not simply be deleted: its result is persisted as `business_id` and
-// two routes need it to file.
-//
-// HMRC's FPH review of 2026-09-12 named four VAT endpoints and, on re-review,
-// Gov-Client-Device-ID as well. The device headers cannot be faked — HMRC
-// prohibits dummy values (ticket 2026-NQM717) — so the fix is not to invent
-// them, it is to make the call from somewhere a device actually exists.
-//
-// Both consumers (`/api/hmrc/submit-quarter`, `/api/hmrc/adjustments`) are
-// reached from the dashboard through `hmrcFetch`, which sets the device-data
-// header. Resolving here therefore runs inside a request that carries real
-// browser data, and the lookup happens once per connection: the answer is
-// persisted the first time and read from the row after that.
+// Every caller is reached from a page through `hmrcFetch` (or the app), so
+// the lookup carries the Gov-Client-* device headers HMRC requires. Do not
+// call this from the OAuth callback: a top-level redirect from HMRC has no
+// device data, which is why the lookup was moved out of there (HMRC's FPH
+// review, 2026-09-12).
 
-/**
- * The stored businessId, or one fetched from HMRC and stored now.
- *
- * `known` is whatever the caller already read from `hmrc_connections`, so a
- * connection that has been resolved before costs nothing and makes no HMRC
- * call at all.
- *
- * Returns null rather than throwing: a missing businessId is a 400 the caller
- * already knows how to report, and a failed lookup must not turn a filing
- * attempt into a 500.
- */
-export async function resolveBusinessId(
-  profileId: string,
-  nino: string,
-  token: string,
-  known: string | null | undefined,
-): Promise<string | null> {
-  if (known) return known;
+const MESSAGE = {
+  NO_SELF_EMPLOYMENT: 'HMRC has no self-employment business on record here.',
+  BUSINESS_REQUIRED: 'HMRC lists more than one self-employed business. Choose which one this is for.',
+  BUSINESS_NOT_FOUND: 'HMRC does not list that business. Go back to your tax tasks and open the update again.',
+} as const;
+const STATUS = { NO_SELF_EMPLOYMENT: 400, BUSINESS_REQUIRED: 409, BUSINESS_NOT_FOUND: 422 } as const;
 
-  try {
-    const businesses = await getBusinessDetails(nino, token);
-    const selfEmp = businesses.find(b => b.typeOfBusiness === 'self-employment');
-    const businessId = selfEmp?.businessId ?? null;
-    if (!businessId) return null;
-
-    // Persisted so the HMRC round trip happens once per connection rather than
-    // on every filing. A write failure is not fatal — we still have the value
-    // for this request, and the next one will look it up again.
-    const { error } = await supabase
-      .from('hmrc_connections')
-      .update({ business_id: businessId })
-      .eq('user_id', profileId);
-    if (error) console.warn('[hmrc-business] could not persist business_id:', error.message);
-
-    return businessId;
-  } catch (err) {
-    console.warn('[hmrc-business] businessId lookup failed:', err instanceof Error ? err.message : String(err));
-    return null;
+export class BusinessError extends Error {
+  status: number;
+  constructor(public code: keyof typeof MESSAGE, public businesses: SelfEmployment[]) {
+    super(MESSAGE[code]);
+    this.status = STATUS[code];
   }
+}
+
+// The sandbox does not always return a business for a test user.
+const SANDBOX_BUSINESS: SelfEmployment = { businessId: 'XAIS12345678910', tradingName: null };
+
+export async function listSelfEmployments(nino: string, token: string): Promise<SelfEmployment[]> {
+  let list: SelfEmployment[] = [];
+  try {
+    const seen = new Set<string>();
+    for (const b of (await getBusinessDetails(nino, token)) ?? []) {
+      if (b.typeOfBusiness !== 'self-employment' || seen.has(b.businessId)) continue;
+      seen.add(b.businessId);
+      list.push({ businessId: b.businessId, tradingName: b.tradingName?.trim() || null });
+    }
+  } catch (err) {
+    if (IS_HMRC_PRODUCTION) throw err;
+    list = [];
+  }
+  return list.length || IS_HMRC_PRODUCTION ? list : [SANDBOX_BUSINESS];
+}
+
+/** The business asked for, or the only one there is. Throws BusinessError instead of guessing. */
+export async function resolveSelfEmployment(
+  nino: string, token: string, requested?: string | null,
+): Promise<{ business: SelfEmployment; scope: BusinessScope }> {
+  const list = await listSelfEmployments(nino, token);
+  const choice = chooseBusiness(list, requested);
+  if (!choice.ok) throw new BusinessError(choice.code, list);
+  return choice;
 }

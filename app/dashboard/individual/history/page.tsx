@@ -16,6 +16,8 @@ type Filing = {
   net_profit: number | null;
   expenses_detail: Record<string, number> | null;
   submitted_at: string;
+  business_id?: string | null;
+  hmrc_response?: { business?: { businessId: string; tradingName: string | null } } | null;
 };
 
 const EXPENSE_KEYS = ['costOfGoods', 'staffCosts', 'travelCosts', 'premisesRunningCosts', 'adminCosts', 'advertisingCosts', 'professionalFees', 'otherExpenses'];
@@ -76,6 +78,7 @@ function FilingCard({ filing }: { filing: Filing }) {
               : t('adjustmentTitle', { year: filing.tax_year })}
           </p>
           <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>
+            {filing.hmrc_response?.business && <strong style={{ color: '#4A4035' }}>{filing.hmrc_response.business.tradingName ?? filing.hmrc_response.business.businessId} · </strong>}
             {t('submitted', { when: fmtDateTime(filing.submitted_at, locale) })}
           </p>
         </div>

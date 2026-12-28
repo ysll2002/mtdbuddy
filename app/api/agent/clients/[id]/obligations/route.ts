@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getBusinessDetails, getObligations, getVatObligations } from '@/lib/hmrc';
+import { listSelfEmployments } from '@/lib/hmrc-business';
+import { getObligations, getVatObligations } from '@/lib/hmrc';
 import { getClient, clientFilingContext } from '@/lib/agent';
 import { agentUserId, errorResponse } from '../../../_shared';
 
@@ -20,13 +20,12 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     if (client.itsa_status === 'authorised' && client.nino) {
       try {
         const { token } = await clientFilingContext(uid, id, 'itsa');
-        if (!client.business_id) {
-          const se = (await getBusinessDetails(client.nino, token)).find(b => b.typeOfBusiness === 'self-employment');
-          if (se?.businessId) {
-            await supabase.from('agent_clients').update({ business_id: se.businessId }).eq('id', id).eq('agent_user_id', uid);
-          }
-        }
-        out.itsa = { obligations: await getObligations(client.nino, token) };
+        const [obligations, businesses] = await Promise.all([
+          getObligations(client.nino, token),
+          // Names, when the client has several businesses.
+          listSelfEmployments(client.nino, token).catch(() => []),
+        ]);
+        out.itsa = { obligations, businesses };
       } catch (err) {
         out.itsa = { error: err instanceof Error ? err.message : String(err) };
       }

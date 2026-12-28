@@ -8,6 +8,9 @@ import { hmrcFetch } from '@/lib/hmrc-client';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import { CsvImport } from '@/app/dashboard/reconcile/RecordsClient';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
+import { AssignRecords, ChooseBusiness, useBusinesses } from '@/components/BusinessPicker';
+import { needsBusiness, businessLabel } from '@/lib/businesses';
+import type { BusinessRecord } from '@/lib/records';
 import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
 const EXPENSE_FIELDS = [
@@ -36,11 +39,13 @@ function fmtDate(d: string) {
 // What the customer reads when a submission is refused, in their language.
 // HMRC's own message is quoted as HMRC wrote it (English), with its code and
 // the reference HMRC's support team asks for.
-type SubmitError = { error?: string; code?: string; periodEndDate?: string; opensOn?: string; hmrcCode?: string | null; hmrcMessage?: string | null; correlationId?: string | null };
+type SubmitError = { error?: string; code?: string; count?: number; periodEndDate?: string; opensOn?: string; hmrcCode?: string | null; hmrcMessage?: string | null; correlationId?: string | null };
 function submitErrorText(data: SubmitError, t: ReturnType<typeof useTranslations>): string {
   if (data.code === 'PERIOD_NOT_ENDED' && data.periodEndDate && data.opensOn) {
     return t('periodNotEnded', { end: fmtDate(data.periodEndDate), opens: fmtDate(data.opensOn) });
   }
+  if (data.code === 'BUSINESS_REQUIRED') return t('businessRequired');
+  if (data.code === 'RECORDS_NOT_ASSIGNED') return t('assignTitle', { n: data.count ?? 0 });
   if (data.code === 'EARLY_SUBMISSION_CONFIRMATION_REQUIRED') return t('earlyConfirmNeeded');
   if (data.code === 'EARLY_NOT_ACCEPTED_YET' && data.opensOn) return t('earlyNotAcceptedYet', { opens: fmtDate(data.opensOn) });
   if (data.code === 'HMRC_REJECTED') {
@@ -88,6 +93,22 @@ function QuarterForm() {
   // is sent with the agent's HMRC sign-in.
   const clientId = params.get('clientId');
   const clientQs = clientId ? `clientId=${encodeURIComponent(clientId)}` : '';
+  // Several self-employments: HMRC takes a separate update for each, so the
+  // page is about one of them. With one business nothing is asked or shown.
+  // If HMRC's list cannot be loaded, the link's business is kept and the
+  // server refuses anything that would mix businesses.
+  const requestedBusiness = params.get('businessId');
+  const businesses = useBusinesses(clientId);
+  const several = (businesses?.length ?? 0) > 1;
+  const business = several ? businesses!.find(b => b.businessId === requestedBusiness) : undefined;
+  const mustChoose = several && !business;
+  const businessId = several ? business?.businessId ?? null : businesses?.length === 0 ? requestedBusiness : null;
+  const ready = businesses !== null && !mustChoose;
+  const businessHref = (id: string | null) => {
+    const q = new URLSearchParams(params.toString());
+    if (id) q.set('businessId', id); else q.delete('businessId');
+    return `/dashboard/individual/quarter?${q}`;
+  };
   const backHref = clientId ? `/dashboard/agent/clients/${clientId}` : '/dashboard/individual';
   // An agent's client has no separate records page: their records are
   // managed here, by uploading the statement for the quarter.
@@ -108,6 +129,7 @@ function QuarterForm() {
   // From 2025-26 HMRC takes a cumulative summary: the records from 6 April
   // to the end of this quarter, added up. Shown before submitting.
   const [yearToDate, setYearToDate] = useState<{ periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } | null>(null);
+  const [toAssign,   setToAssign]   = useState<BusinessRecord[]>([]);
   const [noRecords,  setNoRecords]  = useState(false);
   const [showImport, setShowImport] = useState(false);
   const [notice,     setNotice]     = useState('');
@@ -120,9 +142,9 @@ function QuarterForm() {
   // confirmation first).
   const [confirming, setConfirming] = useState(false);
   const [earlyConfirmationFor, setEarlyConfirmationFor] = useState('');
-  const period = `${clientId ?? ''}:${start}:${end}`;
+  const period = `${clientId ?? ''}:${businessId ?? ''}:${start}:${end}`;
   const expectsNoFurtherTransactions = earlyConfirmationFor === period;
-  const canSubmit = pulledAt != null && (!notEnded || (inEarlyWindow && expectsNoFurtherTransactions));
+  const canSubmit = pulledAt != null && toAssign.length === 0 && (!notEnded || (inEarlyWindow && expectsNoFurtherTransactions));
 
   // HMRC MTD-ITSA production requirement (In-Year #6): quarterly figures
   // come from the customer's digital record (their business records). The
@@ -134,7 +156,7 @@ function QuarterForm() {
     if (!start || !end) { setError(t('missingDates')); return null; }
     setPulling(true); setError(''); setConfirming(false);
     try {
-      const res  = await fetch(`/api/individual/quarter-totals?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}${clientQs ? `&${clientQs}` : ''}`);
+      const res  = await fetch(`/api/individual/quarter-totals?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}${clientQs ? `&${clientQs}` : ''}${businessId ? `&businessId=${businessId}` : ''}`);
       const data = await res.json();
       if (res.status === 404 && data.error === 'no_records') {
         // No records yet: the customer can still type the figures in. Each
@@ -166,10 +188,24 @@ function QuarterForm() {
     } finally {
       setPulling(false);
     }
-  }, [start, end, clientQs]);
+  }, [start, end, clientQs, businessId]);
 
-  // Fill the figures in as soon as the page opens.
-  useEffect(() => { if (start && end) handlePull(); }, [start, end, handlePull]);
+  // Income and expenses for the year to date that belong to no business yet.
+  const loadUnassigned = useCallback(async () => {
+    if (!businesses?.length || !start || !end) { setToAssign([]); return; }
+    // The year to date is what HMRC receives, so look from 6 April.
+    const y = Number(end.slice(0, 4)) - (end.slice(5) < '04-06' ? 1 : 0);
+    const from = start < `${y}-04-06` ? start : `${y}-04-06`;
+    try {
+      const res = await fetch(`${recordsUrl(clientId)}${clientId ? '&' : '?'}start=${from}&end=${end}`);
+      if (!res.ok) return;
+      const known = businesses.map(b => b.businessId);
+      setToAssign(((await res.json()).records ?? []).filter((r: BusinessRecord) => needsBusiness(r, known)));
+    } catch { /* the server checks again before anything is sent */ }
+  }, [businesses, clientId, start, end]);
+
+  // Fill the figures in as soon as the page opens (and the business is known).
+  useEffect(() => { if (start && end && ready) { handlePull(); loadUnassigned(); } }, [start, end, ready, handlePull, loadUnassigned]);
 
   // After a statement is uploaded here: sort this period's new records with
   // AI, then fill the figures in from the records.
@@ -186,6 +222,7 @@ function QuarterForm() {
       }
     } catch { /* sorting is a convenience; the figures are still pulled below */ }
     finally { setSorting(null); }
+    await loadUnassigned();
     await handlePull();
   }
 
@@ -221,7 +258,7 @@ function QuarterForm() {
     try {
       const res = await fetch(recordsUrl(clientId), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source: 'manual', records: adj.map(a => ({ date, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) }),
+        body: JSON.stringify({ source: 'manual', businessId: businessId ?? undefined, records: adj.map(a => ({ date, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) }),
       });
       if (!res.ok) throw new Error();
       const wanted = { t: round2(num(turnover)), e: Object.fromEntries(EXPENSE_FIELDS.map(f => [f.key, round2(num(expenses[f.key]))])) };
@@ -284,10 +321,11 @@ function QuarterForm() {
           taxYear, periodStartDate: start, periodEndDate: end, turnover: income, expenses: expObj,
           expectsNoFurtherTransactions: sendingEarly && expectsNoFurtherTransactions,
           resendEarlyUpdate,
+          businessId: businessId ?? undefined,
         }),
       });
       const data = await res.json();
-      if (data.error) { setError(submitErrorText(data, t)); setConfirming(false); return; }
+      if (data.error) { setError(submitErrorText(data, t)); setConfirming(false); if (data.code === 'RECORDS_NOT_ASSIGNED') loadUnassigned(); return; }
       setSubmittedEarly(sendingEarly);
       setSubmitted(true);
     } catch {
@@ -309,6 +347,7 @@ function QuarterForm() {
           </h1>
           <p className="text-sm mb-2" style={{ color: '#6B6256' }}>
             {start && end ? `${fmtDate(start)} – ${fmtDate(end)}` : taxYear}
+            {business && <><br /><strong>{businessLabel(business, businesses!)}</strong></>}
           </p>
           <p className="text-sm mb-8" style={{ color: '#4A4035' }}>
             {t('doneBody')}{submittedEarly && ` ${t('earlyFollowUp')}`}
@@ -358,6 +397,15 @@ function QuarterForm() {
             {t('agentNote')} <Link href={backHref} style={{ color: '#A04E1C' }}>{t('backToClient')}</Link>
           </p>
         )}
+        {business && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FFFFFF', border: '1.5px solid #1C1208', color: '#1C1208', maxWidth: '40rem' }}>
+            <span style={{ overflowWrap: 'anywhere' }}>
+              {t('business')}: <strong>{business.tradingName ?? t('unnamedBusiness')}</strong>
+              <span className="block text-xs" style={{ color: '#6B6256' }}>{t('businessId', { id: business.businessId })}</span>
+            </span>
+            <Link href={businessHref(null)} className="inline-flex items-center font-semibold" style={{ color: '#A04E1C', minHeight: '44px' }}>{t('switchBusiness')}</Link>
+          </div>
+        )}
         {resendEarlyUpdate && <p className="text-sm mt-2" style={{ color: '#6B6256' }}>{t('resendHelp')}</p>}
       </div>
 
@@ -380,6 +428,11 @@ function QuarterForm() {
       {error && (
         <div role="alert" className="p-4 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B', overflowWrap: 'anywhere' }}>{error}</div>
       )}
+
+      {mustChoose && <ChooseBusiness businesses={businesses!} hrefFor={businessHref} />}
+      {!mustChoose && <>
+      {!!businesses?.length && <AssignRecords url={recordsUrl(clientId)} businesses={businesses} records={toAssign}
+        onSaved={async () => { await loadUnassigned(); await handlePull(); }} />}
 
       {/* Two ways in: type the figures, or upload a statement. Either way the
           figures end up in the customer's records (HMRC MTD-ITSA In-Year #6). */}
@@ -419,7 +472,8 @@ function QuarterForm() {
         {showImport && (
           <div className="mt-4" style={{ marginLeft: 0 }}>
             <CsvImport url={recordsUrl(clientId)} onDone={afterImport} onCancel={() => setShowImport(false)}
-              range={start && end ? { start, end } : undefined} />
+              range={start && end ? { start, end } : undefined}
+              business={business && { businesses: businesses!, businessId: business.businessId }} />
           </div>
         )}
       </div>
@@ -511,6 +565,7 @@ function QuarterForm() {
               <div role="region" aria-labelledby="confirm-heading" className="p-5 rounded-2xl" style={{ border: '1.5px solid #1C1208', backgroundColor: '#FFFFFF' }}>
                 <h2 id="confirm-heading" className="font-bold text-sm mb-3" style={{ color: '#1C1208' }}>{t('checkTitle')}</h2>
                 <dl className="text-sm space-y-1.5 mb-3" style={{ color: '#1C1208' }}>
+                  {business && <div className="flex justify-between gap-4"><dt>{t('business')}</dt><dd style={{ fontWeight: 600, textAlign: 'right', overflowWrap: 'anywhere' }}>{businessLabel(business, businesses!)}</dd></div>}
                   <div className="flex justify-between gap-4"><dt>{t('period')}</dt><dd style={{ fontWeight: 600 }}>{start && end ? `${fmtDate(start)} – ${fmtDate(end)}` : taxYear}</dd></div>
                   <div className="flex justify-between gap-4"><dt>{t('turnover')}</dt><dd style={{ fontWeight: 600 }}>£{income.toFixed(2)}</dd></div>
                   <div className="flex justify-between gap-4"><dt>{t('totalExpenses')}</dt><dd style={{ fontWeight: 600 }}>£{totalExpenses.toFixed(2)}</dd></div>
@@ -609,6 +664,7 @@ function QuarterForm() {
           </div>
         </div>
       </form>
+      </>}
     </div>
   );
 }

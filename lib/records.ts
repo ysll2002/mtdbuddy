@@ -98,6 +98,7 @@ export type BusinessRecord = {
   income_source?: IncomeSource;          // default self-employment
   property_bucket?: PropertyBucket | null;
   property_id?: string | null;
+  business_id?: string | null;   // HMRC businessId; null = not chosen (lib/businesses.ts)
   ai_categorised?: boolean;  // sorted by AI and not yet changed by the customer
   locked?: boolean;          // in a quarter already filed with HMRC: cannot change
 };

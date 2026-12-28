@@ -9,12 +9,13 @@ import {
   RECORD_CATEGORIES, EXPENSE_BUCKET_KEYS, ISO_DATE, INCOME_SOURCE_KEYS, PROPERTY_BUCKET_KEYS,
   type RecordCategory, type ExpenseBucket, type IncomeSource, type PropertyBucket,
 } from '@/lib/records';
+import { BUSINESS_ID } from '@/lib/businesses';
 import { latestRecordDate } from '@/lib/period';
 
 // The customer's business records (see lib/records.ts).
 //   GET    ?start=YYYY-MM-DD&end=YYYY-MM-DD   list records in a period
 //   POST   { records: [...], source }         add records (manual or CSV import)
-//   PATCH  { ids, category?, expenseBucket?, incomeSource?, propertyBucket?, propertyId? }  re-categorise
+//   PATCH  { ids, category?, expenseBucket?, incomeSource?, propertyBucket?, propertyId?, businessId? }  re-categorise
 //   DELETE { ids }                            delete
 // Filed records and dates are protected by lib/records-lock.ts. The response
 // marks locked records, and writes check both the API and database rules.
@@ -24,7 +25,7 @@ import { latestRecordDate } from '@/lib/period';
 const MAX_BATCH = 2000;
 // ids go into the PostgREST query string, so keep each call well under URL limits.
 const MAX_IDS = 200;
-const COLUMNS = 'id, txn_date, description, amount, category, expense_bucket, income_source, property_bucket, property_id, source, ai_categorised';
+const COLUMNS = 'id, txn_date, description, amount, category, expense_bucket, income_source, property_bucket, property_id, business_id, source, ai_categorised';
 // Foreign property: HMRC's propertyId (2026-27 on) or the country code (ISO
 // 3166 alpha-3) for earlier years.
 const PROPERTY_ID = /^([0-9a-f-]{36}|[A-Z]{3})$/i;
@@ -72,20 +73,23 @@ export async function GET(req: NextRequest) {
   ]);
   if (error) return bad('db_error', 500);
   return NextResponse.json({
-    records: (data ?? []).map(r => ({ ...r, amount: Number(r.amount), locked: inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id) })),
+    records: (data ?? []).map(r => ({ ...r, amount: Number(r.amount), locked: inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id, r.business_id) })),
   });
 }
 
-type Incoming = { date?: unknown; description?: unknown; amount?: unknown; category?: unknown; expenseBucket?: unknown; incomeSource?: unknown; propertyBucket?: unknown; propertyId?: unknown };
+type Incoming = { date?: unknown; description?: unknown; amount?: unknown; category?: unknown; expenseBucket?: unknown; incomeSource?: unknown; propertyBucket?: unknown; propertyId?: unknown; businessId?: unknown };
 
 export async function POST(req: NextRequest) {
   const o = await owner(req);
   if (o instanceof NextResponse) return o;
   const { uid, clientId } = o;
-  const body = await req.json().catch(() => null) as { records?: Incoming[]; source?: unknown; incomeSource?: unknown } | null;
+  const body = await req.json().catch(() => null) as { records?: Incoming[]; source?: unknown; incomeSource?: unknown; businessId?: unknown } | null;
   const source = body?.source === 'csv' ? 'csv' : 'manual';
   // A CSV statement can be imported straight into one income source.
   const batchSource = INCOME_SOURCE_KEYS.includes(body?.incomeSource as IncomeSource) ? body?.incomeSource as IncomeSource : 'self-employment';
+  // With several self-employments: the one the whole batch belongs to.
+  if (body?.businessId != null && !(typeof body.businessId === 'string' && BUSINESS_ID.test(body.businessId))) return bad('invalid_business');
+  const batchBusiness = body?.businessId as string | null | undefined ?? null;
   const input = body?.records;
   if (!Array.isArray(input) || input.length === 0) return bad('no_records');
   if (input.length > MAX_BATCH) return bad('too_many_records');
@@ -102,6 +106,8 @@ export async function POST(req: NextRequest) {
     const income_source: IncomeSource = INCOME_SOURCE_KEYS.includes(r.incomeSource as IncomeSource) ? r.incomeSource as IncomeSource : batchSource;
     const property_bucket = income_source !== 'self-employment' && PROPERTY_BUCKET_KEYS.includes(r.propertyBucket as PropertyBucket) ? r.propertyBucket as PropertyBucket : null;
     const property_id = income_source === 'foreign-property' && typeof r.propertyId === 'string' && PROPERTY_ID.test(r.propertyId) ? r.propertyId : null;
+    if (r.businessId != null && !(typeof r.businessId === 'string' && BUSINESS_ID.test(r.businessId))) return bad('invalid_business');
+    const business_id = income_source === 'self-employment' ? (r.businessId as string | null | undefined) ?? batchBusiness : null;
 
     let import_hash: string | null = null;
     if (source === 'csv') {
@@ -113,7 +119,7 @@ export async function POST(req: NextRequest) {
       seen.set(key, n);
       import_hash = createHash('sha256').update(`${key}|${n}`).digest('hex');
     }
-    rows.push({ user_id: uid, client_id: clientId, txn_date: date, description, amount, category, expense_bucket, income_source, property_bucket, property_id, source, import_hash });
+    rows.push({ user_id: uid, client_id: clientId, txn_date: date, description, amount, category, expense_bucket, income_source, property_bucket, property_id, business_id, source, import_hash });
   }
 
   // Nothing can be dated in the future (lib/period.ts): a record is something
@@ -128,9 +134,9 @@ export async function POST(req: NextRequest) {
   // Refuse manual entries for locked dates. Skip and count statement lines
   // dated in a locked period.
   const periods = await filedPeriods(uid, clientId);
-  const inFiled = current.filter(r => inFiledPeriod(r.txn_date, periods, r.income_source));
+  const inFiled = current.filter(r => inFiledPeriod(r.txn_date, periods, r.income_source, undefined, r.business_id));
   if (source === 'manual' && inFiled.length > 0) return bad('period_filed', 409);
-  const open = current.filter(r => !inFiledPeriod(r.txn_date, periods, r.income_source));
+  const open = current.filter(r => !inFiledPeriod(r.txn_date, periods, r.income_source, undefined, r.business_id));
 
   let toInsert = open;
   if (source === 'csv' && open.length > 0) {
@@ -168,16 +174,16 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ added: toInsert.length, duplicates: open.length - toInsert.length, filed: inFiled.length, future: future.length });
 }
 
-// Refuse a change to a locked record. If the income source is changing,
-// apply the lock against both sources.
-async function lockedAmong(uid: string, clientId: string | null, ids: string[], newSource?: string): Promise<boolean | null> {
+// Refuse a change to a locked record. If the income source or the business is
+// changing, apply the lock to where the record is and where it is going.
+async function lockedAmong(uid: string, clientId: string | null, ids: string[], to: { income_source?: string; business_id?: string | null } = {}): Promise<boolean | null> {
   const [{ data, error }, periods] = await Promise.all([
-    ownerFilter(supabase.from('business_records').select('id, txn_date, income_source').eq('user_id', uid), clientId).in('id', ids),
+    ownerFilter(supabase.from('business_records').select('id, txn_date, income_source, business_id').eq('user_id', uid), clientId).in('id', ids),
     filedPeriods(uid, clientId),
   ]);
   if (error) return null;
-  return (data ?? []).some(r => inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id)
-    || (newSource !== undefined && inFiledPeriod(String(r.txn_date), periods, newSource, r.id)));
+  return (data ?? []).some(r => inFiledPeriod(String(r.txn_date), periods, r.income_source, r.id, r.business_id)
+    || inFiledPeriod(String(r.txn_date), periods, to.income_source ?? r.income_source, r.id, to.business_id !== undefined ? to.business_id : r.business_id));
 }
 
 export async function PATCH(req: NextRequest) {
@@ -185,7 +191,7 @@ export async function PATCH(req: NextRequest) {
   if (o instanceof NextResponse) return o;
   const { uid, clientId } = o;
   const body = await req.json().catch(() => null) as {
-    ids?: unknown; category?: unknown; expenseBucket?: unknown; incomeSource?: unknown; propertyBucket?: unknown; propertyId?: unknown;
+    ids?: unknown; category?: unknown; expenseBucket?: unknown; incomeSource?: unknown; propertyBucket?: unknown; propertyId?: unknown; businessId?: unknown;
   } | null;
   if (!validIds(body?.ids)) return bad('invalid_ids');
 
@@ -201,6 +207,8 @@ export async function PATCH(req: NextRequest) {
   if (body.incomeSource !== undefined) {
     if (!INCOME_SOURCE_KEYS.includes(body.incomeSource as IncomeSource)) return bad('invalid_income_source');
     update.income_source = body.incomeSource;
+    // A property record has no self-employment business.
+    if (body.incomeSource !== 'self-employment') update.business_id = null;
     if (body.incomeSource === 'self-employment') { update.property_bucket = null; update.property_id = null; }
     if (body.incomeSource === 'uk-property') update.property_id = null;
   }
@@ -212,11 +220,18 @@ export async function PATCH(req: NextRequest) {
     if (body.propertyId !== null && !(typeof body.propertyId === 'string' && PROPERTY_ID.test(body.propertyId))) return bad('invalid_property_id');
     update.property_id = body.propertyId;
   }
+  if (body.businessId !== undefined) {
+    if (body.businessId !== null && !(typeof body.businessId === 'string' && BUSINESS_ID.test(body.businessId))) return bad('invalid_business');
+    if (body.businessId !== null && update.income_source !== undefined && update.income_source !== 'self-employment') return bad('invalid_business');
+    update.business_id = body.businessId;
+    // Choosing a business makes it a self-employment record.
+    if (body.businessId !== null) { update.income_source = 'self-employment'; update.property_bucket = null; update.property_id = null; }
+  }
   if (Object.keys(update).length === 1) return bad('nothing_to_update');
   // The customer has now decided this record themselves.
   update.ai_categorised = false;
 
-  const locked = await lockedAmong(uid, clientId, body.ids, typeof update.income_source === 'string' ? update.income_source : undefined);
+  const locked = await lockedAmong(uid, clientId, body.ids, update as { income_source?: string; business_id?: string | null });
   if (locked === null) return bad('db_error', 500);
   if (locked) return bad('records_locked', 409);
 

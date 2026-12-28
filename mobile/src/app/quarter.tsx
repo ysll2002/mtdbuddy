@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { api, ApiError, type Filing, type Me, type QuarterTotals } from '@/lib/api';
+import { businessLabel, needsBusiness, type SelfEmployment } from '@shared/businesses';
+import { api, ApiError, type BusinessRecord, type Filing, type Me, type QuarterTotals } from '@/lib/api';
 import { Banner, Button, Card, Disclaimer, H1, H2, LinkText, Loading, MoneyField, Note, P, Row, Screen } from '@/components/ui';
 import { EXPENSE_KEYS, fmtDate, gbp, num, periodHasEnded, round2, sameMoney, submissionOpensOn, taxYearForEnd } from '@/lib/format';
 import { submitErrorText } from '@/lib/submit-error';
@@ -26,11 +27,24 @@ export default function Quarter() {
   const tH = useT('quarter.hint');
   const ta = useT('app');
   const locale = useLocale();
-  const p = useLocalSearchParams<{ start: string; end: string; first?: string }>();
+  const p = useLocalSearchParams<{ start: string; end: string; first?: string; businessId?: string }>();
   const start = String(p.start ?? ''), end = String(p.end ?? '');
   const first = p.first === '1';
   const notEnded = !!end && !periodHasEnded(end);
   const opensOn = end ? submissionOpensOn(end) : '';
+
+  // Several self-employments: HMRC takes a separate update for each (website:
+  // components/BusinessPicker.tsx). With one business nothing is asked. If the
+  // list cannot be loaded, the server still refuses to mix businesses.
+  const [businesses, setBusinesses] = useState<SelfEmployment[] | null>(null);
+  const [picked, setPicked] = useState(String(p.businessId ?? ''));
+  const several = (businesses?.length ?? 0) > 1;
+  const business = several ? businesses!.find(b => b.businessId === picked) : undefined;
+  const mustChoose = several && !business;
+  const businessId = several ? business?.businessId : businesses?.length === 0 ? picked || undefined : undefined;
+  const ready = businesses !== null && !mustChoose;
+  const [toAssign, setToAssign] = useState<BusinessRecord[]>([]);
+  const [assigning, setAssigning] = useState(false);
 
   const [me, setMe] = useState<Me | null>(null);
   const [filing, setFiling] = useState<Filing | null>(null);
@@ -54,7 +68,7 @@ export default function Quarter() {
     if (!start || !end) { setError(t('missingDates')); return null; }
     setPulling(true); setError(''); setConfirming(false);
     try {
-      const data = await api<QuarterTotals>('/quarter-totals', { query: { start, end } });
+      const data = await api<QuarterTotals>('/quarter-totals', { query: { start, end, ...(businessId ? { businessId } : {}) } });
       const fig: Figures = { turnover: Number(data.turnover) || 0, expenses: {} };
       const next: Record<string, string> = {};
       for (const k of EXPENSE_KEYS) { fig.expenses[k] = Number(data.expenses[k] ?? 0) || 0; next[k] = fig.expenses[k] ? String(fig.expenses[k]) : ''; }
@@ -72,19 +86,47 @@ export default function Quarter() {
       setError(e instanceof ApiError && e.code !== 'network' ? t('pullFailed') : (e as Error).message);
       return null;
     } finally { setPulling(false); }
-  }, [start, end, t]);
+  }, [start, end, businessId, t]);
+
+  // Income and expenses that belong to no business yet.
+  const loadUnassigned = useCallback(async () => {
+    if (!businesses?.length || !start || !end) { setToAssign([]); return; }
+    const y = Number(end.slice(0, 4)) - (end.slice(5) < '04-06' ? 1 : 0);
+    const from = start < `${y}-04-06` ? start : `${y}-04-06`;
+    try {
+      const { records } = await api<{ records: BusinessRecord[] }>('/records', { query: { start: from, end } });
+      const known = businesses.map(b => b.businessId);
+      setToAssign(records.filter(r => needsBusiness(r, known)));
+    } catch { /* the server checks again before anything is sent */ }
+  }, [businesses, start, end]);
+
+  async function assign(ids: string[], to: string) {
+    setAssigning(true); setError('');
+    let failed = '';
+    try {
+      for (let i = 0; i < ids.length; i += 200) await api('/records', { method: 'PATCH', body: { ids: ids.slice(i, i + 200), businessId: to } });
+    } catch (e) { failed = e instanceof ApiError && e.status === 409 ? t('assignLocked') : t('assignFailed'); }
+    await loadUnassigned(); await pull();
+    if (failed) setError(failed);
+    setAssigning(false);
+  }
 
   useEffect(() => {
-    void pull();
+    api<{ businesses: SelfEmployment[] }>('/hmrc/businesses').then(d => setBusinesses(d.businesses)).catch(() => setBusinesses([]));
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    void pull(); void loadUnassigned();
     api<Me>('/me').then(setMe).catch(() => {});
     api<{ filings: Filing[] }>('/history').then(h => setFiling(h.filings.find(f =>
-      f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment' && f.period_start === start && f.period_end === end) ?? null)).catch(() => {});
-  }, [pull, start, end]);
+      f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment' && (!businessId || !f.business_id || f.business_id === businessId) && f.period_start === start && f.period_end === end) ?? null)).catch(() => {});
+  }, [pull, loadUnassigned, ready, businessId, start, end]);
 
   // Back from a bank statement upload: add the records up again.
   useFocusEffect(useCallback(() => {
-    if (pullOnFocus.current) { pullOnFocus.current = false; setNotice(ta('done')); void pull(); }
-  }, [pull, ta]));
+    if (pullOnFocus.current) { pullOnFocus.current = false; setNotice(ta('done')); void pull(); void loadUnassigned(); }
+  }, [pull, loadUnassigned, ta]));
 
   function pendingAdjustments() {
     if (!baseline) return [];
@@ -106,7 +148,7 @@ export default function Quarter() {
     if (!adj.length) return true;
     setSavingAdj(true); setError('');
     try {
-      await api('/records', { method: 'POST', body: { source: 'manual', records: adj.map(a => ({ date: end, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) } });
+      await api('/records', { method: 'POST', body: { source: 'manual', businessId, records: adj.map(a => ({ date: end, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) } });
       const wanted = { t: round2(num(turnover)), e: Object.fromEntries(EXPENSE_KEYS.map(k => [k, round2(num(expenses[k]))])) };
       const fig = await pull();
       if (!fig || !sameMoney(fig.turnover, wanted.t) || EXPENSE_KEYS.some(k => !sameMoney(fig.expenses[k] ?? 0, wanted.e[k]))) { setError(t('mismatch')); return false; }
@@ -120,7 +162,7 @@ export default function Quarter() {
 
   const income = num(turnover);
   const totalExpenses = round2(EXPENSE_KEYS.reduce((s, k) => s + num(expenses[k]), 0));
-  const canSubmit = !!baseline && !notEnded && !!me?.hmrcFromApp && !!me?.hmrc.connected;
+  const canSubmit = !!baseline && toAssign.length === 0 && !notEnded && !!me?.hmrcFromApp && !!me?.hmrc.connected;
 
   async function onMain() {
     if (notEnded) { setError(t('periodNotEnded', { end: fmtDate(end, locale), opens: fmtDate(opensOn, locale) })); return; }
@@ -132,7 +174,7 @@ export default function Quarter() {
     try {
       await api('/hmrc/submit-quarter', {
         method: 'POST',
-        body: { taxYear: taxYearForEnd(end), periodStartDate: start, periodEndDate: end, turnover: round2(income), expenses: Object.fromEntries(EXPENSE_KEYS.map(k => [k, round2(num(expenses[k]))])) },
+        body: { businessId, taxYear: taxYearForEnd(end), periodStartDate: start, periodEndDate: end, turnover: round2(income), expenses: Object.fromEntries(EXPENSE_KEYS.map(k => [k, round2(num(expenses[k]))])) },
       });
       setSubmitted(true);
     } catch (e) {
@@ -148,6 +190,7 @@ export default function Quarter() {
           <Text style={{ fontSize: 48, color: colors.accent, marginBottom: space(4) }}>✓</Text>
           <H1>{t('doneTitle')}</H1>
           <P muted>{fmtDate(start, locale)} – {fmtDate(end, locale)}</P>
+          {business ? <P>{businessLabel(business, businesses!)}</P> : null}
           <P style={{ marginTop: space(2), textAlign: 'center' }}>{t('doneBody')}</P>
         </View>
         <Button title={t('viewHistory')} variant="secondary" onPress={() => router.dismissTo('/(tabs)/filings')} />
@@ -176,18 +219,49 @@ export default function Quarter() {
       {me && !me.hmrcFromApp ? <Banner>{ta('notInAppYet')}</Banner> : null}
       {error ? <Banner tone="error">{error}</Banner> : null}
 
-      <Card style={{ backgroundColor: '#F5EDDC', borderColor: '#E5CFA8' }}>
+      {mustChoose ? (
+        <Card>
+          <H2>{t('chooseBusinessTitle')}</H2>
+          <P muted style={{ marginBottom: space(2) }}>{t('chooseBusinessBody', { n: businesses!.length })}</P>
+          {businesses!.map(b => <Button key={b.businessId} variant="secondary" title={businessLabel(b, businesses!)} onPress={() => setPicked(b.businessId)} />)}
+        </Card>
+      ) : null}
+      {business ? (
+        <Card>
+          <Text style={{ fontWeight: '700', color: colors.ink, fontSize: 15 }}>{t('business')}: {business.tradingName ?? t('unnamedBusiness')}</Text>
+          <P muted style={{ fontSize: 13 }}>{t('businessId', { id: business.businessId })}</P>
+          <LinkText title={t('switchBusiness')} onPress={() => { setPicked(''); setBaseline(null); setConfirming(false); }} />
+        </Card>
+      ) : null}
+      {!mustChoose && toAssign.length ? (
+        <Card style={{ backgroundColor: '#FEF3C7', borderColor: '#FDE68A' }}>
+          <H2>{t('assignTitle', { n: toAssign.length })}</H2>
+          <P muted style={{ marginBottom: space(2) }}>{t('assignBody')}</P>
+          {toAssign.length > 1 ? businesses!.map(b => (
+            <Button key={b.businessId} variant="secondary" disabled={assigning} title={t('assignAll', { business: businessLabel(b, businesses!) })} onPress={() => assign(toAssign.map(r => r.id), b.businessId)} />
+          )) : null}
+          {toAssign.slice(0, 30).map(r => (
+            <View key={r.id} style={{ marginTop: space(3), paddingTop: space(2), borderTopWidth: 1, borderTopColor: '#FDE68A' }}>
+              <Text style={{ color: colors.ink, fontSize: 14, fontWeight: '600' }}>{r.description}</Text>
+              <P muted style={{ fontSize: 13 }}>{fmtDate(r.txn_date, locale, { month: 'short' })} · {gbp(r.amount, locale)}</P>
+              {businesses!.map(b => <Button key={b.businessId} variant="secondary" disabled={assigning} title={businessLabel(b, businesses!)} onPress={() => assign([r.id], b.businessId)} />)}
+            </View>
+          ))}
+        </Card>
+      ) : null}
+
+      {!mustChoose ? <Card style={{ backgroundColor: '#F5EDDC', borderColor: '#E5CFA8' }}>
         <Text style={{ fontWeight: '700', color: colors.ink, marginBottom: space(2), fontSize: 15 }}>
           {noRecords || !baseline ? t('twoWays') : notEnded ? t('soFar', { opens: fmtDate(opensOn, locale) }) : t('filledIn')}
         </Text>
         {noRecords ? <P muted>{ta('typeIn')}</P> : null}
-        <Button title={t('upload')} variant="secondary" onPress={() => { pullOnFocus.current = true; router.push({ pathname: '/import', params: { start, end } }); }} />
+        <Button title={t('upload')} variant="secondary" onPress={() => { pullOnFocus.current = true; router.push({ pathname: '/import', params: { start, end, ...(businessId ? { businessId } : {}) } }); }} />
         {notice ? <P style={{ color: colors.green, marginTop: space(2), fontSize: 13 }}>{notice}</P> : null}
         {baseline && unreviewed > 0 ? <P style={{ color: '#8A3A12', marginTop: space(2), fontSize: 13 }}>{t('unreviewed', { n: unreviewed })} {t('changeIfCounted')}</P> : null}
-      </Card>
+      </Card> : null}
 
-      {!baseline && pulling ? <Loading /> : null}
-      {baseline ? (
+      {!mustChoose && !baseline && pulling ? <Loading /> : null}
+      {!mustChoose && baseline ? (
         <>
           <Card>
             <H2>{t('income')}</H2>
@@ -216,6 +290,7 @@ export default function Quarter() {
           {confirming && canSubmit ? (
             <Card style={{ borderColor: colors.ink, borderWidth: 1.5 }}>
               <H2>{t('checkTitle')}</H2>
+              {business ? <Row label={t('business')} value={businessLabel(business, businesses!)} strong /> : null}
               <Row label={t('period')} value={`${fmtDate(start, locale, { month: 'short' })} – ${fmtDate(end, locale, { month: 'short' })}`} />
               <Row label={t('turnover')} value={gbp(income, locale)} strong />
               <Row label={t('totalExpenses')} value={gbp(totalExpenses, locale)} strong />
