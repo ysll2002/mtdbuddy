@@ -11,7 +11,8 @@
 - **提前提交仍没有证实**：12-27 改日期后到 12-28 09:14 没有真实用户再提交。12-28 09:10 的一次 403 是 owner 自己的号。
 - **房产季度页没有 CSV 上传，只能手填**。房东页之前写着可以上传，已改正；给房产加上传是 stg-039。提交失败即时提醒是 stg-040（要 sandbox 测）。
 - 新页面：/self-employed-spreadsheet-template、/mtd-jointly-owned-property、/mtd-employed-and-self-employed、/for-accountants/authorise-mtd-clients，另加 404 页。都没人看过排版。12-24 以来的新页面真人访客还是 0。
-- 等点头：M-1（12-29 到期撤下）、M-2、M-3、M-4、P-1、P-2（Property118）、A-1（AlternativeTo）。
+- **M-2、M-3 已于 12-28 09:06 UTC 发出**（Sent 已核对），每天查有没有回信、有没有再提交。
+- 等点头：M-1（12-29 到期撤下）、M-4、P-1、P-2（Property118）、A-1（AlternativeTo）。
 - 12-29 要做：① 先查 `hmrc_api_log` 的 PUT，成功或被拒都要记下是期末前第几天；又被拒就把开放日再往后移或关掉；② 按 utm_campaign=window-early、window-early-saved 看邮件带回几人、新存数字几人、退订几个（退订 >2% 就停）；③ 撤下过期的 M-1。
 - HMRC：没有新来信。production 的 Calculations 9.0 和 CIS 3.0 仍在等（ULJ714）。
 
