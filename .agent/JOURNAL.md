@@ -21,6 +21,8 @@
 - 存了 6 封 Gmail 草稿（M-5 至 M-10）。owner 自己发：M-8 至 M-10 已于 09:28 UTC 发出（从 Gmail 地址），M-5 至 M-7 到 09:29 还是草稿。3 家会中文的事务所在 Companies House 核对过，都是有效的 Ltd / LLP。
 - 没写的：TB Accountants（TB Accountants LLP 2024 年已注销，查不到现在的主体）、IQTi（主体没法确认）、Felstar（网站只有个人邮箱）。
 - 投稿邮件 M-1（Professional Builder）、M-4（ByteStart）：owner 说先不发。草稿留着，日报不再催。
+- M-5 至 M-7 三位：owner 说之前已经联系过，agent 不用管。别再提醒，也别再给他们写信。
+- owner 发来年终页第 4 步的截图（合计 −£99,999,999,999.99、C55508）：是 staging 的 HMRC sandbox 固定样例，10:15 UTC 两次调用都成功（202、200）；production 近 3 天没有税额计算。不是故障。
 - 新立项 stg-041：事务所替客户报房产。最想要的那家主要就是出租房客户，我们现在做不到。
 - 12-01 那批 20 家在名单里还写着 drafted，已改成 sent；外联模板加了 12-28 的新规则。
 - **学到**：先查谁主动来过信、谁约过通话，再去找陌生名单。
