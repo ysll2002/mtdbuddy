@@ -2,7 +2,7 @@ import { LOSSES_FROM_TAX_YEAR } from '@/lib/hmrc-eoy/catalog';
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
-import { resolveBusinessId } from '@/lib/hmrc-business';
+import { resolveBusinessId, soleSelfEmployment, MultipleBusinessesError } from '@/lib/hmrc-business';
 import { eoyContext, EoyError, yearEndApproved } from '@/lib/hmrc-eoy/access';
 import {
   getFinalDeclarationObligations,
@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
   // the connection (resolved and stored on first use). The sandbox test
   // business is the fallback in the sandbox only.
   const businessId = async () => {
-    const known = ctx.clientId ? ctx.businessId : await resolveBusinessId(profileId, nino, token, ctx.businessId);
+    const known = ctx.clientId ? await soleSelfEmployment(nino, token) : await resolveBusinessId(profileId, nino, token, ctx.businessId);
     if (known) return known;
     if (IS_HMRC_PRODUCTION) throw new Error('No self-employment business found for this NINO.');
     return 'XAIS12345678910';
@@ -181,6 +181,11 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({ error: 'The declaration has to be agreed to before submitting.' }, { status: 400 });
         }
 
+        // Stops here when there are several self-employment businesses: the
+        // steps before this one cover only one of them. Having none is fine
+        // (a landlord, say).
+        await soleSelfEmployment(nino, token);
+
         // Re-read the calculation rather than trusting the browser: it must be
         // the right kind of calculation (intent-to-finalise for a declaration,
         // intent-to-amend for an amendment), and HMRC must not have reported
@@ -225,6 +230,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Unknown action.' }, { status: 400 });
     }
   } catch (err) {
+    if (err instanceof MultipleBusinessesError) return NextResponse.json({ error: err.message, code: err.code }, { status: 409 });
     return NextResponse.json({ error: errorMessage(err) }, { status: 502 });
   }
 }

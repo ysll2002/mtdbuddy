@@ -777,6 +777,7 @@
     "notEndedTitle": "Este trimestre aún no ha terminado",
     "periodNotEnded": "Este trimestre termina el {end}. El plazo normal de envío empieza el {opens}. Mientras tanto, puedes seguir añadiendo registros.",
     "opensOn": "Podrás enviarlo a partir del {date}",
+    "multipleBusinesses": "HMRC indica que tienes más de un negocio por cuenta propia y cada uno necesita su propia actualización. MTD Buddy todavía no puede separarlos, así que no se ha enviado nada a HMRC. Estamos trabajando en ello. Tus cifras están guardadas.",
     "earlyNotAcceptedYet": "HMRC todavía no acepta esta actualización, así que no se ha presentado nada. Tus cifras están guardadas. Vuelve a intentarlo mañana o envíala a partir del {opens}, cuando termine el periodo.",
     "hmrcRejected": "HMRC no aceptó esta actualización, así que no se ha presentado nada.",
     "hmrcSaid": "Respuesta de HMRC: “{message}”{code}.",
