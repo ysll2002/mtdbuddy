@@ -2,7 +2,18 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-27（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-28（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-28，增长 agent）
+- **Production = main `08dd6d6`**（PR #249 发布 #248；#250 同步回 staging；无迁移 / env / HMRC 代码改动）。冒烟通过，0 运行时错误。
+- 目标：近 30 天真实注册 **17**，计划线 35 → 🔴 49%；收入 £0 → 🟡。近 7 天访客 110、新访客 108（直接 101、搜索 6）、注册 8、连 HMRC 7、申报成功 0。真实事务所 0。预算已花 £0。
+- **`window-early` 邮件 12-28 09:04 UTC 发出**：email_sends 31 行（真实用户 25），0 失败，0 退订。这是产品第一次真实群发。Vercel 的 08:30 cron 实际在 09:04 左右跑。
+- **提前提交仍没有证实**：12-27 改日期后到 12-28 09:14 没有真实用户再提交。12-28 09:10 的一次 403 是 owner 自己的号。
+- **房产季度页没有 CSV 上传，只能手填**。房东页之前写着可以上传，已改正；给房产加上传是 stg-039。提交失败即时提醒是 stg-040（要 sandbox 测）。
+- 新页面：/self-employed-spreadsheet-template、/mtd-jointly-owned-property、/mtd-employed-and-self-employed、/for-accountants/authorise-mtd-clients，另加 404 页。都没人看过排版。12-24 以来的新页面真人访客还是 0。
+- 等点头：M-1（12-29 到期撤下）、M-2、M-3、M-4、P-1、P-2（Property118）、A-1（AlternativeTo）。
+- 12-29 要做：① 先查 `hmrc_api_log` 的 PUT，成功或被拒都要记下是期末前第几天；又被拒就把开放日再往后移或关掉；② 按 utm_campaign=window-early、window-early-saved 看邮件带回几人、新存数字几人、退订几个（退订 >2% 就停）；③ 撤下过期的 M-1。
+- HMRC：没有新来信。production 的 Calculations 9.0 和 CIS 3.0 仍在等（ULJ714）。
 
 ## 最新（2026-12-27，增长 agent）
 - **Production = main `a00ae4a`**（PR #246 发布 #245；#247 同步回 staging；无迁移 / env 改动）。冒烟通过，0 运行时错误。
@@ -10,7 +21,7 @@
 - 12-28 08:30 UTC 的邮件照发（约 26 人），文案改成「可以试着提交」。没有再发样信，只核对了渲染出的文字。
 - 目标：近 30 天真实注册 **17**，计划线 32 → 🔴 53%；收入 £0 → 🟡。近 7 天访客 125、注册 8、连 HMRC 7、申报成功 0。真实事务所 0。预算已花 £0。
 - 12-24 至 12-26 新做的 14 个页面，真人访客都是 0。今天又加 3 页：/tax-return-january-2027-and-mtd、/hmrc-mtd-error-messages、/mtd-april-2027。都没人看过排版。
-- 等点头：M-1（Professional Builder）、M-2（看到报错的用户）、M-3（被拒的用户）、M-4（ByteStart）、P-1（X 更正）。
+- M-2、M-3 已于 12-28 09:07 UTC 发出（owner 批准）。等点头：M-1（Professional Builder）、M-4（ByteStart）、P-1（X 更正）。
 - 12-28 要做：① 先查 `hmrc_api_log` 有没有自雇 PUT，成功还是又被拒；又被拒就把开放日再往后移或关掉提前提交；② 看 08:30 邮件发了几封、退订几个；③ 核对 12-26 和 12-28 的 X、小红书定时帖；④ 复盘 E-261218-Q1、E-261221-01、E-261221-02。
 - HMRC：没有新来信。production 的 Calculations 9.0 和 CIS 3.0 仍在等（ULJ714）。
 

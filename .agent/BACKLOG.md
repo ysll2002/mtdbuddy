@@ -72,6 +72,8 @@ owner 2026-12-18 把 agent 改成**增长 agent**（RUNBOOK v3）：目标只有
 | stg-036 | 核对第一个真实「提前提交」 | approved | 监控 | 提前交后 HMRC 义务变成 Fulfilled；如果仍是 Open，要在期末后提醒用户重交，并考虑先关掉入口 | — | 查 `sa_filings.early_submission_on is not null` + `hmrc_obligation_log`。12-26 起每天看 |
 | stg-037 | Agent Authorisation v2 → v3（代理授权） | approved（HMRC 2026-12-22 通知；v2 不受影响，没有退役日期） | HIGH（HMRC，先 sandbox） | 6 个动作在 sandbox v3 全通过：建 / 列 / 查 / 取消请求、查关系、解除关系；再申请 production 3.0 | — | 2-08 冻结期后和 stg-031 一起做；如果有代理所要加海外客户就提前。只改 `lib/agent.ts`：① 创建：service 从数组改字符串，去掉 clientType / clientIdType，201 的 body 里取 invitationId；② 列表：从 `href` 取 id（现在读的是 `_links.self.href`），空列表是 200 []；③ 取消：DELETE 改 PATCH，无 body；④ 查关系：改 GET `/agents/{arn}/service/{service}/client/{clientId}/relationship`，看 `agentAuthorised`、`userAssigned`、`agentType`（mtdSignup = 还没注册 MTD，不能当成可以申报）；⑤ 解除：同一路径 DELETE，204。好处：knownFact 可填两位国家代码，海外客户能加（现在必须英国邮编，`app/api/agent/clients/route.ts` 校验也要改）。顺手核对 `Partialauth` 状态：现在落到「等客户」，v2 也有这个状态。scope 不变。注意 agent_api_log 的端点名和 URL 里会带客户 NINO / VRN，日志要遮掉 |
 | stg-038 | VAT 数字从 CSV 导入（数字链接），替代手填 9 个格子 | 代码写好，草稿 PR #240，未合并（12-26）。差两步，都要 owner 在场：① 建一个有 VAT 的 sandbox 用户并在 HMRC 登录页授权，用导入的数字 POST 成功；② 用浏览器看页面 | HIGH（HMRC，先 sandbox） | 上传 CSV → 9 格自动填好 → sandbox POST 204；页面说明账在别的软件里时要用导入 | — | VAT Notice 700/22 第 3.2.1 节：手抄、复制粘贴不算数字链接。做完再恢复 O-21 和 VAT 推广 |
+| stg-039 | 房产季度页加 CSV 上传（现在只能手填） | approved（12-28 发现；房东页之前写着可以上传，已改正） | MEDIUM（登录后的页面，要浏览器预览） | 房东上传 CSV → 按房产分类归好 → 数字自动填进季度页 | — | 复用 `CsvImport`，默认导入到 uk-property。手抄表格数字不算数字链接，所以表格用户现在用不了房产申报。要 owner 在对话里时预览再上 |
+| stg-040 | 报税提交失败时马上发提醒到 hello@（只含错误码和时间） | approved（分析日报 12-28 建议） | HIGH（动 submit-quarter / submit-property-quarter，要 sandbox 测） | sandbox 里失败一次 → 收到提醒；提醒里没有个人信息 | — | 12-26 的失败过了 8 小时才发现 |
 
 ## Owner 的长期禁区 / 已否决方向
 
