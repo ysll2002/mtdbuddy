@@ -192,6 +192,7 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
           </span>
         </div>
         <p className="text-xs" style={{ color: '#6B6256', lineHeight: 1.5 }}>{timing}</p>
+        {task.businessName && <p className="text-xs mt-0.5 font-semibold" style={{ color: '#4A4035', overflowWrap: 'anywhere' }}>{tQuarter('forBusiness', { name: task.businessName })}</p>}
         {subtitle && <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{subtitle}</p>}
         {task.earlySubmitted && !quarterEnded && (
           <p className="text-xs mt-1" style={{ color: '#6B6256' }}>{tQuarter('earlyFollowUp')}</p>
@@ -270,7 +271,7 @@ function isFirstOfYear(task: Task, all: Task[]): boolean {
   // A first update that is just the first quarter (6 Apr – 5 Jul) has no
   // earlier months to explain.
   const longerThanAQuarter = new Date(task.periodEnd!).getTime() - new Date(task.periodStart!).getTime() > 120 * 86400000;
-  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
+  return longerThanAQuarter && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.businessId === task.businessId && x.taxYear === task.taxYear && x.periodEnd && x.periodEnd < task.periodEnd!);
 }
 
 /** A Self Assessment payment card with no amount: only a date, shown when
@@ -310,6 +311,7 @@ function FirstUpdateNote({ task }: { task: Task }) {
 
 export default function TasksTimeline({ showStats = true }: { showStats?: boolean } = {}) {
   const t = useTranslations('dashboard.tasks');
+  const tQuarter = useTranslations('quarter');
   const locale = useLocale();
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
@@ -448,6 +450,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
           <div className="flex-1 text-sm" style={{ color: '#4A4035', lineHeight: 1.55 }}>
             <p className="font-semibold mb-0.5" style={{ color: '#1C1208' }}>{t('prepareTitle')}</p>
             <p>{t('prepareBody', { end: fmtDate(toPrepare.periodEnd!, locale) })}</p>
+            {toPrepare.businessName && <p className="mt-1 font-semibold" style={{ overflowWrap: 'anywhere' }}>{tQuarter('forBusiness', { name: toPrepare.businessName })}</p>}
           </div>
           <Link
             href={toPrepare.actionHref!}

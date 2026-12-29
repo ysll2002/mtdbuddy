@@ -1,6 +1,4 @@
-import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { submitQuarterlyUpdate, type QuarterlyData } from '@/lib/hmrc';
-import { soleSelfEmployment } from '@/lib/hmrc-business';
 import { AgentError, type AgentClient } from '@/lib/agent';
 import { saveQuarterFiling, type QuarterFilingTiming } from '@/lib/quarter-filing';
 
@@ -10,6 +8,7 @@ import { saveQuarterFiling, type QuarterFilingTiming } from '@/lib/quarter-filin
 export async function submitAsAgent(
   agentUserId: string,
   ctx: { client: AgentClient; token: string },
+  businessId: string,
   body: QuarterlyData & { taxYear: string },
   recordIds: string[] = [],
   figures?: { taxYear: string; cumulative: boolean; send: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } },
@@ -17,13 +16,6 @@ export async function submitAsAgent(
 ) {
   const { client, token } = ctx;
   if (!client.nino) throw new AgentError('MISSING_NINO', 400, 'This client has no National Insurance number.');
-
-  // Throws when the client has several self-employment businesses.
-  const businessId = await soleSelfEmployment(client.nino, token);
-  if (!businessId) throw new AgentError('NO_SELF_EMPLOYMENT', 400, 'HMRC has no self-employment business for this client.');
-  if (businessId !== client.business_id) {
-    await supabase.from('agent_clients').update({ business_id: businessId }).eq('id', client.id).eq('agent_user_id', agentUserId);
-  }
 
   // From 2025-26 HMRC takes the year-to-date totals (records-check.ts).
   const sent = figures ? { ...figures.send, taxYear: figures.taxYear } : body;
@@ -34,6 +26,7 @@ export async function submitAsAgent(
   const { error: saveError } = await saveQuarterFiling({
     user_id:         agentUserId,
     client_id:       client.id,
+    business_id:     businessId,
     tax_year:        figures?.taxYear ?? body.taxYear,
     filing_type:     'quarterly',
     period_start:    body.periodStartDate,

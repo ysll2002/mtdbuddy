@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { recordsOwner } from '@/lib/records-owner';
 import { AgentError } from '@/lib/agent';
+import { savedSelfEmployments } from '@/lib/hmrc-business';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 
@@ -22,5 +23,8 @@ export async function GET(req: NextRequest) {
     .order('submitted_at', { ascending: false });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ filings: data ?? [] });
+  // Name the business when there are several to tell apart.
+  const businesses = await savedSelfEmployments({ userId: session.user.profileId, clientId });
+  const names = new Map(businesses.length > 1 ? businesses.map(b => [b.businessId, b.name]) : []);
+  return NextResponse.json({ filings: (data ?? []).map(f => ({ ...f, business_name: names.get(f.business_id) ?? null })) });
 }

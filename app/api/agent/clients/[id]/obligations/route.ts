@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getObligations, getVatObligations } from '@/lib/hmrc';
+import { refreshSelfEmployments, savedSelfEmployments } from '@/lib/hmrc-business';
 import { getClient, clientFilingContext } from '@/lib/agent';
 import { agentUserId, errorResponse } from '../../../_shared';
 
@@ -19,7 +20,12 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     if (client.itsa_status === 'authorised' && client.nino) {
       try {
         const { token } = await clientFilingContext(uid, id, 'itsa');
-        out.itsa = { obligations: await getObligations(client.nino, token) };
+        const owner = { userId: uid, clientId: id };
+        const [obligations, businesses] = await Promise.all([
+          getObligations(client.nino, token),
+          refreshSelfEmployments(owner, client.nino, token).catch(() => savedSelfEmployments(owner)),
+        ]);
+        out.itsa = { obligations, businesses };
       } catch (err) {
         out.itsa = { error: err instanceof Error ? err.message : String(err) };
       }
