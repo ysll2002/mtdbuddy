@@ -382,6 +382,18 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
                   <Link href="/dashboard/individual" style={{ color: '#A04E1C' }}>{t('errNotConnectedCta')}</Link>
                 </p>
               </>
+            ) : error === 'HMRC_RECONNECT' ? (
+              <>
+                <p className="font-semibold mb-1" style={{ color: '#991B1B' }}>{t('errReconnectTitle')}</p>
+                <p className="mb-3" style={{ color: '#7F1D1D', lineHeight: 1.6 }}>{t('errReconnectBody')}</p>
+                <Link
+                  href="/dashboard/individual/hmrc"
+                  className="inline-flex items-center px-5 py-2.5 rounded-full text-sm font-semibold"
+                  style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none', minHeight: '44px' }}
+                >
+                  {t('errReconnectCta')}
+                </Link>
+              </>
             ) : error === 'CLIENT_OR_AGENT_NOT_AUTHORISED' ? (
               // HMRC says only "not authorised". By far the usual reason is
               // that the customer isn't signed up for MTD yet (or signed up in

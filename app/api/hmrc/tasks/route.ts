@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
+import { HmrcApiError, HmrcReconnectError, getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { taxYearFor, paymentReminders, paymentTasksFromHmrc } from '@/lib/tax-tasks';
 import { refreshSelfEmployments, savedSelfEmployments } from '@/lib/hmrc-business';
@@ -239,6 +239,11 @@ export async function GET() {
     if (payments === 'reminder') tasks.push(...paymentReminders());
     paymentsSource = payments;
   } catch (err) {
+    // 401 INVALID_CREDENTIALS: HMRC no longer accepts the saved sign-in, for
+    // example because the customer withdrew MTD Buddy's access.
+    if (err instanceof HmrcReconnectError || (err instanceof HmrcApiError && err.status === 401 && err.code === 'INVALID_CREDENTIALS')) {
+      return NextResponse.json({ error: 'HMRC_RECONNECT' }, { status: 401 });
+    }
     const msg = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: msg }, { status: 502 });
   }
