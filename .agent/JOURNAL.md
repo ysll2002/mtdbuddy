@@ -235,6 +235,15 @@
 
 ---
 
+## 2026-12-29（owner 对话 · App 补齐）
+
+- owner：「补齐 App」。[PR #264](https://github.com/ysll2002/mtdbuddy/pull/264)：App 1.1.0（安卓 versionCode 2）跟上网站：提前提交 + 期末后重新提交、先保存数字、多个自雇生意、HMRC 重新连接提示、分享卡片，7 语言文案同步。
+- 实测（安卓模拟器 + 本地服务器 + staging 库 + HMRC sandbox）：提前提交、重新提交、两个生意各一次，共 4 次 PUT 204；CSV 导入第一次在设备上走通（3 行 + AI 分类）。两个生意的名单和「今天」是本地模拟，没提交；用的一次性账号已删。iOS 只看了首页和季度页，没重复提交。
+- 测试中抓到 3 个 bug 并修好：① App 收到任何 401 都退出登录，包括 HMRC_RECONNECT；② 数据库连不上时服务器回 401，App 也会退出登录，现在回 503；③ 页面开着时用链接换期间或生意，会留着上一期的状态。
+- PR #264 已合 staging。发布 PR [#265](https://github.com/ysll2002/mtdbuddy/pull/265)（staging → main，CI 通过）**没合**：自动模式的权限检查拦了合 main，等 owner 点头；合完要冒烟并同步回 staging。安卓第 2 版在 `builds/android/mtdbuddy-1.1.0-2.aab/.apk`，签名核对过，release 版能启动。
+- Play：封闭测试 12-16 已过审（A-15）。SDST ZDU134 仍无回复，App 在 production 还不能申报。
+- 待看（网站和 App 都有）：季度交过以后，记录会锁住，数字改不了，但页面写着「如有错误，可以再发送一次」。
+
 ## 2026-12-18（owner 对话 · 设置页开关）
 **今日执行**：owner 发现设置页三个开关都不工作（原来只是画出来的）。[PR #213](https://github.com/ysll2002/mtdbuddy/pull/213)：邮件提醒接上 profiles.reminder_opt_out（新 /api/profile/reminders，和退订链接、提醒 cron 用同一列）；按 owner 要求去掉「两步登录」和「使用数据」。本地 + staging 库实测：关掉刷新后仍是关，打开后库里 false。已合 staging `3ca1266`。
 **发布**：owner「Release now」→ PR #214 合 main `f259194`，READY，冒烟通过，0 运行时错误；#215 同步回 staging。

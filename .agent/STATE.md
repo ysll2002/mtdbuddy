@@ -15,6 +15,10 @@
 - 每天查回信：Professional Builder（对方休假到 1-04）、ByteStart、3 家会中文的事务所（JG Tax 休到 1-03；Kaizen 有一封退信，来自 TA 们内部的转发地址）、startups.co.uk、ICB、IAB、LandlordZONE。
 - 12-30 要做：① 查 `hmrc_api_log` 的 PUT；② 查 window-early 点击，12-31 还是 0 就把邮件主链接改到录入页或表格模板；③ P-1 到期拿掉。
 
+## 最新（2026-12-29，owner 对话 · App）
+- **App 1.1.0 已跟上网站**：PR #264 合 staging；发布 PR #265（staging → main）等 owner 点头。staging 比 production 多的只有这一项。安卓第 2 版 `builds/android/mtdbuddy-1.1.0-2.aab` 等 owner 上传到封闭测试。
+- Play 封闭测试 12-16 已过审。iOS 卡在 Apple 公司账号（A-2）。两个 App 在 production 都还不能申报：`MOBILE_HMRC_ENABLED` 未设，等 SDST（ZDU134，12-01 起无回复）。
+
 ## 最新（2026-12-29，owner 对话）
 - **Production = main `f191435`**（PR #256 发布 #255：多个自雇生意分开记录、分开申报；#257 同步回 staging；production 已跑迁移 `20261228_records_per_business`；无 env 改动）。冒烟通过，0 运行时错误。
 - 年终步骤遇到多个自雇生意仍会停下（stg-043，2027-04 前做）。production 仍是 0 笔申报。
