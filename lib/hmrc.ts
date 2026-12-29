@@ -25,6 +25,19 @@ async function getVendorPublicIp(): Promise<string> {
 
 // ─── Token management ────────────────────────────────────────────────────────
 
+/**
+ * The customer's HMRC sign-in no longer works (they withdrew MTD Buddy's
+ * access, or it ran out) and only signing in again fixes it. The message is
+ * shown as it is by pages that have no text of their own for this.
+ */
+export class HmrcReconnectError extends Error {
+  readonly code = 'HMRC_RECONNECT';
+  constructor() {
+    super('Your connection to HMRC has stopped working. Go to your dashboard, reconnect to HMRC, then try again.');
+    this.name = 'HmrcReconnectError';
+  }
+}
+
 async function refreshToken(userId: string, refreshToken: string) {
   const res = await fetch(`${BASE}/oauth/token`, {
     method: 'POST',
@@ -36,7 +49,19 @@ async function refreshToken(userId: string, refreshToken: string) {
       refresh_token: refreshToken,
     }),
   });
-  if (!res.ok) throw new Error('HMRC token refresh failed');
+  if (!res.ok) {
+    const { error } = await res.json().catch(() => ({ error: null }));
+    if (error !== 'invalid_grant') throw new Error('HMRC token refresh failed');
+    // HMRC lets a refresh token be used once. If another request used this one
+    // a moment ago, its new token is, or is about to be, saved: use that.
+    await new Promise(r => setTimeout(r, 1000));
+    const { data: now } = await supabase.from('hmrc_connections')
+      .select('access_token, refresh_token, token_expires_at').eq('user_id', userId).single();
+    if (now?.access_token && now.refresh_token !== refreshToken && new Date(now.token_expires_at ?? 0).getTime() > Date.now()) {
+      return now.access_token as string;
+    }
+    throw new HmrcReconnectError();
+  }
   const data = await res.json();
   const expires = new Date(Date.now() + data.expires_in * 1000).toISOString();
   await supabase.from('hmrc_connections').update({
@@ -62,6 +87,7 @@ export async function getValidToken(userId: string): Promise<string> {
   if (needsRefresh && data.refresh_token) {
     return refreshToken(userId, data.refresh_token);
   }
+  if (expiresAt && expiresAt.getTime() <= Date.now()) throw new HmrcReconnectError();
   return data.access_token;
 }
 
