@@ -2,7 +2,7 @@ import { LOSSES_FROM_TAX_YEAR } from '@/lib/hmrc-eoy/catalog';
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
-import { resolveBusinessId, soleSelfEmployment, MultipleBusinessesError } from '@/lib/hmrc-business';
+import { soleSelfEmployment, MultipleBusinessesError } from '@/lib/hmrc-business';
 import { eoyContext, EoyError, yearEndApproved } from '@/lib/hmrc-eoy/access';
 import {
   getFinalDeclarationObligations,
@@ -122,7 +122,7 @@ export async function POST(req: NextRequest) {
   // the connection (resolved and stored on first use). The sandbox test
   // business is the fallback in the sandbox only.
   const businessId = async () => {
-    const known = ctx.clientId ? await soleSelfEmployment(nino, token) : await resolveBusinessId(profileId, nino, token, ctx.businessId);
+    const known = await soleSelfEmployment(nino, token);
     if (known) return known;
     if (IS_HMRC_PRODUCTION) throw new Error('No self-employment business found for this NINO.');
     return 'XAIS12345678910';

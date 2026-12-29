@@ -8,7 +8,7 @@ import {
   submitDividendsIncome,
   submitCharitableGiving,
 } from '@/lib/hmrc';
-import { resolveBusinessId } from '@/lib/hmrc-business';
+import { soleSelfEmployment } from '@/lib/hmrc-business';
 
 export async function POST(req: NextRequest) {
   const session = await auth();
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
   const { data: hmrc } = await supabase
     .from('hmrc_connections')
-    .select('nino, business_id')
+    .select('nino')
     .eq('user_id', profileId)
     .single();
 
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
       // so the rest of this route never triggers an HMRC lookup it does not
       // need. See lib/hmrc-business.ts for why it is no longer done at connect
       // time: this request carries device data and the callback could not.
-      const businessId = (await resolveBusinessId(profileId, nino, token, hmrc?.business_id))
+      const businessId = (await soleSelfEmployment(nino, token))
         ?? (process.env.HMRC_ENV !== 'production' ? 'XAIS12345678910' : null);
       if (businessId) {
         results.businessAdjustments = await submitAnnualAdjustments(nino, businessId, taxYear, businessAdjustments, token);

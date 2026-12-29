@@ -5,11 +5,12 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { AgentClientView, AuthStatus } from '@/lib/agent-types';
 import { card, primaryBtn, secondaryBtn, h1Style, h2Style, StatusBadge, api } from '../../ui';
 import { EXPENSE_BUCKETS } from '@/lib/records';
+import type { SelfEmployment } from '@/lib/self-employments';
 import { isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
-type ItsaOb = { periodKey: string; periodStartDate: string; periodEndDate: string; dueDate: string; receivedDate?: string; status: 'Open' | 'Fulfilled' };
+type ItsaOb = { periodKey: string; periodStartDate: string; periodEndDate: string; dueDate: string; receivedDate?: string; status: 'Open' | 'Fulfilled'; businessId?: string };
 type VatOb = { periodKey: string; start: string; end: string; due: string; received?: string; status: 'O' | 'F' };
-type Obligations = { itsa?: { obligations?: ItsaOb[]; error?: string }; vat?: { obligations?: VatOb[]; error?: string } };
+type Obligations = { itsa?: { obligations?: ItsaOb[]; businesses?: SelfEmployment[]; error?: string }; vat?: { obligations?: VatOb[]; error?: string } };
 type Filing = {
   id: string; tax_year: string; filing_type: string; period_start: string | null; period_end: string | null;
   turnover: number | string | null; total_expenses: number | string | null; net_profit: number | string | null;
@@ -17,6 +18,8 @@ type Filing = {
   hmrc_response: { result?: { periodId?: string; submissionId?: string; formBundleNumber?: string } } | null;
   submitted_at: string;
   early_submission_on?: string | null;
+  business_id?: string | null;
+  business_name?: string | null;
 };
 
 // Dates follow the page language; set by ClientDetail on render.
@@ -48,6 +51,7 @@ function EarlyFilingFollowUp({ filing, clientId }: { filing: Filing; clientId: s
   const params = new URLSearchParams({
     clientId, taxYear: filing.tax_year, start: filing.period_start, end: filing.period_end, resend: '1',
   });
+  if (filing.business_name && filing.business_id) params.set('business', filing.business_id);
   return <Link href={`/dashboard/individual/quarter?${params}`} className="text-sm font-semibold" style={{ color: '#A04E1C' }}>{t('resendAction')}</Link>;
 }
 
@@ -161,18 +165,24 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
   // A quarter is done once HMRC says it is fulfilled, or once it has been
   // submitted from MTD Buddy (HMRC's sandbox does not always update the
   // obligation afterwards, and this stops it being filed twice).
-  const filedQuarter = (start: string, end: string) =>
-    filings.find(f => f.filing_type === 'quarterly' && f.period_start === start && f.period_end === end);
+  // With several self-employment businesses each has its own periods, often
+  // with the same dates, so the business has to match too.
   const itsaAll = obs?.itsa?.obligations ?? [];
-  const itsaTodo = itsaAll.filter(o => o.status === 'Open' && !filedQuarter(o.periodStartDate, o.periodEndDate))
+  const businesses = obs?.itsa?.businesses ?? [];
+  const several = businesses.length > 1 || new Set(itsaAll.map(o => o.businessId).filter(Boolean)).size > 1;
+  const businessName = (id?: string) => (several && id ? businesses.find(b => b.businessId === id)?.name ?? id : null);
+  const isFilingOf = (f: Filing, o: ItsaOb) => f.filing_type === 'quarterly' && f.period_start === o.periodStartDate && f.period_end === o.periodEndDate
+    && (!several || !f.business_id || !o.businessId || f.business_id === o.businessId);
+  const filedQuarter = (o: ItsaOb) => filings.find(f => isFilingOf(f, o));
+  const itsaTodo = itsaAll.filter(o => o.status === 'Open' && !filedQuarter(o))
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-  const itsaDone = itsaAll.filter(o => o.status === 'Fulfilled' || filedQuarter(o.periodStartDate, o.periodEndDate))
+  const itsaDone = itsaAll.filter(o => o.status === 'Fulfilled' || filedQuarter(o))
     .sort((a, b) => b.periodStartDate.localeCompare(a.periodStartDate));
   const vatAll = obs?.vat?.obligations ?? [];
   const vatTodo = vatAll.filter(o => o.status === 'O').sort((a, b) => a.due.localeCompare(b.due));
   const vatDone = vatAll.filter(o => o.status === 'F').sort((a, b) => b.start.localeCompare(a.start));
   // Filings made from MTD Buddy that HMRC did not return as an obligation.
-  const otherFilings = filings.filter(f => !(f.filing_type === 'quarterly' && itsaAll.some(o => o.periodStartDate === f.period_start && o.periodEndDate === f.period_end)));
+  const otherFilings = filings.filter(f => !itsaAll.some(o => isFilingOf(f, o)));
   const anyAuthorised = client.itsa_status === 'authorised' || client.vat_status === 'authorised';
   const todoCount = itsaTodo.length + vatTodo.length;
   const doneCount = itsaDone.length + vatDone.length + otherFilings.length;
@@ -227,10 +237,10 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
                     {itsaTodo.map(o => {
                       const inEarlyWindow = o.periodStartDate <= today && isEarlySubmissionWindow(o.periodEndDate, today);
                       return (
-                        <li key={o.periodKey + o.periodStartDate} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                          <span style={{ color: '#1C1208' }}>{fmt(o.periodStartDate)} – {fmt(o.periodEndDate)} · {t('due', { date: fmt(o.dueDate) })}</span>
+                        <li key={(o.businessId ?? '') + o.periodKey + o.periodStartDate + o.periodEndDate} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                          <span style={{ color: '#1C1208' }}>{businessName(o.businessId) && <strong>{businessName(o.businessId)} · </strong>}{fmt(o.periodStartDate)} – {fmt(o.periodEndDate)} · {t('due', { date: fmt(o.dueDate) })}</span>
                           {inEarlyWindow || periodHasEnded(o.periodEndDate, today)
-                            ? <Link style={primaryBtn} href={`/dashboard/individual/quarter?clientId=${client.id}&taxYear=${taxYearOf(o.periodEndDate)}&start=${o.periodStartDate}&end=${o.periodEndDate}&key=${o.periodKey}`}>
+                            ? <Link style={primaryBtn} href={`/dashboard/individual/quarter?clientId=${client.id}&taxYear=${taxYearOf(o.periodEndDate)}&start=${o.periodStartDate}&end=${o.periodEndDate}&key=${o.periodKey}${businessName(o.businessId) ? `&business=${encodeURIComponent(o.businessId!)}` : ''}`}>
                                 {inEarlyWindow ? tQuarter('earlyAction') : t('prepareUpdate')}
                               </Link>
                             : <span className="text-xs" style={{ color: '#6B6256' }}>{t('opensOn', { date: fmt(submissionOpensOn(o.periodEndDate)) })}</span>}
@@ -262,17 +272,17 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
             <h2 id="done-h" style={h2Style}>{t('doneTitle', { count: doneCount })}</h2>
             <ul className="space-y-2 text-sm" style={{ listStyle: 'none', padding: 0, color: '#1C1208' }}>
               {itsaDone.map(o => {
-                const f = filedQuarter(o.periodStartDate, o.periodEndDate);
+                const f = filedQuarter(o);
                 const when = f?.submitted_at ?? o.receivedDate;
                 const head = (
                   <>
                     <span aria-hidden="true" style={{ color: '#2F5232', fontWeight: 700 }}>✓</span>
-                    <span>{t('itsaUpdate')} · {fmt(o.periodStartDate)} – {fmt(o.periodEndDate)}</span>
+                    <span>{t('itsaUpdate')} · {businessName(o.businessId) && <strong>{businessName(o.businessId)} · </strong>}{fmt(o.periodStartDate)} – {fmt(o.periodEndDate)}</span>
                     <span style={{ color: '#4A4035' }}>· {f ? (when ? t('submittedFromOn', { date: fmt(when) }) : t('submittedFrom')) : (when ? t('submittedOn', { date: fmt(when) }) : t('submitted'))}</span>
                   </>
                 );
                 return (
-                  <li key={'i' + o.periodKey + o.periodStartDate}>
+                  <li key={'i' + (o.businessId ?? '') + o.periodKey + o.periodStartDate + o.periodEndDate}>
                     {f ? (
                       <details className="group">
                         <summary className="flex flex-wrap items-center gap-2 cursor-pointer">{head}<SubmissionToggle /></summary>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { allRows } from '@/lib/all-rows';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { hmrcRequest } from '@/lib/hmrc';
@@ -119,10 +120,10 @@ export async function POST(req: NextRequest) {
     if (!fromDate || !toDate || !ISO_DATE.test(fromDate) || !ISO_DATE.test(toDate) || fromDate > toDate) {
       return NextResponse.json({ error: 'Choose the period the records are for.' }, { status: 400 });
     }
-    const { data, error } = await ownerFilter(
+    const { data, error } = await allRows((a, b) => ownerFilter(
       supabase.from('business_records').select('id, amount, category, property_bucket, property_id, income_source').eq('user_id', ctx.profileId),
       ctx.clientId,
-    ).eq('income_source', rec.source).gte('txn_date', fromDate).lte('txn_date', toDate);
+    ).eq('income_source', rec.source).gte('txn_date', fromDate).lte('txn_date', toDate).order('id').range(a, b));
     if (error) return NextResponse.json({ error: 'Could not read the records.' }, { status: 500 });
     const out = buildFromRecords(rec.shape, (data ?? []) as PropertyRecord[], { taxYear: params.taxYear, fromDate, toDate, dates: rec.dates, fhl: fhl === true });
     if (input.preview) return NextResponse.json({ preview: true, body: out.body, records: out.recordIds.length, problems: out.problems });
