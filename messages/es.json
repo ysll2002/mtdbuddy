@@ -1531,6 +1531,9 @@
     "footer": "Con tecnología de Claude · Los cambios se aplican al instante"
   },
   "unsubscribe": {
+    "confirmTitle": "¿Quieres dejar de recibir estos correos?",
+    "confirmBody": "Dejaremos de enviar recordatorios de plazos y correos de marketing a <b>{email}</b>.",
+    "confirmButton": "Cancelar la suscripción",
     "doneTitle": "Te has dado de baja",
     "doneBody": "Hemos dejado de enviar recordatorios de plazos a <b>{email}</b>. No recibirás más correos de marketing nuestros.",
     "essential": "Si sigues teniendo una cuenta de MTD Buddy, seguirás recibiendo mensajes esenciales del servicio (restablecimiento de contraseña y justificantes de envío), porque no son marketing y sin ellos no podemos gestionar tu cuenta.",

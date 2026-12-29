@@ -94,7 +94,8 @@ export default function MtdStatusBar() {
           </span>
         </span>
 
-        <Link
+        {/* On the checker itself this link led nowhere. */}
+        {pathname !== '/mtd-deadline-checker' && <Link
           href="/mtd-deadline-checker"
           onClick={() => trackClient('activation_cta_click', { placement: 'mtd_status_bar' })}
           className="inline-flex items-center gap-1 font-medium sm:ml-auto"
@@ -102,7 +103,7 @@ export default function MtdStatusBar() {
         >
           {t('cta')}
           <ArrowRight size={13} aria-hidden />
-        </Link>
+        </Link>}
       </div>
     </div>
   );

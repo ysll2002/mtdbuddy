@@ -55,7 +55,7 @@ export default function EmployedAndSelfEmployedPage() {
       <ul className="space-y-2" style={{ ...guideText, listStyle: 'disc', paddingLeft: '1.25rem' }}>
         <li>Keep digital records of your business income and expenses. You do not need records of your wages.</li>
         <li>Send HMRC your business totals four times a year.</li>
-        <li>If you have two trades, keep separate records and send separate updates for each.</li>
+        <li>If you have two trades, <Link href="/mtd-more-than-one-business" style={guideLink}>keep separate records and send separate updates for each</Link>.</li>
         <li>Send one tax return at the end, covering everything.</li>
       </ul>
 

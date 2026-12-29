@@ -69,6 +69,8 @@ export default function ErrorMessagesPage() {
         </section>
       ))}
       <p className="mt-10" style={guideText}>More help: <Link href="/how-to-sign-up-for-making-tax-digital" style={guideLink}>how to sign up on GOV.UK</Link>, <Link href="/send-mtd-update-early" style={guideLink}>when you can send early</Link> and <Link href="/mtd-quarterly-update-deadlines" style={guideLink}>every deadline</Link>.</p>
+      <p className="mt-6" style={guideText}>Did HMRC accept an update that turned out to be wrong? See <Link href="/correct-mtd-quarterly-update" style={guideLink}>how to correct it</Link>.</p>
+
       <div className="mt-10"><StartFreeCard placement="errors" /></div>
       <FaqSection faqs={faqs} pageUrl={CANONICAL} heading="Common questions" />
       <p className="mt-10 text-sm" style={{ color: '#6B6256', lineHeight: 1.6 }}>

@@ -7,6 +7,7 @@ import { Calendar, ChevronLeft } from 'lucide-react';
 import { hasSupabaseEnv } from '../_lib/articles';
 import { getRelatedByTopic, publishedTopicsForTitle } from '../_lib/topic-articles';
 import ArticleCta from '../_components/ArticleCta';
+import TrackedCta from '@/components/TrackedCta';
 import SiteFooter from '@/components/SiteFooter';
 import ArticleProvenance, { ArticleSources } from '../_components/ArticleProvenance';
 import { selectPublished } from '../_lib/review';
@@ -179,6 +180,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <p className="text-lg leading-relaxed mb-6" style={{ color: '#4A4035' }}>
             {article.excerpt}
           </p>
+
+          {/* Three articles answer this question, and in January readers mean
+              the return due on the 31st (E-261229-10). */}
+          {slug.startsWith('do-you-still-file-a-self-assessment') && (
+            <p className="text-sm mb-6 p-4 rounded-xl" style={{ backgroundColor: '#F0EBE1', color: '#1C1208', lineHeight: 1.6 }}>
+              Yes. The 2025 to 2026 tax return is still due by 31 January 2027, even if you already send quarterly updates.{' '}
+              <TrackedCta href="/tax-return-january-2027-and-mtd" placement="article_top_sa" style={{ color: '#A04E1C', fontWeight: 600, textDecoration: 'underline' }}>See what to send in January</TrackedCta>
+            </p>
+          )}
 
           {/* Topic chips. A reader who arrived here from search gets a route to
               the dozen other guides on the same subject, and the article gains
