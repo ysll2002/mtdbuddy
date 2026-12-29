@@ -1,5 +1,5 @@
 import { intlLocale, type Locale } from '@/i18n';
-export { periodHasEnded, submissionOpensOn, ukToday } from '@shared/period';
+export { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@shared/period';
 
 // Money and dates. Money is always pounds; dates are UK tax dates shown in the
 // reader's language.

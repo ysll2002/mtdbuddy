@@ -47,8 +47,10 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   let data: any = null;
   try { data = await res.json(); } catch { /* empty body */ }
   if (!res.ok) {
-    if (res.status === 401 && token) onUnauthorised?.();
     const code = data?.code ?? data?.error ?? `http_${res.status}`;
+    // Only our own 401 ends the app's session. HMRC_RECONNECT is a 401 too: the
+    // HMRC sign-in stopped working, the MTD Buddy one is fine.
+    if (res.status === 401 && token && code === 'unauthorised') onUnauthorised?.();
     throw new ApiError(res.status, String(code), friendly(String(code), data?.detail ?? data?.error), data);
   }
   return data as T;
@@ -68,6 +70,8 @@ function friendly(code: string, fallback?: string): string {
   if (key) return translate(currentLocale(), 'app', key);
   return typeof fallback === 'string' && fallback ? fallback : translate(currentLocale(), 'app', 'errGeneric');
 }
+
+export type { SelfEmployment } from '@shared/self-employments';
 
 // ─── Types returned by the server ────────────────────────────────────────────
 export type User = { id: string; email: string; name: string | null };
@@ -89,8 +93,11 @@ export type QuarterTotals = {
   turnover: number;
   expenses: Record<string, number>;
   unreviewed: number;
+  // Records not yet given to one of several businesses.
+  unassigned?: UnassignedRecord[];
   yearToDate: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } | null;
 };
+export type UnassignedRecord = { id: string; date: string; description: string; amount: number };
 export type TaskStatus = 'completed' | 'overdue' | 'due_soon' | 'upcoming';
 export type Task = {
   id: string;
@@ -99,6 +106,9 @@ export type Task = {
   completedDate?: string; actionHref?: string; periodStart?: string; periodEnd?: string;
   periodKey?: string; taxYear?: string; amount?: number; source?: 'hmrc' | 'reminder';
   earlier?: boolean; incomeSource?: 'uk-property';
+  earlySubmitted?: boolean;
+  // Set only when HMRC lists several self-employment businesses.
+  businessId?: string; businessName?: string;
 };
 export type TasksResponse = { tasks: Task[]; payments: 'hmrc' | 'reminder'; sandbox: boolean };
 export type PropertyTotals = {
@@ -110,5 +120,6 @@ export type Filing = {
   id?: string; tax_year: string; filing_type: string; income_source: string | null;
   period_start: string | null; period_end: string | null; turnover: number | null;
   total_expenses: number | null; submitted_at: string | null;
+  business_id?: string | null; business_name?: string | null; early_submission_on?: string | null;
   hmrc_response: { result?: { submissionId?: string; [k: string]: unknown } } | null;
 };

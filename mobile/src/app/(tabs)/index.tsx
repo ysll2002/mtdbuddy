@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import * as WebBrowser from 'expo-web-browser';
 import { api, ApiError, type Me, type Task, type TasksResponse } from '@/lib/api';
 import { Banner, Button, Card, Disclaimer, H1, H2, LinkText, Loading, Note, P, Screen } from '@/components/ui';
-import { daysUntil, fmtDate, gbp, periodHasEnded, spansMoreThanAQuarter, submissionOpensOn } from '@/lib/format';
+import { daysUntil, earlySubmissionOpensOn, fmtDate, gbp, isEarlySubmissionWindow, periodHasEnded, spansMoreThanAQuarter, submissionOpensOn, ukToday } from '@/lib/format';
 import { WEB_BASE } from '@/lib/config';
 import { colors, radius, space } from '@/lib/theme';
 import { useLocale, useT, type T, type Locale } from '@/i18n';
@@ -57,7 +57,7 @@ function taskSubtitle(task: Task, t: T, locale: Locale): string | null {
 function isFirstOfYear(task: Task, all: Task[]): boolean {
   if (task.type !== 'quarterly_mtd' || !task.periodStart || !task.periodEnd) return false;
   const longer = new Date(task.periodEnd).getTime() - new Date(task.periodStart).getTime() > 120 * 86400000;
-  return longer && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.taxYear === task.taxYear && !!x.periodEnd && x.periodEnd < task.periodEnd!);
+  return longer && !all.some(x => x.type === 'quarterly_mtd' && x.incomeSource === task.incomeSource && x.businessId === task.businessId && x.taxYear === task.taxYear && !!x.periodEnd && x.periodEnd < task.periodEnd!);
 }
 
 const isDateReminder = (task: Task) => task.type.startsWith('payment') && task.source !== 'hmrc';
@@ -65,9 +65,17 @@ const isDateReminder = (task: Task) => task.type.startsWith('payment') && task.s
 function openTask(task: Task, first: boolean, sandbox: boolean) {
   const isPayment = task.type.startsWith('payment');
   if (task.type === 'quarterly_mtd' && task.periodStart && task.periodEnd) {
+    const ended = periodHasEnded(task.periodEnd);
+    if (task.earlySubmitted && !ended) return; // sent early: nothing to do until the period ends
+    // One sent early keeps the start date it was sent with, which the server
+    // puts in the link.
+    const linked = task.earlySubmitted ? /[?&]start=(\d{4}-\d{2}-\d{2})/.exec(task.actionHref ?? '')?.[1] : undefined;
     router.push({
       pathname: task.incomeSource === 'uk-property' ? '/property-quarter' : '/quarter',
-      params: { start: task.periodStart, end: task.periodEnd, ...(first ? { first: '1' } : {}) },
+      params: {
+        start: linked ?? task.periodStart, end: task.periodEnd,
+        ...(first ? { first: '1' } : {}), ...(task.businessId ? { business: task.businessId } : {}), ...(task.earlySubmitted ? { resend: '1' } : {}),
+      },
     });
     return;
   }
@@ -81,6 +89,7 @@ function openTask(task: Task, first: boolean, sandbox: boolean) {
 
 function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbox: boolean }) {
   const t = useT('dashboard.tasks');
+  const tq = useT('quarter');
   const ta = useT('app');
   const locale = useLocale();
   const st = STATUS_STYLE[task.status];
@@ -88,7 +97,12 @@ function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbo
   const isPayment = task.type.startsWith('payment');
   const owed = isPayment && task.source === 'hmrc';
   const inApp = task.type === 'quarterly_mtd';
-  const notYetOpen = inApp && task.status !== 'completed' && !!task.periodEnd && !periodHasEnded(task.periodEnd);
+  const today = ukToday();
+  const ended = !!task.periodEnd && periodHasEnded(task.periodEnd, today);
+  // Early sending is for self-employment only; property waits for the period end.
+  const inEarlyWindow = inApp && task.incomeSource !== 'uk-property' && !!task.periodStart && !!task.periodEnd && task.periodStart <= today && isEarlySubmissionWindow(task.periodEnd, today);
+  const notYetOpen = inApp && task.status !== 'completed' && !ended && !inEarlyWindow;
+  const canResend = inApp && !!task.earlySubmitted && ended;
   const timing = task.completedDate
     ? t('completedOn', { date: fmtDate(task.completedDate, locale, { month: 'short' }) })
     : task.status === 'overdue'
@@ -97,14 +111,14 @@ function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbo
     ? t('dueInDays', { date: fmtDate(task.dueDate, locale, { month: 'short' }), days })
     : t('due', { date: fmtDate(task.dueDate, locale, { month: 'short' }) });
   const subtitle = taskSubtitle(task, t, locale);
-  const action = task.status === 'completed' ? (isPayment ? t('paid') : null)
+  const action = canResend ? tq('resendAction') : task.status === 'completed' ? (isPayment ? t('paid') : null)
     : owed && sandbox ? t('testCharge')
     : owed ? (task.amount !== undefined ? t('payAmount', { amount: gbp(task.amount, locale) }) : t('pay'))
     : isPayment ? t('checkOwed')
     : notYetOpen ? t('opensOn', { date: fmtDate(submissionOpensOn(task.periodEnd!), locale, { month: 'short', year: false }) })
     : !inApp ? ta('onWebOnly')
-    : task.status === 'overdue' ? t('fixNow') : t('start');
-  const strong = !notYetOpen && inApp && task.status !== 'completed';
+    : inEarlyWindow ? tq('earlyAction') : task.status === 'overdue' ? t('fixNow') : t('start');
+  const strong = canResend || (!notYetOpen && inApp && task.status !== 'completed');
 
   return (
     <Pressable accessibilityRole="button" testID={`task-${task.id}`} onPress={() => openTask(task, first, sandbox)}
@@ -121,7 +135,9 @@ function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbo
         </View>
       </View>
       <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{timing}</Text>
+      {task.businessName ? <Text style={{ color: colors.ink, fontSize: 13, lineHeight: 19, fontWeight: '600' }}>{tq('forBusiness', { name: task.businessName })}</Text> : null}
       {subtitle ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19 }}>{subtitle}</Text> : null}
+      {task.earlySubmitted && !ended ? <Text style={{ color: colors.muted, fontSize: 13, lineHeight: 19, marginTop: space(1) }}>{tq('earlyFollowUp')}</Text> : null}
       {action ? (
         <View style={{ alignSelf: 'flex-start', marginTop: space(2.5), borderRadius: 999, paddingHorizontal: space(3), paddingVertical: space(1.5),
           backgroundColor: strong ? (task.status === 'overdue' ? '#EF4444' : colors.ink) : owed && !sandbox ? '#7C3AED' : 'transparent',
@@ -136,6 +152,8 @@ function TaskCard({ task, first, sandbox }: { task: Task; first: boolean; sandbo
 export default function Home() {
   const ta = useT('app');
   const t = useT('dashboard.tasks');
+  const tq = useT('quarter');
+  const tc = useT('connectHmrc');
   const locale = useLocale();
   const [me, setMe] = useState<Me | null>(null);
   const [tasks, setTasks] = useState<TasksResponse | null>(null);
@@ -179,6 +197,11 @@ export default function Home() {
   const inWindow = all.filter(x => !x.earlier);
   const firstIds = new Set(inWindow.filter(x => isFirstOfYear(x, inWindow)).map(x => x.id));
   const firstUpdate = inWindow.find(x => firstIds.has(x.id) && x.status !== 'completed');
+  // Figures can be saved while a period is still running; say so (website:
+  // toPrepare in TasksTimeline).
+  const today = ukToday();
+  const toPrepare = inWindow.find(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && !x.earlySubmitted && x.incomeSource !== 'uk-property'
+    && !!x.periodStart && !!x.periodEnd && x.periodStart <= today && !periodHasEnded(x.periodEnd, today));
   const todo = [...inWindow.filter(x => x.status === 'overdue'), ...inWindow.filter(x => x.status === 'due_soon'), ...inWindow.filter(x => x.status === 'upcoming')];
   const done = inWindow.filter(x => x.status === 'completed');
   const earlier = all.filter(x => x.earlier);
@@ -198,6 +221,7 @@ export default function Home() {
             {!me.hmrc.hasNino ? <LinkText title={`${ta('addNino')} →`} onPress={() => router.push('/(tabs)/account')} /> : null}
             <Text style={{ fontWeight: '700', color: colors.ink, marginTop: space(3) }}>{me.hmrc.connected ? '✓ ' : ''}{ta('step2')}</Text>
             <P muted style={{ marginBottom: space(2) }}>{ta('step2Body')}</P>
+            {!me.hmrc.connected && me.hmrcFromApp ? ['n1', 'n2', 'n3', 'n4'].map((k, i) => <P key={k} muted style={{ fontSize: 13, marginBottom: space(1) }}>{i + 1}. {tc(k)}</P>) : null}
             {!me.hmrc.connected && me.hmrcFromApp ? <Button title={ta('connect')} onPress={connectHmrc} loading={connecting} disabled={!me.hmrc.hasNino} /> : null}
           </Card>
         ) : null}
@@ -213,13 +237,21 @@ export default function Home() {
           <>
             <H2>{ta('yourTasks')}</H2>
             {!tasks && !tasksError ? <Loading /> : null}
-            {tasksError ? <TasksError err={tasksError} /> : null}
+            {tasksError ? <TasksError err={tasksError} onRetry={load} onConnect={connectHmrc} connecting={connecting} /> : null}
             {tasks && all.length === 0 ? <Note title={t('emptyTitle')}>{t('emptyBody')}</Note> : null}
+            {toPrepare ? (
+              <Card style={{ backgroundColor: '#F0F5F0', borderColor: '#C9D9C9' }}>
+                <Text style={{ fontWeight: '700', fontSize: 15, color: colors.ink, marginBottom: space(1) }}>{t('prepareTitle')}</Text>
+                <P style={{ fontSize: 14 }}>{t('prepareBody', { end: fmtDate(toPrepare.periodEnd!, locale, { month: 'short' }) })}</P>
+                {toPrepare.businessName ? <P style={{ fontSize: 14, fontWeight: '600' }}>{tq('forBusiness', { name: toPrepare.businessName })}</P> : null}
+                <Button testID="prepare" title={t('prepareCta')} onPress={() => openTask(toPrepare, firstIds.has(toPrepare.id), !!tasks?.sandbox)} />
+              </Card>
+            ) : null}
             {firstUpdate ? (
               <Note title={t('firstNoteTitle', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), end: fmtDate(firstUpdate.periodEnd!, locale, { month: 'short' }) })}>
                 {periodHasEnded(firstUpdate.periodEnd!)
                   ? t('firstNoteBodyOpen', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), due: fmtDate(firstUpdate.dueDate, locale, { month: 'short' }) })
-                  : t('firstNoteBody', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), opens: fmtDate(submissionOpensOn(firstUpdate.periodEnd!), locale, { month: 'short' }), due: fmtDate(firstUpdate.dueDate, locale, { month: 'short' }) })}
+                  : `${t('firstNoteBody', { start: fmtDate(firstUpdate.periodStart!, locale, { month: 'short' }), opens: fmtDate(submissionOpensOn(firstUpdate.periodEnd!), locale, { month: 'short' }), due: fmtDate(firstUpdate.dueDate, locale, { month: 'short' }) })}${firstUpdate.incomeSource !== 'uk-property' ? ` ${tq('earlyAvailableOn', { date: fmtDate(earlySubmissionOpensOn(firstUpdate.periodEnd!), locale, { month: 'short' }) })}` : ''}`}
               </Note>
             ) : null}
             {tasks?.sandbox ? <Note tone="warn">{t('sandboxNote')}</Note> : null}
@@ -251,16 +283,26 @@ function GroupTitle({ title, n, open, onPress }: { title: string; n: number; ope
   );
 }
 
-function TasksError({ err }: { err: ApiError }) {
+function TasksError({ err, onRetry, onConnect, connecting }: { err: ApiError; onRetry: () => void; onConnect: () => void; connecting: boolean }) {
   const t = useT('dashboard.tasks');
   const ta = useT('app');
   if (err.code === 'No HMRC connection') return <Note tone="warn" title={t('errNotConnectedTitle')}>{t('errNotConnectedBody')}</Note>;
+  if (err.code === 'HMRC_RECONNECT') {
+    return (
+      <Note tone="warn" title={t('errReconnectTitle')}>
+        <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{t('errReconnectBody')}</Text>
+        <Button testID="reconnect" title={t('errReconnectCta')} onPress={onConnect} loading={connecting} />
+      </Note>
+    );
+  }
   if (err.code === 'CLIENT_OR_AGENT_NOT_AUTHORISED') {
     return (
       <Note tone="warn" title={t('errNotAuthorisedTitle')}>
         <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{t('errNotAuthorisedBody')}</Text>
         <LinkText title={t('errNotAuthorisedSignUp')} onPress={() => WebBrowser.openBrowserAsync('https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax')} />
-        <Text style={{ color: '#92400E', fontSize: 14 }}>{t('errNotAuthorisedElse')}</Text>
+        <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{t('errNotAuthorisedWait')}</Text>
+        <Button title={t('errNotAuthorisedRecheck')} onPress={onRetry} />
+        <Text style={{ color: '#92400E', fontSize: 14, marginTop: space(3) }}>{t('errNotAuthorisedElse')}</Text>
         <LinkText title={t('errNotAuthorisedCheckNino')} onPress={() => router.push('/(tabs)/account')} />
       </Note>
     );
