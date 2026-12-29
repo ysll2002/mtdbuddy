@@ -4,6 +4,16 @@
 
 **最后更新：2026-12-29（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2026-12-29，增长 agent）
+- **Production = main `2ccf3d7`**（PR #259 发布 #258；#260 同步回 staging；无迁移 / env / HMRC 代码改动）。冒烟通过，0 运行时错误。
+- 目标：近 30 天真实注册 **17**，计划线 37 → 🔴 46%；收入 £0 → 🟡。近 7 天新访客 98（直接 92、Google 3、Bing 3；前 7 天 124）、注册 5、连 HMRC 4、申报成功 0。真实事务所 0。预算已花 £0。
+- **退订误触已修**：以前一打开 /unsubscribe 就退订，邮件安全扫描器 12-28 发信 22 秒后很可能误退订了 1 位真实用户。现在要点按钮；邮箱自带的一键退订（POST）不变。那位用户的状态没有改，全站唯一 opt_out=true 的就是 TA。
+- **提前提交仍没有证实**：12-28 发信后到 12-29 10:20，没有真实用户点邮件或提交。
+- **12-24 到 12-28 的 21 个新页面真人访客一共 0**：12-30 起新页面每天最多 1 个；1-04 前后重提 £140 Google Ads。
+- 新页面：/mtd-spreadsheet-checker、/mtd-more-than-one-business、/correct-mtd-quarterly-update。没人看过排版。
+- 每天查回信：Professional Builder（对方休假到 1-04）、ByteStart、3 家会中文的事务所（JG Tax 休到 1-03；Kaizen 有一封退信，来自 TA 们内部的转发地址）、startups.co.uk、ICB、IAB、LandlordZONE。
+- 12-30 要做：① 查 `hmrc_api_log` 的 PUT；② 查 window-early 点击，12-31 还是 0 就把邮件主链接改到录入页或表格模板；③ P-1 到期拿掉。
+
 ## 最新（2026-12-29，owner 对话）
 - **Production = main `f191435`**（PR #256 发布 #255：多个自雇生意分开记录、分开申报；#257 同步回 staging；production 已跑迁移 `20261228_records_per_business`；无 env 改动）。冒烟通过，0 运行时错误。
 - 年终步骤遇到多个自雇生意仍会停下（stg-043，2027-04 前做）。production 仍是 0 笔申报。
