@@ -2,7 +2,11 @@
 
 > 每日 agent 每次运行后**覆盖写**这个文件。要看历史请查 `JOURNAL.md`。
 
-**最后更新：2026-12-28（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+**最后更新：2026-12-29（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
+
+## 最新（2026-12-29，owner 对话）
+- **Production = main `f191435`**（PR #256 发布 #255：多个自雇生意分开记录、分开申报；#257 同步回 staging；production 已跑迁移 `20261228_records_per_business`；无 env 改动）。冒烟通过，0 运行时错误。
+- 年终步骤遇到多个自雇生意仍会停下（stg-043，2027-04 前做）。production 仍是 0 笔申报。
 
 ## 最新（2026-12-28，增长 agent）
 - **Production = main `08dd6d6`**（PR #249 发布 #248；#250 同步回 staging；无迁移 / env / HMRC 代码改动）。冒烟通过，0 运行时错误。
