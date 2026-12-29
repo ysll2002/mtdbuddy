@@ -1531,6 +1531,9 @@
     "footer": "Powered by Claude · Changes apply instantly"
   },
   "unsubscribe": {
+    "confirmTitle": "Stop these emails?",
+    "confirmBody": "We will stop sending deadline reminders and marketing email to <b>{email}</b>.",
+    "confirmButton": "Unsubscribe",
     "doneTitle": "You're unsubscribed",
     "doneBody": "We've stopped sending deadline reminders to <b>{email}</b>. You won't get any further marketing email from us.",
     "essential": "If you still have an MTD Buddy account, you'll continue to receive essential service messages — password resets and submission receipts — because those aren't marketing and we can't run your account without them.",

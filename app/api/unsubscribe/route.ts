@@ -10,7 +10,7 @@ import { optOut } from '@/lib/email-optout';
 // therefore succeed on the first call and must never require a login.
 //
 // GET is here so that pasting the header URL into a browser still works; it
-// redirects to the confirmation page, which performs the same opt-out.
+// redirects to the page that asks for a button press before opting out.
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

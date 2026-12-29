@@ -1,16 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { CheckCircle2, AlertCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, MailX } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
 import { verifyUnsubscribeToken } from '@/lib/unsubscribe';
 import { optOut } from '@/lib/email-optout';
 
-// Confirmation page for the unsubscribe link in reminder emails.
+// The page behind the unsubscribe link in reminder emails.
 //
-// The opt-out happens here on load rather than behind a "confirm" button: the
-// ICO's position is that opting out must not require extra steps, and a
-// recipient who clicked "unsubscribe" has already told us what they want.
+// Opening it must not unsubscribe anyone. It used to, and on 2026-12-28 a mail
+// scanner that opens every link in a message opted out a real user 22 seconds
+// after we sent it. So the page asks for one press of a button, which scanners
+// do not submit. The mail client's own unsubscribe button is still one step: it
+// POSTs to /api/unsubscribe (RFC 8058).
 
 export const metadata: Metadata = {
   title: 'Unsubscribe',
@@ -19,17 +22,24 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic';
 
+async function confirmOptOut(formData: FormData) {
+  'use server';
+  const email = String(formData.get('e') ?? '').trim().toLowerCase();
+  const token = String(formData.get('t') ?? '').trim();
+  const result = verifyUnsubscribeToken(email, token) ? await optOut(email) : { ok: false };
+  redirect(`/unsubscribe?${new URLSearchParams({ e: email, t: token, s: result.ok ? 'done' : 'error' })}`);
+}
+
 export default async function UnsubscribePage({
   searchParams,
 }: {
-  searchParams: Promise<{ e?: string; t?: string }>;
+  searchParams: Promise<{ e?: string; t?: string; s?: string }>;
 }) {
-  const { e, t } = await searchParams;
+  const { e, t, s } = await searchParams;
   const email = (e ?? '').trim().toLowerCase();
   const token = (t ?? '').trim();
 
   const valid = verifyUnsubscribeToken(email, token);
-  const result = valid ? await optOut(email) : { ok: false, reason: 'invalid' as const };
   const tr = await getTranslations('unsubscribe');
 
   return (
@@ -40,7 +50,32 @@ export default async function UnsubscribePage({
           className="rounded-2xl p-6 sm:p-10"
           style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8' }}
         >
-          {result.ok ? (
+          {valid && s !== 'done' && s !== 'error' ? (
+            <>
+              <MailX size={32} style={{ color: '#A04E1C' }} />
+              <h1
+                className="mt-4 mb-3"
+                style={{
+                  fontFamily: 'var(--font-display), Playfair Display, Georgia, serif',
+                  fontSize: 'clamp(1.5rem, 4vw, 2rem)',
+                  fontWeight: 700,
+                  color: '#1C1208',
+                }}
+              >
+                {tr('confirmTitle')}
+              </h1>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: '#4A4035' }}>
+                {tr.rich('confirmBody', { email, b: c => <strong style={{ color: '#1C1208' }}>{c}</strong> })}
+              </p>
+              <form action={confirmOptOut} className="mt-6">
+                <input type="hidden" name="e" value={email} />
+                <input type="hidden" name="t" value={token} />
+                <button type="submit" className="px-6 py-3 rounded-full text-sm font-semibold" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', minHeight: '44px' }}>
+                  {tr('confirmButton')}
+                </button>
+              </form>
+            </>
+          ) : valid && s === 'done' ? (
             <>
               <CheckCircle2 size={32} style={{ color: '#3F7D5C' }} />
               <h1
@@ -76,7 +111,7 @@ export default async function UnsubscribePage({
                 {tr('failTitle')}
               </h1>
               <p className="text-sm sm:text-base leading-relaxed" style={{ color: '#4A4035' }}>
-                {result.reason === 'invalid'
+                {!valid
                   ? tr('invalid')
                   : tr('serverError')}
               </p>

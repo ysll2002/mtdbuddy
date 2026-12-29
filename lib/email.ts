@@ -439,7 +439,7 @@ export async function sendDeadlineScheduleEmail(params: {
           </p>
           <p style="margin:0;font-size:12px;color:#9A8F83;line-height:1.6">
             MTD Buddy is a product of Finance Panda Limited · ICO reference ZA540758<br>
-            <a href="${unsubscribeUrl}" style="color:#9A8F83">Unsubscribe in one click</a>
+            <a href="${unsubscribeUrl}" style="color:#9A8F83">Unsubscribe</a>
           </p>
         </td></tr>
       </table>
