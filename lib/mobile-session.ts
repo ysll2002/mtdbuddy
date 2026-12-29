@@ -171,11 +171,13 @@ export async function withMobileUser(req: Request, fn: (ctx: MobileContext) => P
   const userId = token ? verifyMobileToken(token) : null;
   if (!userId) return mobileError('unauthorised', 401);
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from('profiles')
     .select('id, email, account_type')
     .eq('id', userId)
     .maybeSingle();
+  // A failed lookup says nothing about the account. A 401 here signs the app out.
+  if (error) return mobileError('server_error', 503, 'We could not reach your account just now. Please try again in a moment.');
   if (!profile) return mobileError('unauthorised', 401);
   if (profile.account_type === 'agent') return mobileError('agent_account', 403, 'The app is for individual accounts. Agents can use mtdbuddy.com.');
 

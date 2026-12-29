@@ -6,6 +6,7 @@ import { Banner, Button, Card, Disclaimer, H1, H2, LinkText, Loading, MoneyField
 import { fmtDate, gbp, num, periodHasEnded, PROPERTY_IN, PROPERTY_OUT, round2, sameMoney, submissionOpensOn } from '@/lib/format';
 import { submitErrorText } from '@/lib/submit-error';
 import { colors, space } from '@/lib/theme';
+import { ShareAfterFiling } from '@/components/ShareAfterFiling';
 import { useLocale, useT } from '@/i18n';
 
 // UK property quarterly update: the website's page
@@ -20,7 +21,15 @@ type Bag = Record<string, number>;
 type Totals = { income: Bag; expenses: Bag };
 const sum = (b: Bag) => round2(Object.values(b).reduce((s, v) => s + (v || 0), 0));
 
-export default function PropertyQuarter() {
+// A link can change the period or business while this screen is already open.
+// Start again then, so nothing from the last update (its figures, or "sent")
+// is carried into this one.
+export default function PropertyQuarterScreen() {
+  const p = useLocalSearchParams();
+  return <PropertyQuarter key={[p.start, p.end, p.business, p.resend].join()} />;
+}
+
+function PropertyQuarter() {
   const t = useT('quarter');
   const tp = useT('propertyQuarter');
   const tI = useT('recordLabels.propIn');
@@ -132,6 +141,7 @@ export default function PropertyQuarter() {
           <P muted>{fmtDate(start, locale)} – {fmtDate(end, locale)}</P>
           <P style={{ marginTop: space(2), textAlign: 'center' }}>{tp('doneBody')}</P>
         </View>
+        <ShareAfterFiling where="property" />
         <Button title={ta('done')} onPress={() => router.dismissTo('/(tabs)')} />
       </Screen>
     );

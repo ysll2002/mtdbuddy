@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { api, ApiError, type Filing, type Me, type QuarterTotals } from '@/lib/api';
-import { Banner, Button, Card, Disclaimer, H1, H2, LinkText, Loading, MoneyField, Note, P, Row, Screen } from '@/components/ui';
-import { EXPENSE_KEYS, fmtDate, gbp, num, periodHasEnded, round2, sameMoney, submissionOpensOn, taxYearForEnd } from '@/lib/format';
+import { api, ApiError, type Filing, type Me, type QuarterTotals, type SelfEmployment, type UnassignedRecord } from '@/lib/api';
+import { Banner, Button, Card, Checkbox, Disclaimer, H1, H2, LinkText, Loading, MoneyField, Note, P, Row, Screen } from '@/components/ui';
+import { ShareAfterFiling } from '@/components/ShareAfterFiling';
+import { UnassignedRecords } from '@/components/UnassignedRecords';
+import { earlySubmissionOpensOn, EXPENSE_KEYS, fmtDate, gbp, isEarlySubmissionWindow, num, periodHasEnded, round2, sameMoney, submissionOpensOn, taxYearForEnd, ukToday } from '@/lib/format';
 import { submitErrorText } from '@/lib/submit-error';
 import { colors, space } from '@/lib/theme';
 import { useLocale, useT } from '@/i18n';
@@ -12,25 +14,54 @@ import { useLocale, useT } from '@/i18n';
 // (app/dashboard/individual/quarter/page.tsx), against the same handlers:
 //  - the figures are filled in from the customer's records for the period;
 //  - any figure they change is saved to their records as an adjustment
-//    record dated at the period end, then the figures are pulled again, so
+//    record dated at the period end (today while the period is still
+//    running), then the figures are pulled again, so
 //    what HMRC receives is what the records add up to (HMRC In-Year #6; the
 //    server checks this again with figuresMatchRecords);
 //  - a review step shows the figures and the year-to-date totals first;
-//  - a period can be sent from the day after it ends.
+//  - a period can be sent from the day after it ends, or in the last days of
+//    it if the customer confirms no more transactions are expected; one sent
+//    early can be sent again after it ends (resend=1);
+//  - when HMRC lists several businesses, the update is for one of them, and
+//    records that name none must be given to one first.
 
 type Figures = { turnover: number; expenses: Record<string, number> };
 
-export default function Quarter() {
+// A link can change the period or business while this screen is already open.
+// Start again then, so nothing from the last update (its figures, or "sent")
+// is carried into this one.
+export default function QuarterScreen() {
+  const p = useLocalSearchParams();
+  return <Quarter key={[p.start, p.end, p.business, p.resend].join()} />;
+}
+
+function Quarter() {
   const t = useT('quarter');
   const tE = useT('history.exp');
   const tH = useT('quarter.hint');
   const ta = useT('app');
   const locale = useLocale();
-  const p = useLocalSearchParams<{ start: string; end: string; first?: string }>();
+  const p = useLocalSearchParams<{ start: string; end: string; first?: string; business?: string; resend?: string }>();
   const start = String(p.start ?? ''), end = String(p.end ?? '');
   const first = p.first === '1';
-  const notEnded = !!end && !periodHasEnded(end);
+  const today = ukToday();
+  const notEnded = !!end && !periodHasEnded(end, today);
+  const started = !!start && start <= today;
+  // While a period is running its figures can be saved, dated today.
+  const canSaveEarly = notEnded && started;
+  const earlyOpensOn = end ? earlySubmissionOpensOn(end) : '';
   const opensOn = end ? submissionOpensOn(end) : '';
+
+  const [businesses, setBusinesses] = useState<SelfEmployment[] | null>(null);
+  const [picked, setPicked] = useState(p.business ? String(p.business) : '');
+  const several = (businesses?.length ?? 0) > 1;
+  const business = several ? businesses!.find(b => b.businessId === picked) : undefined;
+  const mustChoose = several && !business;
+  const businessId = business?.businessId;
+  const [unassigned, setUnassigned] = useState<UnassignedRecord[]>([]);
+  const [noMore, setNoMore] = useState(false);
+  const [savedEarly, setSavedEarly] = useState(false);
+  const [submittedEarly, setSubmittedEarly] = useState(false);
 
   const [me, setMe] = useState<Me | null>(null);
   const [filing, setFiling] = useState<Filing | null>(null);
@@ -54,10 +85,11 @@ export default function Quarter() {
     if (!start || !end) { setError(t('missingDates')); return null; }
     setPulling(true); setError(''); setConfirming(false);
     try {
-      const data = await api<QuarterTotals>('/quarter-totals', { query: { start, end } });
+      const data = await api<QuarterTotals>('/quarter-totals', { query: { start, end, ...(businessId ? { business: businessId } : {}) } });
       const fig: Figures = { turnover: Number(data.turnover) || 0, expenses: {} };
       const next: Record<string, string> = {};
       for (const k of EXPENSE_KEYS) { fig.expenses[k] = Number(data.expenses[k] ?? 0) || 0; next[k] = fig.expenses[k] ? String(fig.expenses[k]) : ''; }
+      setUnassigned(data.unassigned ?? []);
       setNoRecords(false); setTurnover(fig.turnover ? String(fig.turnover) : ''); setExpenses(next); setBaseline(fig);
       setYearToDate(data.yearToDate ?? null); setUnreviewed(Number(data.unreviewed) || 0);
       return fig;
@@ -66,20 +98,30 @@ export default function Quarter() {
         // No records yet: the figures can still be typed in. Each one is
         // saved to the records as an adjustment before anything is sent.
         const zero: Figures = { turnover: 0, expenses: Object.fromEntries(EXPENSE_KEYS.map(k => [k, 0])) };
-        setNoRecords(true); setBaseline(zero); setTurnover(''); setExpenses({}); setYearToDate(null); setUnreviewed(0);
+        setUnassigned([]); setNoRecords(true); setBaseline(zero); setTurnover(''); setExpenses({}); setYearToDate(null); setUnreviewed(0);
         return zero;
       }
       setError(e instanceof ApiError && e.code !== 'network' ? t('pullFailed') : (e as Error).message);
       return null;
     } finally { setPulling(false); }
-  }, [start, end, t]);
+  }, [start, end, t, businessId]);
+
+  // Which businesses HMRC lists. If that cannot be read the figures can still
+  // be typed in; sending asks HMRC again and refuses to guess.
+  useEffect(() => {
+    api<{ businesses: SelfEmployment[] }>('/hmrc/businesses').then(d => setBusinesses(d.businesses ?? [])).catch(() => setBusinesses([]));
+  }, []);
+
+  // Fill the figures in as soon as it is known which business they are for.
+  useEffect(() => { if (businesses && !mustChoose) void pull(); }, [businesses, mustChoose, pull]);
 
   useEffect(() => {
-    void pull();
+    if (!businesses || mustChoose) return;
     api<Me>('/me').then(setMe).catch(() => {});
     api<{ filings: Filing[] }>('/history').then(h => setFiling(h.filings.find(f =>
-      f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment' && f.period_start === start && f.period_end === end) ?? null)).catch(() => {});
-  }, [pull, start, end]);
+      f.filing_type === 'quarterly' && (f.income_source ?? 'self-employment') === 'self-employment' && (f.period_start === start || !!f.early_submission_on) && f.period_end === end
+      && (!businessId || !f.business_id || f.business_id === businessId)) ?? null)).catch(() => {});
+  }, [businesses, mustChoose, businessId, start, end]);
 
   // Back from a bank statement upload: add the records up again.
   useFocusEffect(useCallback(() => {
@@ -101,12 +143,12 @@ export default function Quarter() {
     return out;
   }
 
-  async function saveAdjustments(): Promise<boolean> {
+  async function saveAdjustments(date: string = end): Promise<boolean> {
     const adj = pendingAdjustments();
     if (!adj.length) return true;
     setSavingAdj(true); setError('');
     try {
-      await api('/records', { method: 'POST', body: { source: 'manual', records: adj.map(a => ({ date: end, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) } });
+      await api('/records', { method: 'POST', body: { source: 'manual', businessId, records: adj.map(a => ({ date, description: a.description, amount: a.amount, category: a.category, expenseBucket: a.expenseBucket })) } });
       const wanted = { t: round2(num(turnover)), e: Object.fromEntries(EXPENSE_KEYS.map(k => [k, round2(num(expenses[k]))])) };
       const fig = await pull();
       if (!fig || !sameMoney(fig.turnover, wanted.t) || EXPENSE_KEYS.some(k => !sameMoney(fig.expenses[k] ?? 0, wanted.e[k]))) { setError(t('mismatch')); return false; }
@@ -120,20 +162,37 @@ export default function Quarter() {
 
   const income = num(turnover);
   const totalExpenses = round2(EXPENSE_KEYS.reduce((s, k) => s + num(expenses[k]), 0));
-  const canSubmit = !!baseline && !notEnded && !!me?.hmrcFromApp && !!me?.hmrc.connected;
+  // Sent in the early window: nothing more can be sent until the period ends,
+  // and then it replaces the early one.
+  const sentEarly = !!filing?.early_submission_on;
+  const resend = !notEnded && (p.resend === '1' || sentEarly);
+  const inEarlyWindow = started && !sentEarly && !!end && isEarlySubmissionWindow(end, today);
+  const canSubmit = !!baseline && unassigned.length === 0 && (!notEnded || (inEarlyWindow && noMore)) && !!me?.hmrcFromApp && !!me?.hmrc.connected;
+  const unsaved = pendingAdjustments().length > 0;
+
+  async function onSaveEarly() {
+    setSavedEarly(false);
+    if (await saveAdjustments(ukToday())) setSavedEarly(true);
+  }
 
   async function onMain() {
-    if (notEnded) { setError(t('periodNotEnded', { end: fmtDate(end, locale), opens: fmtDate(opensOn, locale) })); return; }
+    // Asked again now: the screen may have been open since before midnight.
+    const now = ukToday();
+    const early = !periodHasEnded(end, now);
+    if (early && (!started || sentEarly || !isEarlySubmissionWindow(end, now))) { setError(t('periodNotEnded', { end: fmtDate(end, locale), opens: fmtDate(opensOn, locale) })); return; }
+    if (early && !noMore) { setError(t('earlyConfirmNeeded')); return; }
     if (!confirming) {
-      if (await saveAdjustments()) setConfirming(true);
+      if (await saveAdjustments(early ? now : end)) setConfirming(true);
       return;
     }
     setSubmitting(true); setError('');
     try {
       await api('/hmrc/submit-quarter', {
         method: 'POST',
-        body: { taxYear: taxYearForEnd(end), periodStartDate: start, periodEndDate: end, turnover: round2(income), expenses: Object.fromEntries(EXPENSE_KEYS.map(k => [k, round2(num(expenses[k]))])) },
+        body: { taxYear: taxYearForEnd(end), periodStartDate: start, periodEndDate: end, turnover: round2(income), expenses: Object.fromEntries(EXPENSE_KEYS.map(k => [k, round2(num(expenses[k]))])),
+          expectsNoFurtherTransactions: early && noMore, resendEarlyUpdate: resend, businessId },
       });
+      setSubmittedEarly(early);
       setSubmitted(true);
     } catch (e) {
       setError(submitErrorText(e, t, locale)); setConfirming(false);
@@ -147,9 +206,11 @@ export default function Quarter() {
         <View style={{ alignItems: 'center', paddingVertical: space(10) }}>
           <Text style={{ fontSize: 48, color: colors.accent, marginBottom: space(4) }}>✓</Text>
           <H1>{t('doneTitle')}</H1>
+          {business ? <P style={{ fontWeight: '700' }}>{business.name}</P> : null}
           <P muted>{fmtDate(start, locale)} – {fmtDate(end, locale)}</P>
-          <P style={{ marginTop: space(2), textAlign: 'center' }}>{t('doneBody')}</P>
+          <P style={{ marginTop: space(2), textAlign: 'center' }}>{t('doneBody')}{submittedEarly ? ` ${t('earlyFollowUp')}` : ''}</P>
         </View>
+        <ShareAfterFiling where="quarter" />
         <Button title={t('viewHistory')} variant="secondary" onPress={() => router.dismissTo('/(tabs)/filings')} />
         <Button title={ta('done')} onPress={() => router.dismissTo('/(tabs)')} />
       </Screen>
@@ -166,28 +227,45 @@ export default function Quarter() {
       <H1>{start ? fmtDate(start, locale) : t('title')}</H1>
       {end ? <P muted style={{ marginBottom: space(4) }}>{t('to', { date: fmtDate(end, locale) })}</P> : null}
 
-      {filing?.submitted_at ? <Banner tone="success">{ta('sentOn', { date: fmtDate(filing.submitted_at, locale) })}</Banner> : null}
-      {notEnded ? (
-        <Note tone="warn" title={t('notEndedOpens', { opens: fmtDate(opensOn, locale) })}>
-          <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{t('notEndedBody', { start: fmtDate(start, locale), end: fmtDate(end, locale), opens: fmtDate(opensOn, locale) })}</Text>
+      {business ? (
+        <View style={{ marginBottom: space(4) }}>
+          <P style={{ fontWeight: '700' }}>{t('forBusiness', { name: business.name })}</P>
+          <P muted style={{ fontSize: 13 }}>{t('hmrcBusinessId', { id: business.businessId })}</P>
+        </View>
+      ) : null}
+      {mustChoose ? (
+        <Card style={{ borderColor: colors.ink, borderWidth: 1.5 }}>
+          <H2>{t('chooseTitle')}</H2>
+          <P style={{ marginBottom: space(2) }}>{t('chooseBody')}</P>
+          {businesses!.map(b => <Button key={b.businessId} testID={`business-${b.businessId}`} title={b.name} variant="secondary" onPress={() => setPicked(b.businessId)} />)}
+        </Card>
+      ) : null}
+
+      {resend ? <Banner>{t('resendHelp')}</Banner> : sentEarly ? <Banner tone="success">{t('earlyFollowUp')}</Banner> : filing?.submitted_at ? <Banner tone="success">{ta('sentOn', { date: fmtDate(filing.submitted_at, locale) })}</Banner> : null}
+      {!mustChoose && notEnded && !sentEarly ? (
+        <Note tone="warn" title={inEarlyWindow ? t('earlyTitle') : t('notEndedOpens', { opens: fmtDate(opensOn, locale) })}>
+          <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{inEarlyWindow ? t('earlyBody', { end: fmtDate(end, locale), opens: fmtDate(opensOn, locale) }) : t('notEndedBody', { start: fmtDate(start, locale), end: fmtDate(end, locale) })}</Text>
+          {!inEarlyWindow ? <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21, marginTop: space(2) }}>{t('earlyAvailableOn', { date: fmtDate(start > earlyOpensOn ? start : earlyOpensOn, locale) })}</Text> : null}
           {first ? <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21, marginTop: space(2) }}>{t('includesEarlier', { start: fmtDate(start, locale) })}</Text> : null}
         </Note>
       ) : null}
       {me && !me.hmrcFromApp ? <Banner>{ta('notInAppYet')}</Banner> : null}
       {error ? <Banner tone="error">{error}</Banner> : null}
 
-      <Card style={{ backgroundColor: '#F5EDDC', borderColor: '#E5CFA8' }}>
+      {!mustChoose && several && unassigned.length ? <UnassignedRecords records={unassigned} businesses={businesses!} onSaved={pull} /> : null}
+
+      {!mustChoose ? <Card style={{ backgroundColor: '#F5EDDC', borderColor: '#E5CFA8' }}>
         <Text style={{ fontWeight: '700', color: colors.ink, marginBottom: space(2), fontSize: 15 }}>
-          {noRecords || !baseline ? t('twoWays') : notEnded ? t('soFar', { opens: fmtDate(opensOn, locale) }) : t('filledIn')}
+          {noRecords || !baseline ? t('twoWays') : notEnded && !inEarlyWindow ? t('soFar', { opens: fmtDate(opensOn, locale) }) : t('filledIn')}
         </Text>
         {noRecords ? <P muted>{ta('typeIn')}</P> : null}
-        <Button title={t('upload')} variant="secondary" onPress={() => { pullOnFocus.current = true; router.push({ pathname: '/import', params: { start, end } }); }} />
+        <Button title={t('upload')} variant="secondary" onPress={() => { pullOnFocus.current = true; router.push({ pathname: '/import', params: { start, end, ...(businessId ? { business: businessId } : {}) } }); }} />
         {notice ? <P style={{ color: colors.green, marginTop: space(2), fontSize: 13 }}>{notice}</P> : null}
         {baseline && unreviewed > 0 ? <P style={{ color: '#8A3A12', marginTop: space(2), fontSize: 13 }}>{t('unreviewed', { n: unreviewed })} {t('changeIfCounted')}</P> : null}
-      </Card>
+      </Card> : null}
 
-      {!baseline && pulling ? <Loading /> : null}
-      {baseline ? (
+      {!baseline && (pulling || !businesses) ? <Loading /> : null}
+      {baseline && !mustChoose ? (
         <>
           <Card>
             <H2>{t('income')}</H2>
@@ -213,9 +291,15 @@ export default function Quarter() {
             <SummaryRow label={t('netProfit')} value={gbp(round2(income - totalExpenses), locale)} strong />
           </Card>
 
+          {inEarlyWindow ? (
+            <Checkbox testID="early-confirm" label={t('earlyConfirmation', { end: fmtDate(end, locale) })} checked={noMore} disabled={submitting || savingAdj}
+              onChange={v => { setNoMore(v); setConfirming(false); }} />
+          ) : null}
+
           {confirming && canSubmit ? (
             <Card style={{ borderColor: colors.ink, borderWidth: 1.5 }}>
               <H2>{t('checkTitle')}</H2>
+              {business ? <Row label={t('business')} value={business.name} strong /> : null}
               <Row label={t('period')} value={`${fmtDate(start, locale, { month: 'short' })} – ${fmtDate(end, locale, { month: 'short' })}`} />
               <Row label={t('turnover')} value={gbp(income, locale)} strong />
               <Row label={t('totalExpenses')} value={gbp(totalExpenses, locale)} strong />
@@ -233,8 +317,15 @@ export default function Quarter() {
             </Card>
           ) : null}
 
+          {canSaveEarly && !confirming ? (
+            <>
+              <Button testID="save-early" title={savingAdj ? t('savingChanges') : t('saveNow')} variant="secondary" onPress={onSaveEarly} loading={savingAdj} disabled={!unsaved || pulling} />
+              {savedEarly && !unsaved ? <P style={{ color: colors.green, fontWeight: '600', marginTop: space(2) }}>{t('savedForLater', { opens: fmtDate(opensOn, locale) })}</P> : null}
+            </>
+          ) : null}
+
           <Button testID="quarter-main"
-            title={savingAdj ? t('savingChanges') : submitting ? t('submitting') : notEnded ? t('opensOn', { date: fmtDate(opensOn, locale) }) : confirming ? t('confirm') : t('review')}
+            title={savingAdj ? t('savingChanges') : submitting ? t('submitting') : notEnded && !inEarlyWindow ? t('opensOn', { date: fmtDate(opensOn, locale) }) : unassigned.length ? t('assignFirst') : confirming ? t('confirm') : t('review')}
             onPress={onMain} loading={savingAdj || submitting} disabled={!canSubmit || pulling} />
         </>
       ) : null}

@@ -2,7 +2,7 @@
   "expo": {
     "name": "MTD Buddy",
     "slug": "mtd-buddy",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -109,7 +109,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.mtdbuddy.app",
-      "versionCode": 1,
+      "versionCode": 2,
       "permissions": [
         "android.permission.INTERNET",
         "android.permission.ACCESS_NETWORK_STATE",
