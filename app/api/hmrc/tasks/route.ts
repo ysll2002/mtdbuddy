@@ -4,6 +4,7 @@ import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { taxYearFor, paymentReminders, paymentTasksFromHmrc } from '@/lib/tax-tasks';
+import { refreshSelfEmployments, savedSelfEmployments } from '@/lib/hmrc-business';
 import { propertyQuarterlyApproved } from '@/lib/hmrc-eoy/access';
 
 export type TaskType =
@@ -40,6 +41,9 @@ export type Task = {
   earlier?: boolean;
   // Quarterly updates: which income source. Missing means self-employment.
   incomeSource?: 'uk-property';
+  // Set only when there are several self-employment businesses.
+  businessId?: string;
+  businessName?: string;
 };
 
 // Self Assessment Accounts is used against the live API only once HMRC has
@@ -95,14 +99,20 @@ export async function GET() {
 
     // ── MTD quarterly obligations ────────────────────────────────────────────
     if (nino) {
-      const [obligations, { data: earlyFilings }] = await Promise.all([
+      const [obligations, businesses, { data: earlyFilings }] = await Promise.all([
         getObligations(nino, token),
-        supabase.from('sa_filings').select('period_start, period_end, submitted_at')
+        // The names only label the tasks, so a failure falls back to the last list.
+        refreshSelfEmployments({ userId: profileId, clientId: null }, nino, token)
+          .catch(() => savedSelfEmployments({ userId: profileId, clientId: null })),
+        supabase.from('sa_filings').select('period_start, period_end, submitted_at, business_id')
           .eq('user_id', profileId).is('client_id', null)
           .eq('filing_type', 'quarterly').eq('income_source', 'self-employment')
           .not('early_submission_on', 'is', null),
       ]);
-      const earlyByEnd = new Map((earlyFilings ?? []).map(f => [f.period_end, f]));
+      // HMRC gives each business its own set of periods, often with the same
+      // dates. With several, each is its own task, named after its business.
+      const several = businesses.length > 1 || new Set(obligations.map(o => o.businessId).filter(Boolean)).size > 1;
+      const names = new Map(businesses.map(b => [b.businessId, b.name]));
       for (const ob of obligations) {
         const isFinal = ob.periodKey === '#001';
         const completed = ob.status === 'Fulfilled';
@@ -121,21 +131,24 @@ export async function GET() {
             taxYear,
           });
         } else {
-          const earlyFiling = earlyByEnd.get(ob.periodEndDate);
+          const business = several ? ob.businessId : undefined;
+          const earlyFiling = (earlyFilings ?? []).find(f => f.period_end === ob.periodEndDate
+            && (!business || !f.business_id || f.business_id === business));
           const start = earlyFiling?.period_start ?? ob.periodStartDate;
           tasks.push({
             // Obligations API 3.0 sends no periodKey for ITSA, so the id must
             // come from the dates. Keyed on periodKey, every quarter of a tax
             // year got the same id and the de-duplication below kept only one
             // (2026-12-06: a user saw only the quarter ending 5 April).
-            id:            `quarterly-${ob.periodStartDate}-${ob.periodEndDate}`,
+            id:            `quarterly-${business ? `${business}-` : ''}${ob.periodStartDate}-${ob.periodEndDate}`,
+            ...(business ? { businessId: business, businessName: names.get(business) ?? business } : {}),
             type:          'quarterly_mtd',
             title:         `Quarterly Update · ${fmtPeriod(ob.periodStartDate, ob.periodEndDate)}`,
             subtitle:      `MTD ITSA · Tax year ${taxYear}`,
             dueDate:       ob.dueDate,
             status:        taskStatus(ob.dueDate, completed || !!earlyFiling),
             completedDate: ob.receivedDate ?? earlyFiling?.submitted_at,
-            actionHref:    `/dashboard/individual/quarter?start=${start}&end=${ob.periodEndDate}&taxYear=${taxYear}`,
+            actionHref:    `/dashboard/individual/quarter?start=${start}&end=${ob.periodEndDate}&taxYear=${taxYear}${business ? `&business=${encodeURIComponent(business)}` : ''}`,
             earlySubmitted: !!earlyFiling,
             periodStart:   ob.periodStartDate,
             periodEnd:     ob.periodEndDate,

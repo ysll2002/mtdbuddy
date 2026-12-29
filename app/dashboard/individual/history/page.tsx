@@ -16,6 +16,7 @@ type Filing = {
   net_profit: number | null;
   expenses_detail: Record<string, number> | null;
   submitted_at: string;
+  business_name?: string | null;
 };
 
 const EXPENSE_KEYS = ['costOfGoods', 'staffCosts', 'travelCosts', 'premisesRunningCosts', 'adminCosts', 'advertisingCosts', 'professionalFees', 'otherExpenses'];
@@ -40,6 +41,7 @@ function groupByTaxYear(filings: Filing[]) {
 function FilingCard({ filing }: { filing: Filing }) {
   const [expanded, setExpanded] = useState(false);
   const t = useTranslations('history');
+  const tq = useTranslations('quarter');
   const locale = useLocale();
   const isQuarterly = filing.filing_type === 'quarterly';
   const isFinal     = filing.filing_type === 'final_declaration';
@@ -75,6 +77,7 @@ function FilingCard({ filing }: { filing: Filing }) {
               ? t('finalTitle', { year: filing.tax_year })
               : t('adjustmentTitle', { year: filing.tax_year })}
           </p>
+          {filing.business_name && <p className="text-xs mt-0.5 font-semibold" style={{ color: '#4A4035', overflowWrap: 'anywhere' }}>{tq('forBusiness', { name: filing.business_name })}</p>}
           <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>
             {t('submitted', { when: fmtDateTime(filing.submitted_at, locale) })}
           </p>

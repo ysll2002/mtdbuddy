@@ -532,7 +532,9 @@ const NONE = -1;
 // told, and a statement with nothing in the quarter is refused with its date
 // span, so a wrong file or a misread date column is caught before anything is
 // saved. Without `range` (the Records page) every line is imported.
-export function CsvImport({ url, onDone, onCancel, range }: { url: string; onDone: (msg: string) => void; onCancel: () => void; range?: { start: string; end: string } }) {
+// `businessId`: the self-employment business the statement is for, when there
+// are several.
+export function CsvImport({ url, onDone, onCancel, range, businessId }: { url: string; businessId?: string; onDone: (msg: string) => void; onCancel: () => void; range?: { start: string; end: string } }) {
   const t = useTranslations('records');
   const tl = useTranslations('recordLabels');
   const locale = useLocale();
@@ -584,7 +586,7 @@ export function CsvImport({ url, onDone, onCancel, range }: { url: string; onDon
       for (let i = 0; i < toImport.length; i += 2000) {
         const res = await fetch(url, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ source: 'csv', incomeSource, records: toImport.slice(i, i + 2000) }),
+          body: JSON.stringify({ source: 'csv', incomeSource, businessId, records: toImport.slice(i, i + 2000) }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);

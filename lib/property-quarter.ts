@@ -1,4 +1,5 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { allRows } from '@/lib/all-rows';
 import { summariseProperty, PROPERTY_INCOME_BUCKETS, PROPERTY_EXPENSE_BUCKETS, ISO_DATE, type PropertyBucket } from '@/lib/records';
 import { buildFromRecords, type PropertyRecord } from '@/lib/hmrc-eoy/property-records';
 import { taxYearOfDate } from '@/lib/records-check';
@@ -16,10 +17,11 @@ export const PROPERTY_OUT_KEYS = PROPERTY_EXPENSE_BUCKETS.map(b => b.key);
 export type PropertyFigures = { income: Partial<Record<PropertyBucket, number>>; expenses: Partial<Record<PropertyBucket, number>> };
 
 async function readRecords(userId: string, from: string, to: string): Promise<PropertyRecord[] | null> {
-  const { data, error } = await supabase.from('business_records')
+  const { data, error } = await allRows((a, b) => supabase.from('business_records')
     .select('id, amount, category, property_bucket, property_id, income_source')
     .eq('user_id', userId).is('client_id', null).eq('income_source', 'uk-property')
-    .gte('txn_date', from).lte('txn_date', to);
+    .gte('txn_date', from).lte('txn_date', to)
+    .order('id').range(a, b));
   if (error) return null;
   return (data ?? []) as PropertyRecord[];
 }

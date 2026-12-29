@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { allRows } from '@/lib/all-rows';
 import { summarise, ISO_DATE } from '@/lib/records';
 import { AgentError } from '@/lib/agent';
 import { recordsOwner, ownerFilter } from '@/lib/records-owner';
-import { quarterlyFigures } from '@/lib/records-check';
+import { quarterlyFigures, unassignedRecords } from '@/lib/records-check';
+import { savedSelfEmployments, chooseBusiness, BusinessChoiceError } from '@/lib/hmrc-business';
+import { recordInScope, type BusinessScope } from '@/lib/self-employments';
 
 // Compliant with HMRC MTD-ITSA production checklist In-Year #6:
 //   "Quarterly submission data is populated from the customer's digital record
@@ -32,16 +35,27 @@ export async function GET(req: NextRequest) {
     throw err;
   }
 
-  const { data, error } = await ownerFilter(supabase
+  // ?business= : HMRC's id of the business, needed when there are several.
+  let scope: BusinessScope;
+  try { scope = chooseBusiness(await savedSelfEmployments({ userId: session.user.profileId, clientId }), searchParams.get('business')); }
+  catch (err) {
+    if (err instanceof BusinessChoiceError) return NextResponse.json({ error: err.code, detail: err.message }, { status: 409 });
+    throw err;
+  }
+
+  const { data, error } = await allRows((a, b) => ownerFilter(supabase
     .from('business_records')
-    .select('description, amount, category, expense_bucket, income_source')
+    .select('description, amount, category, expense_bucket, income_source, business_id')
     .eq('user_id', session.user.profileId), clientId)
     .gte('txn_date', start)
-    .lte('txn_date', end);
+    .lte('txn_date', end)
+    .order('id').range(a, b));
   if (error) return NextResponse.json({ error: 'db_error' }, { status: 500 });
 
-  const records = data ?? [];
-  if (records.length === 0) {
+  const records = (data ?? []).filter(r => recordInScope(r, scope));
+  // Records the customer still has to give to one of their businesses.
+  const unassigned = scope.sole ? [] : await unassignedRecords(session.user.profileId, clientId, start, end);
+  if (records.length === 0 && unassigned.length === 0) {
     return NextResponse.json({
       error: 'no_records',
       detail: 'There are no records for this period yet. Add or import your income and expenses on the Records page first.',
@@ -50,7 +64,7 @@ export async function GET(req: NextRequest) {
 
   const { turnover, expenses, unreviewed } = summarise(records);
   // From 2025-26 HMRC receives the year-to-date totals, not the quarter's.
-  const ytd = await quarterlyFigures(session.user.profileId, clientId, start, end);
+  const ytd = await quarterlyFigures(session.user.profileId, clientId, start, end, scope);
   const yearToDate = ytd.ok && ytd.cumulative ? ytd.send : null;
   return NextResponse.json({
     yearToDate,
@@ -58,6 +72,7 @@ export async function GET(req: NextRequest) {
     turnover,
     expenses,
     unreviewed,
+    unassigned,
     source:   'business_records',
     notice:   'These figures are added up from your business records for the period. To change them, edit or re-categorise records on the Records page.',
   });
