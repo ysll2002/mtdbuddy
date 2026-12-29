@@ -240,7 +240,7 @@
 - owner：「补齐 App」。[PR #264](https://github.com/ysll2002/mtdbuddy/pull/264)：App 1.1.0（安卓 versionCode 2）跟上网站：提前提交 + 期末后重新提交、先保存数字、多个自雇生意、HMRC 重新连接提示、分享卡片，7 语言文案同步。
 - 实测（安卓模拟器 + 本地服务器 + staging 库 + HMRC sandbox）：提前提交、重新提交、两个生意各一次，共 4 次 PUT 204；CSV 导入第一次在设备上走通（3 行 + AI 分类）。两个生意的名单和「今天」是本地模拟，没提交；用的一次性账号已删。iOS 只看了首页和季度页，没重复提交。
 - 测试中抓到 3 个 bug 并修好：① App 收到任何 401 都退出登录，包括 HMRC_RECONNECT；② 数据库连不上时服务器回 401，App 也会退出登录，现在回 503；③ 页面开着时用链接换期间或生意，会留着上一期的状态。
-- PR #264 已合 staging。发布 PR [#265](https://github.com/ysll2002/mtdbuddy/pull/265)（staging → main，CI 通过）**没合**：自动模式的权限检查拦了合 main，等 owner 点头；合完要冒烟并同步回 staging。安卓第 2 版在 `builds/android/mtdbuddy-1.1.0-2.aab/.apk`，签名核对过，release 版能启动。
+- PR #264 已合 staging。发布 PR [#265](https://github.com/ysll2002/mtdbuddy/pull/265)（staging → main，CI 通过）owner 回「合并发布」后合进 main `88f1753` 并上线：公开页 200、未登录接口 401、test-fph 404、0 运行时错误；#266 同步回 staging。安卓第 2 版在 `builds/android/mtdbuddy-1.1.0-2.aab/.apk`，签名核对过，release 版能启动。
 - Play：封闭测试 12-16 已过审（A-15）。SDST ZDU134 仍无回复，App 在 production 还不能申报。
 - 待看（网站和 App 都有）：季度交过以后，记录会锁住，数字改不了，但页面写着「如有错误，可以再发送一次」。
 

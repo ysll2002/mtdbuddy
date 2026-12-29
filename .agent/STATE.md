@@ -16,7 +16,7 @@
 - 12-30 要做：① 查 `hmrc_api_log` 的 PUT；② 查 window-early 点击，12-31 还是 0 就把邮件主链接改到录入页或表格模板；③ P-1 到期拿掉。
 
 ## 最新（2026-12-29，owner 对话 · App）
-- **App 1.1.0 已跟上网站**：PR #264 合 staging；发布 PR #265（staging → main）等 owner 点头。staging 比 production 多的只有这一项。安卓第 2 版 `builds/android/mtdbuddy-1.1.0-2.aab` 等 owner 上传到封闭测试。
+- **App 1.1.0 已跟上网站**：PR #264，**production = main `88f1753`**（PR #265，owner 点头后发布；#266 同步回 staging；无迁移 / env / 申报代码改动）。冒烟通过，1 小时内 0 运行时错误。安卓第 2 版 `builds/android/mtdbuddy-1.1.0-2.aab` 等 owner 上传到封闭测试。
 - Play 封闭测试 12-16 已过审。iOS 卡在 Apple 公司账号（A-2）。两个 App 在 production 都还不能申报：`MOBILE_HMRC_ENABLED` 未设，等 SDST（ZDU134，12-01 起无回复）。
 
 ## 最新（2026-12-29，owner 对话）
