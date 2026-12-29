@@ -47,6 +47,8 @@ export default function SpreadsheetTemplatePage() {
       ]} />
       <p className="mt-3" style={guideText}>Put each amount in one column only, and leave the other one empty.</p>
 
+      <p className="mt-3" style={guideText}>Already have a spreadsheet? <Link href="/mtd-spreadsheet-checker" style={guideLink}>Check if it has what HMRC asks for</Link>.</p>
+
       <h2 className="mt-12 mb-3" style={guideH2}>How to send it to HMRC</h2>
       <p style={guideText}>If you are in Making Tax Digital, you send HMRC your totals four times a year. The next update is due by 7 February 2027.</p>
       <ol className="mt-3 space-y-2" style={{ ...guideText, listStyle: 'decimal', paddingLeft: '1.25rem' }}>

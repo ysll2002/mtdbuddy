@@ -9,6 +9,7 @@ import TrackedCta from '@/components/TrackedCta';
 import { TOOLS } from '@/lib/tools';
 
 const MORE_TOOLS = [
+  { key: 'csv_check', href: '/mtd-spreadsheet-checker', name: 'Spreadsheet checker', note: 'See if your records have what Making Tax Digital asks for.' },
   { key: 'template', href: '/self-employed-spreadsheet-template', name: 'Income and expenses spreadsheet', note: 'A free template for sole traders.' },
   { key: 'mileage', href: '/mileage-allowance-calculator', name: 'Mileage calculator', note: 'Your claim at the 2026/27 rate of 55p a mile.' },
   { key: 'home_office', href: '/working-from-home-calculator', name: 'Working from home calculator', note: 'What you can claim at the flat rate.' },

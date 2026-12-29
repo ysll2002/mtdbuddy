@@ -1531,6 +1531,9 @@
     "footer": "由 Claude 提供支持 · 修改立即生效"
   },
   "unsubscribe": {
+    "confirmTitle": "停止接收这些邮件？",
+    "confirmBody": "我们将不再向 <b>{email}</b> 发送截止日提醒和营销邮件。",
+    "confirmButton": "退订",
     "doneTitle": "你已退订",
     "doneBody": "我们已停止向 <b>{email}</b> 发送截止日期提醒。你不会再收到我们的任何营销邮件。",
     "essential": "如果你仍有 MTD Buddy 账户，仍会收到必要的服务消息（密码重置和提交回执），因为这些不是营销邮件，没有它们我们无法维持你的账户。",

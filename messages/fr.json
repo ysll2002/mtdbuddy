@@ -1531,6 +1531,9 @@
     "footer": "Propulsé par Claude · Les modifications s’appliquent immédiatement"
   },
   "unsubscribe": {
+    "confirmTitle": "Ne plus recevoir ces e-mails ?",
+    "confirmBody": "Nous n’enverrons plus de rappels d’échéance ni d’e-mails marketing à <b>{email}</b>.",
+    "confirmButton": "Se désabonner",
     "doneTitle": "Vous êtes désabonné",
     "doneBody": "Nous avons cessé d’envoyer des rappels d’échéance à <b>{email}</b>. Vous ne recevrez plus d’e-mails marketing de notre part.",
     "essential": "Si vous avez toujours un compte MTD Buddy, vous continuerez à recevoir les messages de service essentiels — réinitialisations de mot de passe et accusés de soumission — car ce n’est pas du marketing et nous ne pouvons pas gérer votre compte sans eux.",

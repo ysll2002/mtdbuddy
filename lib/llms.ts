@@ -221,6 +221,21 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     note: 'A CSV template for sole traders with the details Making Tax Digital asks for, and how a spreadsheet can be used under the digital link rules.',
   },
   {
+    url: `${SITE}/mtd-spreadsheet-checker`,
+    title: 'MTD spreadsheet checker',
+    note: 'Checks a CSV of income and expenses for a date, amount and category on each row, in the browser, and adds up the tax year so far.',
+  },
+  {
+    url: `${SITE}/mtd-more-than-one-business`,
+    title: 'Making Tax Digital with more than one business',
+    note: 'Each trade needs separate records and a separate quarterly update. All UK property goes in one update, foreign property in another.',
+  },
+  {
+    url: `${SITE}/correct-mtd-quarterly-update`,
+    title: 'How to correct a mistake in an MTD quarterly update',
+    note: 'Correct the records and send the next update as normal, because each update covers the whole tax year so far.',
+  },
+  {
     url: `${SITE}/mtd-jointly-owned-property`,
     title: 'Making Tax Digital for jointly owned property',
     note: 'Only your own share counts, each owner files separately, and joint owners may report income only each quarter and add expenses at the end of the year.',

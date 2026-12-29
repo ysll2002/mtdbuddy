@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CalendarClock, CheckCircle2, Info, ArrowRight } from 'lucide-react';
 import { trackClient } from './PageViewTracker';
+import TrackedCta from './TrackedCta';
 import DeadlineScheduleForm from './DeadlineScheduleForm';
 import ShareResult from './ShareResult';
 import { encodeDeadline, deadlineCard, type DeadlineShare } from '@/lib/share-results';
@@ -184,6 +185,7 @@ function Result({ mandatedFrom, income }: { mandatedFrom: number | null; income:
     return (
       <Panel tone="neutral" icon={<Info size={20} style={{ color: '#4A4035' }} />}
              income={income}
+             next={{ placement: 'none', text: 'You do not need MTD software yet. You can still use MTD Buddy to keep your records, free.', cta: 'Keep records free' }}
              title="You are not in MTD for Income Tax — for now">
         <p>
           At {formatGbp(income)} of qualifying income you are below every threshold announced so
@@ -211,6 +213,9 @@ function Result({ mandatedFrom, income }: { mandatedFrom: number | null; income:
       tone="active"
       icon={<CheckCircle2 size={20} style={{ color: '#3F7D5C' }} />}
       income={income}
+      next={alreadyStarted
+        ? { placement: 'now', text: 'You can send your updates to HMRC from MTD Buddy, free.', cta: 'Create a free account' }
+        : { placement: String(mandatedFrom), text: `You have until April ${mandatedFrom}. Start keeping your records now and you will be ready. It is free.`, cta: 'Start my records free' }}
       title={
         alreadyStarted
           ? `You are in MTD for Income Tax now (since April ${mandatedFrom})`
@@ -291,6 +296,7 @@ function Panel({
   icon,
   title,
   income,
+  next,
   children,
 }: {
   tone: 'active' | 'neutral';
@@ -299,6 +305,8 @@ function Panel({
   /** Carried through to the capture form below the result, so the visitor is
    *  not asked for a figure they have already given us. */
   income: number;
+  /** The one thing to do next, by when the reader comes into MTD (E-261229-09). */
+  next: { placement: string; text: string; cta: string };
   children: React.ReactNode;
 }) {
   return (
@@ -334,12 +342,18 @@ function Panel({
           waitlist. Now they can have the dates in their inbox without leaving,
           and the income they already typed is carried over rather than asked
           for again. */}
+      <div className="mt-6 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center gap-3" style={{ backgroundColor: '#F0EBE1' }}>
+        <p className="text-sm m-0 flex-1" style={{ color: '#1C1208' }}>{next.text}</p>
+        <TrackedCta href="/register" placement={`checker_result_${next.placement}`} className="inline-flex items-center justify-center gap-2 px-6 rounded-full text-sm font-semibold flex-shrink-0" style={{ minHeight: 48, backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
+          {next.cta} <ArrowRight size={16} aria-hidden />
+        </TrackedCta>
+      </div>
       <div className="mt-7 pt-6" style={{ borderTop: '1px solid #F0EBE1' }}>
         <DeadlineScheduleForm
           source="checker"
           defaultIncome={Math.round(income)}
           heading="Keep these dates"
-          blurb="We will email you this schedule now, and remind you before each deadline. No account, and one-click unsubscribe."
+          blurb="We will email you this schedule now, and remind you before each deadline. No account, and you can unsubscribe at any time."
         />
 
         <p className="text-sm mt-5 mb-3" style={{ color: '#4A4035' }}>
