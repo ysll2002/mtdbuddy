@@ -10,6 +10,7 @@ import { intlLocale, useLocale, useT } from '@/i18n';
 export default function Filings() {
   const ta = useT('app');
   const th = useT('history');
+  const tq = useT('quarter');
   const locale = useLocale();
   const [filings, setFilings] = useState<Filing[] | null>(null);
   const [error, setError] = useState('');
@@ -34,6 +35,7 @@ export default function Filings() {
         return (
           <Card key={f.id ?? i}>
             <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink, marginBottom: 4 }}>{title(f)} · {f.tax_year}</Text>
+            {f.business_name ? <P style={{ fontWeight: '600' }}>{tq('forBusiness', { name: f.business_name })}</P> : null}
             {f.period_start && f.period_end ? <P muted>{fmtDate(f.period_start, locale, { month: 'short' })} – {fmtDate(f.period_end, locale, { month: 'short' })}</P> : null}
             {f.turnover != null ? <Row label={ta('income')} value={gbp(Number(f.turnover), locale)} /> : null}
             {f.total_expenses != null ? <Row label={ta('expenses')} value={gbp(Number(f.total_expenses), locale)} /> : null}

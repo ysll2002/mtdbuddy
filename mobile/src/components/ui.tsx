@@ -112,6 +112,19 @@ export function Note({ title, children, tone = 'neutral' }: { title?: string; ch
   );
 }
 
+export function Checkbox({ label, checked, onChange, disabled, testID }: { label: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; testID?: string }) {
+  return (
+    <Pressable testID={testID} accessibilityRole="checkbox" accessibilityState={{ checked, disabled: !!disabled }} accessibilityLabel={label}
+      disabled={disabled} onPress={() => onChange(!checked)}
+      style={[s.card, { flexDirection: 'row', alignItems: 'flex-start', gap: space(3), borderWidth: 1.5, borderColor: checked ? colors.accent : colors.line }]}>
+      <View style={{ width: 24, height: 24, borderRadius: 6, borderWidth: 1.5, borderColor: checked ? colors.accent : '#8A8074', backgroundColor: checked ? colors.accent : '#FFFFFF', alignItems: 'center', justifyContent: 'center' }}>
+        {checked ? <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '800', lineHeight: 18 }}>✓</Text> : null}
+      </View>
+      <Text style={[s.p, { flex: 1 }]}>{label}</Text>
+    </Pressable>
+  );
+}
+
 export function LinkText({ title, onPress }: { title: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="link" onPress={onPress} style={{ minHeight: 44, justifyContent: 'center' }}>

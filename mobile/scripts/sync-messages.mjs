@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const LOCALES = ['en', 'zh', 'ar', 'es', 'fr', 'ja', 'ko'];
 // Namespace paths the app uses.
-const PICK = ['dashboard.tasks', 'quarter', 'propertyQuarter', 'recordLabels', 'history', 'nino'];
+const PICK = ['dashboard.tasks', 'quarter', 'propertyQuarter', 'recordLabels', 'history', 'nino', 'shareFiling', 'connectHmrc'];
 const check = process.argv.includes('--check');
 
 const get = (o, path) => path.split('.').reduce((x, k) => (x == null ? x : x[k]), o);
