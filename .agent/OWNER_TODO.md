@@ -35,7 +35,7 @@
 | A-6 | Play Console 建 service account 下载 JSON → `mobile/play-service-account.json`（不进 git）。**现在不是必须**：AAB 已经能在本机做好，第一次可以你在 Play Console 网页上手动上传 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.aab`。以后想让我自动上传再建 | 20 分钟 | optional |
 | A-7 | 建一个审核专用的演示账号：production 上的个人账号，HMRC 已连接（审核员没法自己连 HMRC）。账号密码只填进 App Store Connect / Play 的审核信息里，别发给我 | 15 分钟 | open |
 | A-8 | ~~修隐私政策~~ ✅ 12-16 上线 production（PR #203 → main `cf51ed2`；staging 由 #202 + #204 对齐）。保留期与删号一致、新增第 4 节列出处理方、**最低年龄改为 16**（owner 决定，隐私政策和服务条款都改了，和 Play 目标受众 16-17 + 18+ 一致）。已用 curl 核对线上 /privacy 和 /terms | — | done |
-| A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST |
+| A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST。**12-29 已起草补充材料邮件（Gmail 草稿，回复 ZDU134 那封），等 owner 发**。写成「补 sandbox 证据」而不是催进度：HMRC 自动回执要求别发催进度的邮件 |
 | A-10 | 构建并提交：`npx eas-cli build --profile production --platform all`，然后 `npx eas-cli submit --platform ios` / `--platform android`（Android 默认进 internal 轨道草稿）。**提交审核、接受条款这两步由你点** | 1 小时（大部分在等构建） | 等 A-1…A-9 |
 | A-11 | ~~安卓模拟器测试~~ ✅ 12-13 本机装了安卓 SDK + 模拟器，登录 → 任务 → 季度申报 → HMRC sandbox 204 走通（PR #200）。**你可选做**：把 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.apk` 装到自己的安卓手机上看看（连的是 mtdbuddy.com，production 里 App 还不能申报，只能登录和看页面） | 10 分钟 | done |
 | A-12 | ~~Play 商店信息~~ ✅ 12-15 填好并存草稿：简短说明、完整说明、512 图标、1024×500 宣传图、3 张手机截图（文件在 `~/Documents/EasyTax/builds/android/play-listing/`）。**剩下可选**：默认语言是 English (US)，想改 English (UK) 去 Store settings；提交前确认说明里「UK property」那句还成立（房产要等 HMRC 批 ULJ714） | — | done |
