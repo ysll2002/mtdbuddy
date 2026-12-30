@@ -14,6 +14,14 @@
 > ```
 
 ---
+## 2026-12-30 下午（owner：「做小版本」MCP；条款写明报税责任归用户）
+
+- 上线公开 MCP server `mtdbuddy.com/mcp`：5 个只读工具，免登录，和网站计算器用同一套代码；说明页 /ai-assistants；llms.txt、网站地图、/tools 都加了。PR #273 → #274 production `fb708c9` → #275 同步。19 项检查在本地、staging、production 都过，两代官方客户端都能连。没在真实的 ChatGPT / Claude 里试过。
+- 条款第 5、11 节写明：报税的任何问题由用户负责，MTD Buddy 和 Finance Panda Limited 不承担；保留「法律不允许排除的除外」。老用户要等邮件发出 14 天后才适用，邮件没发（O-32）。隐私政策加了 2.8 节。
+- 修错：`lib/mtd-penalties.ts` 说第一年迟付只罚 3%，GOV.UK 是满 30 天没付罚 3% + 3%（2027/28 起 4% + 4%）；第一年季度更新迟交不扣分也适用于 2027-04 加入的人。/mtd-quarterly-update-deadlines 和 /hmrc-signed-me-up-for-mtd 已改。
+- 3 个页面删掉「第 10 天被 HMRC 拒绝」的说法（没证实）。`lib/period.ts` 仍从第 9 天开放，没动。
+- **学到**：给 AI 用的答案要先对一遍 GOV.UK 原文；这次才发现网页上的罚款说法一直是错的。
+
 ## 2026-12-30 中午（owner：「现在就把 capital gain 给做了」）
 
 - 做完年终的资本利得：英国房产、股票、私人公司股份、加密货币、海外住宅、土地、其他，加亏损；7 种语言；最终计算里显示资本利得税和含它的总额。PR #270 → #271 production `8ddff6b` → #272 同步。冒烟通过。
