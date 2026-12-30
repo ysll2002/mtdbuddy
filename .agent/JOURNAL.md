@@ -19,7 +19,7 @@
 - 上线公开 MCP server `mtdbuddy.com/mcp`：5 个只读工具，免登录，和网站计算器用同一套代码；说明页 /ai-assistants；llms.txt、网站地图、/tools 都加了。PR #273 → #274 production `fb708c9` → #275 同步。19 项检查在本地、staging、production 都过，两代官方客户端都能连。没在真实的 ChatGPT / Claude 里试过。
 - owner 用浏览器打开 /mcp 看到「Method not allowed」，以为出错；这是给 AI 程序连的地址，本来就这样。改成浏览器打开时跳到说明页，AI 程序不受影响。PR #276 → #277 production `1b9f74d` → #278 同步；线上 21 项检查全过。
 - MCP 在真实 Claude 里实测通过：owner 账号里已加 connector「Mtdbuddy MCP」，从 Claude Code 会话调了全部 5 个工具，结果都对。ChatGPT 里还没试。这 5 次调用是我们自己的，统计 `mcp_tool_called` 时排除。
-- 上架准备（owner：「你来上架」）：OpenAI 改成上传 ZIP 包，已做好；1 分钟演示视频放在 mtdbuddy.com/mcp-demo.mp4（PR #279 → #280）。两边都没登录，等 owner 登录和公司验证；agent 在 claude.ai 上不能点不能输入，Claude 那份由 owner 照 `marketing/mcp/claude-form.md` 填。
+- 上架准备（owner：「你来上架」）：OpenAI 改成上传 ZIP 包，已做好；1 分钟演示视频放在 mtdbuddy.com/mcp-demo.mp4（PR #279 → #280 production `df332ca` → #281 同步；冒烟通过，视频能打开）。两边都没登录，等 owner 登录和公司验证；agent 在 claude.ai 上不能点不能输入，Claude 那份由 owner 照 `marketing/mcp/claude-form.md` 填。
 - 条款第 5、11 节写明：报税的任何问题由用户负责，MTD Buddy 和 Finance Panda Limited 不承担；保留「法律不允许排除的除外」。老用户要等邮件发出 14 天后才适用，邮件没发（O-32）。隐私政策加了 2.8 节。
 - 修错：`lib/mtd-penalties.ts` 说第一年迟付只罚 3%，GOV.UK 是满 30 天没付罚 3% + 3%（2027/28 起 4% + 4%）；第一年季度更新迟交不扣分也适用于 2027-04 加入的人。/mtd-quarterly-update-deadlines 和 /hmrc-signed-me-up-for-mtd 已改。
 - 3 个页面删掉「第 10 天被 HMRC 拒绝」的说法（没证实）。`lib/period.ts` 仍从第 9 天开放，没动。
