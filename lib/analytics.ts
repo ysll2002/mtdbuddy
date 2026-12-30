@@ -79,6 +79,9 @@ export const EVENTS = {
   // the two, props.agent which crawler — the index being fetched is interest,
   // the full text being fetched is the archive actually leaving with someone.
   llmsFetched:         'llms_fetched',
+  // Server-side, from /mcp. props.tool and props.agent (the assistant). Never
+  // the figures.
+  mcpToolCalled:       'mcp_tool_called',
 } as const;
 
 let warned = false;

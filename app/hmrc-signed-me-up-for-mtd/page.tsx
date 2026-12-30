@@ -102,8 +102,8 @@ export default function HmrcSignedMeUpPage() {
     {
       q: 'What happens if I ignore it?',
       a:
-        'Late quarterly updates attract penalty points under HMRC\'s points-based system, and a financial penalty once you reach the threshold for your filing frequency. ' +
-        'The practical risk is bigger than the first penalty though: quarterly updates need digital records kept as you go, so the cost of starting late is reconstructing several months of bookkeeping under time pressure.',
+        'If you had to start in April 2026 or April 2027, late quarterly updates do not earn penalty points in your first tax year. After that each one earns a point, and 4 points means a £200 penalty. A late tax return or late payment can cost you from the first year. ' +
+        'You also have to send every update before you can send your tax return, and quarterly updates need digital records kept as you go, so the cost of starting late is reconstructing several months of bookkeeping under time pressure.',
     },
     {
       q: 'Do I need to buy software?',

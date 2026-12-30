@@ -25,15 +25,16 @@ import { taxYearStartFor } from '@/lib/mtd-dates';
 //   2. **Late submission ≠ late payment.** Nothing about the soft landing
 //      touches paying. Late payment penalties and late payment interest run
 //      from the ordinary due date in the ordinary way, first year or not.
-//   3. **It expires.** From 6 April 2027 the points regime applies to
-//      quarterly updates too, and the late payment percentages rise. A page
+//   3. **It is about a person's first year.** It covers people who had to start
+//      in April 2026 (2026/27) or April 2027 (2027/28). After that first year
+//      the points regime applies to quarterly updates too, and the late payment percentages rise. A page
 //      that hardcodes "there is no penalty" is correct for about seven months
 //      and then becomes the wrong answer it was written to correct.
 //
 // So the rules live here as data keyed by tax year, and every page reads them
 // through `penaltyRegimeFor()`. The soft landing switches itself off.
 //
-// Sources (checked 2026-09-13):
+// Sources (first one re-read in full 2026-12-30):
 //   - GOV.UK, "Penalties for Making Tax Digital for Income Tax"
 //   - GOV.UK, "Use Making Tax Digital for Income Tax: send quarterly updates"
 //   - LITRG, "Making Tax Digital penalties"
@@ -73,12 +74,9 @@ export interface LatePaymentRules {
   firstPenaltyAfterDays: number;
   /** Percentage of the balance outstanding at that day. */
   firstPenaltyPct: number;
-  /** A further charge on anything still outstanding at this day, or null where
-   *  the grace period already runs to it and there is no separate second step
-   *  to describe. Reported as null rather than as a duplicate of the first
-   *  charge: two charges on the same day is not what happens. */
-  secondPenaltyAtDay: number | null;
-  secondPenaltyPct: number | null;
+  /** A further charge on anything still outstanding at this day. */
+  secondPenaltyAtDay: number;
+  secondPenaltyPct: number;
   /** Once both fixed charges are past, a further penalty accrues daily at this
    *  annualised rate until the balance is cleared. */
   dailyPenaltyAnnualPct: number;
@@ -117,26 +115,16 @@ export function penaltyRegimeFor(taxYearStart: number): PenaltyRegime {
       pointsThreshold: 4,
       chargeAtThresholdGbp: 200,
     },
-    latePayment: soft
-      ? {
-          // A taxpayer's first year inside MTD carries a longer run-up before
-          // the first charge — 30 days rather than 15. Because that run-up
-          // already reaches the day the second charge would otherwise fall,
-          // there is no distinct second step left to describe, so it is null
-          // rather than a 3% repeated on the same date.
-          firstPenaltyAfterDays: 30,
-          firstPenaltyPct: 3,
-          secondPenaltyAtDay: null,
-          secondPenaltyPct: null,
-          dailyPenaltyAnnualPct: 10,
-        }
-      : {
-          firstPenaltyAfterDays: 15,
-          firstPenaltyPct: taxYearStart >= FULL_REGIME_TAX_YEAR ? 4 : 3,
-          secondPenaltyAtDay: 30,
-          secondPenaltyPct: taxYearStart >= FULL_REGIME_TAX_YEAR ? 4 : 3,
-          dailyPenaltyAnnualPct: 10,
-        },
+    latePayment: {
+      // HMRC gives 30 days instead of 15 once, in a taxpayer's first year. If
+      // the tax is still unpaid after that, BOTH charges apply, so the longer
+      // run-up does not halve the penalty. We said it did until 2026-12-30.
+      firstPenaltyAfterDays: soft ? 30 : 15,
+      firstPenaltyPct: taxYearStart >= FULL_REGIME_TAX_YEAR ? 4 : 3,
+      secondPenaltyAtDay: 30,
+      secondPenaltyPct: taxYearStart >= FULL_REGIME_TAX_YEAR ? 4 : 3,
+      dailyPenaltyAnnualPct: 10,
+    },
   };
 }
 
@@ -163,8 +151,15 @@ export function missedUpdateAnswer(regime: PenaltyRegime): string {
       `late one this year does not earn you a penalty point or a fine.`
     );
   }
+  // HMRC gives the same first-year allowance to people who have to start on
+  // 6 April 2027. It has said nothing yet about the April 2028 group.
+  const firstYear =
+    regime.taxYearStart === FULL_REGIME_TAX_YEAR
+      ? `If you had to start on 6 April ${FULL_REGIME_TAX_YEAR}, nothing: HMRC gives no penalty points for late quarterly updates in your first tax year. If you started earlier, you get one penalty point. `
+      : 'You get one penalty point. ';
   return (
-    `You get one penalty point. Points are charged per missed deadline, and at ` +
+    firstYear +
+    `Points are charged per missed deadline, and at ` +
     `${regime.lateSubmission.pointsThreshold} points HMRC issues a ` +
     `£${regime.lateSubmission.chargeAtThresholdGbp} penalty, plus another ` +
     `£${regime.lateSubmission.chargeAtThresholdGbp} for every further deadline you miss after that. ` +
@@ -176,26 +171,11 @@ export function missedUpdateAnswer(regime: PenaltyRegime): string {
  *  people are least likely to have separated from filing. */
 export function latePaymentSentence(regime: PenaltyRegime): string {
   const p = regime.latePayment;
-
-  const opening = regime.isSoftLandingYear
-    ? `Paying late is charged separately from filing late, and the ${regime.taxYear} soft landing does not cover it.`
-    : `Paying late is charged separately from filing late.`;
-
-  const grace =
-    ` Nothing is charged if you pay within ${p.firstPenaltyAfterDays} days of the due date` +
-    (regime.isSoftLandingYear ? ' — that longer run-up is a first-year concession and drops to 15 days after it' : '') +
-    `. After that the first penalty is ${p.firstPenaltyPct}% of what is still outstanding.`;
-
-  const second =
-    p.secondPenaltyAtDay !== null && p.secondPenaltyPct !== null
-      ? ` A further ${p.secondPenaltyPct}% is added on anything still unpaid at day ${p.secondPenaltyAtDay}.`
-      : '';
-
   return (
-    opening +
-    grace +
-    second +
-    ` Beyond that a further penalty builds up daily at an annualised ${p.dailyPenaltyAnnualPct}% until the` +
-    ` balance is cleared, and late payment interest runs on top of all of it from the due date itself.`
+    'Paying late is charged separately from filing late. In your first year you have 30 days from the due date to pay ' +
+    'or agree a payment plan with HMRC before any penalty. After your first year it is 15 days. ' +
+    `If tax for ${regime.taxYear} is still unpaid after 30 days, the penalty is ${p.firstPenaltyPct}% of what you owed at day 15 ` +
+    `plus ${p.secondPenaltyPct}% of what you owed at day ${p.secondPenaltyAtDay}. From day 31 a further ${p.dailyPenaltyAnnualPct}% a year ` +
+    'is added daily until you pay, for up to 2 years. Interest also runs from the first day the payment is late.'
   );
 }

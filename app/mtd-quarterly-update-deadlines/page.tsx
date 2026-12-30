@@ -132,11 +132,11 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
       q: `So there is really no penalty for a late quarterly update in ${regime.taxYear}?`,
       a:
         regime.lateSubmission.quarterlyUpdatesEarnPoints
-          ? `No — that concession applied to earlier years. In ${regime.taxYear} a late quarterly update earns a penalty point like any other missed deadline.`
+          ? `${answer} The concession only covers your first tax year in Making Tax Digital.`
           : `Not for the quarterly update itself, no. Two things that concession does not cover, and both catch people out. ` +
             `A late tax return for ${regime.taxYear} still earns a penalty point in the normal way — the soft landing is ` +
             `about the quarterly updates only. And paying late is a separate charge that applies from the start. ` +
-            `From ${nextRegime.taxYear} the points regime covers quarterly updates too.`,
+            `If you started in April 2026, late quarterly updates earn points from the one due on 7 August 2027.`,
     },
     {
       q: 'What do I actually put in a quarterly update?',
@@ -158,7 +158,7 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
       q: 'Can I send a quarterly update before the period ends?',
       a:
         'Yes, up to 10 days before, as long as you do not expect any more income or expenses in that period. ' +
-        'For the period ending 5 January 2027, try from 27 December 2026: we saw HMRC refuse one on the 26th. If something does come in ' +
+        'We sent one 6 days before the period ending 5 January 2027 and HMRC accepted it. If something does come in ' +
         'after you have sent it, you send the update again with the new totals. The deadline stays the same: ' +
         '7 February 2027.',
     },
@@ -339,10 +339,11 @@ export default function MtdQuarterlyUpdateDeadlinesPage() {
                 <div>
                   <p className="font-semibold mb-1.5" style={{ color: INK }}>And it expires</p>
                   <p className="text-sm" style={{ color: BODY, lineHeight: 1.7 }}>
-                    From 6 April {FULL_REGIME_TAX_YEAR} the points regime applies to quarterly updates too, and
-                    the late payment percentages step up to {nextRegime.latePayment.firstPenaltyPct}% and
-                    {' '}{nextRegime.latePayment.secondPenaltyPct}%. This page recalculates from the tax year
-                    you are reading it in, so it will stop saying any of this on the day it stops being true.
+                    It covers your first tax year only. If you started in April 2026, late quarterly updates
+                    earn points from the one due on 7 August 2027. If you have to start in April 2027, your
+                    first year is 2027/28. The late payment percentages also go up, to
+                    {' '}{nextRegime.latePayment.firstPenaltyPct}% and {nextRegime.latePayment.secondPenaltyPct}%,
+                    for tax owed for 2027/28 onwards.
                   </p>
                 </div>
               </div>
