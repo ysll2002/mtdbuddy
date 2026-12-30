@@ -163,6 +163,11 @@ function record(body: string, req: Request) {
 }
 
 async function serve(req: Request): Promise<Response> {
+  // Someone opened the address in a browser: show them the setup page. Assistants
+  // never ask for text/html, and still get the protocol's 405 on GET.
+  if (req.method === 'GET' && req.headers.get('accept')?.includes('text/html')) {
+    return new Response(null, { status: 307, headers: { Location: '/ai-assistants', 'Cache-Control': 'no-store', Vary: 'Accept' } });
+  }
   let forwarded = req;
   if (req.method === 'POST') {
     const body = await req.text();
