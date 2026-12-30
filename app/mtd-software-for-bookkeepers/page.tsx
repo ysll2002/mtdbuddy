@@ -50,6 +50,7 @@ export default function BookkeepersPage() {
           Send Making Tax Digital quarterly updates for your self-employed clients. Your first {FIRM_FREE_CLIENTS} clients are free.
           {dueQuarter && <> The next updates are due by <strong style={{ color: '#1C1208' }}>{dueQuarter.deadlineLabel}</strong>.</>}
         </p>
+        <p className="mt-3" style={p}>On 30 December 2026 HMRC accepted a quarterly update that a sole trader sent through MTD Buddy.</p>
         <div className="flex items-center gap-3 flex-wrap mt-6">
           <TrackedCta href={REGISTER} placement="bookkeepers_top" className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', minHeight: '44px' }}>
             Register your firm <ArrowRight size={16} aria-hidden />

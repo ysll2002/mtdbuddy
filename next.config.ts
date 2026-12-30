@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from 'next-intl/plugin';
+import { MERGED_ARTICLES } from './lib/merged-articles';
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
@@ -69,6 +70,11 @@ const nextConfig: NextConfig = {
         destination: '/dashboard',
         permanent: true,
       },
+      ...Object.entries(MERGED_ARTICLES).map(([from, to]) => ({
+        source: `/tax-tips/${from}`,
+        destination: `/tax-tips/${to}`,
+        permanent: true,
+      })),
       {
         source: '/privacy-policy',
         destination: '/privacy',
