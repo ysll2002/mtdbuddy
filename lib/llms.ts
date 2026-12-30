@@ -231,6 +231,11 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     note: 'Each trade needs separate records and a separate quarterly update. All UK property goes in one update, foreign property in another.',
   },
   {
+    url: `${SITE}/mtd-capital-gains`,
+    title: 'Capital gains and Making Tax Digital',
+    note: 'Gains do not go in quarterly updates. Where they do go, the 60-day rule for UK homes, and what MTD Buddy does not cover yet.',
+  },
+  {
     url: `${SITE}/correct-mtd-quarterly-update`,
     title: 'How to correct a mistake in an MTD quarterly update',
     note: 'Correct the records and send the next update as normal, because each update covers the whole tax year so far.',
@@ -298,6 +303,6 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
   {
     url: `${SITE}/pricing`,
     title: 'Pricing',
-    note: 'What MTD Buddy costs: nothing. No subscription, no per-filing fee.',
+    note: 'Free for people filing their own tax: no subscription, no per-filing fee. Firms get 5 clients free, then pay £3 per client per month plus VAT.',
   },
 ];

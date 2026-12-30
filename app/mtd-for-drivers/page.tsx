@@ -8,6 +8,7 @@ import FaqSection, { type Faq } from '@/components/FaqSection';
 import { getMtdStatus } from '@/lib/mtd-status';
 
 // Making Tax Digital for taxi, private hire and delivery drivers (E-261225-03).
+// Driving instructors added for a magazine pitch (E-261230-06).
 
 export const revalidate = 3600;
 
@@ -74,6 +75,14 @@ export default function DriversPage() {
         <h2 className="mt-12 mb-3" style={h2}>Mileage went up in April 2026</h2>
         <p style={p}>
           If you use your own car or van and claim the flat rate, it is now 55p a mile for the first 10,000 business miles in the tax year, then 25p. It covers fuel, insurance, repairs and servicing, so you do not claim those as well. <Link href="/mileage-allowance-calculator" style={{ ...link, fontWeight: 600 }}>Work out your mileage</Link>.
+        </p>
+
+        <h2 id="driving-instructors" className="mt-12 mb-3" style={h2}>If you are a driving instructor</h2>
+        <p style={p}>
+          The same limits apply. Count what pupils pay you before you take off a franchise fee, fuel or anything else. The franchise fee is an expense.
+        </p>
+        <p className="mt-3" style={p}>
+          The flat rate for mileage is not allowed for a dual control instructor’s car. Claim the business share of what the car costs you to run instead, and keep the receipts.
         </p>
 
         <FaqSection faqs={faqs} pageUrl={CANONICAL} heading="Common questions" />

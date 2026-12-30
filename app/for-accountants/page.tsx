@@ -73,6 +73,10 @@ export default function ForAccountantsPage() {
             <p className="text-base sm:text-xl leading-relaxed mb-6" style={{ color: '#4A4035', maxWidth: '680px' }}>
               Quarterly updates and VAT returns for every client in one dashboard. After {FIRM_FREE_CLIENTS} clients it is £{FIRM_PRICE_PER_CLIENT} per client per month, plus VAT. HMRC recognised.
             </p>
+            {/* Real, from hmrc_api_log. It was a sole trader's own account, so say so (E-261230-07). */}
+            <p className="text-sm sm:text-base mb-6" style={{ color: '#4A4035', maxWidth: '680px', lineHeight: 1.6 }}>
+              On 30 December 2026 HMRC accepted a quarterly update that a sole trader sent through MTD Buddy.
+            </p>
             <div className="flex items-center gap-3 flex-wrap">
               <TrackedCta href={REGISTER} placement="firms_hero" className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm" style={{ backgroundColor: '#A04E1C', color: '#FDFCF8', minHeight: '44px' }}>
                 Register your firm <ArrowRight size={16} aria-hidden />
