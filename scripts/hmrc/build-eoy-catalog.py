@@ -27,7 +27,8 @@ individuals-dividends-income-api 2.0 main
 individuals-reliefs-api 3.0 main
 individuals-disclosures-api 2.0 main
 cis-deductions-api 3.0 main
-individuals-partner-income-api 1.0 main""".splitlines()]
+individuals-partner-income-api 1.0 main
+individuals-capital-gains-income-api 3.0 main""".splitlines()]
 import tempfile
 out=tempfile.mkdtemp()
 for name,v,br in specs:
@@ -65,7 +66,8 @@ APIS={'individual-losses-api':('Individual Losses','7.0'),
 'individuals-reliefs-api':('Individuals Reliefs','3.0'),
 'individuals-disclosures-api':('Individuals Disclosures','2.0'),
 'cis-deductions-api':('CIS Deductions','3.0'),
-'individuals-partner-income-api':('Individuals Partner Income','1.0')}
+'individuals-partner-income-api':('Individuals Partner Income','1.0'),
+'individuals-capital-gains-income-api':('Individuals Capital Gains Income','3.0')}
 # APIs where only some endpoints belong in the year-end workspace. The
 # Self Employment Business period/cumulative endpoints are the in-year product
 # (lib/hmrc.ts); only its annual submission is year-end.
