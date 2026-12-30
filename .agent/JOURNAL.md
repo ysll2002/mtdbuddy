@@ -14,6 +14,12 @@
 > ```
 
 ---
+## 2026-12-30 上午（owner：「今天 HMRC 又回了一个邮件」）
+
+- 重测了 CIS Deductions 3.0 和 Partner Income 1.0：本地 + staging 库 + sandbox，在年终第 3 步页面里操作，8 个接口全 2xx。O-30 不需要 owner。没有改代码。
+- HMRC 回信草稿（M-2）换成带时间和 correlation ID 的版本，等 owner 点头发出。Partner Income 在 production 发布了没有，信里一起问。
+
+---
 ## 2026-12-30（增长 agent）
 
 - **第一笔真实申报成功**（06:36，期末前 6 天，204，Fulfilled）。用户来信感谢，并问资本利得。真实注册 16（计划线 40，🔴），收入 £0，近 7 天新访客 83（前 7 天 136）。没有到期的复盘。

@@ -8,7 +8,7 @@
 - **第一笔真实申报成功**：12-30 06:36，12-26 被拒的同一位用户，期末前 6 天提交，HMRC 204，该期 Fulfilled。`sa_filings` 第一次有 1 行。第 7 到 9 天提交行不行还没人试过。
 - **Production = main `14ccada`**（PR #268 发布 #267；#269 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
 - 目标：近 30 天真实注册 **16**，计划线 40 → 🔴 40%；收入 £0 → 🟡。近 7 天新访客 83（直接 75、Bing 4、Google 3、Yahoo 1；前 7 天 136）、注册 3、连 HMRC 2、申报成功 1。真实事务所 0。预算已花 £0。
-- **HMRC（ULJ714，12-30）**：production 已加 **Individual Calculations 9.0**，stg-031 可以做了（2-08 后，3-20 前上线）。CIS 3.0 和 Partner Income 1.0 查不到测试记录，要重测（O-30）；回信草稿是 M-2。
+- **HMRC（ULJ714，12-30）**：production 已加 **Individual Calculations 9.0**，stg-031 可以做了（2-08 后，3-20 前上线）。CIS 3.0 和 Partner Income 1.0 HMRC 查不到测试记录；12-30 09:24–09:26 UTC 已重测，8 个接口全 2xx（证据 `hmrc/2026-12-cis-partner/`）。带新证据的回信草稿是 M-2，等 owner 点头。
 - **多个生意的缺口（stg-045）**：HMRC 列出的生意不一定都有更新日期；记录分到没有日期的生意，不会发送也没有提示。那位用户的 2 条费用合计为 0，这次数字没错。要 owner 在场预览 + sandbox 测，所以排队。
 - 新页面 /mtd-capital-gains 写明我们不能报资本利得；以后支持了要改。
 - 等点头：M-1（第一位成功用户）、M-2（HMRC）、M-3（Intelligent Instructor）、M-4（Bookkeepers' Podcast）、M-5（PHTM）、P-1（X 提前提交）、P-2（Property118）、P-3（X 两个生意）、S-1（Google Ads £140）、A-1（AlternativeTo）。P-2 和 A-1 12-31 到期。
