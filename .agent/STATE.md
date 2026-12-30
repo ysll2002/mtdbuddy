@@ -6,12 +6,13 @@
 
 ## 最新（2026-12-30，增长 agent）
 - **第一笔真实申报成功**：12-30 06:36，12-26 被拒的同一位用户，期末前 6 天提交，HMRC 204，该期 Fulfilled。`sa_filings` 第一次有 1 行。第 7 到 9 天提交行不行还没人试过。
-- **Production = main `14ccada`**（PR #268 发布 #267；#269 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
+- **Production = main `8ddff6b`**（PR #271 发布 #270：年终「资本利得」表单；#272 同步回 staging；无迁移 / env 改动；冒烟通过）。**用户还不能用**：production 权限开关挡着，等 HMRC 加 Individuals Capital Gains Income 3.0。9 个接口 sandbox 全 2xx（证据 `hmrc/2026-12-capital-gains/`）。批准后：① `HMRC_PRODUCTION_EOY_APIS` 加 `individuals-capital-gains-income-api`；② 当天改 /mtd-capital-gains、pricing、llms.txt 的旧说法；③ 告诉问过的那位用户。2026-27 的格式 HMRC 标着 Test Only，要 HMRC 在 production 开放后才能报。
+- 之前：main `14ccada`（PR #268 发布 #267；#269 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
 - 目标：近 30 天真实注册 **16**，计划线 40 → 🔴 40%；收入 £0 → 🟡。近 7 天新访客 83（直接 75、Bing 4、Google 3、Yahoo 1；前 7 天 136）、注册 3、连 HMRC 2、申报成功 1。真实事务所 0。预算已花 £0。
-- **HMRC（ULJ714，12-30）**：production 已加 **Individual Calculations 9.0**，stg-031 可以做了（2-08 后，3-20 前上线）。CIS 3.0 和 Partner Income 1.0 HMRC 查不到测试记录；12-30 09:24–09:26 UTC 已重测，8 个接口全 2xx（证据 `hmrc/2026-12-cis-partner/`）。带新证据的回信草稿是 M-2，等 owner 点头。
+- **HMRC（ULJ714，12-30）**：production 已加 **Individual Calculations 9.0**，stg-031 可以做了（2-08 后，3-20 前上线）。CIS 3.0 和 Partner Income 1.0 HMRC 查不到测试记录；12-30 09:24–09:26 UTC 已重测，8 个接口全 2xx（证据 `hmrc/2026-12-cis-partner/`）。带新证据的回信 owner 已于 12-30 09:28 UTC 发出，每天查回信。
 - **多个生意的缺口（stg-045）**：HMRC 列出的生意不一定都有更新日期；记录分到没有日期的生意，不会发送也没有提示。那位用户的 2 条费用合计为 0，这次数字没错。要 owner 在场预览 + sandbox 测，所以排队。
-- 新页面 /mtd-capital-gains 写明我们不能报资本利得；以后支持了要改。
-- 等点头：M-1（第一位成功用户）、M-2（HMRC）、M-3（Intelligent Instructor）、M-4（Bookkeepers' Podcast）、M-5（PHTM）、P-1（X 提前提交）、P-2（Property118）、P-3（X 两个生意）、S-1（Google Ads £140）、A-1（AlternativeTo）。P-2 和 A-1 12-31 到期。
+- 新页面 /mtd-capital-gains 写明我们不能报资本利得：HMRC 批准前保持不变。
+- 等点头：M-1（第一位成功用户）、M-6（HMRC 申请资本利得 3.0）、M-3（Intelligent Instructor）、M-4（Bookkeepers' Podcast）、M-5（PHTM）、P-1（X 提前提交）、P-2（Property118）、P-3（X 两个生意）、S-1（Google Ads £140）、A-1（AlternativeTo）。P-2 和 A-1 12-31 到期。
 - 每天查回信：Professional Builder（休到 1-04）、ByteStart、3 家会中文的事务所、startups.co.uk、ICB、IAB、LandlordZONE、SDST ZDU134（App）。
 - 12-31 要做：① 看有没有第 7 天之后的新申报；② P-1（X）只在 1-04 前有用；③ window-early 点击还是 0，1-06 的邮件把主链接直接指到录入页；④ 1-05 前在 staging 发一封 window-open 样信看渲染。
 
