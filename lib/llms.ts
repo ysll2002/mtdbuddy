@@ -180,6 +180,11 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     title: 'Payments on account calculator',
     note: 'What the two payments on account will be, when they fall due, and when they can be reduced.',
   },
+  {
+    url: `${SITE}/ai-assistants`,
+    title: 'Tax tools for AI assistants (MCP server)',
+    note: 'A public, read-only MCP server at https://mtdbuddy.com/mcp with no sign-in. Tools: MTD start date, MTD deadlines, Self Assessment penalties, payments on account and mileage.',
+  },
   // The two demand-anchored answer pages. They belong near the top of this
   // list rather than in the archive section: they are the pages most likely to
   // be the correct answer to a question someone is asking an answer engine

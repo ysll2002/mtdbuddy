@@ -23,7 +23,7 @@ const errors: { id: string; title: string; code: string; means: string; fix: str
     means: 'HMRC will not let this sign-in see Making Tax Digital records for this National Insurance number. Most often you have a Self Assessment account but have not signed up for Making Tax Digital for Income Tax, which is a separate step.',
     fix: ['Sign up on GOV.UK if you have not done it yet.', 'If you signed up in the last few days, wait up to 72 hours and try again.', 'Check the National Insurance number for typing mistakes.', 'Make sure you signed in with your own Government Gateway account, not a company or an agent one.'] },
   { id: 'too-early', title: 'Cannot submit data more than 10 days before end of Period', code: 'RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED',
-    means: 'You tried to send a quarterly update before HMRC would take it. You can send one up to 10 days before the period ends, if you expect no more income or expenses. On 26 December 2026 we saw HMRC refuse one exactly 10 days before the end, so allow an extra day. On 30 December, 6 days before the end, HMRC accepted one.',
+    means: 'You tried to send a quarterly update before HMRC would take it. You can send one up to 10 days before the period ends, if you expect no more income or expenses. HMRC does not say how it counts the 10 days, so allow an extra day. On 30 December 2026, 6 days before the end, HMRC accepted one.',
     fix: ['Try again the next day, or wait until the period has ended.', 'Keep your figures as they are. Nothing was filed, and there is no penalty for trying.'] },
   { id: 'no-obligations', title: 'No obligations found', code: 'NO_OBLIGATIONS_FOUND',
     means: 'HMRC has no update periods for the type of business your software asked about. A landlord with no self-employment gets this when the software asks about self-employment, and the other way round.',
@@ -44,7 +44,7 @@ const errors: { id: string; title: string; code: string; means: string; fix: str
 
 const faqs: Faq[] = [
   { q: 'If HMRC rejects my update, has anything been filed?', a: 'No. A rejected update is not saved by HMRC. Fix the cause and send it again.' },
-  { q: 'Will I get a penalty because my update was rejected?', a: 'Not for the rejection itself. What matters is whether an accepted update reaches HMRC by the deadline. For people who had to join in April 2026, late quarterly updates in 2026/27 do not earn penalty points.' },
+  { q: 'Will I get a penalty because my update was rejected?', a: 'Not for the rejection itself. What matters is whether an accepted update reaches HMRC by the deadline. If you had to join in April 2026 or April 2027, late quarterly updates in your first tax year do not earn penalty points.' },
   { q: 'Who should I contact: HMRC or my software company?', a: 'Start with the software company. HMRC cannot see how your software works. Give them the error code, the time you tried and the reference, often called a correlation ID.' },
 ];
 
