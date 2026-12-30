@@ -207,13 +207,14 @@ export async function POST(req: NextRequest) {
         await submitFinalDeclaration(nino, taxYear, calculationId, token, scenario, mode === 'amend' ? 'confirm-amendment' : 'final-declaration');
 
         const totalDue = calc?.calculation?.taxCalculation?.totalIncomeTaxAndNicsDue;
+        const totalWithCgt = calc?.calculation?.taxCalculation?.totalIncomeTaxAndNicsAndCgt;
         const { error: insertError } = await supabase.from('sa_filings').insert({
           user_id:       profileId,
           client_id:     ctx.clientId,
           tax_year:      taxYear,
           filing_type:   mode === 'amend' ? 'amendment' : 'final_declaration',
           hmrc_response: {
-            calculationId, totalIncomeTaxAndNicsDue: totalDue ?? null,
+            calculationId, totalIncomeTaxAndNicsDue: totalDue ?? null, totalIncomeTaxAndNicsAndCgt: totalWithCgt ?? null,
             environment: IS_HMRC_PRODUCTION ? 'production' : 'sandbox',
             submittedAs: ctx.clientId ? 'agent' : 'individual',
             ignoredErrors: ignoreErrors,

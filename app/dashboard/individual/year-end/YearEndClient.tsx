@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { hmrcFetch } from '@/lib/hmrc-client';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import OtherIncome from './OtherIncome';
+import { useCatalog } from './plain/api';
 import { ukToday } from '@/lib/period';
 
 // Year-end final declaration for MTD Income Tax, for an individual or, with
@@ -102,6 +103,8 @@ function num(obj: unknown, path: string): number | undefined {
 const gbp = (n: number | undefined) =>
   n === undefined ? '—' : n.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' });
 
+const CGT = 'calculation.taxCalculation.capitalGainsTax.';
+
 // Labels: yearEnd.adj.<key>.
 const ADJUSTABLE_FIELDS: { group: 'income' | 'expenses'; key: string }[] = [
   { group: 'income',   key: 'turnover' },
@@ -122,6 +125,9 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
   const t = useTranslations('yearEnd');
   const locale = useLocale();
   const qs = clientId ? `?clientId=${encodeURIComponent(clientId)}` : '';
+  // Capital gains can be sent from here once HMRC approves it for us (2025-26 onwards).
+  const { cat } = useCatalog(qs);
+  const gainsOn = taxYear >= '2025-26' && !!cat?.endpoints.some(e => e.apiKey === 'individuals-capital-gains-income-api' && e.allowed);
   const [mode,     setMode]     = useState<'finalise' | 'amend'>('finalise');
   const [scenario, setScenario] = useState('');
   const [busy,     setBusy]     = useState<string | null>(null);
@@ -416,7 +422,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
           <OtherIncome taxYear={taxYear} clientId={clientId} sandbox={sandbox} />
         </div>
         <p className="text-xs mt-3" style={{ color: '#6B6256', lineHeight: 1.55 }}>
-          {t.rich('notCovered', {
+          {t.rich(gainsOn ? 'notCoveredGains' : 'notCovered', {
             hmrc: c => <a href="https://www.gov.uk/log-in-file-self-assessment-tax-return" target="_blank" rel="noopener noreferrer" style={{ color: '#A04E1C', textDecoration: 'underline' }}>{c}</a>,
             sw: c => <a href="https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax" target="_blank" rel="noopener noreferrer" style={{ color: '#A04E1C', textDecoration: 'underline' }}>{c}</a>,
           })}
@@ -439,7 +445,10 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
             <Row label={t('incomeTax')} value={gbp(num(calc, 'calculation.taxCalculation.incomeTax.totalIncomeTaxDue'))} />
             <Row label={t('class2')} value={gbp(num(calc, 'calculation.taxCalculation.nics.class2Nics.amount'))} />
             <Row label={t('class4')} value={gbp(num(calc, 'calculation.taxCalculation.nics.class4Nics.totalAmount'))} />
-            <Row label={t('totalDue')} value={gbp(num(calc, 'calculation.taxCalculation.totalIncomeTaxAndNicsDue'))} strong />
+            {/* HMRC's Income Tax and NICs total leaves Capital Gains Tax out, so with gains the total that includes it is shown. */}
+            {num(calc, CGT + 'taxOnGainsAlreadyPaid') !== undefined && <Row label={t('cgtPaid')} value={gbp(num(calc, CGT + 'taxOnGainsAlreadyPaid'))} />}
+            {num(calc, CGT + 'capitalGainsTaxDue') !== undefined && <Row label={t('cgtDue')} value={gbp(num(calc, CGT + 'capitalGainsTaxDue'))} />}
+            <Row label={num(calc, 'calculation.taxCalculation.totalIncomeTaxAndNicsAndCgt') !== undefined ? t('totalDueCgt') : t('totalDue')} value={gbp(num(calc, 'calculation.taxCalculation.totalIncomeTaxAndNicsAndCgt') ?? num(calc, 'calculation.taxCalculation.totalIncomeTaxAndNicsDue'))} strong />
 
             <MessageList title={t('msgErrors')} items={calcErrors} tone="error" />
             <MessageList title={t('msgWarnings')} items={messages.warnings ?? []} tone="warning" />
