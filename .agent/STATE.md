@@ -12,7 +12,8 @@
 - **HMRC（ULJ714，12-30）**：production 已加 **Individual Calculations 9.0**，stg-031 可以做了（2-08 后，3-20 前上线）。CIS 3.0 和 Partner Income 1.0 HMRC 查不到测试记录；12-30 09:24–09:26 UTC 已重测，8 个接口全 2xx（证据 `hmrc/2026-12-cis-partner/`）。带新证据的回信 owner 已于 12-30 09:28 UTC 发出，每天查回信。
 - **多个生意的缺口（stg-045）**：HMRC 列出的生意不一定都有更新日期；记录分到没有日期的生意，不会发送也没有提示。那位用户的 2 条费用合计为 0，这次数字没错。要 owner 在场预览 + sandbox 测，所以排队。
 - 新页面 /mtd-capital-gains 写明我们不能报资本利得：HMRC 批准前保持不变。
-- 等点头：M-1（第一位成功用户）、M-6（HMRC 申请资本利得 3.0）、M-3（Intelligent Instructor）、M-4（Bookkeepers' Podcast）、M-5（PHTM）、P-1（X 提前提交）、P-2（Property118）、P-3（X 两个生意）、S-1（Google Ads £140）、A-1（AlternativeTo）。P-2 和 A-1 12-31 到期。
+- **M-6（HMRC 申请资本利得 3.0）12-30 10:29 UTC、M-1（第一位成功用户）10:30 UTC 由 owner 发出**（Sent 已核对），每天查两封回信。
+- 等点头：M-3（Intelligent Instructor）、M-4（Bookkeepers' Podcast）、M-5（PHTM）、P-1（X 提前提交）、P-2（Property118）、P-3（X 两个生意）、S-1（Google Ads £140）、A-1（AlternativeTo）。P-2 和 A-1 12-31 到期。
 - 每天查回信：Professional Builder（休到 1-04）、ByteStart、3 家会中文的事务所、startups.co.uk、ICB、IAB、LandlordZONE、SDST ZDU134（App）。
 - 12-31 要做：① 看有没有第 7 天之后的新申报；② P-1（X）只在 1-04 前有用；③ window-early 点击还是 0，1-06 的邮件把主链接直接指到录入页；④ 1-05 前在 staging 发一封 window-open 样信看渲染。
 
