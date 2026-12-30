@@ -10,7 +10,8 @@
 |---|---|---|---|---|---|
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2027-01-05（最好 1-02 之后发） | open |
 | O-27 | 核对 12-26 的 X 帖子和小红书笔记 6 发出去没有；小红书正文把「12 月 26 日起就能交」改成 12 月 27 日 | 12-26 当天 HMRC 拒收提前提交，帖子里的日期很可能是错的。12-28 的里程费帖子（X 10:00、小红书 11:00）也顺便看一眼 | 5 分钟 | 2026-12-28 | open |
-| O-28 | 在手机上看一眼新页面的排版：12-29 的 3 个、12-28 的 4 个和 /tools（链接在这两天的日报） | 无人值守时不能开浏览器，没人看过 | 5 分钟 | 2026-12-31 | open |
+| O-28 | 在手机上看一眼新页面的排版：12-30 的 /mtd-capital-gains、12-29 的 3 个、12-28 的 4 个和 /tools（链接在这几天的日报） | 无人值守时不能开浏览器，没人看过 | 5 分钟 | 2026-12-31 | open |
+| O-30 | **重测 CIS 和合伙收入**：在对话里说「一起重测 CIS」。我开浏览器测，你在 HMRC sandbox 授权页点同意（如果登录过期） | HMRC 12-30 回信：查不到这两个 API 的测试记录，要重测后才加到 production | 10 分钟 | 2027-01-15 | open |
 | O-26 | **VAT 表格导入的 sandbox 测试**：在对话里说「一起测 VAT」。我建一个有 VAT 的 HMRC sandbox 测试用户，打开授权页，你登录并点同意，剩下的我测完再上线 | 代码写好了（PR #240），但现有测试账号没有 VAT 号，HMRC 拒绝了请求。上线后才能恢复 O-21 | 10 分钟 | 2027-01-08 | open |
 | O-21 | **先别做（12-25 暂停）**：用 MTD Buddy 报你公司（Finance Panda Limited）的 VAT。我们的 VAT 页要手填数字，账在别的软件里时不符合 HMRC 的数字链接规定。等我做好表格导入（stg-038）再通知你。这一期 VAT 请照旧用你现在的软件报 | 上 HMRC 的 VAT 软件名单要先有一次真实 VAT 申报（E-261224-05） | 15 分钟 | 等 agent | paused |
 
@@ -65,7 +66,7 @@
 
 - **SDST 年中加入义务确认**（12-08 已发，等回复）：回复如与首页卡片说法不一致，立刻改文案（`dashboard.tasks.nextIncludesEarlier`、`quarter.includesEarlier`）。
 
-- **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0，等回复。Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
+- **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0。**12-30 回复：Calculations 9.0 已加；CIS 3.0 和 Partner Income 1.0 要重测（O-30）。**Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
 - 2026-12-28 M-5 至 M-7、O-29 关闭：owner 说这三位之前已经联系过，agent 不用管，不再提醒、不再写信。

@@ -78,6 +78,8 @@ owner 2026-12-18 把 agent 改成**增长 agent**（RUNBOOK v3）：目标只有
 | stg-042 | **P0** 一个人有多个自雇生意时分开报 | **done 12-29**，已上 production（PR #255/#256，`f191435`；保护 #252/#253）。等 Robert 用一次确认真实 HMRC 列表里有 TA 的全部生意 | HIGH（HMRC 申报代码，先 sandbox） | ① 先上保护：HMRC 列出 1 个以上自雇时拒绝提交并说明，什么都不发；② 每个生意各自的任务、记录、季度更新，提交前显示生意名称；③ sandbox 用两个生意各报一次，数字和 business ID 都对 | — | 现在 `resolveBusinessId` 只取第一个自雇并存下来；`quarterlyFigures` 把全部自雇记录加总；任务按日期去重，不看生意。Obligations 3.0 每组都带 businessId，被 `getObligations` 丢掉了。要加 `business_records.business_id`；代理端 `submitAsAgent` 同样的问题。production 0 笔申报，还没报错过 |
 | stg-043 | 年终步骤支持多个自雇生意 | 待做，2027-04 前 | HIGH | 每个生意各自做年终调整，再一起出最终申报 | stg-042 | 现在遇到多个生意会停下并说明，不会报错数 |
 | stg-044 | 多个生意的小缺口 | 待做 | 低（邮件）/ HIGH（App） | 窗口邮件按生意判断；App 提交时带 businessId | stg-042 | 现在报了其中一个生意的人不会再收到窗口邮件；手机 App 遇到多个生意会被拒绝（App 的 HMRC 功能在 production 本来就关着） |
+| stg-045 | 多个生意：HMRC 没给更新日期的生意，记录会被悄悄漏掉 | 排队（12-30 发现；要 owner 在场预览，动提交流程要 sandbox 测） | HIGH | 分记录和确认页写明「HMRC 没有要求这个生意提交，这里的记录不会发送」；确认页列出会被漏掉的记录 | stg-042 | 第一位申报用户的 2 条费用分到了没有更新日期的生意，合计为 0，这次数字没错 |
+| stg-046 | 提交成功后记一个统计事件，并在成功页写下一次更新的日期 | 排队（同上） | HIGH（submit-quarter） | sandbox 提交一次 → 有事件，不含金额 | — | 12-30 的成功只能从 sa_filings 看到 |
 
 ## Owner 的长期禁区 / 已否决方向
 
