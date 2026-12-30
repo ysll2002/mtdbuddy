@@ -3,6 +3,7 @@ import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { PAGE_SIZE, hasSupabaseEnv } from './tax-tips/_lib/articles';
 import { getPublishedTopics } from './tax-tips/_lib/topic-articles';
 import { selectPublished } from './tax-tips/_lib/review';
+import { MERGED_ARTICLES } from '@/lib/merged-articles';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = 'https://mtdbuddy.com';
@@ -44,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // For a reviewed article that is the review date, which is also the date
     // shown to the reader — the two must not disagree.
     type ArticleRow = { slug: string; published_at: string; reviewed_at?: string | null };
-    articleUrls = ((articles ?? []) as unknown as ArticleRow[]).map(a => ({
+    articleUrls = ((articles ?? []) as unknown as ArticleRow[]).filter(a => !(a.slug in MERGED_ARTICLES)).map(a => ({
       url: `${base}/tax-tips/${a.slug}`,
       lastModified: new Date(a.reviewed_at ?? a.published_at),
       changeFrequency: 'monthly',
@@ -99,6 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/mtd-spreadsheet-checker`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/mtd-more-than-one-business`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/correct-mtd-quarterly-update`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${base}/mtd-capital-gains`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/mtd-jointly-owned-property`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/mtd-employed-and-self-employed`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${base}/for-accountants/authorise-mtd-clients`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
