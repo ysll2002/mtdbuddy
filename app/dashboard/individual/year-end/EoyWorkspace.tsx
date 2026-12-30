@@ -65,7 +65,7 @@ export function variantFor(titles: string[], taxYear: string): number {
   const matches = (t: string) => {
     const ys = yr(t);
     if (ys.length === 0 || !y) return false;
-    if (/and before/i.test(t)) return y <= ys[0];
+    if (/\b(and|or) before/i.test(t)) return y <= ys[0];
     if (/\bbefore\b/i.test(t)) return y < ys[0];
     if (/onwards|and after/i.test(t)) return y >= ys[0];
     if (ys.length >= 2) return y >= ys[0] && y <= ys[1];

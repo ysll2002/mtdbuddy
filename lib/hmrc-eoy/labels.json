@@ -1879,6 +1879,518 @@
 "ja": "ゼロエミッション貨物車控除",
 "ko": "무공해 화물차 공제",
 "zh": "零排放货车免税额"
+},
+"acquisitionAmount": {
+"ar": "ثمن الشراء",
+"es": "Precio de compra",
+"fr": "Prix d'achat",
+"ja": "購入額",
+"ko": "매입 금액",
+"zh": "买入价"
+},
+"acquisitionDate": {
+"ar": "تاريخ الحصول عليه",
+"es": "Fecha de adquisición",
+"fr": "Date d'acquisition",
+"ja": "取得日",
+"ko": "취득일",
+"zh": "取得日期"
+},
+"additionalCosts": {
+"ar": "رسوم الشراء والبيع",
+"es": "Gastos de compra y venta",
+"fr": "Frais d'achat et de vente",
+"ja": "購入・売却の費用",
+"ko": "매입 및 매도 비용",
+"zh": "买卖费用"
+},
+"adjustmentAmount": {
+"ar": "مبلغ التعديل",
+"es": "Importe del ajuste",
+"fr": "Montant de l'ajustement",
+"ja": "調整額",
+"ko": "조정 금액",
+"zh": "调整金额"
+},
+"allowableCosts": {
+"ar": "التكاليف المسموح بها",
+"es": "Costes deducibles",
+"fr": "Coûts déductibles",
+"ja": "控除できる費用",
+"ko": "공제 가능 비용",
+"zh": "可扣除成本"
+},
+"amountOfNetGain": {
+"ar": "صافي الربح",
+"es": "Ganancia neta",
+"fr": "Plus-value nette",
+"ja": "純利益",
+"ko": "순이익",
+"zh": "净收益"
+},
+"amountOfNetLoss": {
+"ar": "صافي الخسارة",
+"es": "Pérdida neta",
+"fr": "Perte nette",
+"ja": "純損失",
+"ko": "순손실",
+"zh": "净亏损"
+},
+"assetDescription": {
+"ar": "وصف الأصل",
+"es": "Descripción del bien",
+"fr": "Description du bien",
+"ja": "資産の説明",
+"ko": "자산 설명",
+"zh": "资产说明"
+},
+"assetType": {
+"ar": "نوع الأصل",
+"es": "Tipo de bien",
+"fr": "Type de bien",
+"ja": "資産の種類",
+"ko": "자산 종류",
+"zh": "资产类型"
+},
+"attributedGains": {
+"ar": "الأرباح المنسوبة",
+"es": "Ganancias atribuidas",
+"fr": "Plus-values attribuées",
+"ja": "帰属する利益",
+"ko": "귀속 이익",
+"zh": "归属收益"
+},
+"attributedGainsRttTaxPaid": {
+"ar": "الضريبة المدفوعة فورًا على الأرباح المنسوبة",
+"es": "Impuesto ya pagado por ganancias atribuidas",
+"fr": "Impôt déjà payé sur plus-values attribuées",
+"ja": "帰属利益の納付済み税額",
+"ko": "귀속 이익에 이미 낸 세금",
+"zh": "归属收益已缴税款"
+},
+"broughtForwardLossesUsedInCurrentYear": {
+"ar": "خسائر سابقة استُخدمت هذه السنة",
+"es": "Pérdidas anteriores usadas este año",
+"fr": "Pertes antérieures utilisées cette année",
+"ja": "今年使う過去の損失",
+"ko": "올해 사용한 이전 손실",
+"zh": "今年使用的往年亏损"
+},
+"carriedInterestGain": {
+"ar": "ربح الفائدة المحمولة",
+"es": "Ganancia por carried interest",
+"fr": "Gain de carried interest",
+"ja": "キャリードインタレストの利益",
+"ko": "성과보수 이익",
+"zh": "附带权益收益"
+},
+"carriedInterestRttTaxPaid": {
+"ar": "الضريبة المدفوعة على الفائدة المحمولة",
+"es": "Impuesto pagado por carried interest",
+"fr": "Impôt payé sur carried interest",
+"ja": "キャリードインタレストの納付済み税額",
+"ko": "성과보수에 이미 낸 세금",
+"zh": "附带权益已缴税款"
+},
+"claimOrElectionCodes": {
+"ar": "رموز المطالبة أو الاختيار",
+"es": "Códigos de solicitud o elección",
+"fr": "Codes de demande ou d'option",
+"ja": "申請・選択コード",
+"ko": "신청 또는 선택 코드",
+"zh": "申请或选择代码"
+},
+"companyName": {
+"ar": "اسم الشركة",
+"es": "Nombre de la empresa",
+"fr": "Nom de la société",
+"ja": "会社名",
+"ko": "회사 이름",
+"zh": "公司名称"
+},
+"companyRegistrationNumber": {
+"ar": "رقم الشركة",
+"es": "Número de la empresa",
+"fr": "Numéro de la société",
+"ja": "会社番号",
+"ko": "회사 번호",
+"zh": "公司注册号"
+},
+"completionDate": {
+"ar": "تاريخ الاكتمال",
+"es": "Fecha de finalización",
+"fr": "Date de finalisation",
+"ja": "完了日",
+"ko": "완료일",
+"zh": "完成日期"
+},
+"cryptoassets": {
+"ar": "العملات المشفرة",
+"es": "Criptoactivos",
+"fr": "Cryptoactifs",
+"ja": "暗号資産",
+"ko": "암호자산",
+"zh": "加密资产"
+},
+"disposalDate": {
+"ar": "تاريخ البيع",
+"es": "Fecha de venta",
+"fr": "Date de vente",
+"ja": "売却日",
+"ko": "매도일",
+"zh": "卖出日期"
+},
+"disposalProceeds": {
+"ar": "سعر البيع",
+"es": "Precio de venta",
+"fr": "Prix de vente",
+"ja": "売却額",
+"ko": "매도 금액",
+"zh": "卖出价格"
+},
+"disposals": {
+"ar": "عمليات البيع",
+"es": "Ventas",
+"fr": "Ventes",
+"ja": "売却",
+"ko": "매도",
+"zh": "卖出记录"
+},
+"eisOrSeisReliefDueCurrentYear": {
+"ar": "إعفاء EIS أو SEIS لهذه السنة",
+"es": "Desgravación EIS o SEIS de este año",
+"fr": "Allègement EIS ou SEIS de cette année",
+"ja": "今年のEIS・SEIS控除",
+"ko": "올해 EIS 또는 SEIS 감면",
+"zh": "今年的 EIS 或 SEIS 减免"
+},
+"eisOrSeisReliefDuePreviousYear": {
+"ar": "إعفاء EIS أو SEIS للسنة السابقة",
+"es": "Desgravación EIS o SEIS del año anterior",
+"fr": "Allègement EIS ou SEIS de l'année précédente",
+"ja": "前年のEIS・SEIS控除",
+"ko": "전년도 EIS 또는 SEIS 감면",
+"zh": "上一年的 EIS 或 SEIS 减免"
+},
+"gain": {
+"ar": "الربح",
+"es": "Ganancia",
+"fr": "Plus-value",
+"ja": "利益",
+"ko": "이익",
+"zh": "收益"
+},
+"gainAfterRelief": {
+"ar": "الربح بعد الإعفاء",
+"es": "Ganancia tras la desgravación",
+"fr": "Plus-value après allègement",
+"ja": "控除後の利益",
+"ko": "감면 후 이익",
+"zh": "减免后收益"
+},
+"gainExcludedIndexedSecurities": {
+"ar": "الأوراق المالية المرتبطة بمؤشر المستثناة",
+"es": "Valores indexados excluidos",
+"fr": "Titres indexés exclus",
+"ja": "除外指数連動証券",
+"ko": "제외된 지수연동 증권",
+"zh": "除外的指数化证券"
+},
+"gainsBeforeLosses": {
+"ar": "الأرباح قبل الخسائر",
+"es": "Ganancias antes de pérdidas",
+"fr": "Plus-values avant pertes",
+"ja": "損失控除前の利益",
+"ko": "손실 차감 전 이익",
+"zh": "扣除亏损前的收益"
+},
+"gainsExceedingLifetimeLimit": {
+"ar": "أرباح تتجاوز حد العمر",
+"es": "Ganancias por encima del límite vitalicio",
+"fr": "Plus-values au-delà du plafond à vie",
+"ja": "生涯限度額を超える利益",
+"ko": "평생 한도 초과 이익",
+"zh": "超出终身限额的收益"
+},
+"gainsFromExcludedSecurities": {
+"ar": "أرباح الأوراق المالية المستثناة",
+"es": "Ganancias de valores excluidos",
+"fr": "Plus-values de titres exclus",
+"ja": "除外証券の利益",
+"ko": "제외 증권 이익",
+"zh": "除外证券的收益"
+},
+"gainsFromQahcBeforeLosses": {
+"ar": "أرباح QAHC قبل الخسائر",
+"es": "Ganancias de QAHC antes de pérdidas",
+"fr": "Plus-values QAHC avant pertes",
+"ja": "QAHCの損失控除前利益",
+"ko": "QAHC 손실 차감 전 이익",
+"zh": "QAHC 扣除亏损前的收益"
+},
+"gainsReportedOnRtt": {
+"ar": "أرباح أُبلغ عنها عبر الخدمة الفورية",
+"es": "Ganancias declaradas en tiempo real",
+"fr": "Plus-values déclarées en temps réel",
+"ja": "リアルタイム申告済みの利益",
+"ko": "실시간 신고한 이익",
+"zh": "已实时申报的收益"
+},
+"gainsUnderSeis": {
+"ar": "أرباح مؤهلة لـ SEIS",
+"es": "Ganancias con SEIS",
+"fr": "Plus-values au titre du SEIS",
+"ja": "SEIS対象の利益",
+"ko": "SEIS 대상 이익",
+"zh": "适用 SEIS 的收益"
+},
+"gainsWithBadr": {
+"ar": "أرباح مؤهلة لـ BADR",
+"es": "Ganancias con BADR",
+"fr": "Plus-values avec BADR",
+"ja": "BADR対象の利益",
+"ko": "BADR 대상 이익",
+"zh": "适用 BADR 的收益"
+},
+"gainsWithInv": {
+"ar": "أرباح مؤهلة لـ Investors' Relief",
+"es": "Ganancias con Investors' Relief",
+"fr": "Plus-values avec Investors' Relief",
+"ja": "Investors' Relief対象の利益",
+"ko": "Investors' Relief 대상 이익",
+"zh": "适用 Investors' Relief 的收益"
+},
+"improvementCosts": {
+"ar": "تكاليف التحسين",
+"es": "Gastos de mejora",
+"fr": "Frais d'amélioration",
+"ja": "改良費",
+"ko": "개량 비용",
+"zh": "改良费用"
+},
+"lifetimeAllowance": {
+"ar": "الحد مدى الحياة",
+"es": "Límite vitalicio",
+"fr": "Plafond à vie",
+"ja": "生涯限度額",
+"ko": "평생 한도",
+"zh": "终身限额"
+},
+"lifetimeAllowanceBadr": {
+"ar": "ما استُخدم من حد BADR",
+"es": "BADR usado hasta ahora",
+"fr": "BADR utilisé à ce jour",
+"ja": "これまでに使ったBADR",
+"ko": "지금까지 사용한 BADR",
+"zh": "已使用的 BADR 限额"
+},
+"lifetimeAllowanceInv": {
+"ar": "ما استُخدم من حد Investors' Relief",
+"es": "Investors' Relief usado hasta ahora",
+"fr": "Investors' Relief utilisé à ce jour",
+"ja": "これまでに使ったInvestors' Relief",
+"ko": "지금까지 사용한 Investors' Relief",
+"zh": "已使用的 Investors' Relief 限额"
+},
+"loss": {
+"ar": "الخسارة",
+"es": "Pérdida",
+"fr": "Perte",
+"ja": "損失",
+"ko": "손실",
+"zh": "亏损"
+},
+"lossAfterRelief": {
+"ar": "الخسارة بعد الإعفاء",
+"es": "Pérdida tras la desgravación",
+"fr": "Perte après allègement",
+"ja": "控除後の損失",
+"ko": "감면 후 손실",
+"zh": "减免后亏损"
+},
+"lossUsedAgainstGeneralIncome": {
+"ar": "خسارة خُصمت من الدخل العام",
+"es": "Pérdida aplicada a otros ingresos",
+"fr": "Perte imputée sur le revenu global",
+"ja": "一般所得から差し引いた損失",
+"ko": "일반 소득에서 차감한 손실",
+"zh": "抵扣一般收入的亏损"
+},
+"lossesFromPreviousYear": {
+"ar": "خسائر من سنوات سابقة",
+"es": "Pérdidas de años anteriores",
+"fr": "Pertes d'années précédentes",
+"ja": "過去の年の損失",
+"ko": "이전 연도 손실",
+"zh": "往年亏损"
+},
+"lossesFromQahc": {
+"ar": "خسائر QAHC",
+"es": "Pérdidas de QAHC",
+"fr": "Pertes QAHC",
+"ja": "QAHCの損失",
+"ko": "QAHC 손실",
+"zh": "QAHC 亏损"
+},
+"lossesFromThisYear": {
+"ar": "خسائر هذه السنة",
+"es": "Pérdidas de este año",
+"fr": "Pertes de cette année",
+"ja": "今年の損失",
+"ko": "올해 손실",
+"zh": "今年亏损"
+},
+"lossesToCarryForward": {
+"ar": "خسائر مرحّلة",
+"es": "Pérdidas para años futuros",
+"fr": "Pertes à reporter",
+"ja": "繰り越す損失",
+"ko": "이월할 손실",
+"zh": "留到以后用的亏损"
+},
+"lossesUsedAgainstGeneralIncomePreviousYear": {
+"ar": "خسائر خُصمت من دخل السنة السابقة",
+"es": "Pérdidas aplicadas a ingresos del año anterior",
+"fr": "Pertes imputées sur le revenu de l'année précédente",
+"ja": "前年の一般所得から差し引いた損失",
+"ko": "전년도 일반 소득에서 차감한 손실",
+"zh": "抵扣上一年一般收入的亏损"
+},
+"multiplePropertyDisposals": {
+"ar": "بيع عدة عقارات",
+"es": "Ventas de varios inmuebles",
+"fr": "Ventes de plusieurs biens",
+"ja": "複数物件の売却",
+"ko": "여러 부동산 매도",
+"zh": "多处房产的出售"
+},
+"nonStandardGains": {
+"ar": "أرباح غير معتادة",
+"es": "Ganancias no habituales",
+"fr": "Plus-values particulières",
+"ja": "特殊な利益",
+"ko": "특수한 이익",
+"zh": "特殊收益"
+},
+"numberOfDisposals": {
+"ar": "عدد عمليات البيع",
+"es": "Número de ventas",
+"fr": "Nombre de ventes",
+"ja": "売却件数",
+"ko": "매도 건수",
+"zh": "交易笔数"
+},
+"otherGains": {
+"ar": "أرباح أخرى",
+"es": "Otras ganancias",
+"fr": "Autres plus-values",
+"ja": "その他の利益",
+"ko": "기타 이익",
+"zh": "其他收益"
+},
+"otherGainsRttTaxPaid": {
+"ar": "الضريبة المدفوعة فورًا على أرباح أخرى",
+"es": "Impuesto ya pagado por otras ganancias",
+"fr": "Impôt déjà payé sur autres plus-values",
+"ja": "その他の利益の納付済み税額",
+"ko": "기타 이익에 이미 낸 세금",
+"zh": "其他收益已缴税款"
+},
+"otherReliefAmount": {
+"ar": "مبلغ إعفاءات أخرى",
+"es": "Otras desgravaciones",
+"fr": "Autres allègements",
+"ja": "その他の控除額",
+"ko": "기타 감면액",
+"zh": "其他减免金额"
+},
+"ppdSubmissionId": {
+"ar": "الرقم المرجعي لبلاغ 60 يومًا",
+"es": "Referencia de la declaración de 60 días",
+"fr": "Référence de la déclaration sous 60 jours",
+"ja": "60日申告の参照番号",
+"ko": "60일 신고 참조 번호",
+"zh": "60 天申报的编号"
+},
+"prfAmount": {
+"ar": "مبلغ إعفاء السكن الرئيسي",
+"es": "Desgravación por residencia principal",
+"fr": "Allègement pour résidence principale",
+"ja": "主な住まいの控除額",
+"ko": "주 거주지 감면액",
+"zh": "主要住所减免金额"
+},
+"qualifyingAssetHoldingCompany": {
+"ar": "شركة QAHC",
+"es": "Sociedad QAHC",
+"fr": "Société QAHC",
+"ja": "QAHC（適格資産保有会社）",
+"ko": "QAHC(적격 자산보유회사)",
+"zh": "QAHC（合资格资产控股公司）"
+},
+"rttTaxPaid": {
+"ar": "ضريبة مدفوعة عبر الخدمة الفورية",
+"es": "Impuesto pagado en tiempo real",
+"fr": "Impôt payé en temps réel",
+"ja": "リアルタイムで納付済みの税額",
+"ko": "실시간으로 낸 세금",
+"zh": "已实时缴纳的税款"
+},
+"setAgainstEarlierYear": {
+"ar": "خسائر خُصمت من سنة سابقة",
+"es": "Pérdidas aplicadas al año anterior",
+"fr": "Pertes imputées sur l'année précédente",
+"ja": "前年に充当した損失",
+"ko": "전년도에 적용한 손실",
+"zh": "抵扣上一年的亏损"
+},
+"setAgainstInYearGains": {
+"ar": "خسائر خُصمت من أرباح هذه السنة",
+"es": "Pérdidas aplicadas a ganancias del año",
+"fr": "Pertes imputées sur les plus-values de l'année",
+"ja": "今年の利益に充当した損失",
+"ko": "올해 이익에 적용한 손실",
+"zh": "抵扣今年收益的亏损"
+},
+"setAgainstInYearGeneralIncome": {
+"ar": "خسائر خُصمت من دخل هذه السنة",
+"es": "Pérdidas aplicadas a ingresos del año",
+"fr": "Pertes imputées sur le revenu de l'année",
+"ja": "今年の一般所得に充当した損失",
+"ko": "올해 일반 소득에 적용한 손실",
+"zh": "抵扣今年一般收入的亏损"
+},
+"singlePropertyDisposals": {
+"ar": "بيع عقار واحد",
+"es": "Ventas de un solo inmueble",
+"fr": "Ventes d'un seul bien",
+"ja": "単一物件の売却",
+"ko": "단일 부동산 매도",
+"zh": "单处房产的出售"
+},
+"supplementaryInformation": {
+"ar": "معلومات إضافية",
+"es": "Información adicional",
+"fr": "Informations complémentaires",
+"ja": "補足情報",
+"ko": "추가 정보",
+"zh": "补充信息"
+},
+"tokenName": {
+"ar": "اسم العملة الرقمية",
+"es": "Nombre del token",
+"fr": "Nom du jeton",
+"ja": "トークン名",
+"ko": "토큰 이름",
+"zh": "代币名称"
+},
+"unlistedShares": {
+"ar": "أسهم غير مدرجة",
+"es": "Acciones no cotizadas",
+"fr": "Actions non cotées",
+"ja": "非上場株式",
+"ko": "비상장 주식",
+"zh": "非上市股份"
 }
 },
 "subjects": {
@@ -2161,6 +2673,30 @@
 "ja": "冬季燃料手当",
 "ko": "겨울 연료 지원금",
 "zh": "冬季燃料补贴"
+},
+"CGT Residential Property Disposals (non-PPD)": {
+"ar": "بيع منازل في المملكة المتحدة",
+"es": "Ventas de viviendas en el Reino Unido",
+"fr": "Ventes de logements au Royaume-Uni",
+"ja": "英国の住宅の売却",
+"ko": "영국 주택 매도",
+"zh": "英国住宅的出售"
+},
+"'Report and Pay Capital Gains Tax on Residential Property' Overrides (PPD)": {
+"ar": "تصحيح منازل أُبلغ عنها خلال 60 يومًا",
+"es": "Correcciones de viviendas declaradas en 60 días",
+"fr": "Corrections de logements déclarés sous 60 jours",
+"ja": "60日以内に申告した住宅の訂正",
+"ko": "60일 안에 신고한 주택 정정",
+"zh": "60 天内申报房产的更正"
+},
+"Other Capital Gains and Disposals": {
+"ar": "أرباح رأسمالية أخرى",
+"es": "Otras ganancias de capital",
+"fr": "Autres plus-values",
+"ja": "その他のキャピタルゲイン",
+"ko": "기타 양도소득",
+"zh": "其他资本利得"
 }
 }
 }

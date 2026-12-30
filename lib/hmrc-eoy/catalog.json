@@ -21632,5 +21632,3121 @@
   "path": "/individuals/partner-income/{nino}/{taxYear}/partnership/{partnershipUtr}",
   "summary": "Delete Partner Income",
   "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve the residential property disposals subject to capital gains tax for non payment for property disposal (non-PPD). This includes user submitted residential property disposals.",
+  "scenarios": [
+   {
+    "value": "LOSS",
+    "desc": "Simulates success loss response."
+   },
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-get-retrieve-cgt-residential-property-disposals-non-ppd",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/disposals-income/residential-property/{nino}/{taxYear}",
+  "summary": "Retrieve CGT Residential Property Disposals (non-PPD)",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to submit residential property disposals that are not reported via the 'Report and pay Capital Gains Tax on UK property' service (not payment for property disposal) for a given National Insurance number and tax year. The disposal date must be within the specified tax year. The completion date must be within the specified tax year and not in the future. If the specified tax year has not ended, the completion date must be between 7th March and 5th April.",
+  "scenarios": [
+   {
+    "value": "INVALID_COMPLETION_DATE",
+    "desc": "Simulates a scenario where the completionDate is not within the specific tax year or in the future. If the specified tax year has not ended, the completionDate must be between 7th March and 5th April."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-put-create-and-amend-cgt-residential-property-disposals-non-ppd",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/disposals-income/residential-property/{nino}/{taxYear}",
+  "summary": "Create and Amend CGT Residential Property Disposals (non-PPD)",
+  "bodies": [
+   {
+    "title": "TY 2024-25 or before",
+    "schema": {
+     "title": "TY 2024-25 or before",
+     "type": "object",
+     "properties": {
+      "disposals": {
+       "type": "array",
+       "description": "An array of residential property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "customerReference": {
+          "type": "string",
+          "description": "The unique reference for a residential property disposal supplied by the customer. Must not be empty or contain only whitespace.",
+          "example": "CGTDISPOSAL01",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that contracts were exchanged between the owner and the recipient in the format `YYYY-MM-DD`. The date must fall within the specified taxYear. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last property was disposed of.",
+          "format": "date",
+          "example": "2022-02-04"
+         },
+         "completionDate": {
+          "type": "string",
+          "description": "The completion date of the sale or disposal of the property, in the format `YYYY-MM-DD`. The completion date must be within the specific tax year and not in the future. If the specified tax year has not ended, the completion date must be between 7th March and 5th April.",
+          "format": "date",
+          "example": "2022-03-08"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total disposal proceeds from the sale of the residential property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the disposed property was acquired, in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first property was acquired.",
+          "format": "date",
+          "example": "2018-04-06"
+         },
+         "acquisitionAmount": {
+          "type": "number",
+          "description": "The total amount paid to acquire the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "improvementCosts": {
+          "type": "number",
+          "description": "The total costs to improve the property. Only relates to costs that added value to the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "additionalCosts": {
+          "type": "number",
+          "description": "The total amount of additional costs when the property was acquired (Acquisition Fees) or disposed of (Disposal Fees). It may include fees for surveyors, estate agents and solicitors. If the costs were shared, enter only the amount of that particular owner's share. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "prfAmount": {
+          "type": "number",
+          "description": "The total amount of Private Residence Relief claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "otherReliefAmount": {
+          "type": "number",
+          "description": "The total amount of other reliefs claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromThisYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from other disposals in the current tax year that reduce the overall gain of this disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromPreviousYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from disposals in previous tax years that reduce the overall gain of this disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "disposalDate",
+         "completionDate",
+         "disposalProceeds",
+         "acquisitionDate",
+         "acquisitionAmount"
+        ]
+       }
+      }
+     },
+     "required": [
+      "disposals"
+     ]
+    },
+    "example": {
+     "disposals": [
+      {
+       "customerReference": "ABC-2345",
+       "disposalDate": "2021-01-29",
+       "completionDate": "2021-04-01",
+       "disposalProceeds": 2345.67,
+       "acquisitionDate": "2021-01-22",
+       "acquisitionAmount": 2341.45,
+       "improvementCosts": 345.34,
+       "additionalCosts": 234.89,
+       "prfAmount": 67.9,
+       "otherReliefAmount": 123.89,
+       "lossesFromThisYear": 456.89,
+       "lossesFromPreviousYear": 124.87,
+       "amountOfNetGain": 567.9
+      },
+      {
+       "customerReference": "AB3456789012",
+       "disposalDate": "2021-01-21",
+       "completionDate": "2021-03-20",
+       "disposalProceeds": 234.32,
+       "acquisitionDate": "2021-01-21",
+       "acquisitionAmount": 345.23,
+       "improvementCosts": 456.23,
+       "additionalCosts": 234.34,
+       "prfAmount": 238.34,
+       "otherReliefAmount": 267.12,
+       "lossesFromThisYear": 361.89,
+       "lossesFromPreviousYear": 123.89,
+       "amountOfNetLoss": 345.89
+      }
+     ]
+    }
+   },
+   {
+    "title": "TY 2025-26 ",
+    "schema": {
+     "title": "TY 2025-26 ",
+     "type": "object",
+     "properties": {
+      "disposals": {
+       "type": "array",
+       "description": "An array of residential property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of property disposals submitted. The value must be an integer between 1 and 9999.",
+          "example": 199,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 9999
+         },
+         "customerReference": {
+          "type": "string",
+          "description": "The unique reference for a residential property disposal supplied by the customer. Must not be empty or contain only whitespace.",
+          "example": "CGTDISPOSAL01",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that contracts were exchanged between the owner and the recipient in the format `YYYY-MM-DD`. The date must fall within the specified taxYear. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last property was disposed of.",
+          "format": "date",
+          "example": "2022-02-04"
+         },
+         "completionDate": {
+          "type": "string",
+          "description": "The completion date of the sale or disposal of the property, in the format `YYYY-MM-DD`. The completion date must be within the specific tax year and not in the future. If the specified tax year has not ended, the completion date must be between 7th March and 5th April.",
+          "format": "date",
+          "example": "2022-03-08"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total disposal proceeds from the sale of the residential property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the disposed property was acquired, in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first property was acquired.",
+          "format": "date",
+          "example": "2018-04-06"
+         },
+         "acquisitionAmount": {
+          "type": "number",
+          "description": "The total amount paid to acquire the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "improvementCosts": {
+          "type": "number",
+          "description": "The total costs to improve the property. Only relates to costs that added value to the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "additionalCosts": {
+          "type": "number",
+          "description": "The total amount of additional costs when the property was acquired (Acquisition Fees) or disposed of (Disposal Fees). It may include fees for surveyors, estate agents and solicitors. If the costs were shared, enter only the amount of that particular owner's share. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "prfAmount": {
+          "type": "number",
+          "description": "The total amount of Private Residence Relief claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "otherReliefAmount": {
+          "type": "number",
+          "description": "The total amount of other reliefs claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromThisYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from other disposals in the current tax year that reduce the overall gain of this disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal.\n\nPossible values are: \n\n* **PRR**: Private Residence Relief where Letting Relief does not apply \n\n* **LET**: Private Residence Relief where Letting Relief applies\n\n* **GHO**: Gift Hold-Over Relief\n\n* **ROR**: Rollover Relief \n\n* **PRO**: Provisional Rollover Relief\n\n* **BAD**: Business Asset Disposal Relief \n\n* **NVC**: Negligible Value ",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\"]",
+           "enum": [
+            "PRR",
+            "LET",
+            "GHO",
+            "ROR",
+            "PRO",
+            "BAD",
+            "NVC",
+            "OTH"
+           ]
+          }
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "numberOfDisposals",
+         "disposalDate",
+         "completionDate",
+         "disposalProceeds",
+         "acquisitionDate",
+         "acquisitionAmount",
+         "gainsBeforeLosses"
+        ]
+       }
+      }
+     },
+     "required": [
+      "disposals"
+     ]
+    },
+    "example": {
+     "disposals": [
+      {
+       "numberOfDisposals": 3,
+       "customerReference": "ABC-2345",
+       "disposalDate": "2025-05-04",
+       "completionDate": "2025-05-08",
+       "disposalProceeds": 2345.67,
+       "acquisitionDate": "2021-03-22",
+       "acquisitionAmount": 2341.45,
+       "improvementCosts": 345.34,
+       "additionalCosts": 234.89,
+       "prfAmount": 67.9,
+       "otherReliefAmount": 123.89,
+       "gainsWithBadr": 123.64,
+       "gainsBeforeLosses": 123.43,
+       "lossesFromThisYear": 456.89,
+       "claimOrElectionCodes": [
+        "PRR",
+        "PRO"
+       ],
+       "amountOfNetGain": 567.9
+      },
+      {
+       "numberOfDisposals": 5,
+       "customerReference": "AB3456789012",
+       "disposalDate": "2025-05-05",
+       "completionDate": "2025-05-09",
+       "disposalProceeds": 234.32,
+       "acquisitionDate": "2021-02-21",
+       "acquisitionAmount": 345.23,
+       "improvementCosts": 456.23,
+       "additionalCosts": 234.34,
+       "prfAmount": 238.34,
+       "otherReliefAmount": 267.12,
+       "gainsWithBadr": 123.64,
+       "gainsBeforeLosses": 123.43,
+       "lossesFromThisYear": 361.89,
+       "claimOrElectionCodes": [
+        "GHO",
+        "OTH"
+       ],
+       "amountOfNetLoss": 345.89
+      }
+     ]
+    }
+   },
+   {
+    "title": "TY 2026-27 onwards [Test Only]",
+    "schema": {
+     "title": "TY 2026-27 onwards [Test Only]",
+     "type": "object",
+     "properties": {
+      "disposals": {
+       "type": "array",
+       "description": "An array of residential property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of property disposals submitted. The value must be an integer between 1 and 9999.",
+          "example": 199,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 9999
+         },
+         "customerReference": {
+          "type": "string",
+          "description": "The unique reference for a residential property disposal supplied by the customer. Must not be empty or contain only whitespace.",
+          "example": "CGTDISPOSAL01",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that contracts were exchanged between the owner and the recipient in the format `YYYY-MM-DD`. The date must fall within the specified taxYear. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last property was disposed of.",
+          "format": "date",
+          "example": "2022-02-04"
+         },
+         "completionDate": {
+          "type": "string",
+          "description": "The completion date of the sale or disposal of the property, in the format `YYYY-MM-DD`. The completion date must be within the specific tax year and not in the future. If the specified tax year has not ended, the completion date must be between 7th March and 5th April.",
+          "format": "date",
+          "example": "2022-03-08"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total disposal proceeds from the sale of the residential property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the disposed property was acquired, in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first property was acquired.",
+          "format": "date",
+          "example": "2018-04-06"
+         },
+         "acquisitionAmount": {
+          "type": "number",
+          "description": "The total amount paid to acquire the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "improvementCosts": {
+          "type": "number",
+          "description": "The total costs to improve the property. Only relates to costs that added value to the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "additionalCosts": {
+          "type": "number",
+          "description": "The total amount of additional costs when the property was acquired (Acquisition Fees) or disposed of (Disposal Fees). It may include fees for surveyors, estate agents and solicitors. If the costs were shared, enter only the amount of that particular owner's share. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "prfAmount": {
+          "type": "number",
+          "description": "The total amount of Private Residence Relief claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "otherReliefAmount": {
+          "type": "number",
+          "description": "The total amount of other reliefs claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromThisYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from other disposals in the current tax year that reduce the overall gain of this disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal.\n\nPossible values are: \n\n* **PRR**: Private Residence Relief where Letting Relief does not apply \n\n* **LET**: Private Residence Relief where Letting Relief applies\n\n* **GHO**: Gift Hold-Over Relief\n\n* **ROR**: Rollover Relief \n\n* **PRO**: Provisional Rollover Relief\n\n* **BAD**: Business Asset Disposal Relief \n\n* **NVC**: Negligible Value ",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\",\"INC\"]",
+           "enum": [
+            "INC",
+            "PRR",
+            "LET",
+            "GHO",
+            "ROR",
+            "PRO",
+            "BAD",
+            "NVC",
+            "OTH",
+            "INC"
+           ]
+          }
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "numberOfDisposals",
+         "disposalDate",
+         "completionDate",
+         "disposalProceeds",
+         "acquisitionDate",
+         "acquisitionAmount",
+         "gainsBeforeLosses"
+        ]
+       }
+      }
+     },
+     "required": [
+      "disposals"
+     ]
+    },
+    "example": {
+     "disposals": [
+      {
+       "numberOfDisposals": 3,
+       "customerReference": "ABC-2345",
+       "disposalDate": "2025-05-04",
+       "completionDate": "2025-05-08",
+       "disposalProceeds": 2345.67,
+       "acquisitionDate": "2021-03-22",
+       "acquisitionAmount": 2341.45,
+       "improvementCosts": 345.34,
+       "additionalCosts": 234.89,
+       "prfAmount": 67.9,
+       "otherReliefAmount": 123.89,
+       "gainsWithBadr": 123.64,
+       "gainsBeforeLosses": 123.43,
+       "lossesFromThisYear": 456.89,
+       "claimOrElectionCodes": [
+        "PRR",
+        "PRO"
+       ],
+       "amountOfNetGain": 567.9
+      },
+      {
+       "numberOfDisposals": 5,
+       "customerReference": "AB3456789012",
+       "disposalDate": "2025-05-05",
+       "completionDate": "2025-05-09",
+       "disposalProceeds": 234.32,
+       "acquisitionDate": "2021-02-21",
+       "acquisitionAmount": 345.23,
+       "improvementCosts": 456.23,
+       "additionalCosts": 234.34,
+       "prfAmount": 238.34,
+       "otherReliefAmount": 267.12,
+       "gainsWithBadr": 123.64,
+       "gainsBeforeLosses": 123.43,
+       "lossesFromThisYear": 361.89,
+       "claimOrElectionCodes": [
+        "GHO",
+        "OTH"
+       ],
+       "amountOfNetLoss": 345.89
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete a Capital Gains Tax (CGT) residential property disposal for a non payment for property disposal (non-PPD) data submission for a specified taxable entity ID and tax year.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-delete-delete-cgt-residential-property-disposals-non-ppd",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/disposals-income/residential-property/{nino}/{taxYear}",
+  "summary": "Delete CGT Residential Property Disposals (non-PPD)",
+  "bodies": []
+ },
+ {
+  "query": [
+   {
+    "name": "source",
+    "required": false,
+    "enum": [
+     "user",
+     "hmrc-held",
+     "latest"
+    ],
+    "description": "Specifies the source of data to be returned. If source is not provided, the latest submitted values will be returned. "
+   }
+  ],
+  "description": "This endpoint enables you to retrieve the residential property disposals subject to capital gains tax for payment for property disposal (PPD). This includes: - Disposals previously reported via the HMRC 'Report and Pay Capital Gains Tax on UK Property' - User submitted disposal overrides",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve. Information and data held by HMRC is not available in the sandbox environment. Providing \u2018source=hmrc-held\u2019 will result in the expected HTTP 404 (matching resource not fo"
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-get-retrieve-report-and-pay-capital-gains-tax-on-residential-property-overrides-ppd",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/disposals-income/residential-property/{nino}/{taxYear}/ppd",
+  "summary": "Retrieve 'Report and Pay Capital Gains Tax on Residential Property' Overrides (PPD)",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to override residential property disposal submissions previously submitted via HMRC for payment for property disposal (PPD) (using the 'Report and pay Capital Gains Tax on UK property' service) for a given National Insurance number and tax year. **This endpoint can only be used after the tax year has ended.**",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no disposals were found to override."
+   },
+   {
+    "value": "PPD_SUBMISSION_ID_NOT_FOUND",
+    "desc": "Simulates the scenario where a ppdSubmissionId used in the submission was not found."
+   },
+   {
+    "value": "INCORRECT_DISPOSAL_TYPE",
+    "desc": "Simulate the scenario where a ppdSubmissionId in the request is being used for the incorrect disposal type."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-put-create-and-amend-report-and-pay-capital-gains-tax-on-residential-property-overrides-ppd",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/disposals-income/residential-property/{nino}/{taxYear}/ppd",
+  "summary": "Create and Amend 'Report and Pay Capital Gains Tax on Residential Property' Overrides (PPD)",
+  "bodies": [
+   {
+    "title": "TY 2024-25 or before",
+    "schema": {
+     "title": "TY 2024-25 or before",
+     "type": "object",
+     "properties": {
+      "multiplePropertyDisposals": {
+       "type": "array",
+       "description": "Details about the property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ppdSubmissionId": {
+          "type": "string",
+          "description": "The reference number returned to the customer from the 'Report and pay Capital Gains Tax on UK property' service.",
+          "example": "Da2467289108",
+          "pattern": "^[A-Za-z0-9]{12}$"
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "ppdSubmissionId"
+        ]
+       }
+      },
+      "singlePropertyDisposals": {
+       "type": "array",
+       "description": "Details about the single property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ppdSubmissionId": {
+          "type": "string",
+          "description": "The reference number returned to the customer from the 'Report and pay Capital Gains Tax on UK property' service.",
+          "example": "Da2467289108",
+          "pattern": "^[A-Za-z0-9]{12}$"
+         },
+         "completionDate": {
+          "type": "string",
+          "description": "The completion date of the sale or disposal of the property, in the format `YYYY-MM-DD`.",
+          "format": "date",
+          "example": "2022-03-08"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total disposal proceeds from the sale of the residential property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the disposed property was acquired, in the format `YYYY-MM-DD`.",
+          "format": "date",
+          "example": "2020-04-06"
+         },
+         "acquisitionAmount": {
+          "type": "number",
+          "description": "The total amount paid to acquire the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "improvementCosts": {
+          "type": "number",
+          "description": "The total costs to improve the property. Only relates to costs that added value to the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "additionalCosts": {
+          "type": "number",
+          "description": "The total amount of additional costs when the property was acquired (Acquisition Fees) or disposed of (Disposal Fees). It may include fees for surveyors, estate agents and solicitors. If the costs were shared, enter only the amount of that particular owner's share.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "prfAmount": {
+          "type": "number",
+          "description": "The total amount of Private Residence Relief claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "otherReliefAmount": {
+          "type": "number",
+          "description": "The total amount of other reliefs claimed.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromThisYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from other disposals in the current tax year that reduce the overall gain of this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromPreviousYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from disposals in previous tax years that reduce the overall gain of this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "ppdSubmissionId",
+         "completionDate",
+         "disposalProceeds",
+         "acquisitionAmount",
+         "improvementCosts",
+         "additionalCosts",
+         "prfAmount",
+         "otherReliefAmount"
+        ]
+       }
+      }
+     }
+    },
+    "example": {
+     "multiplePropertyDisposals": [
+      {
+       "ppdSubmissionId": "AB0000000092",
+       "amountOfNetGain": 1234.78
+      },
+      {
+       "ppdSubmissionId": "AB0000000098",
+       "amountOfNetLoss": 134.99
+      }
+     ],
+     "singlePropertyDisposals": [
+      {
+       "ppdSubmissionId": "AB0000000099",
+       "completionDate": "2020-02-28",
+       "disposalProceeds": 454.24,
+       "acquisitionDate": "2020-03-29",
+       "acquisitionAmount": 3434.45,
+       "improvementCosts": 233.45,
+       "additionalCosts": 423.34,
+       "prfAmount": 2324.67,
+       "otherReliefAmount": 3434.23,
+       "lossesFromThisYear": 436.23,
+       "lossesFromPreviousYear": 234.23,
+       "amountOfNetGain": 4567.89
+      },
+      {
+       "ppdSubmissionId": "AB0000000091",
+       "completionDate": "2020-02-28",
+       "disposalProceeds": 454.24,
+       "acquisitionDate": "2020-03-29",
+       "acquisitionAmount": 3434.45,
+       "improvementCosts": 233.45,
+       "additionalCosts": 423.34,
+       "prfAmount": 2324.67,
+       "otherReliefAmount": 3434.23,
+       "lossesFromThisYear": 436.23,
+       "lossesFromPreviousYear": 234.23,
+       "amountOfNetLoss": 4567.89
+      }
+     ]
+    }
+   },
+   {
+    "title": "TY 2025-26 onwards",
+    "schema": {
+     "title": "TY 2025-26 onwards",
+     "type": "object",
+     "properties": {
+      "multiplePropertyDisposals": {
+       "type": "array",
+       "description": "Details about the property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ppdSubmissionId": {
+          "type": "string",
+          "description": "The reference number returned to the customer from the 'Report and pay Capital Gains Tax on UK property' service.",
+          "example": "Da2467289108",
+          "pattern": "^[A-Za-z0-9]{12}$"
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithInv": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Investor's Relief (INV) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "ppdSubmissionId"
+        ]
+       }
+      },
+      "singlePropertyDisposals": {
+       "type": "array",
+       "description": "Details about the single property disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ppdSubmissionId": {
+          "type": "string",
+          "description": "The reference number returned to the customer from the 'Report and pay Capital Gains Tax on UK property' service.",
+          "example": "Da2467289108",
+          "pattern": "^[A-Za-z0-9]{12}$"
+         },
+         "completionDate": {
+          "type": "string",
+          "description": "The completion date of the sale or disposal of the property, in the format `YYYY-MM-DD`.",
+          "format": "date",
+          "example": "2022-03-08"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total disposal proceeds from the sale of the residential property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the disposed property was acquired, in the format `YYYY-MM-DD`.",
+          "format": "date",
+          "example": "2020-04-06"
+         },
+         "acquisitionAmount": {
+          "type": "number",
+          "description": "The total amount paid to acquire the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "improvementCosts": {
+          "type": "number",
+          "description": "The total costs to improve the property. Only relates to costs that added value to the property. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "additionalCosts": {
+          "type": "number",
+          "description": "The total amount of additional costs when the property was acquired (Acquisition Fees) or disposed of (Disposal Fees). It may include fees for surveyors, estate agents and solicitors. If the costs were shared, enter only the amount of that particular owner's share.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "prfAmount": {
+          "type": "number",
+          "description": "The total amount of Private Residence Relief claimed. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "otherReliefAmount": {
+          "type": "number",
+          "description": "The total amount of other reliefs claimed.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromThisYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from other disposals in the current tax year that reduce the overall gain of this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesFromPreviousYear": {
+          "type": "number",
+          "description": "The amount of Capital Gains Tax losses from disposals in previous tax years that reduce the overall gain of this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposals. Either gain or loss must be populated but not both. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithInv": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Investor's Relief (INV) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "ppdSubmissionId",
+         "completionDate",
+         "disposalProceeds",
+         "acquisitionDate",
+         "acquisitionAmount",
+         "improvementCosts",
+         "additionalCosts",
+         "prfAmount",
+         "otherReliefAmount"
+        ]
+       }
+      }
+     }
+    },
+    "example": {
+     "multiplePropertyDisposals": [
+      {
+       "ppdSubmissionId": "AB0000000092",
+       "amountOfNetGain": 1234.78,
+       "gainsWithBadr": 1999.99,
+       "gainsWithInv": 1999.99
+      },
+      {
+       "ppdSubmissionId": "AB0000000098",
+       "amountOfNetLoss": 134.99,
+       "gainsWithBadr": 1999.99,
+       "gainsWithInv": 1999.99
+      }
+     ],
+     "singlePropertyDisposals": [
+      {
+       "ppdSubmissionId": "AB0000000099",
+       "completionDate": "2020-02-28",
+       "disposalProceeds": 454.24,
+       "acquisitionDate": "2020-03-29",
+       "acquisitionAmount": 3434.45,
+       "improvementCosts": 233.45,
+       "additionalCosts": 423.34,
+       "prfAmount": 2324.67,
+       "otherReliefAmount": 3434.23,
+       "lossesFromThisYear": 436.23,
+       "lossesFromPreviousYear": 234.23,
+       "amountOfNetGain": 4567.89,
+       "gainsWithBadr": 1999.99,
+       "gainsWithInv": 1999.99
+      },
+      {
+       "ppdSubmissionId": "AB0000000091",
+       "completionDate": "2020-02-28",
+       "disposalProceeds": 454.24,
+       "acquisitionDate": "2020-03-29",
+       "acquisitionAmount": 3434.45,
+       "improvementCosts": 233.45,
+       "additionalCosts": 423.34,
+       "prfAmount": 2324.67,
+       "otherReliefAmount": 3434.23,
+       "lossesFromThisYear": 436.23,
+       "lossesFromPreviousYear": 234.23,
+       "amountOfNetLoss": 4567.89,
+       "gainsWithBadr": 1999.99,
+       "gainsWithInv": 1999.99
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete user submitted overrides for previously submitted disposals for payment for property disposal (PPD) reported via the HMRC 'Report and pay Capital Gains Tax on UK property' service.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no data is found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-delete-delete-report-and-pay-capital-gains-tax-on-residential-property-overrides-ppd",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/disposals-income/residential-property/{nino}/{taxYear}/ppd",
+  "summary": "Delete 'Report and Pay Capital Gains Tax on Residential Property' Overrides (PPD)",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to retrieve data on capital gains and disposals with the exception of residential property, for a given National Insurance number and tax year.",
+  "scenarios": [
+   {
+    "value": "LOSS",
+    "desc": "Simulates success response with loss."
+   },
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no disposals were found."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful retrieve."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-get-retrieve-other-capital-gains-and-disposals",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "GET",
+  "path": "/individuals/disposals-income/other-gains/{nino}/{taxYear}",
+  "summary": "Retrieve Other Capital Gains and Disposals",
+  "bodies": []
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to submit other capital gains and disposals with the exception of residential property, for a given National Insurance number and tax year.",
+  "scenarios": [
+   {
+    "value": "INVALID_DISPOSAL_DATE",
+    "desc": "Simulates a scenario where disposalDate is not within the specified tax year or later than today's date."
+   },
+   {
+    "value": "INVALID_ACQUISITION_DATE",
+    "desc": "Simulates a scenario where acquisitionDate is later than disposalDate."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful create or update."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-put-create-and-amend-other-capital-gains-and-disposals",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "PUT",
+  "path": "/individuals/disposals-income/other-gains/{nino}/{taxYear}",
+  "summary": "Create and Amend Other Capital Gains and Disposals",
+  "bodies": [
+   {
+    "title": "TY 2024-25 or before",
+    "schema": {
+     "title": "TY 2024-25 or before",
+     "type": "object",
+     "properties": {
+      "disposals": {
+       "type": "array",
+       "description": "An array of other Capital Gains disposals.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "assetType": {
+          "type": "string",
+          "description": "The type of asset being disposed of.",
+          "enum": [
+           "other-property",
+           "unlisted-shares",
+           "listed-shares",
+           "other-asset"
+          ]
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gain": {
+          "type": "number",
+          "description": "The total gain from the disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "loss": {
+          "type": "number",
+          "description": "The total loss from the disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal. Possible values are:\\\n`PRR` - Private Residence Relief where Letting Relief does not apply\\\n`LET` - Private Residence Relief where Letting Relief applies\\\n`GHO` - Gift Hold-Over Relief\\\n`ROR` - Rollover Relief\\\n`PRO` - Provisional Rollover Relief\\\n`ESH` - Employee Shares\\\n`NVC` - Negligible Value Claims\\\n`SIR` - Social Investment Tax Rel",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\"]"
+          }
+         },
+         "gainAfterRelief": {
+          "type": "number",
+          "description": "The total net gain after any reliefs have been applied. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossAfterRelief": {
+          "type": "number",
+          "description": "The total net loss after any reliefs have been applied. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 5000.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "assetType",
+         "assetDescription",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts"
+        ]
+       }
+      },
+      "nonStandardGains": {
+       "type": "object",
+       "description": "One of these fields must be provided: carriedInterestGain, attributedGains or otherGains",
+       "properties": {
+        "carriedInterestGain": {
+         "type": "number",
+         "description": "The total amount of all the carried interest gains. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "carriedInterestRttTaxPaid": {
+         "type": "number",
+         "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for all of the carried interest gains. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "attributedGains": {
+         "type": "number",
+         "description": "The total amount of all the attributed gains where personal losses cannot be set off. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "attributedGainsRttTaxPaid": {
+         "type": "number",
+         "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for all of the attributed interest gains. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "otherGains": {
+         "type": "number",
+         "description": "The total amount of any other asset type gains not reported elsewhere for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "otherGainsRttTaxPaid": {
+         "type": "number",
+         "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service on any other asset-type gains. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "losses": {
+       "type": "object",
+       "description": "Details Capital Gains Tax losses relating to other disposals and non-standard gains. One of these fields must be provided: broughtForwardLossesUsedInCurrentYear, setAgainstInYearGains, setAgainstInYearGeneralIncome or setAgainstEarlierYear",
+       "properties": {
+        "broughtForwardLossesUsedInCurrentYear": {
+         "type": "number",
+         "description": "The total amount of brought forward losses used for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstInYearGains": {
+         "type": "number",
+         "description": "The total amount of trading losses set against chargeable gains for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstInYearGeneralIncome": {
+         "type": "number",
+         "description": "The total amount of losses set against general income for the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstEarlierYear": {
+         "type": "number",
+         "description": "The total amount of losses set against general income for the tax year previous to the specified tax year. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 5000.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "adjustments": {
+       "type": "number",
+       "description": "The amount of included adjustments to reduce or increase the Capital Gains Tax payable. The value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+       "example": 5000.99,
+       "multipleOf": 0.01,
+       "minimum": -99999999999.99,
+       "maximum": 99999999999.99
+      }
+     }
+    },
+    "example": {
+     "disposals": [
+      {
+       "assetType": "other-property",
+       "assetDescription": "Property Sale",
+       "acquisitionDate": "2021-05-01",
+       "disposalDate": "2021-06-01",
+       "disposalProceeds": 1000.12,
+       "allowableCosts": 1000.12,
+       "gain": 1000.12,
+       "claimOrElectionCodes": [
+        "PRR"
+       ],
+       "gainAfterRelief": 1000.12,
+       "rttTaxPaid": 1000.12
+      }
+     ],
+     "nonStandardGains": {
+      "carriedInterestGain": 1000.12,
+      "carriedInterestRttTaxPaid": 1000.12,
+      "attributedGains": 1000.12,
+      "attributedGainsRttTaxPaid": 1000.12,
+      "otherGains": 1000.12,
+      "otherGainsRttTaxPaid": 1000.12
+     },
+     "losses": {
+      "broughtForwardLossesUsedInCurrentYear": 1000.12,
+      "setAgainstInYearGains": 1000.12,
+      "setAgainstInYearGeneralIncome": 1000.12,
+      "setAgainstEarlierYear": 1000.12
+     },
+     "adjustments": 1000.12
+    }
+   },
+   {
+    "title": "TY 2025-26",
+    "schema": {
+     "title": "TY 2025-26",
+     "type": "object",
+     "properties": {
+      "cryptoassets": {
+       "type": "array",
+       "description": "An array of cryptoassets entries.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of cryptoasset disposals submitted. The value must be an integer between 1 and 99999999999.",
+          "example": 1,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 99999999999
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "tokenName": {
+          "type": "string",
+          "description": "The name of the crypotasset token. Must not be empty or contain only whitespace.",
+          "example": "Name of token",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. \n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "losses": {
+          "type": "number",
+          "description": "The total allowable losses from the disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal. \n\nPossible values are: \n\n* **GHO** - Gift Hold-Over Relief\n\n* **ROR** - Rollover Relief\n\n* **PRO** - Provisional Rollover Relief\n\n* **NVC** - Negligible Value Claims\n\n* **OTH** - Other claims\n\n* **BAD** - Business Asset Disposal Relief",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\"]",
+           "enum": [
+            "GHO",
+            "ROR",
+            "PRO",
+            "NVC",
+            "OTH",
+            "BAD"
+           ]
+          }
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "numberOfDisposals",
+         "assetDescription",
+         "tokenName",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts",
+         "gainsBeforeLosses"
+        ]
+       }
+      },
+      "otherGains": {
+       "type": "array",
+       "description": "An array of other gains entries.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "assetType": {
+          "type": "string",
+          "description": "The type of asset being disposed of.",
+          "enum": [
+           "other-property",
+           "listed-shares",
+           "other-assets",
+           "non-uk-residential-property"
+          ]
+         },
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of gains disposals submitted. The value must be an integer between 1 and 99999999999.",
+          "example": 2,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 99999999999
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "companyName": {
+          "type": "string",
+          "description": "The name of the company. Must not be empty or contain only whitespace.",
+          "example": "Company One",
+          "pattern": "^.{0,160}$"
+         },
+         "companyRegistrationNumber": {
+          "type": "string",
+          "description": "The registration number of the company.",
+          "example": "11111111",
+          "pattern": "^(?:\\d{8}|[A-Za-z]{2}\\d{6})$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithInv": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Investor's Relief (INV) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. \n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "losses": {
+          "type": "number",
+          "description": "The total allowable losses from the disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "description": "The claim, election or notice codes related to the disposal. \n\nPossible values for listed shares are: \n\n* **GHO** - Gift Hold-Over Relief\n\n* **ROR** - Rollover Relief\n\n* **PRO** - Provisional Rollover Relief\n\n* **ESH** - Employee Shares\n\n* **NVC** - Negligible Value Claims\n\n* **OTH** - Other claims\n\n* **BAD** - Business Asset Disposal Relief\n\n* **INV** - Investors' Relief\n\n* **EOT** - Employee Own",
+          "anyOf": [
+           {
+            "type": "array",
+            "title": "For listed shares",
+            "items": {
+             "type": "string",
+             "example": "[\"BAD\",\"OTH\"]",
+             "enum": [
+              "GHO",
+              "ROR",
+              "PRO",
+              "ESH",
+              "NVC",
+              "OTH",
+              "BAD",
+              "INV",
+              "EOT"
+             ]
+            }
+           },
+           {
+            "type": "array",
+            "title": "For non-uk residential property",
+            "items": {
+             "type": "string",
+             "example": "[\"BAD\",\"OTH\"]",
+             "enum": [
+              "PRR",
+              "LET",
+              "GHO",
+              "ROR",
+              "PRO",
+              "ESH",
+              "NVC",
+              "OTH",
+              "BAD",
+              "EOT"
+             ]
+            }
+           },
+           {
+            "type": "array",
+            "title": "For other property and other assets",
+            "items": {
+             "type": "string",
+             "example": "[\"BAD\",\"OTH\"]",
+             "enum": [
+              "PRR",
+              "LET",
+              "GHO",
+              "ROR",
+              "PRO",
+              "ESH",
+              "NVC",
+              "OTH",
+              "BAD",
+              "INV",
+              "EOT"
+             ]
+            }
+           }
+          ]
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "assetType",
+         "numberOfDisposals",
+         "assetDescription",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts",
+         "gainsBeforeLosses"
+        ]
+       }
+      },
+      "unlistedShares": {
+       "type": "array",
+       "description": "An array of unlisted shares entries.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of unlisted shares disposals submitted. The value must be an integer between 1 and 99999999999.",
+          "example": 3,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 99999999999
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "companyName": {
+          "type": "string",
+          "description": "The name of the company. Must not be empty or contain only whitespace.",
+          "example": "Company One",
+          "pattern": "^.{0,160}$"
+         },
+         "companyRegistrationNumber": {
+          "type": "string",
+          "description": "The registration number of the company.",
+          "example": "11111111",
+          "pattern": "^(?:\\d{8}|[A-Za-z]{2}\\d{6})$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithInv": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Investor's Relief (INV) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. \n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "losses": {
+          "type": "number",
+          "description": "The total allowable losses from the disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal. \n\nPossible values are: \n\n* **GHO** - Gift Hold-Over Relief\n\n* **ROR** - Rollover Relief\n\n* **PRO** - Provisional Rollover Relief\n\n* **NVC** - Negligible Value Claims\n\n* **ESH** - Employee Shares\n\n* **OTH** - Other claims\n\n* **BAD** - Business Asset Disposal Relief\n\n* **INV** - Investors' Relief\n\n* **EOT** - Employee Ownership Trust",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\"]",
+           "enum": [
+            "GHO",
+            "ROR",
+            "PRO",
+            "NVC",
+            "ESH",
+            "OTH",
+            "BAD",
+            "INV",
+            "EOT"
+           ]
+          }
+         },
+         "gainsReportedOnRtt": {
+          "type": "number",
+          "description": "The gains from this disposal reported through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsExceedingLifetimeLimit": {
+          "type": "number",
+          "description": "The portion of gains exceeding the applicable lifetime relief limit.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsUnderSeis": {
+          "type": "number",
+          "description": "The gains eligible for Seed Enterprise Investment Scheme (SEIS) relief.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossUsedAgainstGeneralIncome": {
+          "type": "number",
+          "description": "The losses from this disposal applied against general income in the current tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "eisOrSeisReliefDueCurrentYear": {
+          "type": "number",
+          "description": "The Enterprise Investment Scheme (EIS) or Seed Enterprise Investment Scheme (SEIS) relief due for the current tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesUsedAgainstGeneralIncomePreviousYear": {
+          "type": "number",
+          "description": "The losses applied against general income from the previous tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "eisOrSeisReliefDuePreviousYear": {
+          "type": "number",
+          "description": "The Enterprise Investment Scheme (EIS) or Seed Enterprise Investment Scheme (SEIS) relief due from the previous tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "numberOfDisposals",
+         "assetDescription",
+         "companyName",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts",
+         "gainsBeforeLosses"
+        ]
+       }
+      },
+      "gainExcludedIndexedSecurities": {
+       "type": "object",
+       "description": "Object containing details of gains from excluded indexed securities.",
+       "properties": {
+        "gainsFromExcludedSecurities": {
+         "type": "number",
+         "description": "The gains arising from excluded indexed securities.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 199.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "qualifyingAssetHoldingCompany": {
+       "type": "object",
+       "description": "Object containing details of gains and losses from Qualifying Asset Holding Company (QAHC) disposals.",
+       "properties": {
+        "gainsFromQahcBeforeLosses": {
+         "type": "number",
+         "description": "The gains from QAHC disposals before deducting any losses.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "lossesFromQahc": {
+         "type": "number",
+         "description": "The losses arising from QAHC disposals.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "nonStandardGains": {
+       "description": "Object containing details of non-standard gains.",
+       "type": "object",
+       "properties": {
+        "attributedGains": {
+         "type": "number",
+         "description": "The total amount of all the attributed gains where personal losses cannot be set off.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "attributedGainsRttTaxPaid": {
+         "type": "number",
+         "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for all of the attributed interest gains.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "otherGains": {
+         "type": "number",
+         "description": "The total amount of any other asset type gains not reported elsewhere for the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "otherGainsRttTaxPaid": {
+         "type": "number",
+         "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service on any other asset-type gains.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "losses": {
+       "type": "object",
+       "description": "Object containing details of Capital Gains Tax losses relating to other disposals and non-standard gains.",
+       "properties": {
+        "broughtForwardLossesUsedInCurrentYear": {
+         "type": "number",
+         "description": "The total amount of brought forward losses used for the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstInYearGains": {
+         "type": "number",
+         "description": "The total amount of trading losses set against chargeable gains for the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstEarlierYear": {
+         "type": "number",
+         "description": "The total amount of losses set against general income for the tax year previous to the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "lossesToCarryForward": {
+         "type": "number",
+         "description": "The losses from this year to carry forward to future tax years.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "adjustments": {
+       "type": "object",
+       "description": "Object containing details of Capital Gains Tax adjustment amounts.",
+       "properties": {
+        "adjustmentAmount": {
+         "type": "number",
+         "description": "The amount of included adjustments to increase the Capital Gains Tax payable. [Test Only] Negative values are not supported in production.\n\nThe value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "lifetimeAllowance": {
+       "type": "object",
+       "description": "Object containing the total lifetime allowance of Business Asset Disposal Relief and Investors' Relief claimed to date.",
+       "properties": {
+        "lifetimeAllowanceBadr": {
+         "type": "number",
+         "description": "The lifetime allowance of Business Asset Disposal Relief (BADR) and Entrepreneurs' Relief claimed to date.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "lifetimeAllowanceInv": {
+         "type": "number",
+         "description": "The lifetime allowance of Investors' Relief (INV) claimed to date.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      }
+     }
+    },
+    "example": {
+     "cryptoassets": [
+      {
+       "numberOfDisposals": 1,
+       "assetDescription": "description string",
+       "tokenName": "Name of token",
+       "acquisitionDate": "2025-08-04",
+       "disposalDate": "2025-09-04",
+       "disposalProceeds": 99999999999.99,
+       "allowableCosts": 99999999999.99,
+       "gainsWithBadr": 99999999999.99,
+       "gainsBeforeLosses": 99999999999.99,
+       "losses": 99999999999.99,
+       "claimOrElectionCodes": [
+        "GHO"
+       ],
+       "amountOfNetGain": 99999999999.99,
+       "rttTaxPaid": 99999999999.99
+      }
+     ],
+     "otherGains": [
+      {
+       "assetType": "other-property",
+       "numberOfDisposals": 1,
+       "assetDescription": "example of this asset",
+       "companyName": "Bob the Builder",
+       "companyRegistrationNumber": "11111111",
+       "acquisitionDate": "2025-04-07",
+       "disposalDate": "2025-07-10",
+       "disposalProceeds": 99999999999.99,
+       "allowableCosts": 99999999999.99,
+       "gainsWithBadr": 99999999999.99,
+       "gainsWithInv": 99999999999.99,
+       "gainsBeforeLosses": 99999999999.99,
+       "losses": 99999999999.99,
+       "claimOrElectionCodes": [
+        "PRR"
+       ],
+       "amountOfNetGain": 99999999999.99,
+       "rttTaxPaid": 99999999999.99
+      }
+     ],
+     "unlistedShares": [
+      {
+       "numberOfDisposals": 1,
+       "assetDescription": "My asset",
+       "companyName": "Bob the Builder",
+       "companyRegistrationNumber": "11111111",
+       "acquisitionDate": "2025-04-10",
+       "disposalDate": "2025-04-12",
+       "disposalProceeds": 99999999999.99,
+       "allowableCosts": 99999999999.99,
+       "gainsWithBadr": 99999999999.99,
+       "gainsWithInv": 99999999999.99,
+       "gainsBeforeLosses": 99999999999.99,
+       "losses": 99999999999.99,
+       "claimOrElectionCodes": [
+        "GHO"
+       ],
+       "gainsReportedOnRtt": 99999999999.99,
+       "gainsExceedingLifetimeLimit": 99999999999.99,
+       "gainsUnderSeis": 99999999999.99,
+       "lossUsedAgainstGeneralIncome": 99999999999.99,
+       "eisOrSeisReliefDueCurrentYear": 99999999999.99,
+       "lossesUsedAgainstGeneralIncomePreviousYear": 99999999999.99,
+       "eisOrSeisReliefDuePreviousYear": 99999999999.99,
+       "rttTaxPaid": 99999999999.99
+      }
+     ],
+     "gainExcludedIndexedSecurities": {
+      "gainsFromExcludedSecurities": 99999999999.99
+     },
+     "qualifyingAssetHoldingCompany": {
+      "gainsFromQahcBeforeLosses": 99999999999.99,
+      "lossesFromQahc": 99999999999.99
+     },
+     "nonStandardGains": {
+      "attributedGains": 99999999999.99,
+      "attributedGainsRttTaxPaid": 99999999999.99,
+      "otherGains": 99999999999.99,
+      "otherGainsRttTaxPaid": 99999999999.99
+     },
+     "losses": {
+      "broughtForwardLossesUsedInCurrentYear": 99999999999.99,
+      "setAgainstInYearGains": 99999999999.99,
+      "setAgainstEarlierYear": 99999999999.99,
+      "lossesToCarryForward": 99999999999.99
+     },
+     "adjustments": {
+      "adjustmentAmount": -99999999999.99
+     },
+     "lifetimeAllowance": {
+      "lifetimeAllowanceBadr": 99999999999.99,
+      "lifetimeAllowanceInv": 99999999999.99
+     }
+    }
+   },
+   {
+    "title": "TY 2026-27 onwards [Test Only]",
+    "schema": {
+     "title": "TY 2026-27 onwards [Test Only]",
+     "type": "object",
+     "properties": {
+      "cryptoassets": {
+       "type": "array",
+       "description": "An array of cryptoassets entries.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of cryptoasset disposals submitted. The value must be an integer between 1 and 99999999999.",
+          "example": 1,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 99999999999
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "tokenName": {
+          "type": "string",
+          "description": "The name of the crypotasset token. Must not be empty or contain only whitespace.",
+          "example": "Name of token",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. \n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "losses": {
+          "type": "number",
+          "description": "The total allowable losses from the disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal. \n\nPossible values are: \n\n* **GHO** - Gift Hold-Over Relief\n\n* **ROR** - Rollover Relief\n\n* **PRO** - Provisional Rollover Relief\n\n* **NVC** - Negligible Value Claims\n\n* **OTH** - Other claims\n\n* **BAD** - Business Asset Disposal Relief\n\n* **INC** - Incorporation Relief",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\",\"INC\"]",
+           "enum": [
+            "GHO",
+            "ROR",
+            "PRO",
+            "NVC",
+            "OTH",
+            "BAD",
+            "INC"
+           ]
+          }
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "numberOfDisposals",
+         "assetDescription",
+         "tokenName",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts",
+         "gainsBeforeLosses"
+        ]
+       }
+      },
+      "otherGains": {
+       "type": "array",
+       "description": "An array of other gains entries.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "assetType": {
+          "type": "string",
+          "description": "The type of asset being disposed of.",
+          "enum": [
+           "other-property",
+           "listed-shares",
+           "other-assets",
+           "non-uk-residential-property"
+          ]
+         },
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of gains disposals submitted. The value must be an integer between 1 and 99999999999.",
+          "example": 2,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 99999999999
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "companyName": {
+          "type": "string",
+          "description": "The name of the company. Must not be empty or contain only whitespace.",
+          "example": "Company One",
+          "pattern": "^.{0,160}$"
+         },
+         "companyRegistrationNumber": {
+          "type": "string",
+          "description": "The registration number of the company.",
+          "example": "11111111",
+          "pattern": "^(?:\\d{8}|[A-Za-z]{2}\\d{6})$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithInv": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Investor's Relief (INV) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. \n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "losses": {
+          "type": "number",
+          "description": "The total allowable losses from the disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "description": "The claim, election or notice codes related to the disposal. \n\nPossible values for listed shares are: \n\n* **GHO** - Gift Hold-Over Relief\n\n* **ROR** - Rollover Relief\n\n* **PRO** - Provisional Rollover Relief\n\n* **ESH** - Employee Shares\n\n* **NVC** - Negligible Value Claims\n\n* **OTH** - Other claims\n\n* **BAD** - Business Asset Disposal Relief\n\n* **INV** - Investors' Relief\n\n* **EOT** - Employee Own",
+          "anyOf": [
+           {
+            "type": "array",
+            "title": "For listed shares",
+            "items": {
+             "type": "string",
+             "example": "[\"BAD\",\"OTH\",\"INC\"]",
+             "enum": [
+              "GHO",
+              "ROR",
+              "PRO",
+              "ESH",
+              "NVC",
+              "OTH",
+              "BAD",
+              "INV",
+              "EOT",
+              "INC"
+             ]
+            }
+           },
+           {
+            "type": "array",
+            "title": "For non-uk residential property",
+            "items": {
+             "type": "string",
+             "example": "[\"BAD\",\"OTH\",\"INC\"]",
+             "enum": [
+              "PRR",
+              "LET",
+              "GHO",
+              "ROR",
+              "PRO",
+              "ESH",
+              "NVC",
+              "OTH",
+              "BAD",
+              "EOT",
+              "INC"
+             ]
+            }
+           },
+           {
+            "type": "array",
+            "title": "For other property and other assets",
+            "items": {
+             "type": "string",
+             "example": "[\"BAD\",\"OTH\",\"INC\"]",
+             "enum": [
+              "PRR",
+              "LET",
+              "GHO",
+              "ROR",
+              "PRO",
+              "ESH",
+              "NVC",
+              "OTH",
+              "BAD",
+              "INV",
+              "EOT",
+              "INC"
+             ]
+            }
+           }
+          ]
+         },
+         "amountOfNetGain": {
+          "type": "number",
+          "description": "The total amount of net gain from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "amountOfNetLoss": {
+          "type": "number",
+          "description": "The total amount of net loss from the disposal. Either gain or loss must be populated but not both.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "assetType",
+         "numberOfDisposals",
+         "assetDescription",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts",
+         "gainsBeforeLosses"
+        ]
+       }
+      },
+      "unlistedShares": {
+       "type": "array",
+       "description": "An array of unlisted shares entries.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "numberOfDisposals": {
+          "type": "integer",
+          "description": "The total number of unlisted shares disposals submitted. The value must be an integer between 1 and 99999999999.",
+          "example": 3,
+          "multipleOf": 1,
+          "minimum": 1,
+          "maximum": 99999999999
+         },
+         "assetDescription": {
+          "type": "string",
+          "description": "A description of the asset being disposed of. Must not be empty or contain only whitespace.",
+          "example": "Shares",
+          "pattern": "^[0-9a-zA-Z{\u00c0-\u02ff\u2019}\\- _&`():.'^]{1,90}$"
+         },
+         "companyName": {
+          "type": "string",
+          "description": "The name of the company. Must not be empty or contain only whitespace.",
+          "example": "Company One",
+          "pattern": "^.{0,160}$"
+         },
+         "companyRegistrationNumber": {
+          "type": "string",
+          "description": "The registration number of the company.",
+          "example": "11111111",
+          "pattern": "^(?:\\d{8}|[A-Za-z]{2}\\d{6})$"
+         },
+         "acquisitionDate": {
+          "type": "string",
+          "description": "The date the asset was acquired in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the first asset was acquired.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalDate": {
+          "type": "string",
+          "description": "The date that the asset was disposed of in the format `YYYY-MM-DD`. For brokers' schedules where gains from several disposals are entered as one, this should be the date on which the last asset was disposed of.",
+          "format": "date",
+          "example": "2022-03-04"
+         },
+         "disposalProceeds": {
+          "type": "number",
+          "description": "The total proceeds from the disposal of the asset.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "allowableCosts": {
+          "type": "number",
+          "description": "The total amount of allowable costs that can be deducted from the disposal proceeds.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithBadr": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Business Asset Disposal Relief (BADR) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsWithInv": {
+          "type": "number",
+          "description": "The total amount of gains eligible for Investor's Relief (INV) before losses have been deducted.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsBeforeLosses": {
+          "type": "number",
+          "description": "The total amount of gains before losses have been deducted. \n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "losses": {
+          "type": "number",
+          "description": "The total allowable losses from the disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "claimOrElectionCodes": {
+          "type": "array",
+          "description": "The claim, election or notice codes related to the disposal. \n\nPossible values are: \n\n* **GHO** - Gift Hold-Over Relief\n\n* **ROR** - Rollover Relief\n\n* **PRO** - Provisional Rollover Relief\n\n* **NVC** - Negligible Value Claims\n\n* **ESH** - Employee Shares\n\n* **OTH** - Other claims\n\n* **BAD** - Business Asset Disposal Relief\n\n* **INV** - Investors' Relief\n\n* **EOT** - Employee Ownership Trust\n\n* **",
+          "items": {
+           "type": "string",
+           "example": "[\"BAD\",\"OTH\",\"INC\"]",
+           "enum": [
+            "GHO",
+            "ROR",
+            "PRO",
+            "NVC",
+            "ESH",
+            "OTH",
+            "BAD",
+            "INV",
+            "EOT",
+            "INC"
+           ]
+          }
+         },
+         "gainsReportedOnRtt": {
+          "type": "number",
+          "description": "The gains from this disposal reported through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsExceedingLifetimeLimit": {
+          "type": "number",
+          "description": "The portion of gains exceeding the applicable lifetime relief limit.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "gainsUnderSeis": {
+          "type": "number",
+          "description": "The gains eligible for Seed Enterprise Investment Scheme (SEIS) relief.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossUsedAgainstGeneralIncome": {
+          "type": "number",
+          "description": "The losses from this disposal applied against general income in the current tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "eisOrSeisReliefDueCurrentYear": {
+          "type": "number",
+          "description": "The Enterprise Investment Scheme (EIS) or Seed Enterprise Investment Scheme (SEIS) relief due for the current tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "lossesUsedAgainstGeneralIncomePreviousYear": {
+          "type": "number",
+          "description": "The losses applied against general income from the previous tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "eisOrSeisReliefDuePreviousYear": {
+          "type": "number",
+          "description": "The Enterprise Investment Scheme (EIS) or Seed Enterprise Investment Scheme (SEIS) relief due from the previous tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         },
+         "rttTaxPaid": {
+          "type": "number",
+          "description": "The total amount of tax paid through the Capital Gains Tax Real Time Transactions service for this disposal.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+          "example": 1999.99,
+          "multipleOf": 0.01,
+          "minimum": 0,
+          "maximum": 99999999999.99
+         }
+        },
+        "required": [
+         "numberOfDisposals",
+         "assetDescription",
+         "companyName",
+         "acquisitionDate",
+         "disposalDate",
+         "disposalProceeds",
+         "allowableCosts",
+         "gainsBeforeLosses"
+        ]
+       }
+      },
+      "gainExcludedIndexedSecurities": {
+       "type": "object",
+       "description": "Object containing details of gains from excluded indexed securities.",
+       "properties": {
+        "gainsFromExcludedSecurities": {
+         "type": "number",
+         "description": "The gains arising from excluded indexed securities.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 199.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "qualifyingAssetHoldingCompany": {
+       "type": "object",
+       "description": "Object containing details of gains and losses from Qualifying Asset Holding Company (QAHC) disposals.",
+       "properties": {
+        "gainsFromQahcBeforeLosses": {
+         "type": "number",
+         "description": "The gains from QAHC disposals before deducting any losses.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "lossesFromQahc": {
+         "type": "number",
+         "description": "The losses arising from QAHC disposals.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "losses": {
+       "type": "object",
+       "description": "Object containing details of Capital Gains Tax losses relating to other disposals and non-standard gains.",
+       "properties": {
+        "broughtForwardLossesUsedInCurrentYear": {
+         "type": "number",
+         "description": "The total amount of brought forward losses used for the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstInYearGains": {
+         "type": "number",
+         "description": "The total amount of trading losses set against chargeable gains for the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "setAgainstEarlierYear": {
+         "type": "number",
+         "description": "The total amount of losses set against general income for the tax year previous to the specified tax year.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "lossesToCarryForward": {
+         "type": "number",
+         "description": "The losses from this year to carry forward to future tax years.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "adjustments": {
+       "type": "object",
+       "description": "Object containing details of Capital Gains Tax adjustment amounts.",
+       "properties": {
+        "adjustmentAmount": {
+         "type": "number",
+         "description": "The amount of included adjustments to increase the Capital Gains Tax payable.\n\nThe value must be between -99999999999.99 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": -99999999999.99,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "lifetimeAllowance": {
+       "type": "object",
+       "description": "Object containing the total lifetime allowance of Business Asset Disposal Relief and Investors' Relief claimed to date.",
+       "properties": {
+        "lifetimeAllowanceBadr": {
+         "type": "number",
+         "description": "The lifetime allowance of Business Asset Disposal Relief (BADR) and Entrepreneurs' Relief claimed to date.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        },
+        "lifetimeAllowanceInv": {
+         "type": "number",
+         "description": "The lifetime allowance of Investors' Relief (INV) claimed to date.\n\nThe value must be between 0 and 99999999999.99 up to 2 decimal places.",
+         "example": 1999.99,
+         "multipleOf": 0.01,
+         "minimum": 0,
+         "maximum": 99999999999.99
+        }
+       }
+      },
+      "supplementaryInformation": {
+       "type": "string",
+       "description": "[Test only] Additional information relating to Capital Gains Tax (CGT), including justifications for relief codes. Must not be empty or contain only whitespace.",
+       "example": "Additional information relating to the disposal of an asset and the justification for the relief code applied.",
+       "pattern": "^[A-Za-z0-9 &'\"()*,\\-./@\u00a3]{1,20480}$"
+      }
+     }
+    },
+    "example": {
+     "cryptoassets": [
+      {
+       "numberOfDisposals": 1,
+       "assetDescription": "description string",
+       "tokenName": "Name of token",
+       "acquisitionDate": "2026-05-04",
+       "disposalDate": "2026-06-04",
+       "disposalProceeds": 99999999999.99,
+       "allowableCosts": 99999999999.99,
+       "gainsWithBadr": 99999999999.99,
+       "gainsBeforeLosses": 99999999999.99,
+       "losses": 99999999999.99,
+       "claimOrElectionCodes": [
+        "GHO",
+        "INC"
+       ],
+       "amountOfNetGain": 99999999999.99,
+       "rttTaxPaid": 99999999999.99
+      }
+     ],
+     "otherGains": [
+      {
+       "assetType": "other-property",
+       "numberOfDisposals": 1,
+       "assetDescription": "example of this asset",
+       "companyName": "Bob the Builder",
+       "companyRegistrationNumber": "11111111",
+       "acquisitionDate": "2026-04-07",
+       "disposalDate": "2026-07-10",
+       "disposalProceeds": 99999999999.99,
+       "allowableCosts": 99999999999.99,
+       "gainsWithBadr": 99999999999.99,
+       "gainsWithInv": 99999999999.99,
+       "gainsBeforeLosses": 99999999999.99,
+       "losses": 99999999999.99,
+       "claimOrElectionCodes": [
+        "PRR",
+        "INC"
+       ],
+       "amountOfNetGain": 99999999999.99,
+       "rttTaxPaid": 99999999999.99
+      }
+     ],
+     "unlistedShares": [
+      {
+       "numberOfDisposals": 1,
+       "assetDescription": "My asset",
+       "companyName": "Bob the Builder",
+       "companyRegistrationNumber": "11111111",
+       "acquisitionDate": "2026-04-10",
+       "disposalDate": "2026-04-12",
+       "disposalProceeds": 99999999999.99,
+       "allowableCosts": 99999999999.99,
+       "gainsWithBadr": 99999999999.99,
+       "gainsWithInv": 99999999999.99,
+       "gainsBeforeLosses": 99999999999.99,
+       "losses": 99999999999.99,
+       "claimOrElectionCodes": [
+        "GHO",
+        "INC"
+       ],
+       "gainsReportedOnRtt": 99999999999.99,
+       "gainsExceedingLifetimeLimit": 99999999999.99,
+       "gainsUnderSeis": 99999999999.99,
+       "lossUsedAgainstGeneralIncome": 99999999999.99,
+       "eisOrSeisReliefDueCurrentYear": 99999999999.99,
+       "lossesUsedAgainstGeneralIncomePreviousYear": 99999999999.99,
+       "eisOrSeisReliefDuePreviousYear": 99999999999.99,
+       "rttTaxPaid": 99999999999.99
+      }
+     ],
+     "gainExcludedIndexedSecurities": {
+      "gainsFromExcludedSecurities": 99999999999.99
+     },
+     "qualifyingAssetHoldingCompany": {
+      "gainsFromQahcBeforeLosses": 99999999999.99,
+      "lossesFromQahc": 99999999999.99
+     },
+     "losses": {
+      "broughtForwardLossesUsedInCurrentYear": 99999999999.99,
+      "setAgainstInYearGains": 99999999999.99,
+      "setAgainstEarlierYear": 99999999999.99,
+      "lossesToCarryForward": 99999999999.99
+     },
+     "adjustments": {
+      "adjustmentAmount": -99999999999.99
+     },
+     "lifetimeAllowance": {
+      "lifetimeAllowanceBadr": 99999999999.99,
+      "lifetimeAllowanceInv": 99999999999.99
+     },
+     "supplementaryInformation": "Additional information relating to the disposal of an asset and the justification for the relief code applied."
+    }
+   }
+  ]
+ },
+ {
+  "query": [],
+  "description": "This endpoint enables you to delete an \"other disposals & gains\" data submission for a given National Insurance number and tax year.",
+  "scenarios": [
+   {
+    "value": "NOT_FOUND",
+    "desc": "Simulates the scenario where no disposals were found."
+   },
+   {
+    "value": "OUTSIDE_AMENDMENT_WINDOW",
+    "desc": "Simulates the scenario where request cannot be completed as it is outside the amendment window."
+   },
+   {
+    "value": "STATEFUL",
+    "desc": "Performs a stateful delete."
+   },
+   {
+    "value": "REQUEST_CANNOT_BE_FULFILLED",
+    "desc": "Simulates the scenario where the request cannot be fulfilled for various reasons other than the ones triggering other errors."
+   }
+  ],
+  "scenarioRequired": false,
+  "id": "individuals-capital-gains-income-delete-delete-other-capital-gains-and-disposals",
+  "apiKey": "individuals-capital-gains-income-api",
+  "api": "Individuals Capital Gains Income",
+  "version": "3.0",
+  "method": "DELETE",
+  "path": "/individuals/disposals-income/other-gains/{nino}/{taxYear}",
+  "summary": "Delete Other Capital Gains and Disposals",
+  "bodies": []
  }
 ]
