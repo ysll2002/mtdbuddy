@@ -5,7 +5,7 @@
 **最后更新：2026-12-30（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-30，增长 agent）
-- **第一笔真实申报成功**：12-30 06:36，12-26 被拒的同一位用户，期末前 6 天提交，HMRC 204，该期 Fulfilled。`sa_filings` 第一次有 1 行。第 7 到 9 天提交行不行还没人试过。
+- **第一笔真实申报成功**：12-30 06:36，12-26 被拒的同一位用户，期末前 6 天提交，HMRC 204，该期 Fulfilled。`sa_filings` 第一次有 1 行。第 7 到 9 天提交行不行还没人试过。⚠️ 12-26 被拒的两次发给了**另一个生意**（HMRC 没给它申报期），12-30 成功的是有申报期的那个，所以「第 10 天被拒」不一定是天数的原因。M-4、P-1 草稿用了这个说法，发之前要改。
 - **Production = main `8ddff6b`**（PR #271 发布 #270：年终「资本利得」表单；#272 同步回 staging；无迁移 / env 改动；冒烟通过）。**用户还不能用**：production 权限开关挡着，等 HMRC 加 Individuals Capital Gains Income 3.0。9 个接口 sandbox 全 2xx（证据 `hmrc/2026-12-capital-gains/`）。批准后：① `HMRC_PRODUCTION_EOY_APIS` 加 `individuals-capital-gains-income-api`；② 当天改 /mtd-capital-gains、pricing、llms.txt 的旧说法；③ 告诉问过的那位用户。2026-27 的格式 HMRC 标着 Test Only，要 HMRC 在 production 开放后才能报。
 - 之前：main `14ccada`（PR #268 发布 #267；#269 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。
 - 目标：近 30 天真实注册 **16**，计划线 40 → 🔴 40%；收入 £0 → 🟡。近 7 天新访客 83（直接 75、Bing 4、Google 3、Yahoo 1；前 7 天 136）、注册 3、连 HMRC 2、申报成功 1。真实事务所 0。预算已花 £0。
