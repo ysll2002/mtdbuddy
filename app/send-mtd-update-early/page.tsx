@@ -87,7 +87,7 @@ export default function SendEarlyPage() {
           <h2 className="mt-12 mb-3" style={{ fontFamily: display, fontSize: '1.5rem', fontWeight: 700 }}>If HMRC says it is too early</h2>
           <p style={{ color: '#4A4035', lineHeight: 1.7 }}>
             Software may show the error <strong>&ldquo;Cannot submit data more than 10 days before end of Period&rdquo;</strong> (RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED). Nothing has been filed and there is no penalty.
-            GOV.UK does not say how the 10 days are counted. On 26 December 2026, exactly 10 days before a period ending 5 January, we saw HMRC refuse an update, so the table starts one day later.
+            GOV.UK does not say how the 10 days are counted, so the table starts one day later to be safe.
             If you get the error, try again the next day, or wait until the period has ended.
           </p>
           <p className="mt-3" style={{ color: '#4A4035', lineHeight: 1.7 }}>

@@ -89,6 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // about the quarterly updates and the first-year penalty concession, and
     // the concession itself runs out on 6 April 2027.
     { url: `${base}/mtd-quarterly-update-deadlines`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/ai-assistants`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/send-mtd-update-early`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/tools/mtd-client-letter`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/mileage-allowance-calculator`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },

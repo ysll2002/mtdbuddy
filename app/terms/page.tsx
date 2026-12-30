@@ -29,10 +29,17 @@ export default function Terms() {
           Terms of Service
         </h1>
         <p style={{ color: '#6B6256', fontSize: '0.875rem', marginBottom: '3rem' }}>
-          Last updated: 15 December 2026 &nbsp;·&nbsp; Effective: 15 December 2026
+          Last updated: 30 December 2026
         </p>
 
         <div style={{ color: '#4A4035', lineHeight: 1.8 }} className="space-y-10">
+
+          <Callout type="warning">
+            <strong>You are responsible for your own tax.</strong> Any problem with your tax or with what you file is your responsibility, not the responsibility of MTD Buddy or Finance Panda Limited. Sections 5 and 11 explain this in full. Please read them before you file.
+          </Callout>
+          <P>
+            If you created your account before 30 December 2026, the changes to sections 5 and 11 apply to you 14 days after we email you about them. If you create an account on or after that date, they apply from the start.
+          </P>
 
           {/* 1 */}
           <section>
@@ -51,7 +58,7 @@ export default function Terms() {
             <P>
               MTD Buddy is a software platform that helps UK-based sole traders, freelancers, and contractors to:
             </P>
-            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="space-y-1">
+            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="list-disc space-y-1">
               <li>Keep income and expense records, entered by hand or imported from CSV statements downloaded from their bank</li>
               <li>Categorise expenses using AI-assisted tools</li>
               <li>Connect to HMRC via Government Gateway OAuth</li>
@@ -67,7 +74,7 @@ export default function Terms() {
           <section>
             <H2>3. Eligibility</H2>
             <P>To use MTD Buddy you must:</P>
-            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="space-y-1">
+            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="list-disc space-y-1">
               <li>Be at least 16 years old</li>
               <li>Be a UK resident or have UK tax obligations</li>
               <li>Be registered for Self Assessment with HMRC</li>
@@ -88,17 +95,37 @@ export default function Terms() {
 
           {/* 5 */}
           <section>
-            <H2>5. Your Responsibilities</H2>
+            <H2>5. Your Tax Is Your Responsibility</H2>
+            <P>
+              MTD Buddy is software. You use it to file your own tax. We do not prepare, check or approve your figures, and we are not your accountant, tax adviser or tax agent. Your tax affairs are between you and HMRC. Finance Panda Limited and MTD Buddy are not a party to them.
+            </P>
             <P>You agree that you are solely responsible for:</P>
-            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="space-y-1">
+            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="list-disc space-y-1">
               <li>The accuracy and completeness of all financial data you provide or that is imported on your behalf</li>
-              <li>Reviewing your tax return carefully before authorising submission to HMRC</li>
+              <li>Checking every quarterly update, tax return and VAT return before you send it to HMRC</li>
               <li>Ensuring you meet all HMRC filing deadlines and payment obligations</li>
               <li>Maintaining appropriate records in accordance with HMRC requirements (generally 6 years)</li>
-              <li>Any tax, penalties, interest, or surcharges arising from errors in the information you provide</li>
+              <li>Paying your tax, and any penalties, interest or surcharges HMRC charges you</li>
+              <li>Correcting anything you sent to HMRC that turns out to be wrong</li>
             </ul>
+            <P>
+              <strong>Any problem with your tax filing is your responsibility. MTD Buddy and Finance Panda Limited accept no responsibility or liability for it.</strong> This includes:
+            </P>
+            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="list-disc space-y-1">
+              <li>Figures that are wrong, missing or in the wrong category, including categories suggested by our AI tools that you accepted</li>
+              <li>Updates, returns or payments that are late, missed, sent twice or sent for the wrong period</li>
+              <li>Income, gains, reliefs or allowances that you did not report or claimed by mistake</li>
+              <li>HMRC rejecting a submission, opening an enquiry, changing your tax bill or charging you</li>
+              <li>Decisions you make based on our calculators, articles, reminders or tools used through an AI assistant</li>
+            </ul>
+            <P>
+              If you file for clients as an agent, you are responsible to your clients and to HMRC for everything you send for them, on the same terms.
+            </P>
+            <P>
+              This section applies as far as the law allows. It does not take away any legal right you have as a consumer that cannot be excluded, for example where a fault in our software causes you a loss.
+            </P>
             <Callout type="warning">
-              Once you instruct us to submit your return to HMRC, it is treated as your submission. Ensure all figures are correct before confirming.
+              When you confirm a submission, it is your submission to HMRC, not ours. Make sure every figure is correct first. If you are not sure, ask a qualified accountant before you send it.
             </Callout>
           </section>
 
@@ -150,7 +177,7 @@ export default function Terms() {
           <section>
             <H2>9. Acceptable Use</H2>
             <P>You agree not to:</P>
-            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="space-y-1">
+            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="list-disc space-y-1">
               <li>Use the Service for any unlawful purpose, including tax fraud or money laundering</li>
               <li>Attempt to gain unauthorised access to any part of the Service or another user's account</li>
               <li>Submit knowingly false or misleading information to HMRC via our platform</li>
@@ -179,14 +206,14 @@ export default function Terms() {
             <P>
               To the fullest extent permitted by UK law:
             </P>
-            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="space-y-1">
+            <ul style={{ paddingLeft: '1.5rem', marginBottom: '0.75rem' }} className="list-disc space-y-1">
               <li>The Service is provided "as is" without warranties of any kind, express or implied</li>
-              <li>We are not liable for any HMRC penalties, interest, or surcharges arising from data you provided</li>
+              <li>MTD Buddy and Finance Panda Limited are not liable for any tax, penalties, interest, surcharges, enquiry or other problem arising from your tax affairs or anything you file, as set out in section 5</li>
               <li>We are not liable for any indirect, incidental, or consequential loss</li>
               <li>Our total aggregate liability to you shall not exceed £100. The Service is supplied free of charge, so a cap set at "the fees you have paid" would be a cap of nil; this is a stated figure instead</li>
             </ul>
             <P>
-              Nothing in these Terms excludes liability for death or personal injury caused by negligence, fraud, or any other liability that cannot be excluded under English law.
+              Nothing in these Terms excludes liability for death or personal injury caused by negligence, for fraud, or any other liability that cannot be excluded under English law, including your rights under the Consumer Rights Act 2015.
             </P>
           </section>
 

@@ -29,7 +29,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p style={{ color: '#6B6256', fontSize: '0.875rem', marginBottom: '3rem' }}>
-          Last updated: 15 December 2026 &nbsp;·&nbsp; Effective: 15 December 2026
+          Last updated: 30 December 2026
         </p>
 
         <div style={{ color: '#4A4035', lineHeight: 1.8 }} className="space-y-10">
@@ -83,6 +83,10 @@ export default function Privacy() {
             <H3>2.7 Usage Data</H3>
             <P>Pages visited, features used, and error logs. Used solely to improve the product and diagnose issues.</P>
             <Legal basis="Legitimate interests" detail="We have a legitimate interest in maintaining and improving our service. This data is aggregated and not used to profile individuals." />
+
+            <H3>2.8 Tools Used Through an AI Assistant</H3>
+            <P>If you use our free tax tools inside an assistant such as ChatGPT or Claude, the assistant sends us the figures needed for the calculation (for example income, dates or miles). We use them to work out the answer and do not store them. We record which tool was used, when, and which assistant called it. These tools do not ask for your name, National Insurance number or Unique Taxpayer Reference, and they cannot see your MTD Buddy account. The assistant&apos;s own provider handles your chat under its own privacy policy.</P>
+            <Legal basis="Legitimate interests" detail="We have a legitimate interest in answering the request and knowing which tools are used." />
           </section>
 
           {/* 3 */}
