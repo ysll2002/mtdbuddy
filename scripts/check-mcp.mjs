@@ -51,5 +51,9 @@ const big = await fetch(url, { method: 'POST', headers: HDR, body: 'x'.repeat(70
 ok('refuses a huge body', big.status === 413, big.status);
 const pre = await fetch(url, { method: 'OPTIONS' });
 ok('CORS preflight', pre.status === 204 && pre.headers.get('access-control-allow-origin') === '*', pre.status);
+const page = await fetch(url, { headers: { Accept: 'text/html,*/*;q=0.8' }, redirect: 'manual' });
+ok('a browser is sent to the setup page', page.status === 307 && page.headers.get('location')?.endsWith('/ai-assistants'), page.status);
+const sse = await fetch(url, { headers: { Accept: 'text/event-stream' }, redirect: 'manual' });
+ok('an assistant still gets 405 on GET', sse.status === 405, sse.status);
 console.log(failed ? `${failed} failed` : 'all passed');
 process.exit(failed ? 1 : 0);
