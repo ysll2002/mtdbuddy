@@ -5,7 +5,7 @@
 **最后更新：2026-12-30（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-30，增长 agent）
-- **Production = main `fb708c9`**（PR #274：MCP server、条款责任说明、迟付罚款更正；#275 同步；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。下面写的 `8ddff6b` 是上一版。
+- **Production = main `1b9f74d`**（PR #277：用浏览器打开 /mcp 会跳到 /ai-assistants；#278 同步）。冒烟通过。上一版 `fb708c9`（PR #274：MCP server、条款责任说明、迟付罚款更正；#275 同步；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。下面写的 `8ddff6b` 是上一版。
 - **MCP server 已上线但没上架**：等 owner 做 O-31。收到 OpenAI 的域名验证 token 后，设 Vercel production env `OPENAI_APPS_CHALLENGE` 并重新部署（路由已有，没设时返回 404）。改工具后跑 `node scripts/check-mcp.mjs https://mtdbuddy.com/mcp`。
 - **条款更新邮件没发**（O-32）：owner 同意后才发给 12-30 前注册的用户；发出 14 天后新条款才对 TA 们生效。
 - **第一笔真实申报成功**：12-30 06:36，12-26 被拒的同一位用户，期末前 6 天提交，HMRC 204，该期 Fulfilled。`sa_filings` 第一次有 1 行。第 7 到 9 天提交行不行还没人试过。⚠️ 12-26 被拒的两次发给了**另一个生意**（HMRC 没给它申报期），12-30 成功的是有申报期的那个，所以「第 10 天被拒」不一定是天数的原因。M-4、P-1 草稿用了这个说法，发之前要改。
