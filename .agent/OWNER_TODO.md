@@ -8,7 +8,7 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
-| O-31 | **公开 Claude 目录里的 MTD Buddy**：Claude 12-31 08:26 已批准。打开 https://claude.ai/admin-settings/directory/submissions/mtd-buddy 按 Publish，然后跟 agent 说一声。OpenAI 还在审，通过后也要按 Publish | 不按 Publish，AI 里搜不到我们 | 1 分钟 | 2026-12-31 | open |
+| O-31 | ~~公开 Claude 目录里的 MTD Buddy~~ ✅ 12-31 已公开。剩 OpenAI：收到邮件转告 agent，通过后按 Publish | — | 1 分钟 | 收到 OpenAI 邮件时 | open |
 | O-33 | **回 Apple 的信**（工单 103042429853，12-30 14:00 到 lin@）：回你的姓名、邮箱和电话，TA 们会替你联系 Finance Panda 现有会员的账号持有人 | iOS 上架卡在这里（A-2） | 3 分钟 | 2027-01-05 | open |
 | O-32 | ~~批准给老用户发「条款更新」邮件~~ ✅ 12-31 已发 73 位，2027-01-14 起生效 | — | — | — | done |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2027-01-05（最好 1-02 之后发） | open |

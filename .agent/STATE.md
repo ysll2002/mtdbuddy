@@ -5,10 +5,10 @@
 **最后更新：2026-12-31（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-31，增长 agent）
-- **Production = main `d143cb3`**（PR #289 发布 #288；#290 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟 13 项和 MCP 自检 21 项全过，上线后几分钟内 0 个运行时错误。
+- **Production = main `08551bd`**（PR #292：Claude 目录链接；#293 同步）。冒烟通过。上一版 `d143cb3`（PR #289 发布 #288；#290 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟 13 项和 MCP 自检 21 项全过，上线后几分钟内 0 个运行时错误。
 - **第二笔真实申报成功**：12-31 04:29，期末前 5 天，HMRC 204，该期 Fulfilled。新用户，04:11 注册，走的是首页按钮 → 连 HMRC → 概览页「先存数字」按钮。提前 7 到 9 天仍没人试过。
 - 目标：近 30 天真实注册 **18**，计划线 43 → 🔴 42%；收入 £0 → 🟡。近 7 天新访客 79（直接 69、Bing 5、DuckDuckGo 2、Google 2、Yahoo 1；前 7 天 158）、注册 5、连 HMRC 4、申报成功 2。真实事务所 0。预算已花 £0。
-- **Claude 目录 12-31 08:26 批准**，要 owner 按 Publish（O-31）；公开当天把目录链接加进 /ai-assistants。OpenAI 还在审。
+- **Claude 目录 12-31 已公开**（https://claude.ai/directory/mtd-buddy，后台显示 Published，图标还是旧的 E）。/ai-assistants 和 llms.txt 加链接：PR #291 → #292。OpenAI 还在审。
 - **第一位申报用户给了评价**，同意只写名字。答应过先给 TA 看排法：M-1 发出后再上首页和定价页。
 - **「HMRC 已收下」确认邮件（E-261231-01）**：代码已上线，`lib/filed-receipt-email.ts` 里 `FILED_RECEIPT_LIVE=false`，不会发给用户。1-01 的 cron 会发一封样信到 hello@。
 - M-3（驾校杂志）、M-4（记账员播客）、M-5（PHTM）12-30 10:36 UTC 已发，加进每天查回信的名单。
