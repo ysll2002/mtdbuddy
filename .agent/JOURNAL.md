@@ -20,6 +20,7 @@
 - 剩一条不拦提交的提示：OpenAI 没能自动检查隐私政策，会交给人工看。提交要勾 6 条声明，owner 看过后回「同意，提交」，已提交，状态 In review。通过后还要点 Publish 才公开；公开当天更新 /ai-assistants。审核期间别改 5 个工具的名字和说明，也别删 `OPENAI_APPS_CHALLENGE`。
 - Claude 目录：在 owner 的 Chrome 里可以填表（之前以为不能，那是内置浏览器）。Claude 的规则不让工具说明指挥 AI，我们有一句「ask the user…」，改掉并上线（PR #282 → #283 production `c7207c8` → #284 同步）。Claude 会缓存连接器的工具列表，换选、刷新页面都没更新；连接器设置页 agent 不能操作，要 owner 重连。
 - OpenAI：审核中点了 Rescan 和 Reconnect，改过说明的 `check_mtd_start_date` 变成「没扫描」，页面提示 Complete MCP setup；存的还是旧说明。文档的做法是 Cancel review 后重交同一版本，等 owner 点头。教训：审核期间改工具说明要重交。
+- 后续：owner 同意重交 OpenAI。撤回后变草稿，Reconnect → Refresh tools 才会更新存的说明，5 个工具扫描无问题，已重交。Claude 目录由 owner 自己提交，查过提交记录：In review，存的是新说明，登录方式 None。审核期间别改工具说明。
 - 目录里显示旧的「E」图标：来自 Google 的图标缓存（s2/favicons），加了 /favicon.ico，等 Google 更新。
 
 ---

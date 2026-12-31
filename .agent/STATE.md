@@ -5,7 +5,7 @@
 **最后更新：2026-12-30（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-30，增长 agent）
-- **MCP 上架**：OpenAI 12-31 已提交，In review，预计 2027-01-17 前审完（没公开）；Claude 目录表已填好、owner 已同意 7 条声明，没提交：表单还读到旧的工具说明，要 owner 在 Claude 里重连连接器（O-31）。
+- **MCP 上架**：OpenAI 和 Claude 目录 12-31 都已提交，都是 In review，都没公开；两边存的都是新的工具说明。OpenAI 撤回重交过一次（之前预计 2027-01-17，重交后没看到新日期）。通过后都要按 Publish（O-31）。
 - **Production = main `c7207c8`**（PR #283：一个 MCP 工具的说明改成只描述功能，加 /favicon.ico；#284 同步）。冒烟和 21 项 MCP 检查通过。上一版 `df332ca`（PR #280：只加了 MCP 演示视频 mtdbuddy.com/mcp-demo.mp4，12-30 23:52 UTC 合并，GitHub Actions 故障拖了两个多小时；#281 同步）。冒烟通过，视频 200。上一版 `1b9f74d`（PR #277：用浏览器打开 /mcp 会跳到 /ai-assistants；#278 同步）。冒烟通过。上一版 `fb708c9`（PR #274：MCP server、条款责任说明、迟付罚款更正；#275 同步；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。下面写的 `8ddff6b` 是上一版。
 - **MCP server 已上线但没上架**：等 owner 做 O-31。收到 OpenAI 的域名验证 token 后，设 Vercel production env `OPENAI_APPS_CHALLENGE` 并重新部署（路由已有，没设时返回 404）。改工具后跑 `node scripts/check-mcp.mjs https://mtdbuddy.com/mcp`。
 - **条款更新邮件没发**（O-32）：owner 同意后才发给 12-30 前注册的用户；发出 14 天后新条款才对 TA 们生效。
