@@ -5,11 +5,12 @@ import GuideShell, { GuideTable, guideH2, guideLink, guideText } from '@/compone
 import FaqSection, { type Faq } from '@/components/FaqSection';
 
 // How to use the MCP server at /mcp (E-261230-11). Setup steps are from the
-// Claude and ChatGPT help pages, checked 2026-12-30. Update this page when we
-// are listed in either directory.
+// Claude and ChatGPT help pages, checked 2026-12-30. Listed in the Claude
+// directory since 2026-12-31. Update this page when ChatGPT lists us too.
 
 const CANONICAL = 'https://mtdbuddy.com/ai-assistants';
 const ENDPOINT = 'https://mtdbuddy.com/mcp';
+const CLAUDE_LISTING = 'https://claude.ai/directory/mtd-buddy';
 
 export const metadata: Metadata = {
   title: pageTitle('UK Tax Tools for Claude and ChatGPT'),
@@ -36,6 +37,10 @@ export default function AiAssistantsPage() {
       </div>
 
       <h2 className="mt-12 mb-3" style={guideH2}>Add it to Claude</h2>
+      <p style={guideText}>
+        MTD Buddy is in the Claude directory. <a href={CLAUDE_LISTING} target="_blank" rel="noopener noreferrer" style={guideLink}>Open MTD Buddy in Claude</a> and add it. Then ask your question in a chat.
+      </p>
+      <p className="mt-3 mb-3" style={guideText}>If that page does not open for you, add it by hand:</p>
       <ol className="list-decimal pl-5 space-y-2" style={guideText}>
         <li>Open <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener noreferrer" style={guideLink}>Connectors in Claude</a>.</li>
         <li>Choose Add, then Add custom connector.</li>
