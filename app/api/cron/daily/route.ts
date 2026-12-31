@@ -9,6 +9,7 @@ import { reconcileQueue } from '@/lib/queue-reconcile';
 import { reviewEmailIsDue, sendArticleReviewEmail } from '@/lib/email';
 import { runMtdReminder, type CronResult } from '@/lib/mtd-reminder';
 import { runPreviewCopy, runWindowOpenEmail } from '@/lib/window-open-email';
+import { runFiledReceipts } from '@/lib/filed-receipt-email';
 import { syncAllQuantities } from '@/lib/billing';
 
 // One cron for everything that happens once a day and is not slow.
@@ -231,6 +232,10 @@ export async function GET(req: NextRequest) {
   steps.push(await run('window-early', async () => unwrap(await runWindowOpenEmail({ phase: 'early' }))));
 
   steps.push(await run('window-preview', async () => unwrap(await runPreviewCopy())));
+
+  // "HMRC has your update", the morning after someone files (E-261231-01).
+  // Until FILED_RECEIPT_LIVE is on, this only sends one test copy to ourselves.
+  steps.push(await run('filed-receipt', async () => unwrap(await runFiledReceipts())));
 
   // Keep each paying firm's Stripe quantity equal to its authorised clients.
   // Does nothing until Stripe is configured.

@@ -15,7 +15,7 @@ const MORE_TOOLS = [
   { key: 'home_office', href: '/working-from-home-calculator', name: 'Working from home calculator', note: 'What you can claim at the flat rate.' },
   { key: 'exemption', href: '/mtd-exemption-checker', name: 'MTD exemption checker', note: 'Find out if you can stay out of Making Tax Digital.' },
   { key: 'ai_assistants', href: '/ai-assistants', name: 'Use these in Claude or ChatGPT', note: 'Add our tax tools to your AI assistant.' },
-  { key: 'client_letter', href: '/tools/mtd-client-letter', name: 'Client letter for accountants', note: 'Tell clients about Making Tax Digital, with the right dates filled in.' },
+  { key: 'client_letter', href: '/tools/mtd-client-letter', name: 'Client and engagement letters for accountants', note: 'Tell clients about Making Tax Digital, and add it to your engagement letter.' },
   { key: 'client_fee', href: '/tools/mtd-client-fee-calculator', name: 'Client fee calculator for accountants', note: 'Work out what to charge for Making Tax Digital.' },
 ];
 

@@ -91,7 +91,7 @@ export default function SendEarlyPage() {
             If you get the error, try again the next day, or wait until the period has ended.
           </p>
           <p className="mt-3" style={{ color: '#4A4035', lineHeight: 1.7 }}>
-            On 30 December 2026, 6 days before the same period ended, HMRC accepted an early update sent through MTD Buddy and marked the period as fulfilled.
+            HMRC accepted early updates sent through MTD Buddy on 30 and 31 December 2026, 6 and 5 days before the period to 5 January 2027 ended, and marked both as fulfilled. The second customer had signed up about 20 minutes earlier. <Link href="/first-mtd-quarterly-update" style={{ color: '#A04E1C' }}>See the steps</Link>.
           </p>
 
           <h2 className="mt-12 mb-3" style={{ fontFamily: display, fontSize: '1.5rem', fontWeight: 700 }}>When it makes sense</h2>

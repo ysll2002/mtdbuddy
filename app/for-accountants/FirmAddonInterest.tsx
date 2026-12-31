@@ -3,9 +3,10 @@ import { useState } from 'react';
 import { Check } from 'lucide-react';
 import { trackClient } from '@/components/PageViewTracker';
 
-// Would a firm pay for these? (E-261227-06, -09, E-261228-08, E-261229-06.) Interest only: none
+// Would a firm pay for these? (E-261227-06, -09, E-261228-08, E-261229-06, E-261231-10.) Interest only: none
 // exists, nothing is charged and no contact details are taken.
 const ADDONS = [
+  { addon: 'firm_property', exp: 'E-261231-10', price: 3, title: 'Quarterly updates for your landlord clients', body: 'Send UK rental income for clients, as you can for self-employed clients today. Same price: about £3 per client per month plus VAT, after your free clients.' },
   { addon: 'firm_flat', exp: 'E-261229-06', price: 49, title: 'One flat price', body: 'File for as many clients as you like for the same amount each month, instead of paying per client. About £49 per month plus VAT.' },
   { addon: 'firm_chasing', exp: 'E-261227-06', price: 1, title: 'Chase clients for their records', body: 'Emails that ask each client for their figures before a deadline, and stop once they arrive. About £1 per client per month plus VAT.' },
   { addon: 'firm_import', exp: 'E-261227-09', price: 99, title: 'We move your clients in for you', body: 'Send us your client list and spreadsheets, and we set them up. About £99 plus VAT, once.' },
