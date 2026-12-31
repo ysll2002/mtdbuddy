@@ -8,11 +8,12 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
-| O-31 | **上架 MCP server**：OpenAI 和 Claude 都在审核中。收到任何一家的邮件（通过、退回、提问）就转告 agent；通过后还要按 Publish 才公开 | 不按 Publish，AI 里搜不到我们 | 1 分钟 | 收到邮件时 | open |
+| O-31 | **公开 Claude 目录里的 MTD Buddy**：Claude 12-31 08:26 已批准。打开 https://claude.ai/admin-settings/directory/submissions/mtd-buddy 按 Publish，然后跟 agent 说一声。OpenAI 还在审，通过后也要按 Publish | 不按 Publish，AI 里搜不到我们 | 1 分钟 | 2026-12-31 | open |
+| O-33 | **回 Apple 的信**（工单 103042429853，12-30 14:00 到 lin@）：回你的姓名、邮箱和电话，TA 们会替你联系 Finance Panda 现有会员的账号持有人 | iOS 上架卡在这里（A-2） | 3 分钟 | 2027-01-05 | open |
 | O-32 | ~~批准给老用户发「条款更新」邮件~~ ✅ 12-31 已发 73 位，2027-01-14 起生效 | — | — | — | done |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2027-01-05（最好 1-02 之后发） | open |
 | O-27 | 核对 12-26 的 X 帖子和小红书笔记 6 发出去没有；小红书正文把「12 月 26 日起就能交」改成 12 月 27 日 | 12-26 当天 HMRC 拒收提前提交，帖子里的日期很可能是错的。12-28 的里程费帖子（X 10:00、小红书 11:00）也顺便看一眼 | 5 分钟 | 2026-12-28 | open |
-| O-28 | 在手机上看一眼新页面的排版：12-30 的 /mtd-capital-gains、12-29 的 3 个、12-28 的 4 个和 /tools（链接在这几天的日报） | 无人值守时不能开浏览器，没人看过 | 5 分钟 | 2026-12-31 | open |
+| O-28 | 在手机上看一眼新页面的排版：12-31 的 /first-mtd-quarterly-update 和 /tools/mtd-client-letter、12-30 的 /mtd-capital-gains、12-29 的 3 个、12-28 的 4 个和 /tools（链接在这几天的日报） | 无人值守时不能开浏览器，没人看过 | 5 分钟 | 2026-12-31 | open |
 | O-30 | **重测 CIS 和合伙收入**：在对话里说「一起重测 CIS」。我开浏览器测，你在 HMRC sandbox 授权页点同意（如果登录过期） | HMRC 12-30 回信：查不到这两个 API 的测试记录，要重测后才加到 production | 10 分钟 | 2027-01-15 | done 12-30（agent 自己测完，不用 owner；剩 M-2 回信点头） |
 | O-26 | **VAT 表格导入的 sandbox 测试**：在对话里说「一起测 VAT」。我建一个有 VAT 的 HMRC sandbox 测试用户，打开授权页，你登录并点同意，剩下的我测完再上线 | 代码写好了（PR #240），但现有测试账号没有 VAT 号，HMRC 拒绝了请求。上线后才能恢复 O-21 | 10 分钟 | 2027-01-08 | open |
 | O-21 | **先别做（12-25 暂停）**：用 MTD Buddy 报你公司（Finance Panda Limited）的 VAT。我们的 VAT 页要手填数字，账在别的软件里时不符合 HMRC 的数字链接规定。等我做好表格导入（stg-038）再通知你。这一期 VAT 请照旧用你现在的软件报 | 上 HMRC 的 VAT 软件名单要先有一次真实 VAT 申报（E-261224-05） | 15 分钟 | 等 agent | paused |
