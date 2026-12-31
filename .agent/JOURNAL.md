@@ -14,6 +14,12 @@
 > ```
 
 ---
+## 2026-12-31 凌晨（OpenAI 上架草稿）
+
+- 用 owner 的 Chrome 在 OpenAI 后台建好 MTD Buddy 1.0.0 草稿：公司验证 Approved，分类 Finance 被接受，5 个工具扫描没有问题，域名已验证。production 加了环境变量 `OPENAI_APPS_CHALLENGE`（公开的验证码），用同一个 commit `df332ca` 重新部署，冒烟通过。
+- 剩一条不拦提交的提示：OpenAI 没能自动检查隐私政策，会交给人工看。提交要勾 6 条声明，等 owner 点头。还没提交。
+
+---
 ## 2026-12-30 下午（owner：「做小版本」MCP；条款写明报税责任归用户）
 
 - 上线公开 MCP server `mtdbuddy.com/mcp`：5 个只读工具，免登录，和网站计算器用同一套代码；说明页 /ai-assistants；llms.txt、网站地图、/tools 都加了。PR #273 → #274 production `fb708c9` → #275 同步。19 项检查在本地、staging、production 都过，两代官方客户端都能连。没在真实的 ChatGPT / Claude 里试过。
