@@ -6,9 +6,9 @@
 
 ## 最新（2026-12-30，增长 agent）
 - **MCP 上架**：OpenAI 和 Claude 目录 12-31 都已提交，都是 In review，都没公开；两边存的都是新的工具说明。OpenAI 撤回重交过一次（之前预计 2027-01-17，重交后没看到新日期）。通过后都要按 Publish（O-31）。
-- **Production = main `c7207c8`**（PR #283：一个 MCP 工具的说明改成只描述功能，加 /favicon.ico；#284 同步）。冒烟和 21 项 MCP 检查通过。上一版 `df332ca`（PR #280：只加了 MCP 演示视频 mtdbuddy.com/mcp-demo.mp4，12-30 23:52 UTC 合并，GitHub Actions 故障拖了两个多小时；#281 同步）。冒烟通过，视频 200。上一版 `1b9f74d`（PR #277：用浏览器打开 /mcp 会跳到 /ai-assistants；#278 同步）。冒烟通过。上一版 `fb708c9`（PR #274：MCP server、条款责任说明、迟付罚款更正；#275 同步；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。下面写的 `8ddff6b` 是上一版。
+- **Production = main `65a7fb1`**（PR #286：条款通知邮件的发送接口 `/api/admin/terms-notice`；#287 同步）。冒烟通过。上一版 `c7207c8`（PR #283：一个 MCP 工具的说明改成只描述功能，加 /favicon.ico；#284 同步）。冒烟和 21 项 MCP 检查通过。上一版 `df332ca`（PR #280：只加了 MCP 演示视频 mtdbuddy.com/mcp-demo.mp4，12-30 23:52 UTC 合并，GitHub Actions 故障拖了两个多小时；#281 同步）。冒烟通过，视频 200。上一版 `1b9f74d`（PR #277：用浏览器打开 /mcp 会跳到 /ai-assistants；#278 同步）。冒烟通过。上一版 `fb708c9`（PR #274：MCP server、条款责任说明、迟付罚款更正；#275 同步；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。下面写的 `8ddff6b` 是上一版。
 - **MCP server 已上线但没上架**：等 owner 做 O-31。收到 OpenAI 的域名验证 token 后，设 Vercel production env `OPENAI_APPS_CHALLENGE` 并重新部署（路由已有，没设时返回 404）。改工具后跑 `node scripts/check-mcp.mjs https://mtdbuddy.com/mcp`。
-- **条款更新邮件没发**（O-32）：owner 同意后才发给 12-30 前注册的用户；发出 14 天后新条款才对 TA 们生效。
+- **条款更新邮件已发**（12-31 08:53 UTC，73 位 12-30 12:42 UTC 前注册的用户，0 失败；5 个测试账号没发）。新条款第 5、11 节 **2027-01-14** 起对老用户生效。
 - **第一笔真实申报成功**：12-30 06:36，12-26 被拒的同一位用户，期末前 6 天提交，HMRC 204，该期 Fulfilled。`sa_filings` 第一次有 1 行。第 7 到 9 天提交行不行还没人试过。⚠️ 12-26 被拒的两次发给了**另一个生意**（HMRC 没给它申报期），12-30 成功的是有申报期的那个，所以「第 10 天被拒」不一定是天数的原因。M-4、P-1 草稿用了这个说法，发之前要改。
 - **Production = main `8ddff6b`**（PR #271 发布 #270：年终「资本利得」表单；#272 同步回 staging；无迁移 / env 改动；冒烟通过）。**用户还不能用**：production 权限开关挡着，等 HMRC 加 Individuals Capital Gains Income 3.0。9 个接口 sandbox 全 2xx（证据 `hmrc/2026-12-capital-gains/`）。批准后：① `HMRC_PRODUCTION_EOY_APIS` 加 `individuals-capital-gains-income-api`；② 当天改 /mtd-capital-gains、pricing、llms.txt 的旧说法；③ 告诉问过的那位用户。2026-27 的格式 HMRC 标着 Test Only，要 HMRC 在 production 开放后才能报。
 - 之前：main `14ccada`（PR #268 发布 #267；#269 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟通过，0 运行时错误。

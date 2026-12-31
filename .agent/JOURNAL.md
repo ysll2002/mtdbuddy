@@ -14,6 +14,14 @@
 > ```
 
 ---
+## 2026-12-31 上午（条款更新邮件）
+
+- owner 看过邮件内容后回「发送」。做了一次性发送接口（PR #285 → #286 production `65a7fb1` → #287 同步）：默认只数人数，确认码要和剩余人数一致，`email_sends` 防重发（campaign `terms-notice:2026-12-30`），12-31 之后拒发。测试邮件进收件箱，再发给 73 位，0 失败。
+- 这是账号通知，不带退订，关了提醒的用户和 owner 自己联系的三位也发了（发前告诉过 owner）。
+- 用户在 `profiles` 表；Supabase 的 `auth.users` 只有 2 行，别用它数用户。
+- 条款第 8 节写着「没有付费版」。代理所收费（£3/客户/月）上线前要改这一节，并提前 30 天发邮件。
+
+---
 ## 2026-12-31 凌晨（OpenAI 上架草稿）
 
 - 用 owner 的 Chrome 在 OpenAI 后台建好 MTD Buddy 1.0.0 草稿：公司验证 Approved，分类 Finance 被接受，5 个工具扫描没有问题，域名已验证。production 加了环境变量 `OPENAI_APPS_CHALLENGE`（公开的验证码），用同一个 commit `df332ca` 重新部署，冒烟通过。
