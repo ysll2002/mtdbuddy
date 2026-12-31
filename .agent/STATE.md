@@ -5,14 +5,14 @@
 **最后更新：2026-12-31（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
 ## 最新（2026-12-31，增长 agent）
-- **Production = main `08551bd`**（PR #292：Claude 目录链接；#293 同步）。冒烟通过。上一版 `d143cb3`（PR #289 发布 #288；#290 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟 13 项和 MCP 自检 21 项全过，上线后几分钟内 0 个运行时错误。
+- **Production = main `f209d9e`**（PR #295 发布 #294：用户评价；#296 同步）。冒烟通过。上一版 `08551bd`（#292：Claude 目录链接）。再上一版 `d143cb3`（PR #289 发布 #288；#290 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟 13 项和 MCP 自检 21 项全过，上线后几分钟内 0 个运行时错误。
 - **第二笔真实申报成功**：12-31 04:29，期末前 5 天，HMRC 204，该期 Fulfilled。新用户，04:11 注册，走的是首页按钮 → 连 HMRC → 概览页「先存数字」按钮。提前 7 到 9 天仍没人试过。
 - 目标：近 30 天真实注册 **18**，计划线 43 → 🔴 42%；收入 £0 → 🟡。近 7 天新访客 79（直接 69、Bing 5、DuckDuckGo 2、Google 2、Yahoo 1；前 7 天 158）、注册 5、连 HMRC 4、申报成功 2。真实事务所 0。预算已花 £0。
 - **Claude 目录 12-31 已公开**（https://claude.ai/directory/mtd-buddy，后台显示 Published，图标还是旧的 E）。/ai-assistants 和 llms.txt 加链接：PR #291 → #292。OpenAI 还在审。
-- **第一位申报用户给了评价**，同意只写名字。答应过先给 TA 看排法：M-1 发出后再上首页和定价页。
+- **第一位申报用户的评价**放上首页和定价页（PR #294，只写名字）。TA 回信要改或撤，立刻照办。
 - **「HMRC 已收下」确认邮件（E-261231-01）**：代码已上线，`lib/filed-receipt-email.ts` 里 `FILED_RECEIPT_LIVE=false`，不会发给用户。1-01 的 cron 会发一封样信到 hello@。
 - M-3（驾校杂志）、M-4（记账员播客）、M-5（PHTM）12-30 10:36 UTC 已发，加进每天查回信的名单。
-- 等点头：M-1 到 M-6、P-1（X）、P-3（X 两个生意，1-01 到期）、A-1（MCP Registry）、S-1（Google Ads £140）。P-2、旧 A-1 到期拿掉。
+- **M-1 到 M-6 owner 12-31 09:32 UTC 都已发**，加进每天查回信的名单（IPSE、Folksy、ICPA、Accotax、第一位申报用户、12-30 收到 403 的用户）。ICPA 回了要安排 owner 讲 30 分钟。还等点头：P-1（X，1-04 前）、P-3（X，1-01 到期）、A-1（MCP Registry）、S-1（Google Ads £140，owner 还要开户）。
 - 1-01 要做：① 在 Gmail 看 `[Test] HMRC has your update` 的渲染，没问题就把 `FILED_RECEIPT_LIVE` 改成 true；② 看条款邮件有没有用户回信；③ 12-30 收到 403 的新用户有没有恢复；④ 1-05 的 cron 会发 window-open 样信，1-06 发给用户。
 - 分析日报更正：每次加载的 404 是查房产日期，不是第二个生意没有日期。stg-045 的漏报风险仍在。/mcp 12-31 07:57 有 1 次 300 秒超时，只有 1 次，先观察。
 
