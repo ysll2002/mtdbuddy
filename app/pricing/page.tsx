@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import SiteHeader from '@/components/SiteHeader';
 import StartFreeCard from '@/components/StartFreeCard';
+import UserQuote from '@/components/UserQuote';
 import { Check, X, Sparkles, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
 import TrackedCta from '@/components/TrackedCta';
@@ -162,6 +163,8 @@ export default async function PricingPage() {
             </TrackedCta>
           </div>
         </section>
+
+        <UserQuote className="pb-14 sm:pb-16" />
 
         {/* ── Price card ── */}
         <section className="pb-16 sm:pb-20">
