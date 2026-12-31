@@ -41,9 +41,35 @@ function letter(g: Group, firm: string, sender: string, weFile: boolean, next: {
   };
 }
 
+// Wording for an engagement letter (E-261231-07). Says who does what; the firm
+// adds its fee and checks it against its professional body's own template.
+function engagement(firm: string, weFile: boolean): { subject: string; body: string } {
+  const us = firm || '[Your firm]';
+  return {
+    subject: 'Making Tax Digital for Income Tax: what we do and what you do',
+    body: [
+      weFile
+        ? `${us} will send your Making Tax Digital for Income Tax quarterly updates to HMRC, using software that works with Making Tax Digital. There are four updates for each tax year.`
+        : `${us} will not send your Making Tax Digital for Income Tax quarterly updates to HMRC. You will send them yourself, using software that works with Making Tax Digital.`,
+      weFile
+        ? 'You will authorise us with HMRC as your agent. We cannot send anything until you have done this.'
+        : 'If you would like us to take this on later, please ask. We will agree the work and the fee with you in writing first.',
+      weFile
+        ? 'You will keep a digital record of each sale and each cost, with the date, the amount and what it was for. You will send us these records within [number] days of the end of each quarterly period.'
+        : 'You will keep a digital record of each sale and each cost, with the date, the amount and what it was for.',
+      weFile
+        ? 'We prepare each update from the records you give us. We do not check them against invoices or receipts unless we agree this separately. If records reach us late, the update may be late, and any HMRC penalty is yours to pay.'
+        : 'You are responsible for sending each update by its deadline, and for any HMRC penalty if one is late.',
+      'A quarterly update is a summary of income and expenses. It is not a tax return. Your tax return after the end of the tax year is separate work, covered in [section] of this letter.',
+      weFile ? 'Our fee for the quarterly updates is £[amount] plus VAT per [month / quarter].' : '',
+    ].filter(Boolean).join('\n\n'),
+  };
+}
+
 const field = { width: '100%', minHeight: '44px', padding: '0.6rem 0.8rem', borderRadius: '0.6rem', border: '1px solid #A89D90', backgroundColor: '#FFFFFF', color: '#1C1208', fontSize: '1rem' } as const;
 
 export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeriodEnd: string | null; nextDeadline: string | null }) {
+  const [doc, setDoc] = useState<'letter' | 'engagement'>('letter');
   const [group, setGroup] = useState<Group>('now');
   const [firm, setFirm] = useState('');
   const [sender, setSender] = useState('');
@@ -52,10 +78,10 @@ export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeri
   const started = useRef(false);
 
   const touch = () => { setState('idle'); if (!started.current) { started.current = true; trackClient('tool_started', { tool: 'client_letter' }); } };
-  const { subject, body } = letter(group, firm.trim(), sender.trim(), weFile, nextPeriodEnd && nextDeadline ? { periodEnd: nextPeriodEnd, deadline: nextDeadline } : null);
+  const { subject, body } = doc === 'engagement' ? engagement(firm.trim(), weFile) : letter(group, firm.trim(), sender.trim(), weFile, nextPeriodEnd && nextDeadline ? { periodEnd: nextPeriodEnd, deadline: nextDeadline } : null);
 
   async function copy() {
-    trackClient('tool_completed', { tool: 'client_letter', group, weFile });
+    trackClient('tool_completed', { tool: 'client_letter', doc, group, weFile });
     try { await navigator.clipboard.writeText(`${subject}\n\n${body}`); setState('copied'); }
     catch { setState('blocked'); }
   }
@@ -64,13 +90,21 @@ export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeri
     <div className="grid lg:grid-cols-[20rem_1fr] gap-8">
       <form className="space-y-5" onSubmit={e => e.preventDefault()}>
         <fieldset>
+          <legend className="text-sm font-semibold mb-2">What do you need?</legend>
+          {([['letter', 'A letter to tell the client'], ['engagement', 'Wording for your engagement letter']] as const).map(([k, l]) => (
+            <label key={k} className="flex items-start gap-2 py-2 text-sm" style={{ color: '#4A4035' }}>
+              <input type="radio" name="doc" checked={doc === k} onChange={() => { touch(); setDoc(k); }} className="mt-1" /> {l}
+            </label>
+          ))}
+        </fieldset>
+        {doc === 'letter' && <fieldset>
           <legend className="text-sm font-semibold mb-2">Who is it for?</legend>
           {GROUPS.map(g => (
             <label key={g.key} className="flex items-start gap-2 py-2 text-sm" style={{ color: '#4A4035' }}>
               <input type="radio" name="group" checked={group === g.key} onChange={() => { touch(); setGroup(g.key); }} className="mt-1" /> {g.label}
             </label>
           ))}
-        </fieldset>
+        </fieldset>}
         <fieldset>
           <legend className="text-sm font-semibold mb-2">Who sends the updates?</legend>
           {[true, false].map(v => (
@@ -82,18 +116,18 @@ export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeri
         <label className="block text-sm font-semibold">Your firm
           <input value={firm} maxLength={120} autoComplete="organization" onChange={e => { touch(); setFirm(e.target.value); }} style={{ ...field, marginTop: '0.35rem', fontWeight: 400 }} />
         </label>
-        <label className="block text-sm font-semibold">Your name
+        {doc === 'letter' && <label className="block text-sm font-semibold">Your name
           <input value={sender} maxLength={120} autoComplete="name" onChange={e => { touch(); setSender(e.target.value); }} style={{ ...field, marginTop: '0.35rem', fontWeight: 400 }} />
-        </label>
+        </label>}
       </form>
 
-      <section aria-label="Your letter" className="p-5 sm:p-7 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
+      <section aria-label={doc === 'letter' ? 'Your letter' : 'Your engagement letter wording'} className="p-5 sm:p-7 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
         <p className="font-semibold mb-4">{subject}</p>
         <div className="text-sm sm:text-base" style={{ whiteSpace: 'pre-wrap', color: '#4A4035', lineHeight: 1.65, overflowWrap: 'anywhere' }}>{body}</div>
         <button type="button" onClick={copy} className="mt-6 inline-flex items-center gap-2 px-6 rounded-full text-sm font-semibold" style={{ minHeight: '44px', backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
-          {state === 'copied' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {state === 'copied' ? 'Copied' : 'Copy the letter'}
+          {state === 'copied' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {state === 'copied' ? 'Copied' : doc === 'letter' ? 'Copy the letter' : 'Copy the wording'}
         </button>
-        <p role="status" className="text-sm mt-2" style={{ color: '#6B6256' }}>{state === 'blocked' ? 'Your browser blocked copying. Select the letter above and copy it.' : ''}</p>
+        <p role="status" className="text-sm mt-2" style={{ color: '#6B6256' }}>{state === 'blocked' ? 'Your browser blocked copying. Select the text above and copy it.' : ''}</p>
       </section>
     </div>
   );

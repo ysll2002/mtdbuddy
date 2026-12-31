@@ -15,8 +15,8 @@ export const revalidate = 3600;
 const CANONICAL = 'https://mtdbuddy.com/tools/mtd-client-letter';
 
 export const metadata: Metadata = {
-  title: pageTitle('MTD Client Letter Template for Accountants'),
-  description: 'Free Making Tax Digital letter to send your clients. Pick who it is for, add your firm’s name and copy it. Dates and income thresholds are filled in.',
+  title: pageTitle('MTD Client and Engagement Letter Templates'),
+  description: 'Free Making Tax Digital letter for your clients, and wording for your engagement letter. Add your firm’s name and copy it. Dates are filled in.',
   alternates: { canonical: CANONICAL },
   openGraph: { type: 'website', url: CANONICAL, title: 'MTD client letter template', description: 'A Making Tax Digital letter for your clients, with the dates filled in.' },
 };
@@ -28,10 +28,10 @@ export default function ClientLetterPage() {
       <SiteHeader />
       <main id="main-content" className="flex-grow w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
         <h1 style={{ fontFamily: 'var(--font-display), Playfair Display, Georgia, serif', fontSize: 'clamp(1.75rem, 5vw, 2.6rem)', fontWeight: 700, lineHeight: 1.15, marginBottom: '1rem' }}>
-          Making Tax Digital letter for your clients
+          Making Tax Digital client letter and engagement letter wording
         </h1>
         <p className="text-base sm:text-lg mb-8" style={{ color: '#4A4035', lineHeight: 1.65, maxWidth: '42rem' }}>
-          For accountants and bookkeepers. Choose who the letter is for, add your details, then copy it into your own email or letterhead. What you type stays in your browser.
+          For accountants and bookkeepers. Choose a letter that tells a client about MTD, or wording to add to your engagement letter. Add your details, then copy it. What you type stays in your browser.
         </p>
         <ClientLetter nextPeriodEnd={dueQuarter ? dueQuarter.periodEnd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null} nextDeadline={dueQuarter?.deadlineLabel ?? null} />
         <section className="mt-14 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4" style={{ backgroundColor: '#F0EBE1' }}>
@@ -44,7 +44,7 @@ export default function ClientLetterPage() {
           </TrackedCta>
         </section>
         <p className="mt-8 text-sm" style={{ color: '#6B6256', lineHeight: 1.6 }}>
-          Thresholds and dates are from <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" target="_blank" rel="noopener noreferrer" style={{ color: '#A04E1C' }}>GOV.UK</a>. Check the letter suits each client before you send it.
+          Thresholds and dates are from <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" target="_blank" rel="noopener noreferrer" style={{ color: '#A04E1C' }}>GOV.UK</a>. Check the letter suits each client before you send it. The engagement letter wording is a starting point, not legal advice: check it against your professional body’s template.
         </p>
       </main>
       <SiteFooter />

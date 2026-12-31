@@ -158,7 +158,9 @@ function record(body: string, req: Request) {
     if (m?.method !== 'tools/call' || !TOOL_NAMES.has(m?.params?.name)) continue;
     const tool = m.params.name as string;
     const agent = (req.headers.get('user-agent') ?? '').slice(0, 120);
-    after(() => track({ name: 'mcp_tool_called', path: '/mcp', props: { tool, agent } }));
+    // scripts/check-mcp.mjs announces itself; keep our own checks out of the count.
+    const props = agent === 'mtdbuddy-check' ? { tool, agent, bot: true } : { tool, agent };
+    after(() => track({ name: 'mcp_tool_called', path: '/mcp', props }));
   }
 }
 
