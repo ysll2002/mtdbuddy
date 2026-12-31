@@ -44,7 +44,7 @@ const handler = createMcpHandler(
       {
         title: 'Check when Making Tax Digital starts',
         description:
-          'Work out from which date a UK sole trader or landlord must use Making Tax Digital (MTD) for Income Tax. Each start date depends on income in one particular tax year, so ask the user for qualifying income by tax year. Qualifying income is self-employment turnover plus rent, before expenses. Give at least one year.',
+          'Work out from which date a UK sole trader or landlord must use Making Tax Digital (MTD) for Income Tax. Each start date depends on qualifying income in one particular tax year. Qualifying income is self-employment turnover plus rent, before expenses. Works from one, two or three years of income.',
         inputSchema: z
           .object({
             income_2024_25: money.optional().describe('Qualifying income in pounds for 6 April 2024 to 5 April 2025. Decides the April 2026 start.'),
