@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
 import StartFreeCard from '@/components/StartFreeCard';
+import UserQuote from '@/components/UserQuote';
 import TrackedCta from '@/components/TrackedCta';
 import { TOOLS } from '@/lib/tools';
 import { isEarlySubmissionWindow } from '@/lib/period';
@@ -260,6 +261,8 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        <UserQuote className="pb-14 sm:pb-16" />
 
         {/* ── Who are you filing for? ──
             Individual and agent accounts are separate, each with its own
