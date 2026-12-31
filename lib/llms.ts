@@ -236,6 +236,11 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     note: 'Each trade needs separate records and a separate quarterly update. All UK property goes in one update, foreign property in another.',
   },
   {
+    url: `${SITE}/first-mtd-quarterly-update`,
+    title: 'Your first MTD quarterly update, step by step',
+    note: 'What to have ready, the five steps, and how long it takes. A new customer went from sign-up to HMRC accepting the update in about 20 minutes.',
+  },
+  {
     url: `${SITE}/mtd-capital-gains`,
     title: 'Capital gains and Making Tax Digital',
     note: 'Gains do not go in quarterly updates. Where they do go, the 60-day rule for UK homes, and what MTD Buddy does not cover yet.',
