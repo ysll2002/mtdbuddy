@@ -49,9 +49,10 @@ export default function Confirm() {
       {error ? <Banner tone="error">{error}</Banner> : null}
       {resent ? <Banner tone="success">{t('resent')}</Banner> : null}
       <Field
-        testID="code" label={t('label')} value={code} editable={!busy} autoFocus
+        testID="code" label={t('label')} value={code} autoFocus
         keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode"
         onChangeText={raw => {
+          if (busy) return; // stays editable, or the keyboard would close
           const typed = cleanCode(raw).slice(0, CODE_LENGTH);
           setCode(typed);
           if (typed.length === CODE_LENGTH && typed !== code) void submit(typed);
