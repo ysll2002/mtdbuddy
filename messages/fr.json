@@ -30,6 +30,7 @@
     "hero": {
       "pill": "Prochaine mise à jour trimestrielle MTD ITSA : {date} — encore {days} jours",
       "sendEarly": "Indépendants : HMRC a accepté des envois anticipés les 30 et 31 décembre. Période terminée ? Envoyez le vôtre",
+      "windowOpen": "Vous pouvez envoyer cette mise à jour dès maintenant, au plus tard le {date}. Voir comment faire",
       "title1": "MTD ITSA est arrivé.",
       "title2": "À HMRC chaque trimestre",
       "title3": "gratuitement.",

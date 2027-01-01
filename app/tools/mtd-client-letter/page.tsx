@@ -31,7 +31,7 @@ export default function ClientLetterPage() {
           Making Tax Digital client letter and engagement letter wording
         </h1>
         <p className="text-base sm:text-lg mb-8" style={{ color: '#4A4035', lineHeight: 1.65, maxWidth: '42rem' }}>
-          For accountants and bookkeepers. Choose a letter that tells a client about MTD, or wording to add to your engagement letter. Add your details, then copy it. What you type stays in your browser.
+          For accountants and bookkeepers. Choose a letter that tells a client about MTD, a reply for when HMRC writes to them, or wording to add to your engagement letter. Add your details, then copy it. What you type stays in your browser.
         </p>
         <ClientLetter nextPeriodEnd={dueQuarter ? dueQuarter.periodEnd.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null} nextDeadline={dueQuarter?.deadlineLabel ?? null} />
         <section className="mt-14 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4" style={{ backgroundColor: '#F0EBE1' }}>
