@@ -14,7 +14,7 @@ import { selectPublished } from '../_lib/review';
 import { pageTitle, metaDescription } from '@/lib/seo-meta';
 import { extractHeadings, faqJsonLd, withHeadingIds } from '@/lib/article-structure';
 import { articleQuestion, withCommissionedQuestion } from '@/lib/article-question';
-import { correctedArticle } from '@/lib/article-fixes';
+import { articleNotes } from '@/lib/article-fixes';
 
 export const revalidate = 3600;
 
@@ -58,13 +58,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // An article awaiting review is not a page yet. 404 rather than render it:
   // a draft that is reachable by URL will be found, linked and indexed, which
   // is the exact thing the gate exists to prevent.
-  const { data: row } = await selectPublished(gated => {
+  const { data: article } = await selectPublished(gated => {
     const q = supabase.from('tax_articles').select('*');
     return (gated ? q.eq('review_status', 'published') : q).eq('slug', slug).single();
   });
 
-  if (!row) notFound();
-  const article = correctedArticle(row);
+  if (!article) notFound();
+  const notes = articleNotes(article.content);
 
   const [related, topics] = await Promise.all([
     getRelatedByTopic(slug, article.title, 3),
@@ -266,13 +266,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </nav>
           )}
 
-          {/* The car and van rate went from 45p to 55p on 6 April 2026. Twelve
-              articles were written with the old one. */}
-          {/45p/.test(article.content) && (
-            <p className="mb-8 p-4 rounded-xl text-sm" style={{ backgroundColor: '#F5E4D8', color: '#1C1208', lineHeight: 1.6 }}>
-              <strong>The mileage rate has changed.</strong> From 6 April 2026 it is 55p a mile, not 45p, for the first 10,000 business miles in a car or van. The 45p in this article applies to miles driven before that date.{' '}
-              <Link href="/mileage-allowance-calculator" style={{ color: '#A04E1C', fontWeight: 600 }}>Work out your claim</Link>
-            </p>
+          {notes.length > 0 && (
+            <div className="mb-8 p-4 rounded-xl text-sm space-y-3" style={{ backgroundColor: '#F5E4D8', color: '#1C1208', lineHeight: 1.6 }}>
+              {notes.map(n => (
+                <p key={n.title}>
+                  <strong>{n.title}</strong> {n.text}{' '}
+                  <Link href={n.href} style={{ color: '#A04E1C', fontWeight: 600 }}>{n.link}</Link>
+                </p>
+              ))}
+            </div>
           )}
 
           <div
