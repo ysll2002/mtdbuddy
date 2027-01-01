@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -13,17 +14,11 @@ const BASE = 'https://mtdbuddy.com';
 
 type Params = { topic: string };
 
-export async function generateStaticParams() {
-  // Prerender only the hubs that clear the minimum article count. Anything
-  // else is rendered on demand; dynamicParams defaults to true, and the
-  // notFound() below is what actually decides whether a slug exists.
-  //
-  // Preview builds have no Supabase credentials, so getPublishedTopics()
-  // returns [] and nothing is prerendered — the same degradation the rest of
-  // the Tax Tips routes use.
-  const published = await getPublishedTopics();
-  return published.map(t => ({ topic: t.slug }));
-}
+// Rendered on request like the rest of the site, which reads the language
+// cookie. Left to Next to find out, a build that saw no articles (an empty or
+// unreachable database) took the route for a static one, and every page of it
+// then failed with a 500.
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -43,6 +38,7 @@ export async function generateMetadata({
     description: metaDescription(topic.intro),
     alternates: { canonical: `${BASE}/tax-tips/topics/${topic.slug}` },
     openGraph: {
+      images: SITE_CARD,
       type: 'website',
       url: `${BASE}/tax-tips/topics/${topic.slug}`,
       title: topic.heading,

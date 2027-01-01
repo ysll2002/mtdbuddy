@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('In MTD? You Still File by 31 January 2027'),
   description: 'If you joined Making Tax Digital in April 2026, you still send a Self Assessment return for 2025/26 by 31 January 2027. What is due when, and which penalties apply.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'In Making Tax Digital? You still file a tax return by 31 January 2027', description: 'What is due in January and February 2027, and where to send it.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'In Making Tax Digital? You still file a tax return by 31 January 2027', description: 'What is due in January and February 2027, and where to send it.' },
 };
 
 const faqs: Faq[] = [

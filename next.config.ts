@@ -5,6 +5,8 @@ import { MERGED_ARTICLES } from './lib/merged-articles';
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+
   // Vercel exposes the commit a deployment was built from, but not when the
   // build ran — and "which commit" and "how stale" are different questions.
   // Stamped at build time so lib/deployment.ts can answer both. Public because
@@ -16,15 +18,21 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // The embeddable widget is the one route on this site that is *meant*
-        // to be framed by strangers. Stating that explicitly matters because
-        // the permission is currently implicit — nothing sets X-Frame-Options
-        // today, so the widget works by accident. The first time a security
-        // header is added site-wide, this entry is what stops that change from
-        // silently blanking the widget on every site that has embedded it,
-        // with no error anyone here would see.
+        // The embeddable widgets are the one part of this site that is meant to
+        // be framed by other sites. The rule below leaves them out.
         source: '/embed/:path*',
         headers: [{ key: 'Content-Security-Policy', value: 'frame-ancestors *' }],
+      },
+      {
+        // Nobody else may put the rest of the site in a frame (the sign-in and
+        // filing pages above all), and files are only used as what they are.
+        source: '/((?!embed/).*)',
+        headers: [
+          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        ],
       },
     ];
   },

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { allRows } from '@/lib/all-rows';
 
 // ── Expense sub-account keyword rules ────────────────────────────────────────
 const EXPENSE_RULES: { account: string; keywords: string[] }[] = [
@@ -36,14 +37,16 @@ export async function GET(req: NextRequest) {
 
   // Source: the customer's business records (Records page). Only records
   // marked as business income or expense are counted.
-  const { data: records, error } = await supabase
+  const { data: records, error } = await allRows((from, to) => supabase
     .from('business_records')
     .select('description, amount, category')
     .eq('user_id', session.user.profileId)
     .is('client_id', null)
     .in('category', ['business_income', 'business_expense'])
     .gte('txn_date', startDate)
-    .lte('txn_date', endDate);
+    .lte('txn_date', endDate)
+    .order('id')
+    .range(from, to));
   if (error) return NextResponse.json({ error: 'db_error' }, { status: 500 });
   if (!records || records.length === 0) return NextResponse.json({ error: 'no_records' }, { status: 404 });
 

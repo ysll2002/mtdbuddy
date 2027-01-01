@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import SiteHeader from '@/components/SiteHeader';
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   description: 'MTD Buddy is free. MTD ITSA quarterly updates and VAT returns — no monthly subscription, no per-filing fee, no card needed to sign up.',
   alternates: { canonical: 'https://mtdbuddy.com/pricing' },
   openGraph: {
+    images: SITE_CARD,
     title: 'MTD Buddy Pricing — Free, No Subscription',
     description: 'File MTD ITSA quarterly updates and VAT returns to HMRC for free. No monthly subscription, no per-filing fee, no card needed to sign up.',
     url: 'https://mtdbuddy.com/pricing',

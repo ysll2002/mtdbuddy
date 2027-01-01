@@ -1,8 +1,8 @@
-import { Resend } from 'resend';
+import { Resend, type CreateEmailOptions } from 'resend';
 import { MAIL_FROM } from '@/lib/brand';
 
 export async function sendPasswordResetEmail(to: string, resetUrl: string) {
-  await getResend().emails.send({
+  await send({
     from: MAIL_FROM,
     to,
     subject: 'Reset your MTD Buddy password',
@@ -52,8 +52,11 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string) {
   });
 }
 
-function getResend() {
-  return new Resend(process.env.RESEND_API_KEY);
+// Resend does not throw when it refuses an email: it answers { error }. Every
+// sender here goes through this, so "sent" means Resend accepted it.
+async function send(message: CreateEmailOptions): Promise<void> {
+  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send(message);
+  if (error) throw new Error(`${error.name}: ${error.message}`);
 }
 
 type WelcomeStep = [icon: string, title: string, desc: string];
@@ -77,7 +80,7 @@ export async function sendWelcomeEmail(to: string, name: string, accountType: 'i
   const firm = accountType === 'agent';
   const steps = firm ? FIRM_STEPS : INDIVIDUAL_STEPS;
 
-  await getResend().emails.send({
+  await send({
     from: MAIL_FROM,
     to,
     subject: firm ? 'Add your first client to MTD Buddy' : 'Welcome to MTD Buddy',
@@ -163,6 +166,35 @@ function ownerEmail(): string {
   return process.env.OWNER_EMAIL || 'lilin.gabriel@gmail.com';
 }
 
+/** A message from the site's contact form. Throws if it could not be sent, so
+ *  the visitor is never told "sent" for a message nobody received. */
+export async function sendContactMessage(from: { name: string; email: string; message: string }): Promise<void> {
+  const name = escapeHtml(from.name);
+  const email = escapeHtml(from.email);
+  await send({
+    from: MAIL_FROM,
+    to: ownerEmail(),
+    replyTo: from.email,
+    subject: `New message from ${from.name} · MTD Buddy`,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:520px;margin:0 auto">
+        <div style="background:#1C1208;padding:20px 28px;border-radius:12px 12px 0 0">
+          <p style="margin:0;color:#A04E1C;font-size:18px;font-weight:700;font-family:Georgia,serif">MTD Buddy</p>
+          <p style="margin:4px 0 0;color:#6B6256;font-size:13px">New contact message</p>
+        </div>
+        <div style="background:#FDFCF8;padding:28px;border:1px solid #E8E2DA;border-top:none;border-radius:0 0 12px 12px">
+          <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px">
+            <tr><td style="padding:8px 0;color:#6B6256;width:80px">Name</td><td style="padding:8px 0;color:#1C1208;font-weight:600">${name}</td></tr>
+            <tr><td style="padding:8px 0;color:#6B6256">Email</td><td style="padding:8px 0"><a href="mailto:${email}" style="color:#A04E1C">${email}</a></td></tr>
+          </table>
+          <div style="background:#F0EBE1;border-radius:8px;padding:16px;font-size:14px;color:#1C1208;line-height:1.7;white-space:pre-wrap">${escapeHtml(from.message)}</div>
+          <p style="margin:20px 0 0;font-size:12px;color:#6B6256">Reply directly to this email to respond to ${name}.</p>
+        </div>
+      </div>
+    `,
+  });
+}
+
 /** Sends an operator notice. Never throws: an internal email is not worth
  *  failing a cron over. Returns whether it was accepted. */
 export async function sendInternalNotice(subject: string, html: string): Promise<boolean> {
@@ -171,7 +203,7 @@ export async function sendInternalNotice(subject: string, html: string): Promise
     return false;
   }
   try {
-    await getResend().emails.send({
+    await send({
       from: MAIL_FROM,
       to: ownerEmail(),
       subject,
@@ -382,7 +414,7 @@ export async function sendDeadlineScheduleEmail(params: {
     )
     .join('');
 
-  await getResend().emails.send({
+  await send({
     from: MAIL_FROM,
     to,
     subject: taxYearLabel

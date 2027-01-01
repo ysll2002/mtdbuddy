@@ -24,7 +24,7 @@ const PERIODS = [
 
 function taxYearStart(): string {
   const now = new Date();
-  const year = now.getMonth() >= 3 && now.getDate() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+  const year = now >= new Date(now.getFullYear(), 3, 6) ? now.getFullYear() : now.getFullYear() - 1;
   return new Date(year, 3, 6).toISOString();
 }
 

@@ -6,6 +6,7 @@ import { cookies } from 'next/headers';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { track, EVENTS } from '@/lib/analytics';
 import { NEW_SIGNUP_COOKIE } from '@/lib/signup-beacon';
+import { normaliseEmail, profileByEmail } from '@/lib/account-email';
 import {
   ACCOUNT_TYPE_COOKIE, LOGIN_PATH, WRONG_TYPE_ERROR, asAccountType, type AccountType,
 } from '@/lib/account-type';
@@ -21,6 +22,9 @@ if (process.env.VERCEL_URL && !process.env.NEXTAUTH_URL) {
 class WrongAccountType extends CredentialsSignin {
   constructor(code: string) { super(); this.code = code; }
 }
+
+type TypedProfile = { id: string; email: string; account_type: string | null };
+type LoginProfile = TypedProfile & { name: string | null; avatar_url: string | null; password_hash: string | null };
 
 /** Which entry the person came through, from the cookie the sign-in page sets. */
 async function intendedType(): Promise<AccountType | null> {
@@ -48,12 +52,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       async authorize(credentials) {
         if (!credentials?.email || !credentials?.password) return null;
 
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('id, email, name, avatar_url, password_hash, account_type')
-          .eq('email', credentials.email)
-          .single();
-
+        const profile = await profileByEmail<LoginProfile>(credentials.email, 'name, avatar_url, password_hash, account_type');
         if (!profile?.password_hash) return null;
 
         const valid = await bcrypt.compare(credentials.password as string, profile.password_hash);
@@ -73,16 +72,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async signIn({ user, account }) {
       if (account?.provider === 'google' && user.email) {
         const wanted = await intendedType();
-        const { data: existing } = await supabase
-          .from('profiles')
-          .select('id, account_type')
-          .eq('email', user.email)
-          .single();
+        const existing = await profileByEmail<TypedProfile>(user.email, 'account_type');
 
         if (!existing) {
           const accountType = wanted ?? 'individual';
           const { data: created, error } = await supabase.from('profiles').insert({
-            email: user.email,
+            email: normaliseEmail(user.email),
             name:  user.name,
             avatar_url: user.image,
             account_type: accountType,
@@ -110,11 +105,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async jwt({ token, user }) {
       if (user?.email) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('id, account_type')
-          .eq('email', user.email)
-          .single();
+        const profile = await profileByEmail<TypedProfile>(user.email, 'account_type');
         token.profileId = profile?.id;
         token.accountType = asAccountType(profile?.account_type);
       } else if (token.profileId && !token.accountType) {

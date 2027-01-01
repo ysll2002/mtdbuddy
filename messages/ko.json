@@ -180,7 +180,8 @@
       "loggingIn": "로그인 중…",
       "logIn": "로그인 →",
       "noAccount": "계정이 없으신가요?",
-      "createAccount": "계정 만들기"
+      "createAccount": "계정 만들기",
+      "passwordChanged": "새 비밀번호가 설정되었습니다. 로그인해 계속하세요."
     },
     "register": {
       "title": "계정 만들기",
@@ -214,7 +215,9 @@
       "mustAgreeShort": "아래 동의 상자에 먼저 체크해 주세요",
       "trustSignal": "은행 수준 암호화 · HMRC API 기반 · GDPR 준수",
       "accountCreatedLogin": "계정이 생성되었습니다 — 계속하려면 로그인하세요",
-      "redirecting": "리디렉션 중…"
+      "redirecting": "리디렉션 중…",
+      "emailExists": "이 이메일로 만든 계정이 이미 있습니다. 로그인해 주세요.",
+      "invalidEmail": "name@example.com처럼 올바른 이메일 주소를 입력하세요."
     },
     "forgot": {
       "error": "문제가 발생했습니다. 다시 시도하세요.",
@@ -235,7 +238,7 @@
       "tooShort": "비밀번호는 8자 이상이어야 합니다.",
       "error": "문제가 발생했습니다.",
       "network": "네트워크 오류입니다. 다시 시도하세요.",
-      "invalid": "잘못된 재설정 링크입니다.",
+      "invalid": "이 재설정 링크는 만료되었거나 이미 사용되었습니다.",
       "requestNew": "새 링크 요청 →",
       "newPassword": "새 비밀번호",
       "minPlaceholder": "최소 8자",
@@ -529,7 +532,9 @@
     "intro": "Self Assessment에는 National Insurance 번호가 필요합니다. 급여 명세서, P60 또는 HMRC 서신에서 확인할 수 있습니다.",
     "saving": "저장 중…",
     "save": "저장",
-    "cancel": "취소"
+    "cancel": "취소",
+    "invalid": "National Insurance 번호가 아닙니다. 두 글자, 숫자 여섯 자리, 마지막 글자 A~D로 이루어집니다. 예: QQ 12 34 56 A.",
+    "label": "National Insurance 번호"
   },
   "history": {
     "quarterly": "분기 업데이트",
@@ -1015,7 +1020,9 @@
       "sandbox-reject": "샌드박스: 고객이 요청을 거절했습니다.",
       "other": "완료했습니다."
     },
-    "opensOn": "{date}부터 제출 가능"
+    "opensOn": "{date}부터 제출 가능",
+    "taxReturn": "세금 신고서",
+    "adjustment": "조정"
   },
   "yearEnd": {
     "thisTaxYear": "이번 과세연도",
@@ -1058,8 +1065,7 @@
     "sendAdj": "조정을 HMRC에 보내기",
     "noAdj": "조정 필요 없음",
     "step3": "올해의 나머지 모두 추가",
-    "step3Body": "최종 계산 전에 HMRC가 올해 소득을 모두 갖고 있는지 확인하세요. 사업의 자본 공제와 사적 사용은 연간 조정 페이지에 있습니다. 그다음 이자, 배당, 연금 납입, Gift Aid 등 올해 해당한 항목을 아래에서 체크하세요. 체크한 항목만 입력하면 됩니다.",
-    "goAdjustments": "연간 조정으로 이동",
+    "step3Body": "최종 계산 전에 HMRC가 올해 내용을 모두 갖고 있는지 확인하세요. 사업 장비나 공제, 이자, 배당, 연금 납입, Gift Aid 등 해당하는 항목을 아래에서 체크하세요. 체크한 항목만 입력하면 됩니다.",
     "notCovered": "MTD Buddy는 양도소득이나 여기에 없는 기타 소득을 지원하지 않습니다. 해당하면 최종 신고 전에 <hmrc>HMRC 온라인 서비스</hmrc>나 <sw>다른 호환 소프트웨어</sw>로 신고하세요.",
     "step4": "최종 세액 계산 받기",
     "calcNote": "이 계산은 HMRC가 받은 귀하의 {year} 수입과 지출 정보만을 바탕으로 합니다. HMRC가 추가 정보를 받으면 바뀔 수 있습니다.",
@@ -1112,6 +1118,7 @@
       "otherExpenses": "기타 지출"
     },
     "oi": {
+      "self-employment": "자영업: 구입한 장비, £1,000 영업 공제 또는 기타 연간 공제",
       "employment": "직장 급여 또는 PAYE로 지급되는 직장 연금",
       "uk-property": "영국 부동산 임대료",
       "foreign-property": "영국 외 부동산 임대료",
@@ -1228,7 +1235,10 @@
     "adding": "추가 중…",
     "fpAdd": "부동산 추가",
     "cancel": "취소",
-    "fpAddBtn": "+ 부동산 추가"
+    "fpAddBtn": "+ 부동산 추가",
+    "errMax": "HMRC가 여기서 받는 최대 금액은 {max}입니다.",
+    "errAlone": "{one}은(는) {others}와(과) 함께 신청할 수 없습니다. 둘 중 하나를 비우세요.",
+    "errNotShown": "{names}을(를) 바꾸려면 아래의 “{link}”을(를) 여세요."
   },
   "yeBenefits": {
     "intro": "HMRC는 과세 대상 수당 대부분을 고용연금부(DWP)에서 받습니다. 아래 금액을 확인하세요.",
@@ -1285,9 +1295,39 @@
     }
   },
   "yePlain": {
+    "self-employment": {
+      "intro": "수입과 비용은 분기 업데이트에서 가져옵니다. 여기서는 연간 공제와 조정이 있으면 추가만 하세요.",
+      "noBusiness": "HMRC에 귀하의 자영업 사업이 없습니다. 자영업을 한다면 분기 업데이트를 보내기 전에 HMRC에 추가를 요청하세요.",
+      "allowances_tradingIncomeAllowance": "영업 공제(Trading Allowance)",
+      "allowances_tradingIncomeAllowance_hint": "최대 £1,000. 비용과 아래 공제 대신 신청하는 항목입니다.",
+      "allowances_annualInvestmentAllowance": "사업용으로 구입한 장비, 공구 또는 밴",
+      "allowances_annualInvestmentAllowance_hint": "연간 투자 공제(Annual Investment Allowance). 사업에 쓰는 비율만 입력하세요. 승용차와 이미 비용에 넣은 것은 제외합니다.",
+      "allowances_zeroEmissionsCarAllowance": "사업용 새 전기차",
+      "allowances_zeroEmissionsCarAllowance_hint": "사업에 쓰는 비율만 입력하세요.",
+      "allowances_capitalAllowanceMainPool": "자본 공제(일반 비율)",
+      "allowances_capitalAllowanceMainPool_hint": "예: CO2 배출이 적은 자동차, 또는 이전 연도에서 남은 금액.",
+      "allowances_capitalAllowanceSpecialRatePool": "자본 공제(특별 비율)",
+      "allowances_capitalAllowanceSpecialRatePool_hint": "예: CO2 배출이 많은 자동차.",
+      "allowances_allowanceOnSales": "밸런싱 공제",
+      "allowances_allowanceOnSales_hint": "물건을 팔거나 사용을 중단했을 때 남은 세무상 가치보다 적게 받은 경우.",
+      "adjustments_balancingChargeOther": "밸런싱 차지",
+      "adjustments_balancingChargeOther_hint": "물건을 팔거나 사용을 중단했을 때 남은 세무상 가치보다 많이 받은 경우.",
+      "adjustments_goodsAndServicesOwnUse": "본인이 가져다 쓴 상품 또는 재고",
+      "adjustments_goodsAndServicesOwnUse_hint": "평소 판매 가격으로 입력하세요.",
+      "adjustments_outstandingBusinessIncome": "분기 업데이트에 없는 사업 수입",
+      "adjustments_includedNonTaxableProfits": "분기 업데이트에 있지만 사업 이익으로 과세되지 않는 수입",
+      "adjustments_includedNonTaxableProfits_hint": "예: 사업 수입으로 기록한 은행 이자나 임대료.",
+      "adjustments_transitionProfitAmount": "올해의 전환 이익",
+      "adjustments_transitionProfitAmount_hint": "회계연도가 과세연도와 맞지 않아 2023-24 신고 때 추가 이익을 5년에 나누기로 한 경우에만 입력하세요.",
+      "nonFinancials_class4NicsExemptionReason": "Class 4 국민보험을 내지 않는 이유",
+      "nonFinancials_class4NicsExemptionReason_hint": "해당 사항이 없으면 비워 두세요.",
+      "nonFinancials_class4NicsExemptionReason_opt_over-state-pension-age": "과세연도 시작 때 국가연금 수급 연령을 넘었습니다",
+      "nonFinancials_class4NicsExemptionReason_opt_under-16": "과세연도 시작 때 16세 미만이었습니다",
+      "nonFinancials_class4NicsExemptionReason_opt_non-resident": "영국 세법상 거주자가 아니었습니다"
+    },
     "uk-property": {
       "allowances_propertyIncomeAllowance": "부동산 공제",
-      "allowances_propertyIncomeAllowance_hint": "실제 비용 대신 최대 £1,000.",
+      "allowances_propertyIncomeAllowance_hint": "최대 £1,000. 비용, 아래 공제, 개인 사용분 대신 신청하는 항목입니다.",
       "allowances_costOfReplacingDomesticItems": "가구, 가전 또는 주방용품 교체",
       "allowances_costOfReplacingDomesticItems_hint": "가구 포함 임대에서 동일 품목으로 교체.",
       "allowances_annualInvestmentAllowance": "임대용으로 구입한 장비",
@@ -1306,7 +1346,7 @@
     },
     "foreign-property": {
       "allowances_propertyIncomeAllowance": "부동산 공제",
-      "allowances_propertyIncomeAllowance_hint": "실제 비용 대신 최대 £1,000.",
+      "allowances_propertyIncomeAllowance_hint": "최대 £1,000. 비용, 아래 공제, 개인 사용분 대신 신청하는 항목입니다.",
       "allowances_costOfReplacingDomesticItems": "가구, 가전 또는 주방용품 교체",
       "allowances_costOfReplacingDomesticItems_hint": "가구 포함 임대에서 동일 품목으로 교체.",
       "allowances_annualInvestmentAllowance": "임대용으로 구입한 장비",
@@ -1465,39 +1505,6 @@
       "class2Nics_class2VoluntaryContributions": "올해 Class 2 국민보험을 자발적으로 내겠습니다"
     }
   },
-  "adjustmentsPage": {
-    "back": "← 뒤로",
-    "title": "연간 조정",
-    "intro": "과세연도 {year} — 최종 신고 전에 연말 조정, 기타 소득, 공제를 추가하세요. 해당 없으면 비워 두세요.",
-    "business": "사업 조정",
-    "overlap": "사용한 중복 공제",
-    "overlapHint": "MTD 이전에서 이월된 공제 — 올해 사용할 금액을 입력하세요.",
-    "accounting": "회계 조정",
-    "accountingHint": "회계 기준 변경에 따른 조정(예: 현금주의에서 발생주의로).",
-    "balancing": "밸런싱 차지",
-    "balancingHint": "사업 자산을 팔아 세무상 가치보다 많이 받은 경우.",
-    "ownUse": "자가 사용 상품/서비스",
-    "ownUseHint": "개인적으로 사용한 사업 상품의 가치.",
-    "otherIncome": "기타 소득",
-    "savings": "영국 예금 이자",
-    "savingsHint": "은행/주택조합 계좌의 세전 이자 총액.",
-    "foreignDiv": "해외 배당",
-    "foreignDivHint": "해외 주식이나 ETF의 배당. 영국 배당은 HMRC에 자동 보고되므로 여기에 추가할 필요가 없습니다.",
-    "countryPh": "국가(USA, FRA…)",
-    "grossPh": "세전",
-    "foreignTaxPh": "외국 세금",
-    "stock": "주식 배당",
-    "stockHint": "영국 회사가 현금 배당 대신 주식을 준 경우(총가치).",
-    "reliefs": "공제 및 비과세 한도",
-    "giftAid": "Gift Aid 기부",
-    "giftAidHint": "과세연도 중 Gift Aid 기부 총액.",
-    "pa": "개인 공제",
-    "paHint": "표준 개인 공제(£12,570)는 HMRC가 자동 적용합니다 — 할 일이 없습니다.",
-    "submitting": "HMRC에 제출 중…",
-    "submit": "조정 제출 →",
-    "skipNote": "신고할 조정이나 추가 소득이 없으면 이 단계를 건너뛸 수 있습니다.",
-    "skip": "건너뛰기 →"
-  },
   "vatPage": {
     "loadFailed": "VAT 신고 의무를 불러오지 못했습니다",
     "submitFailed": "제출 실패",
@@ -1528,7 +1535,18 @@
     "box8": "EU 회원국 공급 총액(VAT 제외)",
     "box9": "EU 회원국 취득 총액(VAT 제외)",
     "submitting": "HMRC에 제출 중…",
-    "submit": "HMRC에 VAT 신고 제출"
+    "submit": "HMRC에 VAT 신고 제출",
+    "errNoVrnTitle": "먼저 VAT 번호를 추가하세요",
+    "errNoVrnBody": "HMRC가 VAT 신고를 찾는 데 필요합니다.",
+    "errNoVrnCta": "VAT 번호 추가 →",
+    "errNotConnectedBody": "HMRC에 한 번 로그인하면 VAT 신고를 찾을 수 있습니다.",
+    "errConnect": "HMRC에 연결 →",
+    "errNotAuthorisedTitle": "HMRC가 이 VAT 번호를 보여 주지 않습니다",
+    "errNotAuthorisedBody": "흔한 이유: VAT가 등록된 사업자 계정이 아니라 개인 계정으로 HMRC에 로그인했거나, 프로필의 VAT 번호가 잘못되었거나, 사업체가 아직 Making Tax Digital for VAT에 등록되지 않은 경우입니다.",
+    "errNotAuthorisedClient": "HMRC에 따르면 이 고객의 VAT에 대한 권한이 없습니다. 고객 페이지에서 권한을 확인하세요.",
+    "errClientPage": "고객 페이지 열기 →",
+    "errCheckVrn": "VAT 번호 확인 →",
+    "errOtherAccount": "다른 계정으로 HMRC에 로그인 →"
   },
   "reconcileChat": {
     "greeting": "안녕하세요! 거래 분류를 도와드릴게요. ‘Stripe 입금은 모두 사업 수입으로 표시’나 ‘Amazon 건은 모두 사업 지출’처럼 말해 보세요.",

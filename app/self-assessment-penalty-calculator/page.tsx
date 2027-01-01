@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -35,6 +36,7 @@ const BASE: Metadata = {
   ],
   alternates: { canonical: 'https://mtdbuddy.com/self-assessment-penalty-calculator' },
   openGraph: {
+    images: SITE_CARD,
     type: 'website',
     url: 'https://mtdbuddy.com/self-assessment-penalty-calculator',
     title: 'Self Assessment Late Filing Penalty Calculator',

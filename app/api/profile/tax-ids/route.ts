@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { checkVrn } from '@/lib/vat-number';
+import { NINO_RE, normaliseNino } from '@/lib/nino';
+import { jsonObject } from '@/lib/json-body';
 
 // The user's own tax identifiers. Not an HMRC call — this only reads and
 // writes our own row, and nothing here talks to test-api.service.hmrc.gov.uk.
@@ -41,7 +43,10 @@ export async function PUT(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
-  const body = await req.json();
+  const body = await jsonObject<{ nino: unknown; vrn: unknown }>(req);
+  if (!('nino' in body) && !('vrn' in body)) {
+    return NextResponse.json({ error: 'Nothing to save.' }, { status: 400 });
+  }
 
   // Built from the keys the caller actually sent, never from a fixed shape.
   // PostgREST's upsert writes every column in the payload, so including `vrn`
@@ -53,7 +58,13 @@ export async function PUT(req: NextRequest) {
   let storedVrn: string | undefined;
 
   if ('nino' in body) {
-    const nino = typeof body.nino === 'string' ? body.nino.trim().toUpperCase() : '';
+    const nino = normaliseNino(body.nino);
+    if (nino && !NINO_RE.test(nino)) {
+      return NextResponse.json({
+        error: 'That is not a National Insurance number. It has two letters, six numbers and a final letter A to D, for example QQ 12 34 56 A.',
+        code: 'INVALID_NINO',
+      }, { status: 400 });
+    }
     update.nino = nino || null;
   }
 

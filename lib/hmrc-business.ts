@@ -29,7 +29,7 @@ import type { SelfEmployment, BusinessScope } from '@/lib/self-employments';
 // prohibits dummy values (ticket 2026-NQM717) — so the fix is not to invent
 // them, it is to make the call from somewhere a device actually exists.
 //
-// Both consumers (`/api/hmrc/submit-quarter`, `/api/hmrc/adjustments`) are
+// Its consumers (`/api/hmrc/submit-quarter`, `/api/hmrc/year-end`) are
 // reached from the dashboard through `hmrcFetch`, which sets the device-data
 // header. Resolving here therefore runs inside a request that carries real
 // browser data.

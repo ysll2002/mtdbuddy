@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   title: pageTitle('How to Sign Up for Making Tax Digital'),
   description: 'Sign up for Making Tax Digital for Income Tax on GOV.UK: who should do it now, what to have ready, and what to do straight after.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'How to sign up for Making Tax Digital for Income Tax', description: 'What to have ready, the steps, and what to do next.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'How to sign up for Making Tax Digital for Income Tax', description: 'What to have ready, the steps, and what to do next.' },
 };
 
 const faqs: Faq[] = [

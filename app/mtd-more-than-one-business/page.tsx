@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD With More Than One Business'),
   description: 'Two or more sole trader businesses? Making Tax Digital needs separate records and a separate quarterly update for each. See what to send and what to combine.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Making Tax Digital with more than one business', description: 'Which businesses need their own update, and which you combine.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Making Tax Digital with more than one business', description: 'Which businesses need their own update, and which you combine.' },
 };
 
 const faqs: Faq[] = [

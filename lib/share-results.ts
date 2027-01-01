@@ -161,13 +161,14 @@ export function penaltyCard(s: PenaltyShare): ShareCard {
   }
 
   const days = r.daysLateFiling;
+  const daysLate = `${days} ${days === 1 ? 'day' : 'days'}`;
   return {
     eyebrow: 'Late filing penalty calculator',
-    title: `${gbp(r.total)} in HMRC penalties, ${days} ${days === 1 ? 'day' : 'days'} late`,
+    title: `${gbp(r.total)} in HMRC penalties, ${daysLate} late`,
     subtitle: `A ${year} return filed on ${formatDate(s.filingDate)} instead of ${deadline}${s.unpaid ? ', with the tax still unpaid' : ''}. Itemised, with the date each charge starts.`,
-    figure: { value: gbp(r.total), caption: `${days} days late` },
-    metaTitle: `${gbp(r.total)} penalty for a ${year} return filed ${days} days late`,
-    metaDescription: `HMRC's charges on a ${year} Self Assessment return filed ${days} days late come to ${gbp(r.total)} — the £100 fixed penalty, daily charges and late payment interest, itemised. Work out your own, free.`,
+    figure: { value: gbp(r.total), caption: `${daysLate} late` },
+    metaTitle: `${gbp(r.total)} penalty for a ${year} return filed ${daysLate} late`,
+    metaDescription: `HMRC's charges on a ${year} Self Assessment return filed ${daysLate} late come to ${gbp(r.total)} — the £100 fixed penalty, daily charges and late payment interest, itemised. Work out your own, free.`,
   };
 }
 
@@ -220,6 +221,19 @@ export function poaCard(s: PoaShare): ShareCard {
   // library already names that figure — deriving it a second time here is how
   // a card ends up disagreeing with the page it links to.
   const januaryTotal = r.dueNextJanuary;
+
+  // Already paid more than the bill and the first instalment together.
+  if (januaryTotal <= 0) {
+    const owed = januaryTotal < 0;
+    return {
+      eyebrow: 'Payments on account calculator',
+      title: owed ? `Nothing to pay in January: HMRC owes ${gbp(januaryTotal)}` : 'Nothing to pay in January',
+      subtitle: `A ${year} bill of ${gbp(s.liability)} with ${gbp(s.poaAlreadyMade)} already paid on account.`,
+      figure: { value: owed ? gbp(januaryTotal) : '£0', caption: owed ? 'owed back by HMRC' : 'due 31 January' },
+      metaTitle: owed ? `HMRC owes ${gbp(januaryTotal)} on a ${gbp(s.liability)} tax bill` : `Nothing due in January for ${year}`,
+      metaDescription: `A ${year} Self Assessment bill of ${gbp(s.liability)} with ${gbp(s.poaAlreadyMade)} already paid on account leaves nothing to pay in January. Work out yours, free.`,
+    };
+  }
 
   if (!r.poaRequired) {
     return {

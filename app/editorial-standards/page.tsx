@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
     'How the MTD Buddy Tax Tips archive is produced: AI-drafted from HMRC guidance and UK legislation, human-reviewed before publication, corrected when wrong. What we check, what we do not, and how to report an error.',
   alternates: { canonical: 'https://mtdbuddy.com/editorial-standards' },
   openGraph: {
+    images: SITE_CARD,
     type: 'article',
     url: 'https://mtdbuddy.com/editorial-standards',
     title: 'Editorial standards — how MTD Buddy writes and checks its tax guides',

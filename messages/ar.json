@@ -180,7 +180,8 @@
       "loggingIn": "جارٍ تسجيل الدخول…",
       "logIn": "تسجيل الدخول ←",
       "noAccount": "ليس لديك حساب؟",
-      "createAccount": "إنشاء حساب"
+      "createAccount": "إنشاء حساب",
+      "passwordChanged": "تم تعيين كلمة المرور الجديدة. سجّل الدخول للمتابعة."
     },
     "register": {
       "title": "أنشئ حسابك",
@@ -214,7 +215,9 @@
       "mustAgreeShort": "يرجى تحديد مربع الموافقة أدناه أولاً",
       "trustSignal": "تشفير بمستوى البنوك · مبني على واجهات HMRC البرمجية · متوافق مع GDPR",
       "accountCreatedLogin": "تم إنشاء الحساب — يرجى تسجيل الدخول للمتابعة",
-      "redirecting": "إعادة توجيه…"
+      "redirecting": "إعادة توجيه…",
+      "emailExists": "يوجد حساب بهذا البريد الإلكتروني بالفعل. سجّل الدخول بدلًا من ذلك.",
+      "invalidEmail": "أدخل بريدًا إلكترونيًا صحيحًا، مثل name@example.com."
     },
     "forgot": {
       "error": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
@@ -235,7 +238,7 @@
       "tooShort": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
       "error": "حدث خطأ ما.",
       "network": "خطأ في الشبكة. يُرجى المحاولة مرة أخرى.",
-      "invalid": "رابط إعادة التعيين غير صالح.",
+      "invalid": "انتهت صلاحية رابط إعادة التعيين هذا أو سبق استخدامه.",
       "requestNew": "اطلب رابطًا جديدًا ←",
       "newPassword": "كلمة المرور الجديدة",
       "minPlaceholder": "8 أحرف على الأقل",
@@ -529,7 +532,9 @@
     "intro": "تحتاج HMRC إلى رقم التأمين الوطني لإقرار Self Assessment. تجده في قسيمة الراتب أو نموذج P60 أو رسالة من HMRC.",
     "saving": "جارٍ الحفظ…",
     "save": "حفظ",
-    "cancel": "إلغاء"
+    "cancel": "إلغاء",
+    "invalid": "هذا ليس رقم National Insurance. يتكوّن من حرفين وستة أرقام وحرف أخير من A إلى D، مثل QQ 12 34 56 A.",
+    "label": "رقم National Insurance"
   },
   "history": {
     "quarterly": "تحديث ربع سنوي",
@@ -1015,7 +1020,9 @@
       "sandbox-reject": "بيئة تجريبية: رفض العميل الطلب.",
       "other": "تم."
     },
-    "opensOn": "يمكن الإرسال من {date}"
+    "opensOn": "يمكن الإرسال من {date}",
+    "taxReturn": "الإقرار الضريبي",
+    "adjustment": "تسوية"
   },
   "yearEnd": {
     "thisTaxYear": "هذه السنة الضريبية",
@@ -1058,8 +1065,7 @@
     "sendAdj": "إرسال التسويات إلى HMRC",
     "noAdj": "لا حاجة إلى تسويات",
     "step3": "أضف كل ما تبقّى للسنة",
-    "step3Body": "قبل الحساب النهائي، تأكّد من أن لدى HMRC كل دخلك للسنة. توجد خصومات رأس المال والاستخدام الخاص لنشاطك في صفحة التسويات السنوية. ثم حدّد أدناه كل ما كان لديك في السنة، مثل الفوائد وأرباح الأسهم ومدفوعات المعاش وGift Aid. لا يلزم ملء إلا ما تحدّده.",
-    "goAdjustments": "الانتقال إلى التسويات السنوية",
+    "step3Body": "قبل الحساب النهائي، تأكّد من أن لدى HMRC كل ما يخص السنة. حدّد أدناه ما كان لديك: معدات أو خصومات لنشاطك، والفوائد، وأرباح الأسهم، ومدفوعات المعاش، وGift Aid وغيرها. لا يلزم ملء إلا ما تحدّده.",
     "notCovered": "لا يغطي MTD Buddy الأرباح الرأسمالية أو أي دخل آخر غير مذكور هنا. إن كان لديك أيٌّ منها، فأبلغ عنه عبر <hmrc>خدمات HMRC الإلكترونية</hmrc> أو <sw>برنامج متوافق آخر</sw> قبل الإقرار النهائي.",
     "step4": "احصل على حساب ضريبتك النهائي",
     "calcNote": "يستند هذا الحساب فقط إلى المعلومات التي تلقّتها HMRC عن دخلك ومصروفاتك لـ {year}. قد يتغيّر إذا تلقّت HMRC معلومات إضافية.",
@@ -1112,6 +1118,7 @@
       "otherExpenses": "مصروفات أخرى"
     },
     "oi": {
+      "self-employment": "العمل الحر: معدات اشتريتها، أو إعفاء النشاط التجاري £1,000، أو خصومات سنوية أخرى",
       "employment": "أجر من وظيفة، أو معاش عمل يُدفع عبر PAYE",
       "uk-property": "إيجار من عقار في المملكة المتحدة",
       "foreign-property": "إيجار من عقار خارج المملكة المتحدة",
@@ -1228,7 +1235,10 @@
     "adding": "جارٍ الإضافة…",
     "fpAdd": "إضافة العقار",
     "cancel": "إلغاء",
-    "fpAddBtn": "+ إضافة عقار"
+    "fpAddBtn": "+ إضافة عقار",
+    "errMax": "الحد الأقصى الذي تقبله HMRC هنا هو {max}.",
+    "errAlone": "لا يمكن المطالبة بـ{one} مع {others}. امسح أحدهما.",
+    "errNotShown": "لتغيير {names}، افتح «{link}» أدناه."
   },
   "yeBenefits": {
     "intro": "تحصل HMRC على معظم المزايا الخاضعة للضريبة من وزارة العمل والمعاشات (DWP). تحقّق من المبالغ أدناه.",
@@ -1285,9 +1295,39 @@
     }
   },
   "yePlain": {
+    "self-employment": {
+      "intro": "يأتي دخلك وتكاليفك من تحديثاتك الربع سنوية. هنا تضيف فقط الخصومات والتسويات السنوية إن وُجدت.",
+      "noBusiness": "لا يوجد لدى HMRC نشاط عمل حر لك. إن كنت تعمل لحسابك، فاطلب من HMRC إضافته قبل إرسال التحديثات الربع سنوية.",
+      "allowances_tradingIncomeAllowance": "إعفاء النشاط التجاري (Trading Allowance)",
+      "allowances_tradingIncomeAllowance_hint": "حتى £1,000. تطالب به بدلًا من تكاليفك والخصومات أدناه.",
+      "allowances_annualInvestmentAllowance": "معدات أو أدوات أو شاحنة صغيرة اشتريتها للنشاط",
+      "allowances_annualInvestmentAllowance_hint": "Annual Investment Allowance. أدخل الجزء الخاص بالنشاط فقط. لا يشمل السيارات ولا ما أدخلته ضمن التكاليف.",
+      "allowances_zeroEmissionsCarAllowance": "سيارة كهربائية جديدة للنشاط",
+      "allowances_zeroEmissionsCarAllowance_hint": "الجزء الخاص بالنشاط فقط.",
+      "allowances_capitalAllowanceMainPool": "خصومات رأسمالية بالمعدل العادي",
+      "allowances_capitalAllowanceMainPool_hint": "مثل سيارة منخفضة انبعاثات ثاني أكسيد الكربون، أو ما تبقّى من سنوات سابقة.",
+      "allowances_capitalAllowanceSpecialRatePool": "خصومات رأسمالية بالمعدل الخاص",
+      "allowances_capitalAllowanceSpecialRatePool_hint": "مثل سيارة ذات انبعاثات أعلى من ثاني أكسيد الكربون.",
+      "allowances_allowanceOnSales": "خصم الموازنة",
+      "allowances_allowanceOnSales_hint": "عندما بعت شيئًا أو توقفت عن استخدامه بأقل من قيمته الضريبية المتبقية.",
+      "adjustments_balancingChargeOther": "رسم الموازنة",
+      "adjustments_balancingChargeOther_hint": "عندما بعت شيئًا أو توقفت عن استخدامه بأكثر من قيمته الضريبية المتبقية.",
+      "adjustments_goodsAndServicesOwnUse": "سلع أو مخزون أخذته لنفسك",
+      "adjustments_goodsAndServicesOwnUse_hint": "بالسعر الذي كنت ستبيعه به عادةً.",
+      "adjustments_outstandingBusinessIncome": "دخل للنشاط غير موجود في تحديثاتك الربع سنوية",
+      "adjustments_includedNonTaxableProfits": "دخل في تحديثاتك لا يخضع للضريبة كأرباح نشاط",
+      "adjustments_includedNonTaxableProfits_hint": "مثل فوائد بنكية أو إيجار سجّلته كدخل للنشاط.",
+      "adjustments_transitionProfitAmount": "ربح الانتقال لهذه السنة",
+      "adjustments_transitionProfitAmount_hint": "فقط إذا كان في إقرارك لسنة 2023-24 ربح إضافي موزّع على 5 سنوات لأن سنتك المحاسبية لا تطابق السنة الضريبية.",
+      "nonFinancials_class4NicsExemptionReason": "سبب عدم دفعك التأمين الوطني من الفئة 4",
+      "nonFinancials_class4NicsExemptionReason_hint": "اتركه فارغًا إن لم ينطبق أي منها.",
+      "nonFinancials_class4NicsExemptionReason_opt_over-state-pension-age": "كنت قد تجاوزت سن معاش الدولة عند بداية السنة الضريبية",
+      "nonFinancials_class4NicsExemptionReason_opt_under-16": "كان عمري أقل من 16 عند بداية السنة الضريبية",
+      "nonFinancials_class4NicsExemptionReason_opt_non-resident": "لم أكن مقيمًا ضريبيًا في المملكة المتحدة"
+    },
     "uk-property": {
       "allowances_propertyIncomeAllowance": "إعفاء العقار",
-      "allowances_propertyIncomeAllowance_hint": "حتى £1,000، بدلًا من المطالبة بتكاليفك الفعلية.",
+      "allowances_propertyIncomeAllowance_hint": "حتى £1,000. تطالب به بدلًا من تكاليفك والإعفاءات أدناه والاستخدام الشخصي.",
       "allowances_costOfReplacingDomesticItems": "استبدال الأثاث أو الأجهزة أو أدوات المطبخ",
       "allowances_costOfReplacingDomesticItems_hint": "استبدال بالمثل في عقار مؤجَّر مفروش.",
       "allowances_annualInvestmentAllowance": "معدات اشتُريت للتأجير",
@@ -1306,7 +1346,7 @@
     },
     "foreign-property": {
       "allowances_propertyIncomeAllowance": "إعفاء العقار",
-      "allowances_propertyIncomeAllowance_hint": "حتى £1,000، بدلًا من المطالبة بتكاليفك الفعلية.",
+      "allowances_propertyIncomeAllowance_hint": "حتى £1,000. تطالب به بدلًا من تكاليفك والإعفاءات أدناه والاستخدام الشخصي.",
       "allowances_costOfReplacingDomesticItems": "استبدال الأثاث أو الأجهزة أو أدوات المطبخ",
       "allowances_costOfReplacingDomesticItems_hint": "استبدال بالمثل في عقار مؤجَّر مفروش.",
       "allowances_annualInvestmentAllowance": "معدات اشتُريت للتأجير",
@@ -1465,39 +1505,6 @@
       "class2Nics_class2VoluntaryContributions": "أريد دفع التأمين الوطني من الفئة 2 طوعًا لهذه السنة"
     }
   },
-  "adjustmentsPage": {
-    "back": "→ رجوع",
-    "title": "التسويات السنوية",
-    "intro": "السنة الضريبية {year} — أضف تسويات نهاية السنة والدخل الآخر والإعفاءات قبل إقرارك النهائي. اترك الحقول فارغة إن لم تنطبق.",
-    "business": "تسويات النشاط",
-    "overlap": "إعفاء التداخل المستخدم",
-    "overlapHint": "إعفاء مرحَّل من قبل MTD — أدخل المبلغ الذي تستخدمه هذه السنة.",
-    "accounting": "تسوية محاسبية",
-    "accountingHint": "تسوية لتغيير الأساس المحاسبي (مثل من النقدي إلى الاستحقاق).",
-    "balancing": "رسم الموازنة",
-    "balancingHint": "إن بعت أصولًا للنشاط وحصلت على أكثر من قيمتها الضريبية.",
-    "ownUse": "سلع/خدمات للاستخدام الشخصي",
-    "ownUseHint": "قيمة سلع النشاط التي استخدمتها شخصيًا.",
-    "otherIncome": "دخل آخر",
-    "savings": "فوائد المدخرات في المملكة المتحدة",
-    "savingsHint": "إجمالي الفوائد قبل الضريبة من حسابات البنوك وجمعيات البناء.",
-    "foreignDiv": "أرباح أسهم أجنبية",
-    "foreignDivHint": "أرباح من أسهم أو صناديق ETF أجنبية. تُبلَّغ أرباح الأسهم البريطانية تلقائيًا لدى HMRC ولا حاجة لإضافتها هنا.",
-    "countryPh": "الدولة (USA، FRA…)",
-    "grossPh": "الإجمالي",
-    "foreignTaxPh": "ضريبة أجنبية",
-    "stock": "أرباح أسهم على شكل أسهم",
-    "stockHint": "منحتك شركة بريطانية أسهمًا بدلًا من أرباح نقدية (القيمة الإجمالية).",
-    "reliefs": "الإعفاءات والبدلات",
-    "giftAid": "تبرعات Gift Aid",
-    "giftAidHint": "إجمالي تبرعات Gift Aid خلال السنة الضريبية.",
-    "pa": "البدل الشخصي",
-    "paHint": "تطبّق HMRC البدل الشخصي القياسي (£12,570) تلقائيًا — لا حاجة لأي إجراء.",
-    "submitting": "جارٍ الإرسال إلى HMRC…",
-    "submit": "إرسال التسويات ←",
-    "skipNote": "يمكنك تخطّي هذه الخطوة إن لم تكن لديك تسويات أو دخل إضافي للإقرار.",
-    "skip": "تخطٍّ ←"
-  },
   "vatPage": {
     "loadFailed": "تعذّر تحميل التزامات ضريبة القيمة المضافة",
     "submitFailed": "فشل الإرسال",
@@ -1528,7 +1535,18 @@
     "box8": "إجمالي قيمة التوريدات إلى دول الاتحاد الأوروبي (دون الضريبة)",
     "box9": "إجمالي قيمة المشتريات من دول الاتحاد الأوروبي (دون الضريبة)",
     "submitting": "جارٍ الإرسال إلى HMRC…",
-    "submit": "تقديم إقرار ضريبة القيمة المضافة إلى HMRC"
+    "submit": "تقديم إقرار ضريبة القيمة المضافة إلى HMRC",
+    "errNoVrnTitle": "أضف رقم ضريبة القيمة المضافة أولًا",
+    "errNoVrnBody": "تحتاجه HMRC للعثور على إقرارات ضريبة القيمة المضافة الخاصة بك.",
+    "errNoVrnCta": "أضف رقم ضريبة القيمة المضافة →",
+    "errNotConnectedBody": "سجّل الدخول إلى HMRC مرة واحدة لنتمكن من العثور على إقرارات ضريبة القيمة المضافة الخاصة بك.",
+    "errConnect": "الاتصال بـ HMRC →",
+    "errNotAuthorisedTitle": "لا تسمح لنا HMRC بعرض رقم ضريبة القيمة المضافة هذا",
+    "errNotAuthorisedBody": "الأسباب المعتادة: سجّلت الدخول إلى HMRC بحساب شخصي بدل حساب النشاط المسجّل في ضريبة القيمة المضافة، أو أن الرقم في ملفك غير صحيح، أو أن النشاط لم يُسجَّل بعد في Making Tax Digital لضريبة القيمة المضافة.",
+    "errNotAuthorisedClient": "تقول HMRC إنك غير مخوّل بضريبة القيمة المضافة لهذا العميل. تحقّق من التفويض في صفحة العميل.",
+    "errClientPage": "افتح صفحة العميل →",
+    "errCheckVrn": "تحقّق من رقم ضريبة القيمة المضافة →",
+    "errOtherAccount": "سجّل الدخول إلى HMRC بحساب آخر →"
   },
   "reconcileChat": {
     "greeting": "مرحبًا! يمكنني مساعدتك في تصنيف المعاملات. جرّب «علّم كل مدفوعات Stripe كدخل للنشاط» أو «كل ما هو من Amazon مصروف للنشاط».",

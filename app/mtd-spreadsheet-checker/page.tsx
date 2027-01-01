@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD Spreadsheet Checker for Sole Traders'),
   description: 'Check if your income and expenses spreadsheet has what Making Tax Digital asks for, and see your totals for the year so far. Free, no signup, no upload.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'Is your spreadsheet ready for Making Tax Digital?', description: 'Check the columns and see your totals. The file stays on your device.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'Is your spreadsheet ready for Making Tax Digital?', description: 'Check the columns and see your totals. The file stays on your device.' },
 };
 
 const faqs: Faq[] = [

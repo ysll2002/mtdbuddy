@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -25,6 +26,7 @@ const BASE: Metadata = {
   ],
   alternates: { canonical: 'https://mtdbuddy.com/mtd-deadline-checker' },
   openGraph: {
+    images: SITE_CARD,
     type: 'website',
     url: 'https://mtdbuddy.com/mtd-deadline-checker',
     title: 'MTD Deadline Checker — am I in Making Tax Digital?',

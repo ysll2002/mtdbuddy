@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: pageTitle('Am I Exempt from Making Tax Digital?'),
   description: 'Check if you are exempt from Making Tax Digital for Income Tax, including the changes announced at Autumn Budget 2026. Free, no signup.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'Am I exempt from Making Tax Digital?', description: 'One question, with the rules from GOV.UK.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'Am I exempt from Making Tax Digital?', description: 'One question, with the rules from GOV.UK.' },
 };
 
 const faqs: Faq[] = [

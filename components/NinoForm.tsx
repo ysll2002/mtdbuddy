@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, Edit2 } from 'lucide-react';
+import { isNino } from '@/lib/nino';
 
 export default function NinoForm({ initialNino }: { initialNino: string }) {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function NinoForm({ initialNino }: { initialNino: string }) {
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     if (input.length !== 9) { setError(t('length')); return; }
+    if (!isNino(input)) { setError(t('invalid')); return; }
     setError('');
     setSaving(true);
     try {
@@ -35,7 +37,7 @@ export default function NinoForm({ initialNino }: { initialNino: string }) {
         body: JSON.stringify({ nino: input }),
       });
       const d = await res.json();
-      if (d.error) { setError(d.error); return; }
+      if (d.error) { setError(d.code === 'INVALID_NINO' ? t('invalid') : d.error); return; }
       setNino(input);
       setEditing(false);
       router.refresh();
@@ -70,9 +72,9 @@ export default function NinoForm({ initialNino }: { initialNino: string }) {
       <p className="text-sm mb-3" style={{ color: '#4A4035' }}>
         {t('intro')}
       </p>
-      {error && <p className="text-xs mb-2" style={{ color: '#B3261E' }}>{error}</p>}
+      {error && <p role="alert" className="text-xs mb-2" style={{ color: '#B3261E' }}>{error}</p>}
       <div className="flex gap-2">
-        <input
+        <input aria-label={t('label')} autoComplete="off" autoCapitalize="characters" spellCheck={false}
           value={displayNino(input)}
           onChange={e => handleChange(e.target.value)}
           placeholder="QQ 12 34 56 A"

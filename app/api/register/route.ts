@@ -1,9 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import bcrypt from 'bcryptjs';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { sendWelcomeEmail } from '@/lib/email';
 import { track, trackAsync, EVENTS } from '@/lib/analytics';
 import { asAccountType } from '@/lib/account-type';
+import { looksLikeEmail, normaliseEmail, profileByEmail } from '@/lib/account-email';
 
 // Every refusal is recorded server-side with its code (register_failed), so a
 // visitor who tries five times and gives up shows up in our own numbers with
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
 async function register(input: Record<string, unknown>) {
   // anonId is optional — it lets a completed registration be stitched back to
   // the anonymous page views that preceded it.
-  const { name, email, password, anonId, accountType: rawType, firmName: rawFirm } = input as {
+  const { name, email: rawEmail, password, anonId, accountType: rawType, firmName: rawFirm } = input as {
     name?: unknown; email?: unknown; password?: unknown; anonId?: unknown; accountType?: unknown; firmName?: unknown;
   };
   // Fixed at sign-up: /register makes an individual account, /agent/register an agent one.
@@ -59,22 +60,19 @@ async function register(input: Record<string, unknown>) {
     return refuse('missing_firm_name', 400, 'Enter your accounting firm\'s name.', ctx);
   }
 
-  if (typeof email !== 'string' || !email.trim() || !password) {
+  const email = normaliseEmail(rawEmail);
+  if (!email || !password) {
     return refuse('missing_fields', 400, 'Email and password are required', ctx);
+  }
+  if (!looksLikeEmail(email)) {
+    return refuse('invalid_email', 400, 'Enter a valid email address.', ctx);
   }
   if (typeof password !== 'string' || password.length < 8) {
     return refuse('pwd_too_short', 400, 'Password must be at least 8 characters', ctx);
   }
 
-  const { data: existing } = await supabase
-    .from('profiles')
-    .select('id')
-    .eq('email', email)
-    .single();
-
-  if (existing) {
-    return refuse('email_exists', 409, 'This email is already registered. Try logging in instead.', ctx);
-  }
+  const taken = () => refuse('email_exists', 409, 'This email is already registered. Try logging in instead.', ctx);
+  if (await profileByEmail(email)) return taken();
 
   const password_hash = await bcrypt.hash(password, 12);
   const finalName = (typeof name === 'string' && name.trim()) || email.split('@')[0];
@@ -85,12 +83,16 @@ async function register(input: Record<string, unknown>) {
     .select('id')
     .single();
 
+  // Two sign-ups at the same moment: the second one finds the address taken.
+  if (error?.code === '23505') return taken();
   if (error) {
     console.error('[register] supabase insert failed', { code: error.code, message: error.message });
     return refuse(error.code || 'db_error', 500, 'Registration failed. Please try again.', ctx);
   }
 
-  sendWelcomeEmail(email, finalName, accountType).catch(() => {}); // non-blocking
+  after(() => sendWelcomeEmail(email, finalName, accountType).catch(err => {
+    console.error('[register] welcome email not sent', err instanceof Error ? err.message : err);
+  }));
 
   // Recorded server-side rather than from the browser: this is the conversion
   // event the whole funnel is measured against, and a client beacon would be

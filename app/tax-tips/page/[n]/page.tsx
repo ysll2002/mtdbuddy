@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ArticleIndex from '../../_components/ArticleIndex';
-import { getArticlePage, getTotalPages } from '../../_lib/articles';
+import { getArticlePage } from '../../_lib/articles';
 import { pageTitle } from '@/lib/seo-meta';
 
 // Pages 2..N of the Tax Tips archive.
@@ -9,12 +9,11 @@ import { pageTitle } from '@/lib/seo-meta';
 // Page 1 lives at /tax-tips (not /tax-tips/page/1) so there is exactly one URL
 // for the index and no duplicate-content split.
 
-export const revalidate = 3600;
-
-export async function generateStaticParams() {
-  const totalPages = await getTotalPages();
-  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({ n: String(i + 2) }));
-}
+// Rendered on request like the rest of the site, which reads the language
+// cookie. Left to Next to find out, a build that saw no articles (an empty or
+// unreachable database) took the route for a static one, and every page of it
+// then failed with a 500.
+export const dynamic = 'force-dynamic';
 
 function parsePage(n: string): number | null {
   if (!/^\d+$/.test(n)) return null;
@@ -39,7 +38,7 @@ export async function generateMetadata({
     // page is enough to make each distinct, and it is honest about what the
     // URL is: an archive slice, not another topic.
     description:
-      `Daily UK tax tips, HMRC updates and Self Assessment guidance for freelancers and self-employed professionals. Page ${page} of the archive.`,
+      `UK tax tips, HMRC updates and Self Assessment guidance for freelancers and self-employed professionals. Page ${page} of the archive.`,
     alternates: { canonical: `https://mtdbuddy.com/tax-tips/page/${page}` },
   };
 }

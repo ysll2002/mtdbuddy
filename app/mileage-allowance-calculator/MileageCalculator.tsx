@@ -23,7 +23,7 @@ export default function MileageCalculator({ embedded = false }: { embedded?: boo
   const completed = useRef(false);
 
   const start = () => { if (!embedded && !started.current) { started.current = true; trackClient('tool_started', { tool: 'mileage' }); } };
-  const n = Number(miles.replace(/[^0-9.]/g, ''));
+  const n = Number(miles.replace(/[^0-9.-]/g, ''));
   const valid = miles.trim() !== '' && Number.isFinite(n) && n > 0;
   const claim = mileageClaim(year, vehicle, valid ? n : 0);
   const rate = MILEAGE_RATES[year][vehicle];

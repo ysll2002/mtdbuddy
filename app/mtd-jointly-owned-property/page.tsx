@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD for Jointly Owned Rental Property'),
   description: 'Own a rental property with someone else? How your share counts towards the Making Tax Digital limit, what each owner sends, and two rules that save you work.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Making Tax Digital when you own a property jointly', description: 'Whose income counts, who sends what, and two rules that save you work.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Making Tax Digital when you own a property jointly', description: 'Whose income counts, who sends what, and two rules that save you work.' },
 };
 
 const faqs: Faq[] = [

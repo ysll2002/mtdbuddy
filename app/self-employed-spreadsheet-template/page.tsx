@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: pageTitle('Free Self-Employed Spreadsheet Template'),
   description: 'Download a free income and expenses spreadsheet for sole traders, 2026/27. It has the details Making Tax Digital asks for. No signup needed.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Free income and expenses spreadsheet for the self-employed', description: 'For sole traders, with the details Making Tax Digital asks for.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Free income and expenses spreadsheet for the self-employed', description: 'For sole traders, with the details Making Tax Digital asks for.' },
 };
 
 const faqs: Faq[] = [

@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteHeader from '@/components/SiteHeader';
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     'The MTD Buddy guide archive grouped by subject: Making Tax Digital, VAT, capital allowances, home office expenses, limited companies, landlords, penalties and more. Practical UK tax guidance for sole traders and small companies.'),
   alternates: { canonical: `${BASE}/tax-tips/topics` },
   openGraph: {
+    images: SITE_CARD,
     type: 'website',
     url: `${BASE}/tax-tips/topics`,
     title: 'UK Tax Guides by Topic',

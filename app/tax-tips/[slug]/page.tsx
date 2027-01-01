@@ -14,6 +14,7 @@ import { selectPublished } from '../_lib/review';
 import { pageTitle, metaDescription } from '@/lib/seo-meta';
 import { extractHeadings, faqJsonLd, withHeadingIds } from '@/lib/article-structure';
 import { articleQuestion, withCommissionedQuestion } from '@/lib/article-question';
+import { correctedArticle } from '@/lib/article-fixes';
 
 export const revalidate = 3600;
 
@@ -57,12 +58,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // An article awaiting review is not a page yet. 404 rather than render it:
   // a draft that is reachable by URL will be found, linked and indexed, which
   // is the exact thing the gate exists to prevent.
-  const { data: article } = await selectPublished(gated => {
+  const { data: row } = await selectPublished(gated => {
     const q = supabase.from('tax_articles').select('*');
     return (gated ? q.eq('review_status', 'published') : q).eq('slug', slug).single();
   });
 
-  if (!article) notFound();
+  if (!row) notFound();
+  const article = correctedArticle(row);
 
   const [related, topics] = await Promise.all([
     getRelatedByTopic(slug, article.title, 3),

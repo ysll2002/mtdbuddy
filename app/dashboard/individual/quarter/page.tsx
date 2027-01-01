@@ -5,12 +5,13 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { TrendingUp, TrendingDown, CheckCircle2, ChevronRight, Info, PenLine, Upload } from 'lucide-react';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { intlLocale, pounds as gbp } from '@/lib/intl';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import { CsvImport } from '@/app/dashboard/reconcile/RecordsClient';
 import UnassignedRecords, { type UnassignedRecord } from './UnassignedRecords';
 import type { SelfEmployment } from '@/lib/self-employments';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
-import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, isRealDate, periodHasEnded, submissionOpensOn, taxYearOfDate, ukToday } from '@/lib/period';
 
 const EXPENSE_FIELDS = [
   { key: 'costOfGoods',          label: 'Cost of goods / materials',    hint: 'Stock, raw materials, direct costs' },
@@ -22,12 +23,6 @@ const EXPENSE_FIELDS = [
   { key: 'professionalFees',     label: 'Professional fees',             hint: 'Accountant, legal, consultant fees' },
   { key: 'otherExpenses',        label: 'Other allowable expenses',      hint: 'Any other deductible costs' },
 ];
-
-function currentTaxYear() {
-  const now = new Date();
-  const year = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
-  return `${year}-${String(year + 1).slice(2)}`;
-}
 
 // The page's language, for dates; set by QuarterForm from next-intl.
 let LOCALE = 'en-GB';
@@ -61,7 +56,6 @@ function submitErrorText(data: SubmitError, t: ReturnType<typeof useTranslations
 const num = (v: string | undefined) => { const n = parseFloat(v || '0'); return Number.isFinite(n) ? n : 0; };
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const sameMoney = (a: number, b: number) => Math.abs(a - b) < 0.005;
-const gbp = (n: number) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 type Figures = { turnover: number; expenses: Record<string, number> };
 
 function QuarterForm() {
@@ -70,10 +64,11 @@ function QuarterForm() {
   const t  = useTranslations('quarter');
   const tE = useTranslations('history.exp');
   const tH = useTranslations('quarter.hint');
-  LOCALE = useLocale();
-  void router;
-  const start   = params.get('start') ?? '';
-  const end     = params.get('end')   ?? '';
+  LOCALE = intlLocale(useLocale());
+  // A date that is not on the calendar counts as missing.
+  const dateParam = (k: string) => { const v = params.get(k); return isRealDate(v) ? v : ''; };
+  const start   = dateParam('start');
+  const end     = dateParam('end');
   const resendEarlyUpdate = params.get('resend') === '1';
   const today = ukToday();
   const notEnded = !!end && !periodHasEnded(end, today);
@@ -84,10 +79,7 @@ function QuarterForm() {
   // update opens. Only once the quarter has started: today must fall inside it.
   const canSaveEarly = notEnded && !!start && start <= ukToday();
   const earlyOpensOn = end ? earlySubmissionOpensOn(end) : '';
-  // Allow overriding via ?taxYear=2025-26 — useful for HMRC sandbox testing
-  // because the sandbox test data is typically populated for the previous
-  // tax year, not the current one.
-  const taxYear = params.get('taxYear') ?? currentTaxYear();
+  const taxYear = start ? taxYearOfDate(start) : '';
   // ?clientId= : an agent filing for one of their clients. Same review and
   // submit flow; the figures come from that client's records and the update
   // is sent with the agent's HMRC sign-in.
@@ -182,6 +174,11 @@ function QuarterForm() {
       setPulling(false);
     }
   }, [start, end, clientQs, businessId]);
+
+  // Opened without a period, for example from an old link: the quarters are
+  // listed on the page before this one.
+  const noPeriod = !start || !end;
+  useEffect(() => { if (noPeriod) router.replace(backHref); }, [noPeriod, router, backHref]);
 
   // Which businesses HMRC lists. If that cannot be read, the page still works
   // for entering figures; sending asks HMRC again and refuses to guess.
@@ -321,6 +318,8 @@ function QuarterForm() {
       setSubmitting(false);
     }
   }
+
+  if (noPeriod) return null;
 
   if (submitted) {
     return (
@@ -572,8 +571,8 @@ function QuarterForm() {
                 <dl className="text-sm space-y-1.5 mb-3" style={{ color: '#1C1208' }}>
                   {current && <div className="flex justify-between gap-4"><dt>{t('business')}</dt><dd style={{ fontWeight: 600, textAlign: 'right', overflowWrap: 'anywhere' }}>{current.name}</dd></div>}
                   <div className="flex justify-between gap-4"><dt>{t('period')}</dt><dd style={{ fontWeight: 600 }}>{start && end ? `${fmtDate(start)} – ${fmtDate(end)}` : taxYear}</dd></div>
-                  <div className="flex justify-between gap-4"><dt>{t('turnover')}</dt><dd style={{ fontWeight: 600 }}>£{income.toFixed(2)}</dd></div>
-                  <div className="flex justify-between gap-4"><dt>{t('totalExpenses')}</dt><dd style={{ fontWeight: 600 }}>£{totalExpenses.toFixed(2)}</dd></div>
+                  <div className="flex justify-between gap-4"><dt>{t('turnover')}</dt><dd style={{ fontWeight: 600 }}>{gbp(income)}</dd></div>
+                  <div className="flex justify-between gap-4"><dt>{t('totalExpenses')}</dt><dd style={{ fontWeight: 600 }}>{gbp(totalExpenses)}</dd></div>
                 </dl>
                 {yearToDate && (
                   <div className="text-sm mb-3 p-3 rounded-xl" style={{ backgroundColor: '#F5F0E8', color: '#1C1208' }}>
@@ -581,8 +580,8 @@ function QuarterForm() {
                       {t('ytdIntro', { from: fmtDate(yearToDate.periodStartDate), to: fmtDate(yearToDate.periodEndDate) })}
                     </p>
                     <dl className="space-y-1">
-                      <div className="flex justify-between gap-4"><dt>{t('ytdTurnover')}</dt><dd style={{ fontWeight: 600 }}>£{yearToDate.turnover.toFixed(2)}</dd></div>
-                      <div className="flex justify-between gap-4"><dt>{t('ytdExpenses')}</dt><dd style={{ fontWeight: 600 }}>£{Object.values(yearToDate.expenses).reduce((a, b) => a + (Number(b) || 0), 0).toFixed(2)}</dd></div>
+                      <div className="flex justify-between gap-4"><dt>{t('ytdTurnover')}</dt><dd style={{ fontWeight: 600 }}>{gbp(yearToDate.turnover)}</dd></div>
+                      <div className="flex justify-between gap-4"><dt>{t('ytdExpenses')}</dt><dd style={{ fontWeight: 600 }}>{gbp(Object.values(yearToDate.expenses).reduce((a, b) => a + (Number(b) || 0), 0))}</dd></div>
                     </dl>
                   </div>
                 )}
@@ -642,17 +641,17 @@ function QuarterForm() {
                 <p className="text-xs font-semibold mb-1" style={{ color: '#C9BFB2' }}>{t('summary')}</p>
                 <p className="text-xs" style={{ color: '#A89D90' }}>
                   {start && end
-                    ? `${new Date(start).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })} – ${new Date(end).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric' })}`
+                    ? `${new Date(start).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' })} – ${new Date(end).toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}`
                     : taxYear}
                 </p>
               </div>
               <div className="p-5 space-y-3" style={{ backgroundColor: '#FDFCF8' }}>
-                <div className="flex justify-between text-sm"><span style={{ color: '#6B6256' }}>{t('turnover')}</span><span style={{ fontWeight: 600, color: '#4B6A4E' }}>+£{income.toFixed(2)}</span></div>
-                <div className="flex justify-between text-sm"><span style={{ color: '#6B6256' }}>{t('totalExpenses')}</span><span style={{ fontWeight: 600, color: '#A04E1C' }}>−£{totalExpenses.toFixed(2)}</span></div>
+                <div className="flex justify-between text-sm"><span style={{ color: '#6B6256' }}>{t('turnover')}</span><span style={{ fontWeight: 600, color: '#4B6A4E' }}>+{gbp(income)}</span></div>
+                <div className="flex justify-between text-sm"><span style={{ color: '#6B6256' }}>{t('totalExpenses')}</span><span style={{ fontWeight: 600, color: '#A04E1C' }}>−{gbp(totalExpenses)}</span></div>
                 <div style={{ borderTop: '1px solid #E8E2DA', paddingTop: '0.75rem' }}>
                   <div className="flex justify-between items-center">
                     <span className="text-sm font-bold" style={{ color: '#1C1208' }}>{t('netProfit')}</span>
-                    <span style={{ fontSize: '1.2rem', fontWeight: 700, color: profit >= 0 ? '#4B6A4E' : '#EF4444' }}>£{profit.toFixed(2)}</span>
+                    <span style={{ fontSize: '1.2rem', fontWeight: 700, color: profit >= 0 ? '#4B6A4E' : '#EF4444' }}>{gbp(profit)}</span>
                   </div>
                 </div>
               </div>
@@ -662,7 +661,7 @@ function QuarterForm() {
                   {EXPENSE_FIELDS.filter(f => parseFloat(expenses[f.key] || '0') > 0).map(f => (
                     <div key={f.key} className="flex justify-between text-xs mb-1" style={{ color: '#4A4035' }}>
                       <span style={{ maxWidth: '60%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{tE(f.key)}</span>
-                      <span>£{parseFloat(expenses[f.key]).toFixed(2)}</span>
+                      <span>{gbp(num(expenses[f.key]))}</span>
                     </div>
                   ))}
                 </div>

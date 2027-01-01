@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description: 'Looking for a Crunch alternative? MTD Buddy files MTD ITSA quarterly updates and VAT returns directly to HMRC free — no monthly subscription, no filing fee.',
   alternates: { canonical: 'https://mtdbuddy.com/crunch-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'Crunch Alternative — MTD ITSA + Self Assessment + VAT',
     description: 'Crunch charges £35–110+VAT/month for software + accountancy. MTD Buddy files MTD ITSA quarterly updates and VAT returns free — no subscription, no filing fee.',
     url: 'https://mtdbuddy.com/crunch-alternative',

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { api, primaryBtn, secondaryBtn } from './ui';
+import { intlLocale } from '@/lib/intl';
 
 type Status = { enabled: boolean; live?: boolean; status?: string | null; used?: number; quantity?: number | null; canSetUp?: boolean; periodEnd?: string | null; ending?: boolean };
 
@@ -26,7 +27,7 @@ export default function BillingPanel({ justReturned, sessionId, refresh }: { jus
 
   if (!s?.enabled || (!s.live && !s.canSetUp)) return null;
   const date = s.periodEnd
-    ? new Date(s.periodEnd).toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+    ? new Date(s.periodEnd).toLocaleDateString(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
     : null;
   const waiting = justReturned && !s.live;
 

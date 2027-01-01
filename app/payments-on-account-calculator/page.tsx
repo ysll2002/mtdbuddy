@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -26,6 +27,7 @@ const BASE: Metadata = {
   ],
   alternates: { canonical: 'https://mtdbuddy.com/payments-on-account-calculator' },
   openGraph: {
+    images: SITE_CARD,
     type: 'website',
     url: 'https://mtdbuddy.com/payments-on-account-calculator',
     title: 'Payments on Account Calculator',
@@ -182,7 +184,7 @@ export default async function PaymentsOnAccountPage({ searchParams }: { searchPa
           Payments on account are two advance instalments towards next year&apos;s tax bill, each
           half of this year&apos;s Self Assessment liability, due on 31 January and 31 July. HMRC
           asks for them because it assumes next year will look like this one. They apply once you
-          owe more than £{POA_THRESHOLD.toLocaleString('en-GB')} through Self Assessment and less
+          owe £{POA_THRESHOLD.toLocaleString('en-GB')} or more through Self Assessment and less
           than 80% of your tax was collected at source — and you can apply to reduce them if you
           expect a worse year.
         </ShortAnswer>

@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import PlainForm from './PlainForm';
 import { FOREIGN_PROPERTY } from './topics';
 import { useTranslations } from 'next-intl';
-import { useCall, useCatalog, useCountryName, errorText, isNotFound, ui, COUNTRIES } from './api';
+import { useCall, useCatalog, useCountries, errorText, isNotFound, ui } from './api';
 
 // Rent from property abroad. Up to 2025-26 HMRC takes the yearly figures per
 // country; from 2026-27 per property, so the properties are listed (and can be
@@ -25,7 +25,7 @@ function harvest(v: unknown, countryName: (c: string) => string, out: [string, s
 export default function ForeignProperty({ taxYear, qs }: { taxYear: string; qs: string }) {
   const byProperty = taxYear >= '2026-27';
   const t = useTranslations('yePlainUi');
-  const countryName = useCountryName();
+  const { name: countryName, list: countries } = useCountries();
   const topic = useMemo(() => FOREIGN_PROPERTY(byProperty), [byProperty]);
   const call = useCall(qs, taxYear);
   const { cat } = useCatalog(qs);
@@ -40,12 +40,15 @@ export default function ForeignProperty({ taxYear, qs }: { taxYear: string; qs: 
 
   useEffect(() => {
     if (!byProperty) return;
+    let live = true;
     call('business-details-get-list-all-businesses').then(r => {
+      if (!live) return;
       const b = ((r.body as { listOfBusinesses?: { businessId: string; typeOfBusiness?: string }[] } | null)?.listOfBusinesses ?? [])
         .find(x => x.typeOfBusiness === 'foreign-property');
       // The sandbox test user has no foreign property business; use a test ID there.
       setBusinessId(b?.businessId ?? (cat?.sandbox ? 'XFIS12345678901' : ''));
     });
+    return () => { live = false; };
   }, [call, byProperty, cat?.sandbox]);
 
   const loadProps = useCallback(async () => {
@@ -87,7 +90,7 @@ export default function ForeignProperty({ taxYear, qs }: { taxYear: string; qs: 
               <label htmlFor="fp-country"><span style={ui.lbl}>{t('fpCountry')}</span>
                 <select id="fp-country" style={ui.input} value={country} onChange={e => setCountry(e.target.value)}>
                   <option value="">{t('chooseCountry')}</option>
-                  {COUNTRIES.map(([c]) => <option key={c} value={c}>{countryName(c)}</option>)}
+                  {countries.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
                 </select></label>
               <div className="flex gap-3">
                 <button type="submit" style={ui.primaryBtn} disabled={busy}>{busy ? t('adding') : t('fpAdd')}</button>

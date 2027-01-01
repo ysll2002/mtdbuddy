@@ -1,4 +1,5 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { likeExactly, normaliseEmail } from '@/lib/account-email';
 
 // Shared by the one-click POST handler (app/api/unsubscribe) and the
 // confirmation page (app/unsubscribe). Lives here rather than in either of
@@ -14,13 +15,15 @@ export type OptOutResult = { ok: boolean; reason?: 'not_configured' | 'error' | 
  * failure, and a second click must not surface an error to the recipient.
  */
 export async function optOut(email: string): Promise<OptOutResult> {
-  const address = email.trim().toLowerCase();
-  if (!address) return { ok: false, reason: 'invalid' };
+  const address = normaliseEmail(email);
+  // PostgREST reads "*" in a pattern as "anything".
+  if (!address || address.includes('*')) return { ok: false, reason: 'invalid' };
+  const pattern = likeExactly(address);
 
   const { error } = await supabase
     .from('profiles')
     .update({ reminder_opt_out: true })
-    .ilike('email', address);
+    .ilike('email', pattern);
 
   if (error) {
     // 42703 / PGRST204 = column does not exist, i.e. the 20260904 migration
@@ -41,7 +44,7 @@ export async function optOut(email: string): Promise<OptOutResult> {
   const { error: launchError } = await supabase
     .from('launch_subscribers')
     .delete()
-    .ilike('email', address);
+    .ilike('email', pattern);
   if (launchError) {
     console.error('[unsubscribe] could not remove from launch list', launchError);
   }

@@ -304,8 +304,8 @@ function Result({ result }: { result: PenaltyResult }) {
       title={`${gbp(result.total)} in penalties`}
     >
       <p>
-        The deadline was {result.deadlineLabel} and the return is {result.daysLateFiling.toLocaleString('en-GB')} days
-        late. Penalties stack, so each band below is charged on top of the ones before it.
+        The deadline was {result.deadlineLabel} and the return is {result.daysLateFiling.toLocaleString('en-GB')}{' '}
+        {result.daysLateFiling === 1 ? 'day' : 'days'} late. Penalties stack, so each band below is charged on top of the ones before it.
       </p>
 
       {result.filing.length > 0 && (

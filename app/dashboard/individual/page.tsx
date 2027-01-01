@@ -3,6 +3,7 @@ import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations, getLocale } from 'next-intl/server';
+import { intlLocale } from '@/lib/intl';
 import NinoForm from '@/components/NinoForm';
 import TasksTimeline from '@/components/TasksTimeline';
 import { CheckCircle2, ChevronRight, History, Edit2 } from 'lucide-react';
@@ -14,7 +15,7 @@ export default async function TaxPage() {
   if (!session?.user) redirect('/login');
   const profileId = session.user.profileId;
   const t       = await getTranslations('dashboard.tax');
-  const locale  = await getLocale();
+  const locale  = intlLocale(await getLocale());
 
   const { data: hmrc } = await supabase.from('hmrc_connections').select('nino, vrn, access_token, connected_at').eq('user_id', profileId).single();
 

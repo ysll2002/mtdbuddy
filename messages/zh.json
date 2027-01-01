@@ -180,7 +180,8 @@
       "loggingIn": "登录中…",
       "logIn": "登录 →",
       "noAccount": "还没有账户？",
-      "createAccount": "创建账户"
+      "createAccount": "创建账户",
+      "passwordChanged": "新密码已设置。请登录继续。"
     },
     "register": {
       "title": "创建你的账户",
@@ -214,7 +215,9 @@
       "mustAgreeShort": "请先勾选下方的同意框",
       "trustSignal": "银行级加密 · 基于 HMRC 官方 API · 符合 GDPR",
       "accountCreatedLogin": "账户已创建 — 请登录以继续",
-      "redirecting": "跳转中…"
+      "redirecting": "跳转中…",
+      "emailExists": "这个邮箱已经有账户了，请直接登录。",
+      "invalidEmail": "请输入有效的邮箱地址，例如 name@example.com。"
     },
     "forgot": {
       "error": "出错了，请重试。",
@@ -235,7 +238,7 @@
       "tooShort": "密码至少需要 8 个字符。",
       "error": "出错了。",
       "network": "网络错误，请重试。",
-      "invalid": "重置链接无效。",
+      "invalid": "这个重置链接已过期，或者已经用过了。",
       "requestNew": "重新申请 →",
       "newPassword": "新密码",
       "minPlaceholder": "至少 8 个字符",
@@ -529,7 +532,9 @@
     "intro": "HMRC 处理 Self Assessment 需要你的 National Insurance 号码。可以在工资单、P60 或 HMRC 的来信上找到。",
     "saving": "保存中…",
     "save": "保存",
-    "cancel": "取消"
+    "cancel": "取消",
+    "invalid": "这不是有效的 National Insurance 号码。它由两个字母、六个数字和最后一个字母（A 到 D）组成，例如 QQ 12 34 56 A。",
+    "label": "National Insurance 号码"
   },
   "history": {
     "quarterly": "季度更新",
@@ -1015,7 +1020,9 @@
       "sandbox-reject": "沙盒：客户拒绝了请求。",
       "other": "完成。"
     },
-    "opensOn": "{date} 起可提交"
+    "opensOn": "{date} 起可提交",
+    "taxReturn": "税务申报表",
+    "adjustment": "调整"
   },
   "yearEnd": {
     "thisTaxYear": "本税年",
@@ -1058,8 +1065,7 @@
     "sendAdj": "把调整发送给 HMRC",
     "noAdj": "无需调整",
     "step3": "添加本年度的其他所有内容",
-    "step3Body": "在最终计算之前，确保 HMRC 掌握你本年度的全部收入。业务的资本免税额和私人用途在年度调整页面。然后在下面勾选你本年度的其他情况，例如利息、股息、养老金缴款或 Gift Aid，只需填写勾选的部分。",
-    "goAdjustments": "前往年度调整",
+    "step3Body": "最终计算之前，请确保 HMRC 掌握你本年度的全部情况。在下面勾选你有的项目：业务设备或免税额、利息、股息、养老金缴款、Gift Aid 等。只需填写勾选的部分。",
     "notCovered": "MTD Buddy 不支持资本利得或这里没有列出的其他收入。如有，请在最终申报前通过 <hmrc>HMRC 在线服务</hmrc>或<sw>其他兼容软件</sw>申报。",
     "step4": "获取你的最终税额计算",
     "calcNote": "此计算仅基于 HMRC 收到的你 {year} 的收入和支出信息。如 HMRC 收到更多信息，结果可能会变。",
@@ -1112,6 +1118,7 @@
       "otherExpenses": "其他支出"
     },
     "oi": {
+      "self-employment": "自雇：购买的设备、£1,000 经营免税额或其他年度免税额",
       "employment": "工作收入，或通过 PAYE 发放的职业养老金",
       "uk-property": "英国房产的租金",
       "foreign-property": "英国以外房产的租金",
@@ -1228,7 +1235,10 @@
     "adding": "正在添加……",
     "fpAdd": "添加房产",
     "cancel": "取消",
-    "fpAddBtn": "+ 添加房产"
+    "fpAddBtn": "+ 添加房产",
+    "errMax": "HMRC 在这里最多接受 {max}。",
+    "errAlone": "{one}不能和{others}一起申报。请清空其中一边。",
+    "errNotShown": "要修改{names}，请打开下方的“{link}”。"
   },
   "yeBenefits": {
     "intro": "HMRC 的大部分应税福利数据来自就业及养老金部（DWP）。请核对下面的金额。",
@@ -1285,9 +1295,39 @@
     }
   },
   "yePlain": {
+    "self-employment": {
+      "intro": "你的收入和费用来自季度更新。这里只需添加年度免税额和调整（如有）。",
+      "noBusiness": "HMRC 没有你的自雇业务。如果你是自雇，请在提交季度更新前让 HMRC 添加。",
+      "allowances_tradingIncomeAllowance": "经营免税额（Trading Allowance）",
+      "allowances_tradingIncomeAllowance_hint": "最多 £1,000。申报它就不能再报费用和下面的免税额。",
+      "allowances_annualInvestmentAllowance": "为业务购买的设备、工具或货车",
+      "allowances_annualInvestmentAllowance_hint": "年度投资免税额（Annual Investment Allowance）。只填业务使用的部分。不包括轿车，也不包括已经算进费用的东西。",
+      "allowances_zeroEmissionsCarAllowance": "为业务购买的新电动车",
+      "allowances_zeroEmissionsCarAllowance_hint": "只填业务使用的部分。",
+      "allowances_capitalAllowanceMainPool": "资本免税额（普通税率）",
+      "allowances_capitalAllowanceMainPool_hint": "例如低二氧化碳排放的汽车，或以前年度留下的余额。",
+      "allowances_capitalAllowanceSpecialRatePool": "资本免税额（特殊税率）",
+      "allowances_capitalAllowanceSpecialRatePool_hint": "例如二氧化碳排放较高的汽车。",
+      "allowances_allowanceOnSales": "平衡免税额",
+      "allowances_allowanceOnSales_hint": "当你出售或停止使用某物品，所得低于它剩余的税务价值时。",
+      "adjustments_balancingChargeOther": "平衡收费",
+      "adjustments_balancingChargeOther_hint": "当你出售或停止使用某物品，所得高于它剩余的税务价值时。",
+      "adjustments_goodsAndServicesOwnUse": "你自己拿走使用的商品或存货",
+      "adjustments_goodsAndServicesOwnUse_hint": "按平时的售价填写。",
+      "adjustments_outstandingBusinessIncome": "没有包含在季度更新里的业务收入",
+      "adjustments_includedNonTaxableProfits": "季度更新里不按业务利润征税的收入",
+      "adjustments_includedNonTaxableProfits_hint": "例如你记成业务收入的银行利息或租金。",
+      "adjustments_transitionProfitAmount": "本年度的过渡利润",
+      "adjustments_transitionProfitAmount_hint": "只有当你的会计年度和税年不一致、2023-24 报税时有额外利润分 5 年计算，才需要填写。",
+      "nonFinancials_class4NicsExemptionReason": "你不用缴第 4 类国民保险（Class 4）的原因",
+      "nonFinancials_class4NicsExemptionReason_hint": "如果都不适用，请留空。",
+      "nonFinancials_class4NicsExemptionReason_opt_over-state-pension-age": "税年开始时我已超过国家养老金年龄",
+      "nonFinancials_class4NicsExemptionReason_opt_under-16": "税年开始时我未满 16 岁",
+      "nonFinancials_class4NicsExemptionReason_opt_non-resident": "我不是英国税务居民"
+    },
     "uk-property": {
       "allowances_propertyIncomeAllowance": "房产免税额",
-      "allowances_propertyIncomeAllowance_hint": "最多 £1,000，代替申报实际费用。",
+      "allowances_propertyIncomeAllowance_hint": "最多 £1,000。申报它就不能再报费用、下面的免税额和自用部分。",
       "allowances_costOfReplacingDomesticItems": "更换家具、电器或厨具",
       "allowances_costOfReplacingDomesticItems_hint": "带家具出租房中同类物品的更换。",
       "allowances_annualInvestmentAllowance": "为出租购买的设备",
@@ -1306,7 +1346,7 @@
     },
     "foreign-property": {
       "allowances_propertyIncomeAllowance": "房产免税额",
-      "allowances_propertyIncomeAllowance_hint": "最多 £1,000，代替申报实际费用。",
+      "allowances_propertyIncomeAllowance_hint": "最多 £1,000。申报它就不能再报费用、下面的免税额和自用部分。",
       "allowances_costOfReplacingDomesticItems": "更换家具、电器或厨具",
       "allowances_costOfReplacingDomesticItems_hint": "带家具出租房中同类物品的更换。",
       "allowances_annualInvestmentAllowance": "为出租购买的设备",
@@ -1465,39 +1505,6 @@
       "class2Nics_class2VoluntaryContributions": "我要自愿缴纳这一年的第 2 类国民保险"
     }
   },
-  "adjustmentsPage": {
-    "back": "← 返回",
-    "title": "年度调整",
-    "intro": "税年 {year}——在最终申报前，添加年终调整、其他收入和税收减免。不适用的留空。",
-    "business": "业务调整",
-    "overlap": "已使用的重叠减免",
-    "overlapHint": "MTD 之前结转的减免——填写今年使用的金额。",
-    "accounting": "会计调整",
-    "accountingHint": "会计基础变更的调整（例如从收付实现制改为权责发生制）。",
-    "balancing": "平衡收费",
-    "balancingHint": "如果你出售业务资产且所得高于其税务价值。",
-    "ownUse": "自用的商品/服务",
-    "ownUseHint": "你个人使用的业务商品价值。",
-    "otherIncome": "其他收入",
-    "savings": "英国储蓄利息",
-    "savingsHint": "银行/建房互助会账户的税前利息总额。",
-    "foreignDiv": "海外股息",
-    "foreignDivHint": "来自海外股票或 ETF 的股息。英国股息由 HMRC 自动申报，无需在这里添加。",
-    "countryPh": "国家（USA、FRA……）",
-    "grossPh": "税前",
-    "foreignTaxPh": "外国税",
-    "stock": "股票股息",
-    "stockHint": "英国公司以股票代替现金股息（总价值）。",
-    "reliefs": "减免和免税额",
-    "giftAid": "Gift Aid 捐款",
-    "giftAidHint": "本税年内的 Gift Aid 捐款总额。",
-    "pa": "个人免税额",
-    "paHint": "标准个人免税额（£12,570）由 HMRC 自动适用——无需操作。",
-    "submitting": "正在提交给 HMRC……",
-    "submit": "提交调整 →",
-    "skipNote": "如果没有需要申报的调整或额外收入，可以跳过这一步。",
-    "skip": "跳过 →"
-  },
   "vatPage": {
     "loadFailed": "无法加载 VAT 申报义务",
     "submitFailed": "提交失败",
@@ -1528,7 +1535,18 @@
     "box8": "向欧盟成员国供货总额（不含 VAT）",
     "box9": "从欧盟成员国购入总额（不含 VAT）",
     "submitting": "正在提交给 HMRC……",
-    "submit": "向 HMRC 提交 VAT 申报"
+    "submit": "向 HMRC 提交 VAT 申报",
+    "errNoVrnTitle": "请先填写 VAT 税号",
+    "errNoVrnBody": "HMRC 需要用它来查找你的 VAT 申报。",
+    "errNoVrnCta": "填写 VAT 税号 →",
+    "errNotConnectedBody": "请先登录一次 HMRC，我们才能查到你的 VAT 申报。",
+    "errConnect": "连接 HMRC →",
+    "errNotAuthorisedTitle": "HMRC 不让我们查看这个 VAT 税号",
+    "errNotAuthorisedBody": "常见原因：你登录 HMRC 时用的是个人账户，而不是登记了 VAT 的企业账户；个人资料里的 VAT 税号有误；或者企业还没有注册 Making Tax Digital for VAT。",
+    "errNotAuthorisedClient": "HMRC 显示你没有获得这位客户的 VAT 授权。请在客户页面查看授权状态。",
+    "errClientPage": "打开客户页面 →",
+    "errCheckVrn": "检查 VAT 税号 →",
+    "errOtherAccount": "换一个账户登录 HMRC →"
   },
   "reconcileChat": {
     "greeting": "你好！我可以帮你给交易分类。试试「把所有 Stripe 收款标为营业收入」或「Amazon 的都是营业支出」。",

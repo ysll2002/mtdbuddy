@@ -265,16 +265,37 @@ function Result({ result }: { result: PoaResult }) {
             lineHeight: 1.3,
           }}
         >
-          {gbp(result.dueNextJanuary)} due on {result.schedule[0].dueLabel}
+          {result.dueNextJanuary > 0
+            ? `${gbp(result.dueNextJanuary)} due on ${result.schedule[0].dueLabel}`
+            : `Nothing to pay on ${result.schedule[0].dueLabel}${result.dueNextJanuary < 0 ? `. HMRC owes you ${gbp(result.dueNextJanuary)}` : ''}`}
         </h2>
       </div>
 
       <div className="text-sm leading-relaxed space-y-3" style={{ color: '#4A4035' }}>
-        {result.poaRequired ? (
+        {result.balancingPayment < 0 ? (
+          <p>
+            Your {result.taxYearLabel} bill is {gbp(result.totalLiability)} and you have already paid{' '}
+            {gbp(result.totalLiability - result.balancingPayment)} on account, so you paid{' '}
+            {gbp(result.balancingPayment)} too much.{' '}
+            {result.poaRequired ? (
+              <>
+                The first of two payments on account towards {nextYear}, {gbp(result.paymentOnAccount)},
+                is due the same day. Taking off what you overpaid,{' '}
+                <strong>
+                  {result.dueNextJanuary > 0
+                    ? `you pay ${gbp(result.dueNextJanuary)}`
+                    : result.dueNextJanuary < 0 ? `HMRC still owes you ${gbp(result.dueNextJanuary)}` : 'there is nothing to pay'}
+                </strong>.
+              </>
+            ) : (
+              <>No payments on account are due towards {nextYear}, so HMRC owes you the difference.</>
+            )}
+          </p>
+        ) : result.poaRequired ? (
           <p>
             Your {result.taxYearLabel} bill is {gbp(result.totalLiability)}, but that is not what
-            leaves your account in January. Because you owe more than £
-            {POA_THRESHOLD.toLocaleString('en-GB')} through Self Assessment, HMRC also takes the
+            leaves your account in January. Because you owe £
+            {POA_THRESHOLD.toLocaleString('en-GB')} or more through Self Assessment, HMRC also takes the
             first of two payments on account towards {nextYear} on the same day — so you pay{' '}
             <strong>{gbp(result.dueNextJanuary)}</strong>, not {gbp(result.balancingPayment)}.
           </p>
@@ -288,7 +309,7 @@ function Result({ result }: { result: PoaResult }) {
           <p>
             More than {Math.round(DEDUCTED_AT_SOURCE_LIMIT * 100)}% of your tax for{' '}
             {result.taxYearLabel} was already collected at source, so no payments on account are
-            due even though the bill is over £{POA_THRESHOLD.toLocaleString('en-GB')}. You pay the
+            due even though the bill is £{POA_THRESHOLD.toLocaleString('en-GB')} or more. You pay the
             balance in one go and nothing in July.
           </p>
         )}

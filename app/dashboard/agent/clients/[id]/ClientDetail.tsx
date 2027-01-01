@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { AgentClientView, AuthStatus } from '@/lib/agent-types';
 import { card, primaryBtn, secondaryBtn, h1Style, h2Style, StatusBadge, api } from '../../ui';
 import { EXPENSE_BUCKETS } from '@/lib/records';
+import { intlLocale } from '@/lib/intl';
 import type { SelfEmployment } from '@/lib/self-employments';
 import { isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
@@ -93,7 +94,7 @@ function taxYearOf(d: string) {
 export default function ClientDetail({ initial, sandbox = false }: { initial: AgentClientView; sandbox?: boolean }) {
   const t = useTranslations('agentClient');
   const tQuarter = useTranslations('quarter');
-  LOCALE = useLocale();
+  LOCALE = intlLocale(useLocale());
   const [client, setClient] = useState(initial);
   const [obs, setObs] = useState<Obligations | null>(null);
   const [filings, setFilings] = useState<Filing[]>([]);
@@ -240,7 +241,7 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
                         <li key={(o.businessId ?? '') + o.periodKey + o.periodStartDate + o.periodEndDate} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                           <span style={{ color: '#1C1208' }}>{businessName(o.businessId) && <strong>{businessName(o.businessId)} · </strong>}{fmt(o.periodStartDate)} – {fmt(o.periodEndDate)} · {t('due', { date: fmt(o.dueDate) })}</span>
                           {inEarlyWindow || periodHasEnded(o.periodEndDate, today)
-                            ? <Link style={primaryBtn} href={`/dashboard/individual/quarter?clientId=${client.id}&taxYear=${taxYearOf(o.periodEndDate)}&start=${o.periodStartDate}&end=${o.periodEndDate}&key=${o.periodKey}${businessName(o.businessId) ? `&business=${encodeURIComponent(o.businessId!)}` : ''}`}>
+                            ? <Link style={primaryBtn} href={`/dashboard/individual/quarter?clientId=${client.id}&taxYear=${taxYearOf(o.periodEndDate)}&start=${o.periodStartDate}&end=${o.periodEndDate}${businessName(o.businessId) ? `&business=${encodeURIComponent(o.businessId!)}` : ''}`}>
                                 {inEarlyWindow ? tQuarter('earlyAction') : t('prepareUpdate')}
                               </Link>
                             : <span className="text-xs" style={{ color: '#6B6256' }}>{t('opensOn', { date: fmt(submissionOpensOn(o.periodEndDate)) })}</span>}
@@ -307,7 +308,7 @@ export default function ClientDetail({ initial, sandbox = false }: { initial: Ag
                   <details className="group">
                     <summary className="flex flex-wrap items-center gap-2 cursor-pointer">
                       <span aria-hidden="true" style={{ color: '#2F5232', fontWeight: 700 }}>✓</span>
-                      <span>{f.filing_type === 'quarterly' ? t('itsaUpdate') : f.filing_type} · {f.period_start && f.period_end ? `${fmt(f.period_start)} – ${fmt(f.period_end)}` : f.tax_year}</span>
+                      <span>{f.filing_type === 'quarterly' ? t('itsaUpdate') : f.filing_type === 'final_declaration' ? t('taxReturn') : t('adjustment')} · {f.period_start && f.period_end ? `${fmt(f.period_start)} – ${fmt(f.period_end)}` : f.tax_year}</span>
                       <span style={{ color: '#4A4035' }}>· {t('submittedFromOn', { date: fmt(f.submitted_at) })}</span>
                       <SubmissionToggle />
                     </summary>

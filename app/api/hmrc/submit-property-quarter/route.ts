@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getObligations, getValidToken, getBusinessDetails, submitUkPropertyCumulative, HmrcApiError } from '@/lib/hmrc';
-import { ISO_DATE } from '@/lib/records';
-import { addDays, earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, isRealDate, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 import { findEarlyQuarterFiling, matchesOpenQuarter, saveQuarterFiling } from '@/lib/quarter-filing';
 import { propertyQuarterlyApproved } from '@/lib/hmrc-eoy/access';
 import { propertyQuarterTotals, figuresMatch, ukCumulativeBody, type PropertyFigures } from '@/lib/property-quarter';
@@ -48,8 +47,7 @@ export async function POST(req: NextRequest) {
   const profileId = session.user.profileId;
   const body = await req.json().catch(() => null) as (PropertyFigures & { periodStartDate?: string; periodEndDate?: string; expectsNoFurtherTransactions?: boolean; resendEarlyUpdate?: boolean }) | null;
   const start = body?.periodStartDate, end = body?.periodEndDate;
-  if (typeof start !== 'string' || typeof end !== 'string' || !ISO_DATE.test(start) || !ISO_DATE.test(end)
-      || addDays(start, 0) !== start || addDays(end, 0) !== end || start > end) {
+  if (!isRealDate(start) || !isRealDate(end) || start > end) {
     return NextResponse.json({ error: 'Missing period dates.', code: 'MISSING_DATES' }, { status: 400 });
   }
   const today = ukToday();

@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD from April 2027: The £30,000 Limit'),
   description: 'Sole traders and landlords with 2025/26 income over £30,000 start Making Tax Digital on 6 April 2027. How to work out your income, and what to do before then.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Making Tax Digital from April 2027: are you over £30,000?', description: 'How the limit is worked out, with examples, and what to do before April.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Making Tax Digital from April 2027: are you over £30,000?', description: 'How the limit is worked out, with examples, and what to do before April.' },
 };
 
 const faqs: Faq[] = [

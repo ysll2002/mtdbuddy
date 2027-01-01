@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { intlLocale } from '@/lib/intl';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import OtherIncome from './OtherIncome';
 import { useCatalog } from './plain/api';
@@ -213,7 +214,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
         for (const f of ADJUSTABLE_FIELDS) {
           const raw = adjust[f.key]?.trim();
           if (!raw) continue;
-          const value = Number(raw);
+          const value = Number(raw.replace(/[£,\s]/g, ''));
           if (!Number.isFinite(value)) throw new Error(t('enterNumber', { field: t(`adj.${f.key}`) }));
           if (value !== 0) (f.group === 'income' ? income : expenses)[f.key] = Math.round(value * 100) / 100;
         }
@@ -271,7 +272,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
   const yearEndsOn = `${Number(taxYear.slice(0, 4)) + 1}-04-05`;
   const tooEarly = !sandbox && ukToday() <= yearEndsOn;
   const opensOn = new Date(`${yearEndsOn.slice(0, 4)}-04-06T00:00:00Z`)
-    .toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    .toLocaleDateString(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const bsasSummary = (bsas?.adjustedSummaryCalculation ?? bsas?.adjustableSummaryCalculation) as Json | undefined;
   // HMRC's sandbox examples include an adjusted summary even before anything
   // is adjusted, so on this sandbox-only page "adjusted" means the customer
@@ -411,13 +412,6 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
         <p className="text-sm mb-3" style={{ color: '#4A4035', lineHeight: 1.6 }}>
           {t('step3Body')}
         </p>
-        <div className="flex flex-wrap gap-4">
-          {!isAgent && (
-            <Link href={`/dashboard/individual/adjustments?taxYear=${encodeURIComponent(taxYear)}&from=year-end`} className="text-sm font-semibold" style={{ color: '#A04E1C', textDecoration: 'underline' }}>
-              {t('goAdjustments')}
-            </Link>
-          )}
-        </div>
         <div className="mt-5">
           <OtherIncome taxYear={taxYear} clientId={clientId} sandbox={sandbox} />
         </div>
@@ -464,7 +458,7 @@ export default function YearEndClient({ taxYear, setTaxYear, clientId, sandbox }
           <>
           <div role="status" className="p-4 rounded-xl text-sm" style={{ backgroundColor: '#E7F0E8', color: '#2F4A31', lineHeight: 1.6 }}>
             <p className="font-semibold mb-1">{mode === 'amend' ? t('amendDone') : t('fdDone')}{sandbox ? ' (sandbox)' : ''}.</p>
-            <p>{t('declaredMeta', { when: new Date(declared.submittedAt).toLocaleString(locale), id: declared.calculationId })}</p>
+            <p>{t('declaredMeta', { when: new Date(declared.submittedAt).toLocaleString(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }), id: declared.calculationId })}</p>
           </div>
           {!isAgent && mode !== 'amend' && <div className="mt-4"><ShareAfterFiling where="final" /></div>}
           </>

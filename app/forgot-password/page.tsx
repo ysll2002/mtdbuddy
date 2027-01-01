@@ -27,12 +27,12 @@ export default function ForgotPassword() {
     setLoading(true);
     setError('');
     try {
-      await fetch('/api/auth/forgot-password', {
+      const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       });
-      setDone(true);
+      if (res.ok) setDone(true); else setError(t('error'));
     } catch {
       setError(t('error'));
     } finally {
@@ -86,7 +86,7 @@ export default function ForgotPassword() {
                 </div>
 
                 {error && (
-                  <p className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>
+                  <p role="alert" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>
                     {error}
                   </p>
                 )}

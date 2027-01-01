@@ -38,6 +38,15 @@ export class HmrcReconnectError extends Error {
   }
 }
 
+/** The customer has never signed in to HMRC here (a saved National Insurance number alone is not a connection). */
+export class HmrcNotConnectedError extends Error {
+  readonly code = 'HMRC_NOT_CONNECTED';
+  constructor() {
+    super('You are not connected to HMRC yet. Go to your dashboard, connect to HMRC, then try again.');
+    this.name = 'HmrcNotConnectedError';
+  }
+}
+
 async function refreshToken(userId: string, refreshToken: string) {
   const res = await fetch(`${BASE}/oauth/token`, {
     method: 'POST',
@@ -79,7 +88,7 @@ export async function getValidToken(userId: string): Promise<string> {
     .eq('user_id', userId)
     .single();
 
-  if (!data) throw new Error('No HMRC connection found');
+  if (!data?.access_token && !data?.refresh_token) throw new HmrcNotConnectedError();
 
   const expiresAt = data.token_expires_at ? new Date(data.token_expires_at) : null;
   const needsRefresh = !expiresAt || expiresAt.getTime() - Date.now() < 5 * 60 * 1000;
@@ -342,6 +351,22 @@ async function hmrcFetch(path: string, token: string, opts: RequestInit = {}) {
 }
 
 /**
+ * A failed HMRC call as the browser gets it. The code is there when the reason
+ * is one a page can explain in the customer's language; anything else is
+ * HMRC's own message.
+ */
+export function hmrcFailure(err: unknown): { error: string; code?: string; status: number } {
+  const error = err instanceof Error ? err.message : String(err);
+  if (err instanceof HmrcNotConnectedError) return { error, code: err.code, status: 409 };
+  // 401 INVALID_CREDENTIALS: HMRC no longer accepts the saved sign-in.
+  if (err instanceof HmrcReconnectError || (err instanceof HmrcApiError && err.status === 401 && err.code === 'INVALID_CREDENTIALS')) {
+    return { error: new HmrcReconnectError().message, code: 'HMRC_RECONNECT', status: 401 };
+  }
+  if (error === 'CLIENT_OR_AGENT_NOT_AUTHORISED') return { error, code: error, status: 403 };
+  return { error, status: 502 };
+}
+
+/**
  * HMRC's answer to a call made from the year-end workspace: the status and
  * body whatever they are, so HMRC's own error codes and messages can be shown
  * to the customer as HMRC sent them.
@@ -377,8 +402,8 @@ export async function hmrcRequest(
     throw err;
   }
   const correlationId = res.headers.get('x-correlationid') ?? res.headers.get('x-correlation-id');
-  await logHmrcCall(method, path, res.status, correlationId);
   const text = await res.text().catch(() => '');
+  await logHmrcCall(method, path, res.status, correlationId, res.ok ? null : parseHmrcError(text).code);
   let parsed: unknown = null;
   if (text) {
     try { parsed = JSON.parse(text); } catch { parsed = text; }
@@ -833,153 +858,6 @@ export async function getLossesAndClaims(
     if (isNotFound(err)) return null;
     throw err;
   }
-}
-
-// ─── Annual Adjustments ───────────────────────────────────────────────────────
-
-export type AnnualAdjustments = {
-  overlapReliefUsed?:        number;
-  accountingAdjustment?:     number;
-  outstandingBusinessIncome?: number;
-  balancingCharge?:          number;
-  goodsAndServicesOwnUse?:   number;
-};
-
-export async function submitAnnualAdjustments(
-  nino: string,
-  businessId: string,
-  taxYear: string,
-  data: AnnualAdjustments,
-  token: string,
-) {
-  // Self-Employment Business (MTD) v5.0 expects adjustments nested under
-  // an `adjustments` key, not flat at the top level.
-  return hmrcFetch(
-    `/individuals/business/self-employment/${nino}/${businessId}/annual/${taxYear}`,
-    token,
-    {
-      method:  'PUT',
-      headers: { Accept: 'application/vnd.hmrc.5.0+json' },
-      body:    JSON.stringify({ adjustments: data }),
-    },
-  );
-}
-
-// ─── UK Savings Interest — Individuals Savings Income (MTD) v2.0 ─────────────
-//
-// This used to PUT a list of accounts to /individuals/income-received/savings/,
-// the path of the old consolidated "Individuals Income Received" API that HMRC
-// has since split up. It is not part of any API we are subscribed to. The
-// current API is account-based: a UK savings account is registered once and
-// gets an HMRC savingsAccountId, and interest is then submitted per account per
-// tax year. The sandbox harness (app/api/hmrc/sandbox-test) exercised exactly
-// these three endpoints, which is the testing HMRC approved us on.
-
-const SAVINGS_ACCEPT = { Accept: 'application/vnd.hmrc.2.0+json' };
-
-export type SavingsIncome = {
-  accountName: string;
-  // Interest paid gross, which is how UK banks have paid it since April 2016.
-  untaxedInterest?: number;
-  // Interest paid with tax already deducted (rare now; some older bonds).
-  taxedInterest?: number;
-};
-
-async function listUkSavingsAccounts(nino: string, token: string) {
-  try {
-    const data = await hmrcFetch(`/individuals/savings-income/uk-accounts/${nino}`, token, { headers: SAVINGS_ACCEPT });
-    return (data?.savingsAccounts ?? []) as { savingsAccountId: string; accountName: string }[];
-  } catch (err) {
-    // HMRC answers 404 when the customer has no UK savings accounts yet.
-    if (err instanceof Error && err.message.startsWith('HMRC 404')) return [];
-    throw err;
-  }
-}
-
-// Reuse the account if one with this name is already registered: adding a
-// second one with the same name is rejected, and registering a fresh account
-// on every submission would litter the customer's HMRC record.
-async function ensureUkSavingsAccount(nino: string, accountName: string, token: string) {
-  const existing = (await listUkSavingsAccounts(nino, token))
-    .find(a => a.accountName.trim().toLowerCase() === accountName.trim().toLowerCase());
-  if (existing) return existing.savingsAccountId;
-
-  const created = await hmrcFetch(`/individuals/savings-income/uk-accounts/${nino}`, token, {
-    method:  'POST',
-    headers: SAVINGS_ACCEPT,
-    body:    JSON.stringify({ accountName }),
-  });
-  if (!created?.savingsAccountId) throw new Error('HMRC did not return a savingsAccountId');
-  return created.savingsAccountId as string;
-}
-
-export async function submitSavingsIncome(nino: string, taxYear: string, accounts: SavingsIncome[], token: string) {
-  const results = [];
-  for (const acc of accounts) {
-    const savingsAccountId = await ensureUkSavingsAccount(nino, acc.accountName, token);
-    const body: Record<string, number> = {};
-    if (acc.untaxedInterest !== undefined) body.untaxedUkInterest = acc.untaxedInterest;
-    if (acc.taxedInterest   !== undefined) body.taxedUkInterest   = acc.taxedInterest;
-    await hmrcFetch(`/individuals/savings-income/uk-accounts/${nino}/${taxYear}/${savingsAccountId}`, token, {
-      method:  'PUT',
-      headers: SAVINGS_ACCEPT,
-      body:    JSON.stringify(body),
-    });
-    results.push({ accountName: acc.accountName, savingsAccountId });
-  }
-  return results;
-}
-
-export type ForeignDividendEntry = {
-  countryCode:             string; // ISO 3166-1 alpha-3, e.g. "USA", "FRA"
-  amountBeforeTax:         number;
-  taxTakenOff?:            number;
-  foreignTaxCreditRelief?: boolean;
-  taxableAmount:           number;
-};
-
-export type DividendsIncomePayload = {
-  foreignDividend?: ForeignDividendEntry[];
-  stockDividend?:   { customerReference?: string; grossAmount: number };
-};
-
-export async function submitDividendsIncome(
-  nino: string,
-  taxYear: string,
-  data: DividendsIncomePayload,
-  token: string,
-) {
-  return hmrcFetch(
-    `/individuals/dividends-income/${nino}/${taxYear}`,
-    token,
-    {
-      method:  'PUT',
-      headers: { Accept: 'application/vnd.hmrc.2.0+json' },
-      body:    JSON.stringify(data),
-    },
-  );
-}
-
-export async function submitCharitableGiving(
-  nino: string,
-  taxYear: string,
-  data: { giftAidPayments?: { totalAmount?: number; oneOffAmount?: number } },
-  token: string,
-) {
-  // Individuals Reliefs (MTD) v3.0. This call used to send no Accept header and
-  // so inherited hmrcFetch's v2.0 default — and Reliefs v2 retired on
-  // 16 October 2026. (The `gifts.totalAmount` field the type used to allow is
-  // not in HMRC's schema; `gifts` takes landAndBuildings / sharesOrSecurities /
-  // nonUkCharities, none of which the UI collects.)
-  return hmrcFetch(
-    `/individuals/reliefs/charitable-giving/${nino}/${taxYear}`,
-    token,
-    {
-      method:  'PUT',
-      headers: { Accept: 'application/vnd.hmrc.3.0+json' },
-      body:    JSON.stringify(data),
-    },
-  );
 }
 
 // ─── VAT MTD ──────────────────────────────────────────────────────────────────

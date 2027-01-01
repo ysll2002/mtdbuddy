@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { recordsUrl } from '@/lib/records-client';
+import { intlLocale } from '@/lib/intl';
 import type { SelfEmployment } from '@/lib/self-employments';
 
 export type UnassignedRecord = { id: string; date: string; description: string; amount: number };
@@ -67,7 +68,7 @@ export default function UnassignedRecords({ records, businesses, clientId, onSav
         {records.slice(0, SHOWN).map(r => (
           <li key={r.id} className="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FFFFFF' }}>
             <span className="flex-1 min-w-0" style={{ overflowWrap: 'anywhere' }}>
-              {new Date(r.date).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })} · {r.description}
+              {new Date(r.date).toLocaleDateString(intlLocale(locale), { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })} · {r.description}
             </span>
             <span style={{ fontWeight: 600, whiteSpace: 'nowrap' }}>
               {r.amount < 0 ? '−' : '+'}£{Math.abs(r.amount).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

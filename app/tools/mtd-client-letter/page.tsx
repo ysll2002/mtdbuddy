@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { pageTitle } from '@/lib/seo-meta';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD Client and Engagement Letter Templates'),
   description: 'Free Making Tax Digital letter for your clients, and wording for your engagement letter. Add your firm’s name and copy it. Dates are filled in.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'MTD client letter template', description: 'A Making Tax Digital letter for your clients, with the dates filled in.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'MTD client letter template', description: 'A Making Tax Digital letter for your clients, with the dates filled in.' },
 };
 
 export default function ClientLetterPage() {

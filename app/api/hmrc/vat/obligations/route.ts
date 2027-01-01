@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getValidToken, getVatObligations } from '@/lib/hmrc';
+import { getValidToken, getVatObligations, hmrcFailure } from '@/lib/hmrc';
 import { clientFilingContext, AgentError } from '@/lib/agent';
 
 export async function GET(req: NextRequest) {
@@ -18,7 +18,8 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ obligations: await getVatObligations(client.vrn!, token) });
     } catch (err) {
       if (err instanceof AgentError) return NextResponse.json({ error: err.message, code: err.code }, { status: err.status });
-      return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 502 });
+      const { status, ...body } = hmrcFailure(err);
+      return NextResponse.json(body, { status });
     }
   }
 
@@ -29,14 +30,14 @@ export async function GET(req: NextRequest) {
     .single();
 
   const vrn = hmrc?.vrn ?? (process.env.HMRC_ENV !== 'production' ? '999999999' : null);
-  if (!vrn) return NextResponse.json({ error: 'VRN not found' }, { status: 400 });
+  if (!vrn) return NextResponse.json({ error: 'Add your VAT number in your profile first.', code: 'NO_VRN' }, { status: 400 });
 
   try {
     const token = await getValidToken(profileId);
     const obligations = await getVatObligations(vrn, token);
     return NextResponse.json({ obligations });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    return NextResponse.json({ error: msg }, { status: 502 });
+    const { status, ...body } = hmrcFailure(err);
+    return NextResponse.json(body, { status });
   }
 }

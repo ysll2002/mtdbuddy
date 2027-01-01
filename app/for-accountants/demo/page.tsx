@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('See the MTD Dashboard for Accountants'),
   description: 'Look around the MTD Buddy dashboard for accountants and bookkeepers with example clients. No signup needed.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'See the MTD Buddy dashboard for accountants', description: 'Look around with example clients. No signup.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'See the MTD Buddy dashboard for accountants', description: 'Look around with example clients. No signup.' },
 };
 
 export default function FirmDemoPage() {
