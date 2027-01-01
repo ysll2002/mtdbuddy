@@ -16,8 +16,9 @@ import type { CronResult } from '@/lib/mtd-reminder';
 // unsubscribe link and header, one claim row per (address, period).
 
 /** Customers get this only once someone has looked at the test copy. While it
- *  is false the daily cron sends one copy to our own inbox and nothing else. */
-export const FILED_RECEIPT_LIVE = false;
+ *  is false the daily cron sends one copy to our own inbox and nothing else.
+ *  The copy sent on 31 December 2026 was checked on 1 January 2027. */
+export const FILED_RECEIPT_LIVE: boolean = true;
 
 const TEST_INBOX = 'hello@mtdbuddy.com';
 const UNIQUE_VIOLATION = '23505';

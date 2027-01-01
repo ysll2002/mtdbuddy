@@ -66,10 +66,30 @@ function engagement(firm: string, weFile: boolean): { subject: string; body: str
   };
 }
 
+// A reply for a client who forwards HMRC's own letter (E-270101-02). HMRC's
+// December 2026 newsletter says it writes in February and March 2027 to
+// everyone who must join in April 2027.
+function hmrcLetterReply(firm: string, sender: string, weFile: boolean): { subject: string; body: string } {
+  return {
+    subject: 'The letter HMRC sent you about Making Tax Digital',
+    body: [
+      'Dear [Client name],',
+      'Thank you for sending me the letter from HMRC. It is about Making Tax Digital for Income Tax. It is not a tax bill or a penalty.',
+      'HMRC decides who has to join from the income on an earlier tax return. It looks at self-employment and property income before expenses, not profit. I will check your figures and confirm your start date: [6 April 2026 / 6 April 2027 / not yet].',
+      weFile
+        ? 'You do not need to choose software or sign up yourself. We will sign you up and send the updates for you, once you have authorised us with HMRC for Making Tax Digital.'
+        : 'You will need to sign up on GOV.UK and use software that works with Making Tax Digital. If you would like us to do this for you, please reply to this message.',
+      'Until your start date, nothing changes. Please keep a record of each sale and each cost, with the date, the amount and what it was for.',
+      'If anyone calls, texts or emails you about this and asks for your HMRC password or bank details, do not reply. Send it to me first.',
+      `Kind regards,\n${[sender, firm].filter(Boolean).join('\n') || '[Your name]\n[Your firm]'}`,
+    ].join('\n\n'),
+  };
+}
+
 const field = { width: '100%', minHeight: '44px', padding: '0.6rem 0.8rem', borderRadius: '0.6rem', border: '1px solid #A89D90', backgroundColor: '#FFFFFF', color: '#1C1208', fontSize: '1rem' } as const;
 
 export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeriodEnd: string | null; nextDeadline: string | null }) {
-  const [doc, setDoc] = useState<'letter' | 'engagement'>('letter');
+  const [doc, setDoc] = useState<'letter' | 'hmrc_letter' | 'engagement'>('letter');
   const [group, setGroup] = useState<Group>('now');
   const [firm, setFirm] = useState('');
   const [sender, setSender] = useState('');
@@ -78,7 +98,7 @@ export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeri
   const started = useRef(false);
 
   const touch = () => { setState('idle'); if (!started.current) { started.current = true; trackClient('tool_started', { tool: 'client_letter' }); } };
-  const { subject, body } = doc === 'engagement' ? engagement(firm.trim(), weFile) : letter(group, firm.trim(), sender.trim(), weFile, nextPeriodEnd && nextDeadline ? { periodEnd: nextPeriodEnd, deadline: nextDeadline } : null);
+  const { subject, body } = doc === 'engagement' ? engagement(firm.trim(), weFile) : doc === 'hmrc_letter' ? hmrcLetterReply(firm.trim(), sender.trim(), weFile) : letter(group, firm.trim(), sender.trim(), weFile, nextPeriodEnd && nextDeadline ? { periodEnd: nextPeriodEnd, deadline: nextDeadline } : null);
 
   async function copy() {
     trackClient('tool_completed', { tool: 'client_letter', doc, group, weFile });
@@ -91,7 +111,7 @@ export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeri
       <form className="space-y-5" onSubmit={e => e.preventDefault()}>
         <fieldset>
           <legend className="text-sm font-semibold mb-2">What do you need?</legend>
-          {([['letter', 'A letter to tell the client'], ['engagement', 'Wording for your engagement letter']] as const).map(([k, l]) => (
+          {([['letter', 'A letter to tell the client'], ['hmrc_letter', 'A reply when a client gets HMRC’s letter'], ['engagement', 'Wording for your engagement letter']] as const).map(([k, l]) => (
             <label key={k} className="flex items-start gap-2 py-2 text-sm" style={{ color: '#4A4035' }}>
               <input type="radio" name="doc" checked={doc === k} onChange={() => { touch(); setDoc(k); }} className="mt-1" /> {l}
             </label>
@@ -116,16 +136,16 @@ export default function ClientLetter({ nextPeriodEnd, nextDeadline }: { nextPeri
         <label className="block text-sm font-semibold">Your firm
           <input value={firm} maxLength={120} autoComplete="organization" onChange={e => { touch(); setFirm(e.target.value); }} style={{ ...field, marginTop: '0.35rem', fontWeight: 400 }} />
         </label>
-        {doc === 'letter' && <label className="block text-sm font-semibold">Your name
+        {doc !== 'engagement' && <label className="block text-sm font-semibold">Your name
           <input value={sender} maxLength={120} autoComplete="name" onChange={e => { touch(); setSender(e.target.value); }} style={{ ...field, marginTop: '0.35rem', fontWeight: 400 }} />
         </label>}
       </form>
 
-      <section aria-label={doc === 'letter' ? 'Your letter' : 'Your engagement letter wording'} className="p-5 sm:p-7 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
+      <section aria-label={doc === 'engagement' ? 'Your engagement letter wording' : 'Your letter'} className="p-5 sm:p-7 rounded-2xl" style={{ backgroundColor: '#FFFFFF', border: '1px solid #DDD5C8' }}>
         <p className="font-semibold mb-4">{subject}</p>
         <div className="text-sm sm:text-base" style={{ whiteSpace: 'pre-wrap', color: '#4A4035', lineHeight: 1.65, overflowWrap: 'anywhere' }}>{body}</div>
         <button type="button" onClick={copy} className="mt-6 inline-flex items-center gap-2 px-6 rounded-full text-sm font-semibold" style={{ minHeight: '44px', backgroundColor: '#A04E1C', color: '#FDFCF8' }}>
-          {state === 'copied' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {state === 'copied' ? 'Copied' : doc === 'letter' ? 'Copy the letter' : 'Copy the wording'}
+          {state === 'copied' ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />} {state === 'copied' ? 'Copied' : doc === 'engagement' ? 'Copy the wording' : 'Copy the letter'}
         </button>
         <p role="status" className="text-sm mt-2" style={{ color: '#6B6256' }}>{state === 'blocked' ? 'Your browser blocked copying. Select the text above and copy it.' : ''}</p>
       </section>

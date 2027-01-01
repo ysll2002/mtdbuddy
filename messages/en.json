@@ -30,6 +30,7 @@
     "hero": {
       "pill": "Next MTD ITSA quarterly update: {date} — {days} days to go",
       "sendEarly": "Self-employed? HMRC accepted early updates on 30 and 31 December. If you have finished for this period, send yours now",
+      "windowOpen": "You can send this update now. It is due by {date}. See how it works",
       "title1": "MTD ITSA is here.",
       "title2": "File quarterly to HMRC",
       "title3": "for free.",

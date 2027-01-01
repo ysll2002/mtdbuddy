@@ -59,6 +59,8 @@ export default function April2027Page() {
         <li>Your 2026/27 return, due by 31 January 2028, is done the way you do it today.</li>
       </ul>
 
+      <p className="mt-3" style={guideText}>HMRC plans to write to people in this group in February and March 2027. <Link href="/hmrc-mtd-letter" style={guideLink}>See what its letters mean</Link>.</p>
+
       <h2 className="mt-12 mb-3" style={guideH2}>What to do before April</h2>
       <ol className="space-y-2" style={{ ...guideText, listStyle: 'decimal', paddingLeft: '1.25rem' }}>
         <li>Send your 2025/26 return by 31 January 2027 and note your income before expenses.</li>
