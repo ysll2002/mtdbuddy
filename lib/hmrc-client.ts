@@ -14,3 +14,6 @@ export async function hmrcFetch(input: RequestInfo | URL, init?: RequestInit): P
   headers.set('x-easytax-device-data', encodeURIComponent(JSON.stringify(data)));
   return fetch(input, { ...init, headers });
 }
+
+/** `ref` for a message that can be far above the button that caused it: brings it on screen when it appears. */
+export const showOnScreen = (el: HTMLElement | null) => el?.scrollIntoView({ block: 'center' });
