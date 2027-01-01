@@ -21,10 +21,10 @@
 - **发信额度（新的瓶颈）**：Resend 是**免费版**，每天 100 封（UTC 0 点重置）、每月 3,000 封。超了不排队：当天用邮箱注册会停，Google 注册不受影响。每个邮箱注册用 2 封（验证码 + 欢迎信）。用量看 `signup_code_sent` 的 `emails_used_today`，01-01 18:46 是 3 封。规则见 RUNBOOK 第 6 节，升级见 BUDGET 的 S-2。
 - **统计时排除（01-01，UTC）**：① 18:46 的 1 次 `signup_code_sent` 和 1 次 `register_failed`（wrong_code）是我们用 hello@ 测的；② 19:02–19:06 的 2 次 `signup_code_sent` 和 1 个新账号（`a220c31d`）是 owner 自己测的；③ 19:16–19:18 的 18 次 `register_failed`（email_exists）是 Google 自动检查 App 时打的，不是用户。`pending_signups` 里剩的 2 行会自动删。
 - **验证码注册在线上走通了一次**（owner 自己）：19:05:56 发码 → 19:06:06 建好账号 → 19:06:07 欢迎信。
-- **App 1.2.0（versionCode 3）**01-01 19:11 UTC 已提交 Google 审核（20:31 UTC 换了登录账号，审核重新开始）（封闭测试，owner 拖文件、agent 提交）。一般 7 天内有结果。**通过时 Google 不发邮件**（12-16 那次就没有），要打开 Play Console 的 Publishing overview 看；通过后自动给测试名单上的 1 个人，不对外公开。旧版 App 注册时会看到一句提示，让 TA 去网站输验证码。
-- **Google 审核的登录账号已换（01-01 20:31 UTC）**：Play「Sign in details」里原来填的是 owner 的事务所测试号（`f61eca1b`），App 只让个人号登录，19:15–19:20 UTC 自动检查试了 24 次登录、18 次注册，一次都没进去。owner 当晚换成自己的个人测试号（`a220c31d`，没连 HMRC），并重新送审，审核从 20:31 重新计时。以后这个号的活动都是审核员或 Google 的机器在测，不算用户；收到它的「删除账号」请求也别真删。
+- ✅ **App 1.2.0（versionCode 3）01-01 20:40 UTC 通过 Google 审核**，已对封闭测试名单上的 1 个人开放，不对外公开。19:11 UTC 第一次提交，20:31 UTC 换登录账号后重新送审，9 分钟后通过。**通过时 Google 不发邮件**（12-16 和这次都没有），只在 Play Console 的通知里说「App update published」。旧版 App 注册时会看到一句提示，让 TA 去网站输验证码。
+- **Google 审核的登录账号已换（01-01 20:31 UTC）**：Play「Sign in details」里原来填的是 owner 的事务所测试号（`f61eca1b`），App 只让个人号登录，19:15–19:20 UTC 自动检查试了 24 次登录、18 次注册，一次都没进去。owner 当晚换成自己的个人测试号（`a220c31d`，没连 HMRC），并重新送审。第二次检查 Google 没有登录（20:25–20:42 UTC 日志里 0 次），所以新账号的密码对不对还没人试过。以后这个号的活动都是审核员或 Google 的机器在测，不算用户；收到它的「删除账号」请求也别真删。
 - M-2（Ben Accounting）、M-3（HJI）、M-4（Tutors' Association）、M-5（Accountancy Age）owner 01-01 10:58 UTC 都已发（Sent 已核对，到 18:50 UTC 没有回信），加进每天查回信的名单。
-- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个（先减掉上面「统计时排除」那几次），有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报；④ 看有没有真实用户用 Google 登录成功（`register_completed` 的 `method=google`，或没有密码的账号在上线后打开过 dashboard），上线前只用替身测过；⑤ 用内置浏览器打开 https://play.google.com/console/u/0/developers/7666539976805503700/app/4973365369652044348/publishing 看 1.2.0 审核过了没有，被拒就当天改。
+- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个（先减掉上面「统计时排除」那几次），有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报；④ 看有没有真实用户用 Google 登录成功（`register_completed` 的 `method=google`，或没有密码的账号在上线后打开过 dashboard），上线前只用替身测过。
 
 ## 最新（2027-01-01 晚，owner 对话：全站测试）
 - **Production = main `07c6f0d`**（PR #309 → #310：旧文章里过时的税务说法；#311 同步）。上一版 `d9aa124`（PR #306 → #307：全站测试查出的问题；#308 同步）。再上一版 `be1b4c3`（PR #303 → #304：「从哪里知道我们的」；#305 同步）。三次都没有迁移和 env 改动。冒烟通过，207 个公开页面 0 问题，MCP 21 项全过，0 运行时错误。
