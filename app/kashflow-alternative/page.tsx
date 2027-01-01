@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description: 'Looking for a KashFlow alternative? MTD Buddy files MTD ITSA quarterly updates and VAT returns directly to HMRC free — no monthly subscription, no filing fee, no card to sign up.',
   alternates: { canonical: 'https://mtdbuddy.com/kashflow-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'KashFlow Alternative — MTD ITSA + Self Assessment + VAT',
     description: 'KashFlow charges £10–27+VAT/month on subscription. MTD Buddy files MTD ITSA quarterly updates and VAT returns free — no subscription, no filing fee.',
     url: 'https://mtdbuddy.com/kashflow-alternative',

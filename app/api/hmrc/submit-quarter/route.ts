@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { jsonObject } from '@/lib/json-body';
 import { getObligations, getValidToken, submitQuarterlyUpdate, HmrcApiError, type QuarterlyData } from '@/lib/hmrc';
 import { refreshSelfEmployments, chooseBusiness, BusinessChoiceError } from '@/lib/hmrc-business';
 import { clientFilingContext, AgentError } from '@/lib/agent';
 import { submitAsAgent } from '@/lib/agent-filing';
 import { figuresMatchRecords, quarterlyFigures, stampSoleBusiness, unassignedRecords } from '@/lib/records-check';
-import { ISO_DATE } from '@/lib/records';
-import { addDays, earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, isRealDate, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 import type { BusinessScope } from '@/lib/self-employments';
 import { findEarlyQuarterFiling, matchesOpenQuarter, saveQuarterFiling } from '@/lib/quarter-filing';
 
@@ -74,11 +74,11 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const profileId = session.user.profileId;
-  const body: QuarterlyData & { taxYear: string; expectsNoFurtherTransactions?: boolean; resendEarlyUpdate?: boolean; businessId?: string } = await req.json();
-  const start = body?.periodStartDate;
-  const end = body?.periodEndDate;
-  if (typeof start !== 'string' || !ISO_DATE.test(start) || addDays(start, 0) !== start
-      || typeof end !== 'string' || !ISO_DATE.test(end) || addDays(end, 0) !== end || start > end) {
+  type Input = QuarterlyData & { taxYear: string; expectsNoFurtherTransactions?: boolean; resendEarlyUpdate?: boolean; businessId?: string };
+  const body = await jsonObject<Input>(req) as Input;
+  const start = body.periodStartDate;
+  const end = body.periodEndDate;
+  if (!isRealDate(start) || !isRealDate(end) || start > end) {
     return NextResponse.json({ error: 'Missing period dates.', code: 'MISSING_DATES' }, { status: 400 });
   }
   const today = ukToday();

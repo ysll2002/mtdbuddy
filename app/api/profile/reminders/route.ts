@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { jsonObject } from '@/lib/json-body';
 
 // The signed-in user's own email-reminder preference: profiles.reminder_opt_out,
 // the same column the one-click unsubscribe link sets and the deadline
@@ -25,7 +26,7 @@ export async function PUT(req: NextRequest) {
   if (!session?.user?.profileId) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  const body = await req.json().catch(() => ({}));
+  const body = await jsonObject<{ enabled: unknown }>(req);
   if (typeof body.enabled !== 'boolean') {
     return NextResponse.json({ error: 'invalid' }, { status: 400 });
   }

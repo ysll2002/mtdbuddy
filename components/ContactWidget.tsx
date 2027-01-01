@@ -31,8 +31,8 @@ export default function ContactWidget() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),
       });
-      const d = await res.json();
-      if (d.error) { setError(d.error); return; }
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) { setError(d.error || t('error')); return; }
       setSent(true);
     } catch {
       setError(t('error'));
@@ -99,7 +99,7 @@ export default function ContactWidget() {
             ) : (
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {error && (
-                  <p style={{ fontSize: '0.8rem', color: '#B3261E', margin: 0 }}>{error}</p>
+                  <p role="alert" style={{ fontSize: '0.8rem', color: '#B3261E', margin: 0 }}>{error}</p>
                 )}
                 <input autoComplete="name" aria-label={t('name')}
                   required value={name} onChange={e => setName(e.target.value)}

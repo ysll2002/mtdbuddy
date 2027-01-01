@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description: 'Looking for a TaxScouts alternative? MTD Buddy files MTD ITSA quarterly updates and VAT returns directly to HMRC free — software you control, no waiting for an accountant.',
   alternates: { canonical: 'https://mtdbuddy.com/taxscouts-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'TaxScouts Alternative — MTD ITSA + Self Assessment, Free',
     description: 'TaxScouts charges £119–169+ per year and assigns you an accountant. MTD Buddy lets you file your MTD ITSA quarterly updates yourself, free.',
     url: 'https://mtdbuddy.com/taxscouts-alternative',

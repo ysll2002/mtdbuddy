@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { countryList, countryNames } from '@/lib/countries';
 import type { Endpoint } from '@/lib/hmrc-eoy/catalog';
 import type { Field, Topic } from './topics';
 
@@ -56,11 +57,18 @@ export function useCall(qs: string, taxYear: string) {
   }, [qs, taxYear]);
 }
 
-/** HMRC's error answer as one readable line. */
-export function errorText(r: CallOut): string {
+type HmrcError = { message?: string; paths?: string[] };
+
+/** HMRC's error answer as one readable line. `boxName` turns one of HMRC's
+ *  paths into the label of the box it is about, so the message says which. */
+export function errorText(r: CallOut, boxName?: (path: string) => string | undefined): string {
   if (r.error) return r.error;
-  const b = r.body as { message?: string; errors?: { message?: string }[] } | null;
-  const msgs = b?.errors?.length ? b.errors.map(e => e.message).filter(Boolean) : b?.message ? [b.message] : [];
+  const b = r.body as (HmrcError & { errors?: HmrcError[] }) | null;
+  const line = (e: HmrcError) => {
+    const boxes = [...new Set((e.paths ?? []).map(p => boxName?.(p)).filter(Boolean))];
+    return boxes.length ? `${boxes.join(', ')}: ${e.message}` : e.message;
+  };
+  const msgs = (b?.errors?.length ? b.errors : b ? [b] : []).filter(e => e.message).map(line);
   return msgs.length ? `HMRC said: ${msgs.join(' ')}` : `HMRC did not accept this (status ${r.status}).`;
 }
 
@@ -90,35 +98,10 @@ export function money(v: string): number | null {
   return v.trim() !== '' && Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
 }
 
-// ISO 3166-1 alpha-3, as HMRC wants, with the English name and the alpha-2
-// code used to show the name in the page language (useCountryName). The most common countries for UK
-// taxpayers; anything else can be typed as a code.
-export const COUNTRIES: [string, string, string][] = [
-  ['AUS', 'Australia', 'AU'], ['AUT', 'Austria', 'AT'], ['BEL', 'Belgium', 'BE'], ['BGD', 'Bangladesh', 'BD'], ['BGR', 'Bulgaria', 'BG'],
-  ['BRA', 'Brazil', 'BR'], ['CAN', 'Canada', 'CA'], ['CHE', 'Switzerland', 'CH'], ['CHN', 'China', 'CN'], ['CYP', 'Cyprus', 'CY'],
-  ['CZE', 'Czechia', 'CZ'], ['DEU', 'Germany', 'DE'], ['DNK', 'Denmark', 'DK'], ['ESP', 'Spain', 'ES'], ['EST', 'Estonia', 'EE'],
-  ['FIN', 'Finland', 'FI'], ['FRA', 'France', 'FR'], ['GHA', 'Ghana', 'GH'], ['GRC', 'Greece', 'GR'], ['HKG', 'Hong Kong', 'HK'],
-  ['HRV', 'Croatia', 'HR'], ['HUN', 'Hungary', 'HU'], ['IND', 'India', 'IN'], ['IRL', 'Ireland', 'IE'], ['ISR', 'Israel', 'IL'],
-  ['ITA', 'Italy', 'IT'], ['JAM', 'Jamaica', 'JM'], ['JPN', 'Japan', 'JP'], ['KEN', 'Kenya', 'KE'], ['LKA', 'Sri Lanka', 'LK'],
-  ['LTU', 'Lithuania', 'LT'], ['LVA', 'Latvia', 'LV'], ['MLT', 'Malta', 'MT'], ['MYS', 'Malaysia', 'MY'], ['NGA', 'Nigeria', 'NG'],
-  ['NLD', 'Netherlands', 'NL'], ['NOR', 'Norway', 'NO'], ['NZL', 'New Zealand', 'NZ'], ['PAK', 'Pakistan', 'PK'], ['PHL', 'Philippines', 'PH'],
-  ['POL', 'Poland', 'PL'], ['PRT', 'Portugal', 'PT'], ['ROU', 'Romania', 'RO'], ['SGP', 'Singapore', 'SG'], ['SVK', 'Slovakia', 'SK'],
-  ['SVN', 'Slovenia', 'SI'], ['SWE', 'Sweden', 'SE'], ['THA', 'Thailand', 'TH'], ['TUR', 'Türkiye', 'TR'], ['UKR', 'Ukraine', 'UA'],
-  ['USA', 'United States', 'US'], ['ZAF', 'South Africa', 'ZA'], ['ZWE', 'Zimbabwe', 'ZW'],
-];
-
-/** A country's name in the page language, from its alpha-3 code. */
-export function useCountryName() {
+/** Countries by name in the page language: one name from its code, and the whole list in order. */
+export function useCountries() {
   const locale = useLocale();
-  return useMemo(() => {
-    let dn: Intl.DisplayNames | undefined;
-    try { dn = new Intl.DisplayNames([locale], { type: 'region' }); } catch { /* old browser: English names */ }
-    return (code: string) => {
-      const row = COUNTRIES.find(([c]) => c === code);
-      if (!row) return code;
-      return (locale !== 'en' && dn?.of(row[2])) || row[1];
-    };
-  }, [locale]);
+  return useMemo(() => ({ name: countryNames(locale), list: countryList(locale) }), [locale]);
 }
 
 // A field's message key: its path without the UK property prefix (so UK and

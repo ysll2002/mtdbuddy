@@ -3,6 +3,7 @@ import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations, getLocale } from 'next-intl/server';
+import { intlLocale } from '@/lib/intl';
 import { Receipt, FileText, BarChart2, TrendingUp, RefreshCw, BookOpen, ChevronRight, CheckCircle2, Lock } from 'lucide-react';
 
 export default async function CompanyPage() {
@@ -12,7 +13,7 @@ export default async function CompanyPage() {
   if (!session?.user) redirect('/login');
   const profileId = session.user.profileId;
   const t = await getTranslations('dashboard.company');
-  const locale = await getLocale();
+  const locale = intlLocale(await getLocale());
 
   const { data: hmrc } = await supabase
     .from('hmrc_connections')

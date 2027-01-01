@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description: 'Looking for a FreeAgent alternative? MTD Buddy files MTD ITSA quarterly updates and VAT returns directly to HMRC free — no monthly subscription, no filing fee, no card to sign up.',
   alternates: { canonical: 'https://mtdbuddy.com/freeagent-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'FreeAgent Alternative — MTD ITSA + Self Assessment + VAT',
     description: 'FreeAgent charges £228+/year on subscription. MTD Buddy files MTD ITSA quarterly updates and VAT returns to HMRC free — no subscription, no filing fee.',
     url: 'https://mtdbuddy.com/freeagent-alternative',

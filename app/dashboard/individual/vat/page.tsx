@@ -3,9 +3,10 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { type VatObligation } from '@/lib/hmrc';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { intlLocale, pounds } from '@/lib/intl';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 
 type VatBoxes = {
@@ -30,6 +31,9 @@ export default function VatPage() {
 
 function VatReturn() {
   const t = useTranslations('vatPage');
+  const tTasks = useTranslations('dashboard.tasks');
+  const locale = intlLocale(useLocale());
+  const day = (d: string) => new Date(d).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   // ?clientId= : an agent filing a VAT return for an authorised client.
   const clientId = useSearchParams().get('clientId');
   const clientQs = clientId ? `?clientId=${encodeURIComponent(clientId)}` : '';
@@ -42,12 +46,13 @@ function VatReturn() {
   const [submitted, setSubmitted] = useState(false);
   const [alreadyFiled, setAlreadyFiled] = useState(false);
   const [error, setError] = useState('');
+  const [errorCode, setErrorCode] = useState('');
 
   useEffect(() => {
     hmrcFetch(`/api/hmrc/vat/obligations${clientQs}`)
       .then(r => r.json())
       .then(d => {
-        if (d.error) { setError(d.error); return; }
+        if (d.error) { setError(d.error); setErrorCode(d.code ?? ''); return; }
         const open = (d.obligations as VatObligation[]).filter(o => o.status === 'O');
         setObligations(d.obligations);
         if (open.length > 0) setSelected(open[0]);
@@ -65,7 +70,7 @@ function VatReturn() {
   const handleSubmit = async () => {
     if (!selected) return;
     setSubmitting(true);
-    setError('');
+    setError(''); setErrorCode('');
     try {
       const res = await hmrcFetch(`/api/hmrc/vat/submit${clientQs}`, {
         method: 'POST',
@@ -90,7 +95,7 @@ function VatReturn() {
       // user sees "already submitted" rather than a red error.
       const errorBody = data?.error ?? '';
       const isDuplicate = res.status === 502 && errorBody.includes('DUPLICATE_SUBMISSION');
-      if (!res.ok && !isDuplicate) throw new Error(errorBody || t('submitFailed'));
+      if (!res.ok && !isDuplicate) { setErrorCode(data?.code ?? ''); throw new Error(errorBody || t('submitFailed')); }
       setAlreadyFiled(isDuplicate);
       setSubmitted(true);
     } catch (err) {
@@ -100,13 +105,28 @@ function VatReturn() {
     }
   };
 
+  // HMRC refuses for a few common reasons; say what each means and where to
+  // fix it, rather than show HMRC's code.
+  const problem = (() => {
+    const link = (href: string, label: string) => <Link key={href} href={href} className="font-semibold underline" style={{ color: '#7A3A12' }}>{label}</Link>;
+    if (errorCode === 'NO_VRN') return { title: t('errNoVrnTitle'), body: t('errNoVrnBody'), links: [link('/dashboard/profile', t('errNoVrnCta'))] };
+    if (errorCode === 'HMRC_NOT_CONNECTED') return { title: tTasks('errNotConnectedTitle'), body: t('errNotConnectedBody'), links: [link('/dashboard/individual/hmrc', t('errConnect'))] };
+    if (errorCode === 'HMRC_RECONNECT') return { title: tTasks('errReconnectTitle'), body: tTasks('errReconnectBody'), links: [link('/dashboard/individual/hmrc', tTasks('errReconnectCta'))] };
+    if (errorCode === 'CLIENT_OR_AGENT_NOT_AUTHORISED') {
+      return clientId
+        ? { title: t('errNotAuthorisedTitle'), body: t('errNotAuthorisedClient'), links: [link(backHref, t('errClientPage'))] }
+        : { title: t('errNotAuthorisedTitle'), body: t('errNotAuthorisedBody'), links: [link('/dashboard/profile', t('errCheckVrn')), link('/dashboard/individual/hmrc', t('errOtherAccount'))] };
+    }
+    return null;
+  })();
+
   const field = (key: keyof VatBoxes, label: string, desc: string) => (
     <div key={key} className="flex justify-between items-start py-3" style={{ borderBottom: '1px solid #DDD5C8' }}>
       <div className="pr-4">
-        <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>{label}</p>
-        <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{desc}</p>
+        <label htmlFor={`vat-${key}`} className="text-sm font-semibold block" style={{ color: '#1C1208' }}>{label}</label>
+        <p id={`vat-${key}-d`} className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{desc}</p>
       </div>
-      <input
+      <input id={`vat-${key}`} aria-describedby={`vat-${key}-d`}
         type="number" min="0" step="0.01"
         value={boxes[key]}
         onChange={e => setBoxes(prev => ({ ...prev, [key]: parseFloat(e.target.value) || 0 }))}
@@ -127,8 +147,8 @@ function VatReturn() {
       </h1>
       <p style={{ color: '#6B6256', marginBottom: '2rem' }}>
         {alreadyFiled
-          ? t('alreadyFiledBody', { from: selected?.start ?? '', to: selected?.end ?? '' })
-          : t('submittedBody', { from: selected?.start ?? '', to: selected?.end ?? '' })}
+          ? t('alreadyFiledBody', { from: selected ? day(selected.start) : '', to: selected ? day(selected.end) : '' })
+          : t('submittedBody', { from: selected ? day(selected.start) : '', to: selected ? day(selected.end) : '' })}
       </p>
       {!clientId && !alreadyFiled && <div className="w-full mb-8"><ShareAfterFiling where="vat" /></div>}
       <Link href={backHref} className="px-6 py-2.5 rounded-full text-sm font-medium" style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' }}>
@@ -149,7 +169,17 @@ function VatReturn() {
       <p style={{ color: '#6B6256', marginBottom: '2rem', fontSize: '0.9rem' }}>{t('subtitle')}</p>
 
       {loading && <p style={{ color: '#6B6256' }}>{t('loading')}</p>}
-      {error && <div className="p-4 rounded-xl mb-6" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C', fontSize: '0.9rem' }}>{error}</div>}
+      {error && (
+        <div role="alert" className="p-4 rounded-xl mb-6" style={{ backgroundColor: '#F5E4D8', color: '#7A3A12', fontSize: '0.9rem', lineHeight: 1.6 }}>
+          {problem ? (
+            <>
+              <p className="font-semibold mb-1">{problem.title}</p>
+              <p className="mb-2">{problem.body}</p>
+              <p className="flex flex-wrap gap-x-5 gap-y-1">{problem.links}</p>
+            </>
+          ) : error}
+        </div>
+      )}
 
       {!loading && !error && (
         <>
@@ -169,8 +199,8 @@ function VatReturn() {
                   }}
                 >
                   <div>
-                    <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>{o.start} – {o.end}</p>
-                    <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{t('due', { date: o.due })}</p>
+                    <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>{day(o.start)} – {day(o.end)}</p>
+                    <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{t('due', { date: day(o.due) })}</p>
                   </div>
                   <span className="text-xs font-semibold px-2 py-1 rounded-full" style={{
                     backgroundColor: o.status === 'F' ? '#E2EDE2' : '#F5E4D8',
@@ -186,7 +216,7 @@ function VatReturn() {
           {selected && selected.status === 'O' && (
             <div className="rounded-2xl overflow-hidden" style={{ border: '1px solid #DDD5C8' }}>
               <div className="px-6 py-4" style={{ backgroundColor: '#F0EBE1', borderBottom: '1px solid #DDD5C8' }}>
-                <p className="font-semibold text-sm" style={{ color: '#1C1208' }}>{t('nineBox', { from: selected.start, to: selected.end })}</p>
+                <p className="font-semibold text-sm" style={{ color: '#1C1208' }}>{t('nineBox', { from: day(selected.start), to: day(selected.end) })}</p>
               </div>
               <div className="px-6 py-2">
                 {field('vatDueSales',                  t('box', { n: 1 }), t('box1'))}
@@ -196,7 +226,7 @@ function VatReturn() {
                     <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>{t('box', { n: 3 })}</p>
                     <p className="text-xs mt-0.5" style={{ color: '#6B6256' }}>{t('box3')}</p>
                   </div>
-                  <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>£{totalVatDue.toFixed(2)}</p>
+                  <p className="text-sm font-semibold" style={{ color: '#1C1208' }}>{pounds(totalVatDue)}</p>
                 </div>
                 {field('vatReclaimedCurrPeriod',        t('box', { n: 4 }), t('box4'))}
                 <div className="flex justify-between items-center py-4" style={{ backgroundColor: '#1C1208', margin: '0 -1.5rem', padding: '1rem 1.5rem' }}>
@@ -204,7 +234,7 @@ function VatReturn() {
                     <p className="text-sm font-semibold" style={{ color: '#FDFCF8' }}>{t('box5')}</p>
                     <p className="text-xs mt-0.5" style={{ color: '#A89D90' }}>{t('box5Hint')}</p>
                   </div>
-                  <p className="font-semibold" style={{ color: '#FDFCF8' }}>£{netVatDue.toFixed(2)}</p>
+                  <p className="font-semibold" style={{ color: '#FDFCF8' }}>{pounds(netVatDue)}</p>
                 </div>
                 {field('totalValueSalesExVAT',          t('box', { n: 6 }), t('box6'))}
                 {field('totalValuePurchasesExVAT',      t('box', { n: 7 }), t('box7'))}

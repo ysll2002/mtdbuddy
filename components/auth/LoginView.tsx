@@ -32,17 +32,26 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
   const router = useRouter();
   const t = useTranslations('auth.login');
   const ta = useTranslations('accounts');
+  const tf = useTranslations('auth.forgot');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState('');
   const [wrongType, setWrongType] = useState<'agent' | 'individual' | null>(null);
+  const [passwordChanged, setPasswordChanged] = useState(false);
 
-  // Google sign-in with the other kind of account comes back as ?error=.
+  // Google sign-in with the other kind of account comes back as ?error=, and so
+  // does a Google sign-in that failed for any other reason. ?reset=1 comes from
+  // the page where a new password was just set.
   useEffect(() => {
-    setWrongType(wrongTypeKind(new URLSearchParams(window.location.search).get('error')));
-  }, []);
+    const q = new URLSearchParams(window.location.search);
+    const code = q.get('error');
+    const wrong = wrongTypeKind(code);
+    setWrongType(wrong);
+    if (code && !wrong) setError(tf('error'));
+    setPasswordChanged(q.get('reset') === '1');
+  }, [tf]);
 
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
@@ -52,7 +61,7 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true); setError(''); setWrongType(null);
+    setLoading(true); setError(''); setWrongType(null); setPasswordChanged(false);
     rememberAccountType(accountType);
     const result = await signIn('credentials', {
       email,
@@ -184,6 +193,9 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
               />
             </div>
 
+            {passwordChanged && (
+              <p role="status" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#E7F0E8', color: '#2F4A31' }}>{t('passwordChanged')}</p>
+            )}
             {wrongType && (
               <p role="alert" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>
                 {wrongType === 'agent' ? ta('wrongTypeAgent') : ta('wrongTypeIndividual')}{' '}
@@ -192,7 +204,7 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
                 </Link>
               </p>
             )}
-            {error && <p className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>{error}</p>}
+            {error && <p role="alert" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>{error}</p>}
 
             <button
               type="submit"

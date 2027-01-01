@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description: 'MTD ITSA software on the HMRC MTD API for UK sole traders and the self-employed. Quarterly updates and VAT returns — free, no subscription, no filing fee.',
   alternates: { canonical: 'https://mtdbuddy.com/mtd-software' },
   openGraph: {
+    images: SITE_CARD,
     title: 'MTD ITSA Software — MTD Buddy, Free, No Subscription',
     description: 'Making Tax Digital software built on the HMRC MTD API for sole traders and the self-employed. Quarterly updates and VAT returns — free, no monthly fee.',
     url: 'https://mtdbuddy.com/mtd-software',

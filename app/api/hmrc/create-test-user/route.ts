@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 
 // Sandbox on purpose: Create Test User has no production equivalent.
-import { HMRC_SANDBOX_BASE as SANDBOX } from '@/lib/hmrc-env';
+import { HMRC_SANDBOX_BASE as SANDBOX, IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 
 // Gets an application-restricted (server) token via client_credentials grant
 async function getAppToken(): Promise<string> {
@@ -24,6 +24,7 @@ async function getAppToken(): Promise<string> {
 }
 
 export async function GET() {
+  if (IS_HMRC_PRODUCTION) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   const session = await auth();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 

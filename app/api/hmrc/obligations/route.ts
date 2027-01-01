@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getValidToken, getObligations } from '@/lib/hmrc';
+import { getValidToken, getObligations, hmrcFailure } from '@/lib/hmrc';
 
 export async function GET() {
   const session = await currentSession();
@@ -15,7 +15,7 @@ export async function GET() {
     .eq('user_id', profileId)
     .single();
 
-  if (!hmrc) return NextResponse.json({ error: 'No HMRC connection' }, { status: 404 });
+  if (!hmrc?.access_token && !hmrc?.refresh_token) return NextResponse.json({ error: 'No HMRC connection' }, { status: 404 });
 
   const nino = hmrc.nino ?? (process.env.HMRC_ENV !== 'production' ? 'GW460330D' : null);
   if (!nino) return NextResponse.json({ error: 'NINO not found' }, { status: 400 });
@@ -25,10 +25,7 @@ export async function GET() {
     const obligations = await getObligations(nino, token);
     return NextResponse.json({ obligations });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
-    if (msg === 'CLIENT_OR_AGENT_NOT_AUTHORISED') {
-      return NextResponse.json({ error: 'CLIENT_OR_AGENT_NOT_AUTHORISED' }, { status: 403 });
-    }
-    return NextResponse.json({ error: msg }, { status: 502 });
+    const { status, ...body } = hmrcFailure(err);
+    return NextResponse.json(body, { status });
   }
 }

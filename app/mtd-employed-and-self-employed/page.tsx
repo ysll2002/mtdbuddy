@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD If You Are Employed and Self-Employed'),
   description: 'Have a job and a side business? Your wages do not count towards the Making Tax Digital limit. See what does, with examples, and what you would have to send.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'A job and a side business: does Making Tax Digital apply?', description: 'Your wages do not count towards the limit. See what does.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'A job and a side business: does Making Tax Digital apply?', description: 'Your wages do not count towards the limit. See what does.' },
 };
 
 const faqs: Faq[] = [

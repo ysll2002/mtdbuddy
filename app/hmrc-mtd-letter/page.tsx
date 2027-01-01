@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: pageTitle('HMRC Letter About Making Tax Digital'),
   description: 'Had a letter from HMRC about Making Tax Digital for Income Tax? See which letter it is, when you have to start, and what to do next.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'HMRC letter about Making Tax Digital: what to do', description: 'Which letter you have, when you start, and what to do next.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'HMRC letter about Making Tax Digital: what to do', description: 'Which letter you have, when you start, and what to do next.' },
 };
 
 const faqs: Faq[] = [

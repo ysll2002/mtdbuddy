@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: { absolute: 'Making Tax Digital en español: guía | MTD Buddy' },
   description: 'Making Tax Digital (MTD) en el Reino Unido, explicado en español: quién debe usarlo, cuándo empieza, las fechas límite y cómo declarar gratis.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, locale: 'es_ES', title: 'Making Tax Digital en español: guía para autónomos', description: 'Quién debe usarlo, cuándo empieza, fechas límite y cómo declarar gratis.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, locale: 'es_ES', title: 'Making Tax Digital en español: guía para autónomos', description: 'Quién debe usarlo, cuándo empieza, fechas límite y cómo declarar gratis.' },
 };
 
 const esDate = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });

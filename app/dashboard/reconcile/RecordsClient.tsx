@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import ReconcileChat from '@/components/ReconcileChat';
 import type { ReconcileAction, Tx } from '@/app/api/ai/reconcile/route';
@@ -10,6 +10,7 @@ import {
 } from '@/lib/records';
 import { parseCsv, guessColumns, extractRows, type ColumnMap, type StatementRow } from '@/lib/csv-statement';
 import { recordsUrl, aiSortIds } from '@/lib/records-client';
+import { intlLocale } from '@/lib/intl';
 
 // The Records page: the customer's digital record for MTD. Records are added
 // by hand or imported from a CSV statement the customer downloads from their
@@ -52,6 +53,18 @@ async function patchGroups(url: string, groups: Map<string, string[]>, field: 'c
     }
   }
 }
+
+// Everything that can be decided about a record, as the API takes it. Undo
+// sends all of it, because changing the income source also clears the
+// property fields or the business on the server.
+const decisions = (r: BusinessRecord) => ({
+  category: r.category,
+  expenseBucket: r.expense_bucket ?? null,
+  incomeSource: r.income_source ?? 'self-employment',
+  propertyBucket: r.property_bucket ?? null,
+  propertyId: r.property_id ?? null,
+  businessId: r.business_id ?? null,
+});
 
 export default function RecordsClient({ title, intro, clientId, headingLevel = 1 }: { title: string; intro: string; clientId?: string; headingLevel?: 1 | 2 }) {
   const t = useTranslations('records');
@@ -103,14 +116,23 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
 
   useEffect(() => { load(); }, [load]);
 
+  // Saves go to the server one at a time, in order: an undo right after a
+  // change must not get there first.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const inOrder = useCallback((job: () => Promise<void>) => {
+    const run = queue.current.then(job);
+    queue.current = run.catch(() => {});
+    return run;
+  }, []);
+
   // Apply a change locally, then save it. On failure, reload from the server
   // so the screen never shows something that was not saved.
   const commit = useCallback(async (next: BusinessRecord[], save: () => Promise<void>) => {
     setHistory(h => [...h.slice(-MAX_UNDO + 1), records]);
     setRecords(next);
-    try { await save(); }
+    try { await inOrder(save); }
     catch { setError(t('saveFailed')); load(); }
-  }, [records, load, t]);
+  }, [records, inOrder, load, t]);
 
   // Records in a quarter already filed with HMRC cannot change.
   const lockedIds = useMemo(() => new Set(records.filter(r => r.locked).map(r => r.id)), [records]);
@@ -134,7 +156,7 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
   // the HMRC property category. Self-employment is the default.
   const setSource = (id: string, source: IncomeSource) => {
     if (lockedIds.has(id)) return;
-    const next = records.map(r => r.id === id ? { ...r, income_source: source, property_bucket: source === 'self-employment' ? null : r.property_bucket, property_id: source === 'foreign-property' ? r.property_id : null } : r);
+    const next = records.map(r => r.id === id ? { ...r, income_source: source, property_bucket: source === 'self-employment' ? null : r.property_bucket, property_id: source === 'foreign-property' ? r.property_id : null, business_id: source === 'self-employment' ? r.business_id : null } : r);
     commit(next, () => patchGroups(url, new Map([[source, [id]]]), 'incomeSource'));
   };
   const setPropertyBucket = (id: string, bucket: PropertyBucket) => {
@@ -156,7 +178,7 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
     if (!r || r.locked || !window.confirm(t('confirmDelete', { description: r.description, amount: gbp(r.amount), date: r.txn_date }))) return;
     setRecords(prev => prev.filter(x => x.id !== id));
     setHistory([]); // undo cannot bring back a deleted record
-    send(url, 'DELETE', { ids: [id] }).then(() => setStatus(t('deleted'))).catch(() => { setError(t('deleteFailed')); load(); });
+    inOrder(() => send(url, 'DELETE', { ids: [id] })).then(() => setStatus(t('deleted'))).catch(() => { setError(t('deleteFailed')); load(); });
   };
 
   const applyActions = (actions: ReconcileAction[]) => {
@@ -175,22 +197,21 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
   const undo = () => {
     if (!history.length) return;
     const prev = history[history.length - 1];
-    const byId = new Map(prev.map(r => [r.id, r]));
-    const cats = new Map<string, string[]>();
-    const buckets = new Map<string, string[]>();
-    for (const r of records) {
-      const before = byId.get(r.id);
-      if (!before) continue;
-      if (before.category !== r.category) cats.set(before.category, [...(cats.get(before.category) ?? []), r.id]);
-      if (before.expense_bucket !== r.expense_bucket) {
-        const k = before.expense_bucket ?? '';
-        buckets.set(k, [...(buckets.get(k) ?? []), r.id]);
-      }
+    const now = new Map(records.map(r => [r.id, JSON.stringify(decisions(r))]));
+    // The records that differ, grouped by what they go back to.
+    const groups = new Map<string, string[]>();
+    for (const r of prev) {
+      const was = JSON.stringify(decisions(r));
+      if (now.has(r.id) && now.get(r.id) !== was) groups.set(was, [...(groups.get(was) ?? []), r.id]);
     }
+    const changed = new Set([...groups.values()].flat());
     setHistory(h => h.slice(0, -1));
-    setRecords(prev);
-    patchGroups(url, cats, 'category').then(() => patchGroups(url, buckets, 'expenseBucket'))
-      .catch(() => { setError(t('undoFailed')); load(); });
+    setRecords(prev.map(r => changed.has(r.id) ? { ...r, ai_categorised: false } : r));
+    inOrder(async () => {
+      for (const [was, ids] of groups) {
+        for (let i = 0; i < ids.length; i += ID_CHUNK) await send(url, 'PATCH', { ids: ids.slice(i, i + ID_CHUNK), ...JSON.parse(was) });
+      }
+    }).catch(() => { setError(t('undoFailed')); load(); });
   };
 
   const filtered = useMemo(() => records.filter(r => {
@@ -320,7 +341,7 @@ export default function RecordsClient({ title, intro, clientId, headingLevel = 1
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ fontWeight: 500, color: '#1C1208', fontSize: '0.9rem', overflowWrap: 'anywhere' }}>{r.description}</p>
                       <p style={{ fontSize: '0.75rem', color: '#4A4035', marginTop: '0.1rem' }}>
-                        {new Date(r.txn_date + 'T00:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {new Date(r.txn_date + 'T00:00:00').toLocaleDateString(intlLocale(locale), { day: 'numeric', month: 'short', year: 'numeric' })}
                         {' · '}{r.source === 'csv' ? t('sourceCsv') : t('sourceManual')}
                         {r.ai_categorised && <> · <AiTag /></>}
                         {r.locked && <> · <LockedTag /></>}
@@ -538,7 +559,7 @@ export function CsvImport({ url, onDone, onCancel, range, businessId }: { url: s
   const t = useTranslations('records');
   const tl = useTranslations('recordLabels');
   const locale = useLocale();
-  const fmtDay = (d: string) => new Date(d).toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'short', year: 'numeric' });
+  const fmtDay = (d: string) => new Date(d).toLocaleDateString(intlLocale(locale), { day: 'numeric', month: 'short', year: 'numeric' });
   const [fileName, setFileName] = useState('');
   const [header, setHeader] = useState<string[]>([]);
   const [rows, setRows] = useState<string[][]>([]);

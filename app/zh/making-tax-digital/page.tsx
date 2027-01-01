@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import SiteHeader from '@/components/SiteHeader';
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: { absolute: '英国 MTD 报税指南：自雇和房东怎么报 | MTD Buddy' },
   description: '英国 Making Tax Digital（MTD）中文说明：谁要用、什么时候开始、每年四次季度更新的截止日、晚交会不会罚款，以及怎么用中文界面免费申报。',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, locale: 'zh_CN', title: '英国 MTD 报税指南：自雇和房东怎么报', description: '谁要用、什么时候开始、季度更新截止日、怎么免费申报。' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, locale: 'zh_CN', title: '英国 MTD 报税指南：自雇和房东怎么报', description: '谁要用、什么时候开始、季度更新截止日、怎么免费申报。' },
 };
 
 const zhDate = (d: Date) => `${d.getUTCFullYear()} 年 ${d.getUTCMonth() + 1} 月 ${d.getUTCDate()} 日`;

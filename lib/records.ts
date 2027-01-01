@@ -98,6 +98,7 @@ export type BusinessRecord = {
   income_source?: IncomeSource;          // default self-employment
   property_bucket?: PropertyBucket | null;
   property_id?: string | null;
+  business_id?: string | null;           // self-employment business, when there are several
   ai_categorised?: boolean;  // sorted by AI and not yet changed by the customer
   locked?: boolean;          // in a quarter already filed with HMRC: cannot change
 };
@@ -136,8 +137,6 @@ export function summarise(records: (Pick<BusinessRecord, 'description' | 'amount
     unreviewed,
   };
 }
-
-export const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Property bucket for a record: the one chosen, or the default for its category. */
 export function propertyBucketOf(r: Pick<BusinessRecord, 'category' | 'property_bucket'>): PropertyBucket {

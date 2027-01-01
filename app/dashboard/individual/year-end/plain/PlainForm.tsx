@@ -1,9 +1,9 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { pruneValue, fitToSchema } from '@/components/hmrc/SchemaForm';
+import { humanize, pruneValue, fitToSchema, schemaAt } from '@/components/hmrc/SchemaForm';
 import { variantFor } from '../EoyWorkspace';
 import { useTranslations } from 'next-intl';
-import { useCatalog, useCall, useCountryName, useTopicText, errorText, isNotFound, yearEnded, money, ui, COUNTRIES, type CallOut } from './api';
+import { useCatalog, useCall, useCountries, useTopicText, errorText, isNotFound, yearEnded, money, ui, type CallOut } from './api';
 import type { Topic, Field } from './topics';
 
 // One plain year-end form: a few questions in everyday words, mapped onto one
@@ -40,26 +40,42 @@ function toText(f: Field, v: Json): string {
 }
 
 /** The text as HMRC's value; undefined drops it; an error string when it can't be read. */
-type Words = { label: string; amount: string; whole: string };
-function fromText(f: Field, t: string, w?: Words): { v: Json } | { err: string } {
-  const label = w?.label ?? f.label;
+type Words = { label: string; amount: string; whole: string; max?: number; over: (max: number) => string };
+function fromText(f: Field, t: string, w: Words): { v: Json } | { err: string } {
   const s = t.trim();
+  const tooMuch = (n: number) => w.max !== undefined && n > w.max;
   switch (f.kind) {
     case 'money': {
       if (!s) return { v: undefined };
       const n = money(s);
-      return n === null || (n < 0 && !f.negative) ? { err: `${label}: ${w?.amount ?? 'enter an amount in pounds.'}` } : { v: n };
+      if (n === null || (n < 0 && !f.negative)) return { err: `${w.label}: ${w.amount}` };
+      return tooMuch(n) ? { err: `${w.label}: ${w.over(w.max!)}` } : { v: n };
     }
     case 'int': {
       if (!s) return { v: undefined };
       const n = Number(s);
-      return Number.isInteger(n) && n >= 0 ? { v: n } : { err: `${label}: ${w?.whole ?? 'enter a whole number.'}` };
+      return Number.isInteger(n) && n >= 0 && !tooMuch(n) ? { v: n } : { err: `${w.label}: ${w.whole}` };
     }
     case 'bool': return { v: s === 'true' ? true : (f.always ? false : undefined) };
     case 'refs': return { v: s ? s.split(/[,\s]+/).filter(Boolean).map(x => x.toUpperCase()) : undefined };
     case 'country': return { v: s ? s.toUpperCase() : undefined };
     default: return { v: s || undefined };
   }
+}
+
+/** Apply a topic's `alone` rule to one set of answers. A 0 on either side
+ *  claims nothing, so it is left out; two real claims are for the customer to
+ *  settle, and come back as the paths that clash. */
+export function settleAlone(o: Record<string, Json>, rule: Topic['alone']): string[] {
+  if (!rule || getPath(o, rule.one) === undefined) return [];
+  const group = rule.one.slice(0, rule.one.lastIndexOf('.'));
+  const beside = Object.keys(getPath(o, group) as object).map(k => `${group}.${k}`).filter(p => p !== rule.one);
+  const others = [...beside, ...(rule.others ?? [])].filter(p => getPath(o, p) !== undefined);
+  if (!others.length) return [];
+  if (getPath(o, rule.one) === 0) { setPath(o, rule.one, undefined); return []; }
+  const claimed = others.filter(p => getPath(o, p) !== 0);
+  if (!claimed.length) others.forEach(p => setPath(o, p, undefined));
+  return claimed;
 }
 
 const shown = (f: Field, values: Record<string, string>) => !f.showIf || values[f.showIf] === 'true';
@@ -71,8 +87,8 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
 }) {
   const { cat, err: catErr } = useCatalog(qs);
   const t = useTranslations('yePlainUi');
+  const ty = useTranslations('yearEnd');
   const tx = useTopicText(topic);
-  const words = (f: Field): Words => ({ label: tx.label(f), amount: t('errAmount'), whole: t('errWhole') });
   const call = useCall(qs, taxYear);
   const putEp = cat?.endpoints.find(e => e.id === topic.put);
   const allowed = !!putEp?.allowed;
@@ -91,6 +107,32 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
     if (!putEp) return undefined;
     return putEp.bodies[variantFor(putEp.bodies.map(b => b.title), taxYear)]?.schema;
   }, [putEp, taxYear]);
+
+  // What HMRC allows in a box comes from its own specification.
+  const words = (f: Field): Words => ({
+    label: tx.label(f), amount: t('errAmount'), whole: t('errWhole'),
+    max: schemaAt(topic.list ? schemaAt(schema, topic.list.path)?.items : schema, f.path)?.maximum,
+    over: max => t('errMax', { max: `£${max.toLocaleString('en-GB')}` }),
+  });
+  const clash = (o: Record<string, Json>) => {
+    const paths = settleAlone(o, topic.alone);
+    if (!paths.length) return '';
+    const field = (p: string) => (topic.list?.fields ?? topic.fields ?? []).find(x => x.path === p);
+    const name = (p: string) => { const f = field(p); return `“${f ? tx.label(f) : humanize(p.split('.').pop()!)}”`; };
+    // HMRC can hold an allowance this form has no box for.
+    const hidden = paths.filter(p => !field(p));
+    return t('errAlone', { one: name(topic.alone!.one), others: paths.map(name).join(', ') })
+      + (hidden.length ? ` ${t('errNotShown', { names: hidden.map(name).join(', '), link: ty('showDetailed') })}` : '');
+  };
+  // "/ukProperty/allowances/propertyIncomeAllowance" → "Property allowance".
+  const boxName = (pointer: string) => {
+    const path = pointer.replace(/^\//, '').replace(/\//g, '.');
+    const f = topic.fields?.find(x => x.path === path);
+    if (f) return tx.label(f);
+    const row = topic.list && path.startsWith(`${topic.list.path}.`) ? path.slice(topic.list.path.length + 1).match(/^(\d+)\.(.+)$/) : null;
+    const rf = row && topic.list!.fields.find(x => x.path === row[2]);
+    return rf ? `${tx.item} ${Number(row[1]) + 1}, ${tx.label(rf)}` : undefined;
+  };
 
   // Which business this is for (property and losses are per business).
   useEffect(() => {
@@ -155,6 +197,7 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
       if ('err' in out) { problems.push(out.err); continue; }
       setPath(body, f.path, out.v);
     }
+    if (!topic.list) { const c = clash(body); if (c) problems.push(c); }
     if (topic.list) {
       const out: Record<string, Json>[] = [];
       rows.forEach((row, i) => {
@@ -164,6 +207,8 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
           if ('err' in o) { problems.push(`${tx.item} ${i + 1}: ${o.err}`); continue; }
           setPath(r, f.path, o.v);
         }
+        const c = clash(r);
+        if (c) problems.push(`${tx.item} ${i + 1}: ${c}`);
         const hasAmount = topic.list!.fields.some(f => f.kind === 'money' && getPath(r, f.path) !== undefined);
         if (!hasAmount) return; // an untouched row
         for (const f of topic.list!.fields) {
@@ -198,12 +243,12 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
       r = await call(topic.del, params);
       setBusy(false);
       if (r.ok) { setMsg({ ok: true, text: t('cleared') }); fill(undefined); }
-      else setMsg({ ok: false, text: errorText(r) });
+      else setMsg({ ok: false, text: errorText(r, boxName) });
       return;
     }
     r = await call(topic.put, params, final);
     setBusy(false);
-    if (!r.ok) { setMsg({ ok: false, text: errorText(r) }); return; }
+    if (!r.ok) { setMsg({ ok: false, text: errorText(r, boxName) }); return; }
     setMsg({ ok: true, text: t('saved') });
     await load();
   }
@@ -225,7 +270,7 @@ export default function PlainForm({ topic, taxYear, qs, propertyOptions }: {
       {/* The sandbox test user has no property business: let testers name one. */}
       {cat.sandbox && topic.business && businesses !== null && businesses.length === 0 && (
         <SandboxBusiness onUse={id => setBusinesses([{ businessId: id, tradingName: 'Sandbox test business' }])}
-          onPick={setBusinessId} placeholder={topic.business === 'foreign-property' ? 'XFIS12345678901' : 'XPIS12345678901'} />
+          onPick={setBusinessId} placeholder={topic.business === 'self-employment' ? 'XAIS12345678910' : topic.business === 'foreign-property' ? 'XFIS12345678901' : 'XPIS12345678901'} />
       )}
       {topic.business && businesses && businesses.length > 1 && (
         <label className="block mb-3" style={{ maxWidth: '22rem' }}>
@@ -302,7 +347,7 @@ function FieldInput({ f, tx, value, onChange, disabled, idBase, propertyOptions 
 }) {
   const id = idBase.replace(/[^A-Za-z0-9-]/g, '-');
   const t = useTranslations('yePlainUi');
-  const countryName = useCountryName();
+  const countries = useCountries();
   const label = tx.label(f), hint = tx.hint(f);
   if (f.kind === 'bool' || f.kind === 'presence') {
     return (
@@ -317,12 +362,12 @@ function FieldInput({ f, tx, value, onChange, disabled, idBase, propertyOptions 
   if (f.kind === 'select') {
     control = <select {...common}><option value="">{t('choose')}</option>{f.options?.map(([v, l]) => <option key={v} value={v}>{tx.option(f, v, l)}</option>)}</select>;
   } else if (f.kind === 'country') {
-    const known = COUNTRIES.some(([c]) => c === value);
+    const known = countries.list.some(([c]) => c === value);
     control = (
       <select {...common}>
         <option value="">{t('chooseCountry')}</option>
-        {!known && value && <option value={value}>{value}</option>}
-        {COUNTRIES.map(([c]) => <option key={c} value={c}>{countryName(c)}</option>)}
+        {!known && value && <option value={value}>{countries.name(value)}</option>}
+        {countries.list.map(([c, n]) => <option key={c} value={c}>{n}</option>)}
       </select>
     );
   } else if (f.kind === 'property') {

@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
   title: pageTitle('Working from Home Calculator: Self-Employed'),
   description: 'Self-employed and work from home? Work out what you can claim with the HMRC flat rate of £10, £18 or £26 a month. Free, no signup.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'Working from home calculator for the self-employed', description: 'The flat rate is £10, £18 or £26 a month, depending on your hours.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'Working from home calculator for the self-employed', description: 'The flat rate is £10, £18 or £26 a month, depending on your hours.' },
 };
 
 const faqs: Faq[] = [

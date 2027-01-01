@@ -1,5 +1,6 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { summarise, EXPENSE_BUCKET_KEYS, ISO_DATE } from '@/lib/records';
+import { summarise, EXPENSE_BUCKET_KEYS } from '@/lib/records';
+import { isRealDate, taxYearOfDate } from '@/lib/period';
 import { allRows } from '@/lib/all-rows';
 import { ownerFilter } from '@/lib/records-owner';
 import { recordInScope, isUnassigned, type BusinessScope } from '@/lib/self-employments';
@@ -18,7 +19,7 @@ export async function figuresMatchRecords(
   scope: BusinessScope,
 ): Promise<{ ok: true; recordIds: string[] } | { ok: false; reason: string }> {
   const start = body.periodStartDate, end = body.periodEndDate;
-  if (!start || !end || !ISO_DATE.test(start) || !ISO_DATE.test(end)) return { ok: false, reason: 'Missing period dates.' };
+  if (!isRealDate(start) || !isRealDate(end)) return { ok: false, reason: 'Missing period dates.' };
 
   const { data, error } = await allRows((a, b) => ownerFilter(
     supabase.from('business_records').select('id, description, amount, category, expense_bucket, income_source, business_id').eq('user_id', userId),
@@ -39,13 +40,6 @@ export async function figuresMatchRecords(
   }
   // The records this update is built from, kept with the filing.
   return { ok: true, recordIds: records.filter(r => (r.income_source ?? 'self-employment') === 'self-employment').map(r => r.id as string) };
-}
-
-/** "2026-07-05" → "2026-27": the tax year a date falls in (6 April to 5 April). */
-export function taxYearOfDate(date: string): string {
-  const [y, m, d] = date.split('-').map(Number);
-  const start = m > 4 || (m === 4 && d >= 6) ? y : y - 1;
-  return `${start}-${String(start + 1).slice(2)}`;
 }
 
 /** The dates a quarterly update's figures cover: the year to date from 2025-26, the quarter before that. */
@@ -103,7 +97,7 @@ export async function quarterlyFigures(
   periodEndDate: string,
   scope: BusinessScope,
 ): Promise<{ ok: true; taxYear: string; cumulative: boolean; send: { periodStartDate: string; periodEndDate: string; turnover: number; expenses: Record<string, number> } } | { ok: false; reason: string }> {
-  if (!ISO_DATE.test(periodStartDate) || !ISO_DATE.test(periodEndDate)) return { ok: false, reason: 'Missing period dates.' };
+  if (!isRealDate(periodStartDate) || !isRealDate(periodEndDate)) return { ok: false, reason: 'Missing period dates.' };
   const { taxYear, cumulative, from } = figuresRange(periodStartDate, periodEndDate);
 
   const { data, error } = await allRows((a, b) => ownerFilter(

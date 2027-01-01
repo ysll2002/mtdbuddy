@@ -1,8 +1,8 @@
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { allRows } from '@/lib/all-rows';
-import { summariseProperty, PROPERTY_INCOME_BUCKETS, PROPERTY_EXPENSE_BUCKETS, ISO_DATE, type PropertyBucket } from '@/lib/records';
+import { summariseProperty, PROPERTY_INCOME_BUCKETS, PROPERTY_EXPENSE_BUCKETS, type PropertyBucket } from '@/lib/records';
+import { isRealDate, taxYearOfDate } from '@/lib/period';
 import { buildFromRecords, type PropertyRecord } from '@/lib/hmrc-eoy/property-records';
-import { taxYearOfDate } from '@/lib/records-check';
 import { CUMULATIVE_FROM_TAX_YEAR } from '@/lib/hmrc-cumulative';
 
 // UK property quarterly updates for an individual, built from their records
@@ -28,7 +28,7 @@ async function readRecords(userId: string, from: string, to: string): Promise<Pr
 
 /** The period's own totals, and the year-to-date totals HMRC will receive. */
 export async function propertyQuarterTotals(userId: string, start: string, end: string) {
-  if (!ISO_DATE.test(start) || !ISO_DATE.test(end)) return { ok: false as const, reason: 'Missing period dates.' };
+  if (!isRealDate(start) || !isRealDate(end)) return { ok: false as const, reason: 'Missing period dates.' };
   const taxYear = taxYearOfDate(end);
   const from = `${taxYear.slice(0, 4)}-04-06`;
   const [period, ytd] = await Promise.all([readRecords(userId, start, end), readRecords(userId, from, end)]);

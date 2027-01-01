@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('What to Charge Clients for MTD: Fee Calculator'),
   description: 'For accountants and bookkeepers. Work out a monthly fee for Making Tax Digital clients from your own time, hourly cost and software. Free, no signup.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'What to charge clients for MTD', description: 'Work out a monthly fee from your own time and costs.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'What to charge clients for MTD', description: 'Work out a monthly fee from your own time and costs.' },
 };
 
 const faqs: Faq[] = [

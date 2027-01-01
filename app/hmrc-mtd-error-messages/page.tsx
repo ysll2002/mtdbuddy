@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: pageTitle('HMRC MTD Error Messages and What to Do'),
   description: 'Your software says HMRC rejected your Making Tax Digital update? What the common Income Tax error codes mean in plain English, and how to fix each one.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'HMRC rejected my MTD update: what the error means', description: 'Common Making Tax Digital error codes in plain English.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'HMRC rejected my MTD update: what the error means', description: 'Common Making Tax Digital error codes in plain English.' },
 };
 
 const errors: { id: string; title: string; code: string; means: string; fix: string[] }[] = [

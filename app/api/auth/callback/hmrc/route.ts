@@ -86,7 +86,7 @@ export async function GET(req: NextRequest) {
   //
   // Unlike the warm-up, this one could not just be deleted: its result is
   // persisted as `business_id` and /api/hmrc/submit-quarter and
-  // /api/hmrc/adjustments need it. `resolveBusinessId()` now does the lookup
+  // /api/hmrc/year-end need it. `resolveBusinessId()` now does the lookup
   // lazily from whichever of those routes needs it first. Both are reached
   // from the dashboard through hmrcFetch, so the call is made from a request
   // that carries real device data, and the answer is persisted once.

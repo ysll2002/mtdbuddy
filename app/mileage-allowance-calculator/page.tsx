@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('Mileage Calculator 2026/27: the 55p Rate'),
   description: 'Work out your self-employed mileage claim. Cars and vans are 55p a mile for the first 10,000 business miles from 6 April 2026, then 25p. Free, no signup.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'Self-employed mileage calculator 2026/27', description: '55p a mile for the first 10,000 business miles, then 25p.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'Self-employed mileage calculator 2026/27', description: '55p a mile for the first 10,000 business miles, then 25p.' },
 };
 
 const rows = [

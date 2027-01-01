@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -32,6 +33,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: 'https://mtdbuddy.com/tools/embed' },
   openGraph: {
+    images: SITE_CARD,
     type: 'website',
     url: 'https://mtdbuddy.com/tools/embed',
     title: 'Free MTD deadline widget for your website',

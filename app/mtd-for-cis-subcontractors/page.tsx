@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   title: pageTitle('Making Tax Digital for CIS Subcontractors'),
   description: 'Self-employed in construction? HMRC looks at your pay before CIS deductions, not what reaches your bank. See when Making Tax Digital starts for you.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Making Tax Digital for CIS subcontractors', description: 'Use your pay before CIS deductions to see when you start.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Making Tax Digital for CIS subcontractors', description: 'Use your pay before CIS deductions to see when you start.' },
 };
 
 const starts = [

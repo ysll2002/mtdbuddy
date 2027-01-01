@@ -180,7 +180,8 @@
       "loggingIn": "Logging in…",
       "logIn": "Log in →",
       "noAccount": "Don't have an account?",
-      "createAccount": "Create account"
+      "createAccount": "Create account",
+      "passwordChanged": "Your new password is set. Log in to continue."
     },
     "register": {
       "title": "Create your account",
@@ -214,7 +215,9 @@
       "mustAgreeShort": "Please tick the agreement box below first",
       "trustSignal": "Bank-grade encryption · Built on HMRC APIs · GDPR-compliant",
       "accountCreatedLogin": "Account created — please log in to continue",
-      "redirecting": "Redirecting…"
+      "redirecting": "Redirecting…",
+      "emailExists": "An account with this email already exists. Log in instead.",
+      "invalidEmail": "Enter a valid email address, like name@example.com."
     },
     "forgot": {
       "error": "Something went wrong. Please try again.",
@@ -235,7 +238,7 @@
       "tooShort": "Password must be at least 8 characters.",
       "error": "Something went wrong.",
       "network": "Network error. Please try again.",
-      "invalid": "Invalid reset link.",
+      "invalid": "This reset link has expired or has already been used.",
       "requestNew": "Request a new one →",
       "newPassword": "New password",
       "minPlaceholder": "Min. 8 characters",
@@ -529,7 +532,9 @@
     "intro": "HMRC needs your National Insurance number for Self Assessment. You'll find it on a payslip, a P60 or a letter from HMRC.",
     "saving": "Saving…",
     "save": "Save",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "invalid": "That isn’t a National Insurance number. It has two letters, six numbers and a final letter A to D, for example QQ 12 34 56 A.",
+    "label": "National Insurance number"
   },
   "history": {
     "quarterly": "Quarterly update",
@@ -1015,7 +1020,9 @@
       "sandbox-reject": "Sandbox: the client declined the request.",
       "other": "Done."
     },
-    "opensOn": "Can be sent from {date}"
+    "opensOn": "Can be sent from {date}",
+    "taxReturn": "Tax return",
+    "adjustment": "Adjustment"
   },
   "yearEnd": {
     "thisTaxYear": "this tax year",
@@ -1058,8 +1065,7 @@
     "sendAdj": "Send adjustments to HMRC",
     "noAdj": "No adjustments needed",
     "step3": "Add everything else for the year",
-    "step3Body": "Before the final calculation, make sure HMRC has all your income for the year. Capital allowances and private use for your business are on the annual adjustments page. Then tick below everything else you had in the year, such as interest, dividends, pension payments or Gift Aid. Only what you tick needs filling in.",
-    "goAdjustments": "Go to annual adjustments",
+    "step3Body": "Before the final calculation, make sure HMRC has everything for the year. Tick what you had below: equipment or allowances for your business, interest, dividends, pension payments, Gift Aid and so on. Only what you tick needs filling in.",
     "notCovered": "MTD Buddy does not cover capital gains or other income not listed here. If you have any, report it through <hmrc>HMRC online services</hmrc> or <sw>other compatible software</sw> before the final declaration.",
     "step4": "Get your final tax calculation",
     "calcNote": "This calculation is based only on the information HMRC has received about your income and expenses for {year}. It may change if HMRC receives further information.",
@@ -1112,6 +1118,7 @@
       "otherExpenses": "Other expenses"
     },
     "oi": {
+      "self-employment": "Self-employment: equipment you bought, the £1,000 trading allowance, or other yearly allowances",
       "employment": "Pay from a job, or a workplace pension paid through PAYE",
       "uk-property": "Rent from property in the UK",
       "foreign-property": "Rent from property outside the UK",
@@ -1228,7 +1235,10 @@
     "adding": "Adding…",
     "fpAdd": "Add property",
     "cancel": "Cancel",
-    "fpAddBtn": "+ Add a property"
+    "fpAddBtn": "+ Add a property",
+    "errMax": "the most HMRC takes here is {max}.",
+    "errAlone": "{one} can't be claimed together with {others}. Clear one or the other.",
+    "errNotShown": "To change {names}, open “{link}” below."
   },
   "yeBenefits": {
     "intro": "HMRC gets most taxable benefits from the Department for Work and Pensions. Check the amounts below.",
@@ -1285,9 +1295,39 @@
     }
   },
   "yePlain": {
+    "self-employment": {
+      "intro": "Your income and costs come from your quarterly updates. Here you only add the yearly allowances and adjustments, if any.",
+      "noBusiness": "HMRC has no self-employment business for you. If you work for yourself, ask HMRC to add it before you send quarterly updates.",
+      "allowances_tradingIncomeAllowance": "Trading allowance",
+      "allowances_tradingIncomeAllowance_hint": "Up to £1,000. You claim this instead of your costs and the allowances below.",
+      "allowances_annualInvestmentAllowance": "Equipment, tools or a van you bought for the business",
+      "allowances_annualInvestmentAllowance_hint": "Annual Investment Allowance. Enter the business share only. Leave out cars, and anything already in your costs.",
+      "allowances_zeroEmissionsCarAllowance": "New electric car for the business",
+      "allowances_zeroEmissionsCarAllowance_hint": "The business share only.",
+      "allowances_capitalAllowanceMainPool": "Capital allowances at the main rate",
+      "allowances_capitalAllowanceMainPool_hint": "For example a car with low CO2 emissions, or what is left from earlier years.",
+      "allowances_capitalAllowanceSpecialRatePool": "Capital allowances at the special rate",
+      "allowances_capitalAllowanceSpecialRatePool_hint": "For example a car with higher CO2 emissions.",
+      "allowances_allowanceOnSales": "Balancing allowance",
+      "allowances_allowanceOnSales_hint": "When you sold or stopped using something for less than its remaining tax value.",
+      "adjustments_balancingChargeOther": "Balancing charge",
+      "adjustments_balancingChargeOther_hint": "When you sold or stopped using something for more than its remaining tax value.",
+      "adjustments_goodsAndServicesOwnUse": "Goods or stock you took for yourself",
+      "adjustments_goodsAndServicesOwnUse_hint": "What you would normally have sold them for.",
+      "adjustments_outstandingBusinessIncome": "Business income not in your quarterly updates",
+      "adjustments_includedNonTaxableProfits": "Income in your updates that is not taxed as business profit",
+      "adjustments_includedNonTaxableProfits_hint": "For example bank interest or rent you entered as business income.",
+      "adjustments_transitionProfitAmount": "Transition profit for this year",
+      "adjustments_transitionProfitAmount_hint": "Only if your 2023-24 tax return had extra profit spread over 5 years, because your accounting year did not match the tax year.",
+      "nonFinancials_class4NicsExemptionReason": "Reason you do not pay Class 4 National Insurance",
+      "nonFinancials_class4NicsExemptionReason_hint": "Leave this empty if none applies.",
+      "nonFinancials_class4NicsExemptionReason_opt_over-state-pension-age": "I was over State Pension age when the tax year started",
+      "nonFinancials_class4NicsExemptionReason_opt_under-16": "I was under 16 when the tax year started",
+      "nonFinancials_class4NicsExemptionReason_opt_non-resident": "I was not resident in the UK for tax"
+    },
     "uk-property": {
       "allowances_propertyIncomeAllowance": "Property allowance",
-      "allowances_propertyIncomeAllowance_hint": "Up to £1,000, instead of claiming your actual costs.",
+      "allowances_propertyIncomeAllowance_hint": "Up to £1,000. You claim this instead of your costs, the allowances below and private use.",
       "allowances_costOfReplacingDomesticItems": "Replacing furniture, appliances or kitchenware",
       "allowances_costOfReplacingDomesticItems_hint": "Like-for-like replacements in a furnished let.",
       "allowances_annualInvestmentAllowance": "Equipment bought for the letting",
@@ -1306,7 +1346,7 @@
     },
     "foreign-property": {
       "allowances_propertyIncomeAllowance": "Property allowance",
-      "allowances_propertyIncomeAllowance_hint": "Up to £1,000, instead of claiming your actual costs.",
+      "allowances_propertyIncomeAllowance_hint": "Up to £1,000. You claim this instead of your costs, the allowances below and private use.",
       "allowances_costOfReplacingDomesticItems": "Replacing furniture, appliances or kitchenware",
       "allowances_costOfReplacingDomesticItems_hint": "Like-for-like replacements in a furnished let.",
       "allowances_annualInvestmentAllowance": "Equipment bought for the letting",
@@ -1465,39 +1505,6 @@
       "class2Nics_class2VoluntaryContributions": "I want to pay voluntary Class 2 National Insurance for this year"
     }
   },
-  "adjustmentsPage": {
-    "back": "← Back",
-    "title": "Annual adjustments",
-    "intro": "Tax year {year} — add any year-end adjustments, other income, and reliefs before your final declaration. Leave fields blank if they don't apply.",
-    "business": "Business adjustments",
-    "overlap": "Overlap relief used",
-    "overlapHint": "Relief carried forward from before MTD — enter the amount you're using this year.",
-    "accounting": "Accounting adjustment",
-    "accountingHint": "Adjustment for change in accounting basis (e.g. cash to accruals).",
-    "balancing": "Balancing charge",
-    "balancingHint": "If you sold business assets and received more than their tax value.",
-    "ownUse": "Goods/services for own use",
-    "ownUseHint": "Value of business goods you've used personally.",
-    "otherIncome": "Other income",
-    "savings": "UK savings interest",
-    "savingsHint": "Total gross interest from bank/building society accounts before tax.",
-    "foreignDiv": "Foreign dividends",
-    "foreignDivHint": "Dividends from foreign shares or ETFs. UK dividends are reported automatically by HMRC and don't need to be added here.",
-    "countryPh": "Country (USA, FRA…)",
-    "grossPh": "Gross",
-    "foreignTaxPh": "Foreign tax",
-    "stock": "Stock dividends",
-    "stockHint": "UK company gave you shares instead of a cash dividend (gross value).",
-    "reliefs": "Reliefs and allowances",
-    "giftAid": "Gift Aid donations",
-    "giftAidHint": "Total Gift Aid donations made during the tax year.",
-    "pa": "Personal Allowance",
-    "paHint": "The standard Personal Allowance (£12,570) is applied automatically by HMRC — no action needed.",
-    "submitting": "Submitting to HMRC…",
-    "submit": "Submit adjustments →",
-    "skipNote": "You can skip this step if you have no adjustments or additional income to declare.",
-    "skip": "Skip →"
-  },
   "vatPage": {
     "loadFailed": "Failed to load VAT obligations",
     "submitFailed": "Submission failed",
@@ -1528,7 +1535,18 @@
     "box8": "Total value of supplies to EU member states (ex VAT)",
     "box9": "Total value of acquisitions from EU member states (ex VAT)",
     "submitting": "Submitting to HMRC…",
-    "submit": "Submit VAT return to HMRC"
+    "submit": "Submit VAT return to HMRC",
+    "errNoVrnTitle": "Add your VAT number first",
+    "errNoVrnBody": "HMRC needs it to find your VAT returns.",
+    "errNoVrnCta": "Add your VAT number →",
+    "errNotConnectedBody": "Sign in to HMRC once, so we can find your VAT returns.",
+    "errConnect": "Connect to HMRC →",
+    "errNotAuthorisedTitle": "HMRC won’t show us this VAT number",
+    "errNotAuthorisedBody": "The usual reasons: you signed in to HMRC with a personal account instead of the business one that has the VAT registration, the VAT number in your profile is wrong, or the business isn’t signed up for Making Tax Digital for VAT yet.",
+    "errNotAuthorisedClient": "HMRC says you are not authorised for this client’s VAT. Check the authorisation on the client’s page.",
+    "errClientPage": "Open the client’s page →",
+    "errCheckVrn": "Check your VAT number →",
+    "errOtherAccount": "Sign in to HMRC with another account →"
   },
   "reconcileChat": {
     "greeting": "Hi! I can help you categorise transactions. Try \"mark all Stripe payments as business income\" or \"everything from Amazon is a business expense\".",

@@ -32,6 +32,7 @@ import { hasSupabaseEnv, type ArticleSummary } from '@/app/tax-tips/_lib/article
 import { selectPublished } from '@/app/tax-tips/_lib/review';
 import { track } from '@/lib/analytics';
 import { botProps } from '@/lib/bot-detection';
+import { correctedArticle } from '@/lib/article-fixes';
 
 export const SITE = 'https://mtdbuddy.com';
 
@@ -103,7 +104,7 @@ export async function publishedArticles(
       .limit(limit);
   });
 
-  return (data ?? []) as unknown as LlmsArticle[];
+  return ((data ?? []) as unknown as LlmsArticle[]).map(correctedArticle);
 }
 
 /**

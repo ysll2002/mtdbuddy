@@ -1,12 +1,13 @@
 'use client';
 import { useTranslations, useLocale } from 'next-intl';
 import { useState, useEffect, useCallback, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { intlLocale, pounds as gbp } from '@/lib/intl';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
-import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
+import { earlySubmissionOpensOn, isEarlySubmissionWindow, isRealDate, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 import { PROPERTY_INCOME_BUCKETS, PROPERTY_EXPENSE_BUCKETS } from '@/lib/records';
 
 // UK property quarterly update. Same flow as the self-employment page
@@ -25,20 +26,22 @@ const fmtDate = (d: string) => new Date(d).toLocaleDateString(LOCALE, { day: 'nu
 const num = (v: string | undefined) => { const n = parseFloat(v || '0'); return Number.isFinite(n) ? n : 0; };
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const same = (a: number, b: number) => Math.abs(a - b) < 0.005;
-const gbp = (n: number) => `£${n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const sum = (b: Bag) => round2(Object.values(b).reduce((s, v) => s + (v || 0), 0));
 
 type SubmitError = { error?: string; code?: string; periodEndDate?: string; opensOn?: string; hmrcCode?: string | null; hmrcMessage?: string | null; correlationId?: string | null };
 
 function PropertyQuarterForm() {
   const params = useSearchParams();
+  const router = useRouter();
   const t  = useTranslations('quarter');
   const tp = useTranslations('propertyQuarter');
   const tI = useTranslations('recordLabels.propIn');
   const tO = useTranslations('recordLabels.propOut');
-  LOCALE = useLocale();
-  const start = params.get('start') ?? '';
-  const end   = params.get('end') ?? '';
+  LOCALE = intlLocale(useLocale());
+  // A date that is not on the calendar counts as missing.
+  const dateParam = (k: string) => { const v = params.get(k); return isRealDate(v) ? v : ''; };
+  const start = dateParam('start');
+  const end   = dateParam('end');
   const first = params.get('first') === '1';
   const resendEarlyUpdate = params.get('resend') === '1';
   const today = ukToday();
@@ -88,6 +91,11 @@ function PropertyQuarterForm() {
   }, [start, end, t]);
 
   useEffect(() => { if (start && end) pull(); }, [start, end, pull]);
+
+  // Opened without a period, for example from an old link: the quarters are
+  // listed on Self Assessment.
+  const noPeriod = !start || !end;
+  useEffect(() => { if (noPeriod) router.replace('/dashboard/individual'); }, [noPeriod, router]);
 
   const current = (): Totals => ({
     income:   Object.fromEntries(IN.map(k  => [k, round2(num(vals[`in.${k}`]))])),
@@ -187,6 +195,8 @@ function PropertyQuarterForm() {
   const display = { fontFamily: 'var(--font-display), Playfair Display, Georgia, serif', color: '#1C1208' } as const;
   const btnDark = { backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none' } as const;
 
+  if (noPeriod) return null;
+
   if (submitted) {
     return (
       <div className="p-4 sm:p-8 max-w-lg">
@@ -234,8 +244,8 @@ function PropertyQuarterForm() {
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-3" style={{ backgroundColor: '#F0EBE1', color: '#A04E1C', border: '1px solid #A04E1C30' }}>
           {tp('badge', { year: taxYear || '…' })}
         </div>
-        <h1 style={{ ...display, fontSize: '2rem', fontWeight: 700 }}>{start ? fmtDate(start) : tp('badge', { year: '' })}</h1>
-        {start && end && <p className="text-sm mt-1" style={{ color: '#6B6256' }}>{t('to', { date: fmtDate(end) })}</p>}
+        <h1 style={{ ...display, fontSize: '2rem', fontWeight: 700 }}>{fmtDate(start)}</h1>
+        <p className="text-sm mt-1" style={{ color: '#6B6256' }}>{t('to', { date: fmtDate(end) })}</p>
         {resendEarlyUpdate && <p className="text-sm mt-2" style={{ color: '#6B6256' }}>{t('resendHelp')}</p>}
       </div>
 

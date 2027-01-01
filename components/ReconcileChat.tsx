@@ -47,6 +47,8 @@ export default function ReconcileChat({
         }),
       });
 
+      // A refusal answers in JSON too; without this it read as "Done".
+      if (!res.ok) throw new Error(String(res.status));
       const data = await res.json();
       if (data.actions?.length) onActions(data.actions);
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply || t('done') }]);

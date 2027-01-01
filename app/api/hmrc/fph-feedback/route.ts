@@ -28,7 +28,7 @@ const FEEDBACK_APIS = [
 // which exists only in the sandbox. In production the equivalent is the
 // 'Fraud prevention' panel on Developer Hub (HMRC, 2026-11-11), so pointing
 // this at api.service.hmrc.gov.uk would simply 404.
-import { HMRC_SANDBOX_BASE as SANDBOX } from '@/lib/hmrc-env';
+import { HMRC_SANDBOX_BASE as SANDBOX, IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 
 type HeaderFeedback = {
   header: string;
@@ -58,6 +58,9 @@ type ApiFeedback = {
 export const maxDuration = 60;
 
 export async function GET() {
+  // Sandbox tool: on the live site it would send a real customer's HMRC token to
+  // HMRC's test service.
+  if (IS_HMRC_PRODUCTION) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   const session = await auth();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 

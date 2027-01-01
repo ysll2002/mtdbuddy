@@ -15,6 +15,7 @@ function ResetPasswordForm() {
   const [confirm, setConfirm] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [linkInvalid, setLinkInvalid] = useState(!token);
 
   const inputStyle = {
     width: '100%',
@@ -45,9 +46,11 @@ function ResetPasswordForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, password }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error ?? t('error'));
+      const data = await res.json().catch(() => ({}));
+      if (data.code === 'link_invalid') {
+        setLinkInvalid(true);
+      } else if (!res.ok) {
+        setError(t('error'));
       } else {
         router.push('/login?reset=1');
       }
@@ -60,9 +63,9 @@ function ResetPasswordForm() {
 
   const display = 'var(--font-display), Playfair Display, Georgia, serif';
 
-  if (!token) {
+  if (linkInvalid) {
     return (
-      <p className="text-center text-sm" style={{ color: '#A04E1C' }}>
+      <p role="alert" className="text-center text-sm" style={{ color: '#A04E1C' }}>
         {t('invalid')}{' '}
         <Link href="/forgot-password" style={{ fontWeight: 600 }}>{t('requestNew')}</Link>
       </p>
@@ -101,7 +104,7 @@ function ResetPasswordForm() {
       </div>
 
       {error && (
-        <p className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>
+        <p role="alert" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>
           {error}
         </p>
       )}

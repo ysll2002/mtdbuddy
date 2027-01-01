@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: pageTitle('How to Correct an MTD Quarterly Update'),
   description: 'Made a mistake in a Making Tax Digital quarterly update? You usually fix your records and the next update corrects it. See what to do, with an example.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'How to correct a mistake in a quarterly update', description: 'Fix your records, and the next update carries the correction.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'How to correct a mistake in a quarterly update', description: 'Fix your records, and the next update carries the correction.' },
 };
 
 const faqs: Faq[] = [

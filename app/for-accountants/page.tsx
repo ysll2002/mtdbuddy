@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Check, X } from 'lucide-react';
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
   description: `File Making Tax Digital quarterly updates and VAT returns for your clients from one dashboard. First ${FIRM_FREE_CLIENTS} clients free, then £${FIRM_PRICE_PER_CLIENT} per client per month plus VAT.`,
   alternates: { canonical: CANONICAL },
   openGraph: {
+    images: SITE_CARD,
     title: 'MTD Software for Accountants and Bookkeepers',
     description: `First ${FIRM_FREE_CLIENTS} clients free, then £${FIRM_PRICE_PER_CLIENT} per client per month plus VAT.`,
     url: CANONICAL,

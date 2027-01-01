@@ -26,12 +26,16 @@ export type Topic = {
   del?: string;
   getQuery?: Record<string, string>;
   /** Per business: which kind of business, from HMRC's list of businesses. */
-  business?: 'uk-property' | 'foreign-property' | 'any';
+  business?: 'self-employment' | 'uk-property' | 'foreign-property' | 'any';
   noBusiness?: string;
   fields?: Field[];
   list?: { path: string; item: string; add: string; fields: Field[] };
   /** Objects only sent when they hold an amount. */
   groups?: string[];
+  /** HMRC refuses the amount `one` next to anything else in its group, or next
+   *  to `others`, even when one of them is 0. Paths are within a list entry
+   *  when the topic is a list. */
+  alone?: { one: string; others?: string[] };
   /** HMRC only takes it once the tax year has ended. */
   needsYearEnd?: boolean;
   /** Several plain screens share this HMRC submission: clearing this screen
@@ -39,8 +43,45 @@ export type Topic = {
   shared?: boolean;
 };
 
+export const SELF_EMPLOYMENT: Topic = {
+  key: 'self-employment', title: 'Self-employment: yearly allowances and adjustments',
+  intro: 'Your income and costs come from your quarterly updates. Here you only add the yearly allowances and adjustments, if any.',
+  get: 'self-employment-business-get-retrieve-a-self-employment-annual-submission',
+  put: 'self-employment-business-put-create-and-amend-self-employment-annual-submission',
+  del: 'self-employment-business-delete-delete-a-self-employment-annual-submission',
+  business: 'self-employment', noBusiness: 'HMRC has no self-employment business for you. If you work for yourself, ask HMRC to add it before you send quarterly updates.',
+  // The trading allowance replaces costs: HMRC takes no other allowance with it.
+  alone: { one: 'allowances.tradingIncomeAllowance' },
+  fields: [
+    { path: 'allowances.tradingIncomeAllowance', kind: 'money', label: 'Trading allowance', hint: 'Up to £1,000. You claim this instead of your costs and the allowances below.' },
+    { path: 'allowances.annualInvestmentAllowance', kind: 'money', label: 'Equipment, tools or a van you bought for the business', hint: 'Annual Investment Allowance. Enter the business share only. Leave out cars, and anything already in your costs.' },
+    { path: 'allowances.zeroEmissionsCarAllowance', kind: 'money', label: 'New electric car for the business', hint: 'The business share only.' },
+    { path: 'allowances.capitalAllowanceMainPool', kind: 'money', label: 'Capital allowances at the main rate', hint: 'For example a car with low CO2 emissions, or what is left from earlier years.' },
+    { path: 'allowances.capitalAllowanceSpecialRatePool', kind: 'money', label: 'Capital allowances at the special rate', hint: 'For example a car with higher CO2 emissions.' },
+    { path: 'allowances.allowanceOnSales', kind: 'money', label: 'Balancing allowance', hint: 'When you sold or stopped using something for less than its remaining tax value.' },
+    { path: 'adjustments.balancingChargeOther', kind: 'money', label: 'Balancing charge', hint: 'When you sold or stopped using something for more than its remaining tax value.' },
+    { path: 'adjustments.goodsAndServicesOwnUse', kind: 'money', label: 'Goods or stock you took for yourself', hint: 'What you would normally have sold them for.' },
+    { path: 'adjustments.outstandingBusinessIncome', kind: 'money', label: 'Business income not in your quarterly updates' },
+    { path: 'adjustments.includedNonTaxableProfits', kind: 'money', label: 'Income in your updates that is not taxed as business profit', hint: 'For example bank interest or rent you entered as business income.' },
+    { path: 'adjustments.transitionProfitAmount', kind: 'money', label: 'Transition profit for this year', hint: 'Only if your 2023-24 tax return had extra profit spread over 5 years, because your accounting year did not match the tax year.' },
+    { path: 'nonFinancials.class4NicsExemptionReason', kind: 'select', label: 'Reason you do not pay Class 4 National Insurance', hint: 'Leave this empty if none applies.', options: [
+      ['over-state-pension-age', 'I was over State Pension age when the tax year started'],
+      ['under-16', 'I was under 16 when the tax year started'],
+      ['non-resident', 'I was not resident in the UK for tax'],
+    ] },
+  ],
+};
+
+// The property allowance replaces costs, so HMRC takes no other allowance and
+// no private use adjustment with it (RULE_BOTH_ALLOWANCES_SUPPLIED,
+// RULE_PROPERTY_INCOME_ALLOWANCE). On 31 December 2026 a landlord was refused
+// four times in four minutes by this rule.
+const propertyAllowanceAlone = (prefix: string): Topic['alone'] => ({
+  one: `${prefix}allowances.propertyIncomeAllowance`, others: [`${prefix}adjustments.privateUseAdjustment`],
+});
+
 const propertyAllowances = (prefix: string, uk: boolean): Field[] => [
-  { path: `${prefix}allowances.propertyIncomeAllowance`, kind: 'money', label: 'Property allowance', hint: 'Up to £1,000, instead of claiming your actual costs.' },
+  { path: `${prefix}allowances.propertyIncomeAllowance`, kind: 'money', label: 'Property allowance', hint: 'Up to £1,000. You claim this instead of your costs, the allowances below and private use.' },
   { path: `${prefix}allowances.costOfReplacingDomesticItems`, kind: 'money', label: 'Replacing furniture, appliances or kitchenware', hint: 'Like-for-like replacements in a furnished let.' },
   { path: `${prefix}allowances.annualInvestmentAllowance`, kind: 'money', label: 'Equipment bought for the letting', hint: 'Annual Investment Allowance, for example tools or a van. Not furniture in a home you let.' },
   { path: `${prefix}allowances.zeroEmissionsCarAllowance`, kind: 'money', label: 'New electric car for the letting' },
@@ -61,7 +102,7 @@ export const UK_PROPERTY: Topic = {
   put: 'property-business-put-create-and-amend-a-uk-property-business-annual-submission',
   del: 'property-business-delete-delete-a-property-annual-submission',
   business: 'uk-property', noBusiness: 'HMRC has no UK property business for you. If you let property in the UK, ask HMRC to add one before you send quarterly updates.',
-  fields: propertyAllowances('ukProperty.', true),
+  fields: propertyAllowances('ukProperty.', true), alone: propertyAllowanceAlone('ukProperty.'),
 };
 
 export const FOREIGN_PROPERTY = (byProperty: boolean): Topic => ({
@@ -70,6 +111,7 @@ export const FOREIGN_PROPERTY = (byProperty: boolean): Topic => ({
   get: 'property-business-get-retrieve-a-foreign-property-annual-submission',
   put: 'property-business-put-create-and-amend-a-foreign-property-annual-submission',
   del: 'property-business-delete-delete-a-property-annual-submission',
+  alone: propertyAllowanceAlone(''),
   business: 'foreign-property', noBusiness: 'HMRC has no foreign property business for you. If you let property abroad, ask HMRC to add one before you send quarterly updates.',
   list: {
     path: 'foreignProperty', item: byProperty ? 'Property' : 'Country', add: byProperty ? 'Add another property' : 'Add another country',

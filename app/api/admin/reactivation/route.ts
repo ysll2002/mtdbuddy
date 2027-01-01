@@ -143,7 +143,7 @@ async function sendOne(
 
   const mail = renderEmail(recipient, base);
   try {
-    await resend.emails.send({
+    const sent = await resend.emails.send({
       from: FROM,
       to: recipient.email,
       subject: mail.subject,
@@ -155,6 +155,7 @@ async function sendOne(
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
       },
     });
+    if (sent.error) throw new Error(sent.error.message);
     return { email: recipient.email, ok: true };
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);

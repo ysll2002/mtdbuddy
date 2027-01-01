@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import type { Task, TaskType, TaskStatus } from '@/app/api/hmrc/tasks/route';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { intlLocale } from '@/lib/intl';
 import { trackClient } from '@/components/PageViewTracker';
 import { earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 
@@ -74,12 +75,6 @@ const TITLE_KEY: Record<TaskType, string> = {
 
 function daysUntil(dateStr: string): number {
   return Math.ceil((new Date(dateStr).getTime() - Date.now()) / 86400000);
-}
-
-/** BCP-47 tag for Intl. The app's locale codes are already valid tags; en is
- *  pinned to en-GB because these are UK tax dates and "11/12" should not flip. */
-function intlLocale(locale: string): string {
-  return locale === 'en' ? 'en-GB' : locale;
 }
 
 type T = ReturnType<typeof useTranslations>;

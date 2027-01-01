@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: pageTitle('Your First MTD Quarterly Update'),
   description: 'What to have ready, the five steps, and how long a first Making Tax Digital quarterly update takes. One new customer did it in about 20 minutes.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Your first MTD quarterly update, step by step', description: 'What to have ready, the steps, and how long it takes.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Your first MTD quarterly update, step by step', description: 'What to have ready, the steps, and how long it takes.' },
 };
 
 const faqs: Faq[] = [

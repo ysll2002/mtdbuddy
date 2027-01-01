@@ -11,7 +11,7 @@ export const maxDuration = 120;
 // down: this harness makes 11 POSTs, 12 PUTs and 8 DELETEs including
 // `POST /organisations/vat/{vrn}/returns`. Against production that is filing
 // real tax data. The constant makes the intent explicit.
-import { HMRC_SANDBOX_BASE as BASE } from '@/lib/hmrc-env';
+import { HMRC_SANDBOX_BASE as BASE, IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 
 type ApiResult = {
   name: string;
@@ -63,6 +63,9 @@ async function call(
 }
 
 export async function GET() {
+  // Sandbox tool: on the live site it would send a real customer's HMRC token to
+  // HMRC's test service.
+  if (IS_HMRC_PRODUCTION) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   // Top-level catch so we always return valid JSON even if something crashes
   try {
     // One auth mode: a signed-in user, running the harness against their own

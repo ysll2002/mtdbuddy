@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { NINO_RE, normaliseNino } from '@/lib/nino';
 import { useCatalog, useCall, errorText, ui } from './api';
 
 // Marriage Allowance: transfer part of your Personal Allowance to your spouse
@@ -8,7 +9,6 @@ import { useCatalog, useCall, errorText, ui } from './api';
 // year and with nothing to read back, so this is a one-off form.
 
 const EP = 'individuals-disclosures-post-create-marriage-allowance';
-const NINO_RE = /^((?!(BG|GB|KN|NK|NT|TN|ZZ)|(D|F|I|Q|U|V)[A-Z]|[A-Z](D|F|I|O|Q|U|V))[A-Z]{2})[0-9]{6}[A-D]$/;
 
 export default function MarriageAllowance({ taxYear, qs }: { taxYear: string; qs: string }) {
   const { cat } = useCatalog(qs);
@@ -25,7 +25,7 @@ export default function MarriageAllowance({ taxYear, qs }: { taxYear: string; qs
 
   async function send(ev: React.FormEvent) {
     ev.preventDefault();
-    const n = nino.replace(/\s/g, '').toUpperCase();
+    const n = normaliseNino(nino);
     if (!surname.trim() || !NINO_RE.test(n)) { setMsg({ ok: false, text: t('errFields') }); return; }
     if (!sure) { setMsg({ ok: false, text: t('errSure') }); return; }
     setBusy(true); setMsg(null);

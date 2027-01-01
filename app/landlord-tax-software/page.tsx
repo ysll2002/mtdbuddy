@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
   description: 'Send your UK property quarterly updates to HMRC free. MTD Buddy is HMRC recognised software for landlords: type in your rent and costs, send your update, then your year-end declaration.',
   alternates: { canonical: 'https://mtdbuddy.com/landlord-tax-software' },
   openGraph: {
+    images: SITE_CARD,
     title: 'Free MTD Software for Landlords',
     description: 'Send your UK property quarterly updates to HMRC, free. No subscription, no card.',
     url: 'https://mtdbuddy.com/landlord-tax-software',
