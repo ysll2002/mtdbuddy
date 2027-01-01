@@ -151,9 +151,7 @@ function TaskCard({ task, sandbox }: { task: Task; sandbox: boolean }) {
   const quarterEnd = task.type === 'quarterly_mtd' ? task.periodEnd : undefined;
   const today = ukToday();
   const quarterEnded = !!quarterEnd && periodHasEnded(quarterEnd, today);
-  // Early sending is built for self-employment only; property waits for the period end.
-  const canGoEarly = task.incomeSource !== 'uk-property';
-  const inEarlyWindow = canGoEarly && !!quarterEnd && !!task.periodStart && task.periodStart <= today && isEarlySubmissionWindow(quarterEnd, today);
+  const inEarlyWindow = !!quarterEnd && !!task.periodStart && task.periodStart <= today && isEarlySubmissionWindow(quarterEnd, today);
   const canResend = task.earlySubmitted && quarterEnded;
 
   const timing = task.completedDate
@@ -303,7 +301,7 @@ function FirstUpdateNote({ task }: { task: Task }) {
         <p>{ended
           ? t('firstNoteBodyOpen', { start, due })
           : t('firstNoteBody', { start, opens: fmtDate(submissionOpensOn(task.periodEnd!), locale), due })}</p>
-        {!ended && task.incomeSource !== 'uk-property' && <p className="mt-1">{tQuarter('earlyAvailableOn', { date: fmtDate(earlySubmissionOpensOn(task.periodEnd!), locale) })}</p>}
+        {!ended && <p className="mt-1">{tQuarter('earlyAvailableOn', { date: fmtDate(earlySubmissionOpensOn(task.periodEnd!), locale) })}</p>}
       </div>
     </div>
   );
@@ -352,7 +350,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
   // 6 Jan", which reads as "nothing to do yet". Figures can be saved at any
   // time, so say so with a button (E-261224-10).
   const today = ukToday();
-  const toPrepare = inWindow.find(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && !x.earlySubmitted && x.actionHref && x.incomeSource !== 'uk-property'
+  const toPrepare = inWindow.find(x => x.type === 'quarterly_mtd' && x.status !== 'completed' && !x.earlySubmitted && x.actionHref
     && x.periodStart && x.periodEnd && x.periodStart <= today && !periodHasEnded(x.periodEnd, today));
   const overdue   = inWindow.filter(t => t.status === 'overdue');
   const dueSoon   = inWindow.filter(t => t.status === 'due_soon');
@@ -466,7 +464,7 @@ export default function TasksTimeline({ showStats = true }: { showStats?: boolea
           </div>
           <Link
             href={toPrepare.actionHref!}
-            onClick={() => trackClient('activation_cta_click', { placement: 'overview_save_early', exp: 'E-261224-10' })}
+            onClick={() => trackClient('activation_cta_click', { placement: 'overview_save_early', exp: toPrepare.incomeSource === 'uk-property' ? 'E-270101-10' : 'E-261224-10' })}
             className="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold flex-shrink-0"
             style={{ backgroundColor: '#1C1208', color: '#FDFCF8', textDecoration: 'none', minHeight: '44px' }}
           >
