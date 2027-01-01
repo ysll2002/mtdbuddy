@@ -134,7 +134,7 @@
 ### 3.3 P0 检查（有就先修，修完再做实验）
 
 - **验证码发不出去**：近 24 小时有 `register_failed` 且 `code=code_not_sent`，或 `signup_code_sent` ≥ 3 而邮箱注册完成是 0 → 新人进不来。先看 `signup_code_sent` 的 `props.emails_used_today` 是不是接近 100（Resend 免费版每天的上限），再看 Resend 状态。
-- `hmrc_api_log` 近 24 小时有 4xx/5xx 的 POST/PUT → 真实用户卡住了：查原因、修、上线，起草给该用户的邮件。
+- `hmrc_api_log` 近 24 小时有 4xx/5xx 的 POST/PUT → 真实用户卡住了：查原因、修、上线，起草给该用户的邮件。**429 例外**（2027-01-01 起）：撞到 HMRC 限额会自动重发，同一个人同一个接口几秒内跟着 2xx 就是成功了。后面没有 2xx，或者 `error_code='QUEUE_FULL'`，才是 TA 看到了「HMRC 现在很忙，等一分钟再试」。这种情况多了，就起草信请 HMRC 提高额度（owner 点头再发）。
 - `hmrc_api_log` 近 24 小时新连上 HMRC 的用户，逐人看 GET：没有任何一次 Obligations 200 的，查原因（2026-12-26 加：房东故障只表现为 GET 404）。
 - 分析日报的 P0、production 运行时错误、站点打不开。
 - Gmail 近 24 小时的用户来信 / HMRC 来信：每封都要有处理（起草回复，或写明为什么不回）。HMRC 来信写在日报最前面。
