@@ -3,6 +3,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 import { auth } from '@/auth';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
+import { EMAIL_NOT_CONFIRMED } from '@/lib/account-type';
 
 // Signed-in user for the native mobile app (mobile/).
 //
@@ -74,7 +75,8 @@ export async function currentSession(): Promise<SessionLike> {
 // ─── Tokens ──────────────────────────────────────────────────────────────────
 // Stateless HMAC-signed tokens: `<base64url(payload)>.<base64url(sig)>`.
 // Every request re-checks that the profile still exists and is an individual
-// account, so a deleted account's token stops working. There is no
+// account, so a deleted account's token stops working. So does one from before
+// the address was confirmed, as on the website (jwt() in auth.ts). There is no
 // server-side revocation list yet; sign-out deletes the token on the device.
 
 const TOKEN_DAYS = 90;
@@ -96,16 +98,16 @@ export function issueMobileToken(userId: string): { token: string; expiresAt: st
   return { token: `${payload}.${sign(payload)}`, expiresAt: new Date(exp * 1000).toISOString() };
 }
 
-export function verifyMobileToken(token: string): string | null {
+export function verifyMobileToken(token: string): { userId: string; issuedBy: number } | null {
   const [payload, sig] = token.split('.');
   if (!payload || !sig) return null;
   const expected = Buffer.from(sign(payload));
   const got = Buffer.from(sig);
   if (expected.length !== got.length || !timingSafeEqual(expected, got)) return null;
   try {
-    const p = JSON.parse(Buffer.from(payload, 'base64url').toString()) as { v: number; sub: string; exp: number };
+    const p = JSON.parse(Buffer.from(payload, 'base64url').toString()) as { v: number; sub: string; iat: number; exp: number };
     if (p.v !== 1 || typeof p.sub !== 'string' || p.exp * 1000 < Date.now()) return null;
-    return p.sub;
+    return { userId: p.sub, issuedBy: (p.iat + 1) * 1000 }; // iat is in whole seconds
   } catch {
     return null;
   }
@@ -163,22 +165,34 @@ export function mobileError(code: string, status: number, message?: string) {
   return Response.json({ error: message ?? code, code }, { status });
 }
 
+/** They signed up; the code we emailed is still to be typed in. App versions
+ *  before 1.2.0 have no screen for it and show the message, so it says how to
+ *  finish on the website. */
+export function codeNeeded(s: { id: string; email: string; wait: number }) {
+  return Response.json({
+    code: EMAIL_NOT_CONFIRMED, signupId: s.id, email: s.email, wait: s.wait,
+    error: `We have emailed a 6-digit code to ${s.email}. To finish, open mtdbuddy.com in your browser, log in with this email and password, and type in the code. Then sign in here.`,
+  }, { status: 403 });
+}
+
 // Verify the bearer token, then run `fn` as that user. Returns 401 for a
 // missing, bad or expired token, or an account that no longer exists.
 export async function withMobileUser(req: Request, fn: (ctx: MobileContext) => Promise<Response>): Promise<Response> {
   const header = req.headers.get('authorization') ?? '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  const userId = token ? verifyMobileToken(token) : null;
-  if (!userId) return mobileError('unauthorised', 401);
+  const signedIn = token ? verifyMobileToken(token) : null;
+  if (!signedIn) return mobileError('unauthorised', 401);
+  const { userId, issuedBy } = signedIn;
 
   const { data: profile, error } = await supabase
     .from('profiles')
-    .select('id, email, account_type')
+    .select('id, email, account_type, email_verified_at')
     .eq('id', userId)
     .maybeSingle();
   // A failed lookup says nothing about the account. A 401 here signs the app out.
   if (error) return mobileError('server_error', 503, 'We could not reach your account just now. Please try again in a moment.');
   if (!profile) return mobileError('unauthorised', 401);
+  if (profile.email_verified_at && issuedBy < Date.parse(profile.email_verified_at)) return mobileError('unauthorised', 401);
   if (profile.account_type === 'agent') return mobileError('agent_account', 403, 'The app is for individual accounts. Agents can use mtdbuddy.com.');
 
   const forwarded = req.headers.get('x-forwarded-for') ?? '';

@@ -36,13 +36,16 @@ export async function POST(req: NextRequest) {
 
   const failed = () => NextResponse.json({ error: 'Failed to update password. Please try again.' }, { status: 500 });
   const { data: profile, error: readError } = await supabase
-    .from('profiles').select('password_hash').eq('id', profileId).maybeSingle();
+    .from('profiles').select('password_hash, email_verified_at').eq('id', profileId).maybeSingle();
   if (readError) return failed();
   // The mark changes with the password, so a link works once.
   if (!profile || passwordMark(profile.password_hash) !== mark) return linkRefused();
 
   const password_hash = await bcrypt.hash(password, 12);
-  const change = supabase.from('profiles').update({ password_hash }).eq('id', profileId);
+  // The link came by email, so the address is theirs. For an account whose
+  // address was not confirmed before, this also ends older sign-ins (auth.ts).
+  const email_verified_at = profile.email_verified_at ?? new Date().toISOString();
+  const change = supabase.from('profiles').update({ password_hash, email_verified_at }).eq('id', profileId);
   const { data: changed, error } = await (profile.password_hash
     ? change.eq('password_hash', profile.password_hash)
     : change.is('password_hash', null)).select('id');

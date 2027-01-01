@@ -265,7 +265,9 @@
   "intro": "HMRC needs your National Insurance number for Self Assessment. You'll find it on a payslip, a P60 or a letter from HMRC.",
   "saving": "Saving…",
   "save": "Save",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "invalid": "That isn’t a National Insurance number. It has two letters, six numbers and a final letter A to D, for example QQ 12 34 56 A.",
+  "label": "National Insurance number"
  },
  "shareFiling": {
   "title": "Know someone else who has to file?",
@@ -293,5 +295,33 @@
   "n2": "HMRC asks whether to give MTD Buddy permission. Click \"Give permission\".",
   "n3": "You come straight back here. It takes about 2 minutes.",
   "n4": "Connecting sends nothing to HMRC. A return is only sent when you press Send."
+ },
+ "auth": {
+  "code": {
+   "title": "Check your email",
+   "sentTo": "We sent a 6-digit code to <b>{email}</b>. Type it in here to finish creating your account.",
+   "label": "6-digit code",
+   "confirm": "Confirm and continue →",
+   "checking": "Checking…",
+   "spam": "No email after a minute? Look in your spam or junk folder.",
+   "sendAgain": "Send it again",
+   "sendAgainIn": "Send it again in {seconds}s",
+   "resent": "Sent. It can take a minute to arrive.",
+   "otherEmail": "Use a different email",
+   "errors": {
+    "wrong_code": "That code isn't right. Check the newest email from us and try again.",
+    "code_expired": "That code has expired. Send a new one.",
+    "too_many_tries": "Too many wrong codes. Send a new one.",
+    "too_many_codes": "We've sent this address several codes today. Try again tomorrow, or continue with Google.",
+    "code_not_sent": "We couldn't send the email. Try again in a few minutes, or continue with Google.",
+    "too_many_signups": "Too many sign-ups from your network. Try again in an hour, or continue with Google.",
+    "start_again": "That sign-up has ended. Please fill in the form again.",
+    "other": "Something went wrong. Please try again."
+   }
+  },
+  "register": {
+   "emailExists": "An account with this email already exists. Log in instead.",
+   "invalidEmail": "Enter a valid email address, like name@example.com."
+  }
  }
 }

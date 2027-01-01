@@ -265,7 +265,9 @@
   "intro": "HMRC a besoin de votre numéro de National Insurance pour Self Assessment. Il figure sur une fiche de paie, un P60 ou un courrier de HMRC.",
   "saving": "Enregistrement…",
   "save": "Enregistrer",
-  "cancel": "Annuler"
+  "cancel": "Annuler",
+  "invalid": "Ce n’est pas un numéro de National Insurance. Il comporte deux lettres, six chiffres et une lettre finale de A à D, par exemple QQ 12 34 56 A.",
+  "label": "Numéro de National Insurance"
  },
  "shareFiling": {
   "title": "Vous connaissez quelqu'un d'autre qui doit déclarer ?",
@@ -293,5 +295,33 @@
   "n2": "HMRC vous demande d'autoriser MTD Buddy. Cliquez sur « Give permission ».",
   "n3": "Vous revenez directement ici. Cela prend environ 2 minutes.",
   "n4": "La connexion n'envoie rien à HMRC. Une déclaration n'est envoyée que lorsque vous appuyez sur Envoyer."
+ },
+ "auth": {
+  "code": {
+   "title": "Consultez vos e-mails",
+   "sentTo": "Nous avons envoyé un code à 6 chiffres à <b>{email}</b>. Saisissez-le ici pour terminer la création de votre compte.",
+   "label": "Code à 6 chiffres",
+   "confirm": "Confirmer et continuer →",
+   "checking": "Vérification…",
+   "spam": "Rien après une minute ? Regardez dans vos courriers indésirables.",
+   "sendAgain": "Renvoyer le code",
+   "sendAgainIn": "Renvoyer le code dans {seconds} s",
+   "resent": "Envoyé. L’e-mail peut mettre une minute à arriver.",
+   "otherEmail": "Utiliser une autre adresse",
+   "errors": {
+    "wrong_code": "Ce code n’est pas correct. Vérifiez notre dernier e-mail et réessayez.",
+    "code_expired": "Ce code a expiré. Demandez-en un nouveau.",
+    "too_many_tries": "Trop de codes incorrects. Demandez-en un nouveau.",
+    "too_many_codes": "Nous avons déjà envoyé plusieurs codes à cette adresse aujourd’hui. Réessayez demain ou continuez avec Google.",
+    "code_not_sent": "Nous n’avons pas pu envoyer l’e-mail. Réessayez dans quelques minutes ou continuez avec Google.",
+    "too_many_signups": "Trop d’inscriptions depuis votre réseau. Réessayez dans une heure ou continuez avec Google.",
+    "start_again": "Cette inscription n’est plus valable. Remplissez à nouveau le formulaire.",
+    "other": "Une erreur s’est produite. Réessayez."
+   }
+  },
+  "register": {
+   "emailExists": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous.",
+   "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.com."
+  }
  }
 }

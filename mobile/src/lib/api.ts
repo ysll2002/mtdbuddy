@@ -58,16 +58,27 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 
 // Our own codes get a message in the app's language; anything else shows the
 // server's message (HMRC's own wording is kept as HMRC wrote it).
-const MESSAGES: Record<string, string> = {
-  period_filed: 'errPeriodFiled',
-  records_locked: 'errPeriodFiled',
-  figures_do_not_match_records: 'errMismatch',
-  unauthorised: 'errSignInAgain',
+const MESSAGES: Record<string, [ns: string, key: string]> = {
+  period_filed: ['app', 'errPeriodFiled'],
+  records_locked: ['app', 'errPeriodFiled'],
+  figures_do_not_match_records: ['app', 'errMismatch'],
+  unauthorised: ['app', 'errSignInAgain'],
+  // Signing up. The website's texts for the last three suggest Google, which
+  // the app does not have.
+  email_exists: ['auth.register', 'emailExists'],
+  invalid_email: ['auth.register', 'invalidEmail'],
+  wrong_code: ['auth.code.errors', 'wrong_code'],
+  code_expired: ['auth.code.errors', 'code_expired'],
+  too_many_tries: ['auth.code.errors', 'too_many_tries'],
+  start_again: ['auth.code.errors', 'start_again'],
+  too_many_codes: ['app', 'errTooManyCodes'],
+  code_not_sent: ['app', 'errCodeNotSent'],
+  too_many_signups: ['app', 'errTooManySignups'],
 };
 
 function friendly(code: string, fallback?: string): string {
-  const key = MESSAGES[code];
-  if (key) return translate(currentLocale(), 'app', key);
+  const known = MESSAGES[code];
+  if (known) return translate(currentLocale(), ...known);
   return typeof fallback === 'string' && fallback ? fallback : translate(currentLocale(), 'app', 'errGeneric');
 }
 

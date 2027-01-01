@@ -217,7 +217,8 @@
       "accountCreatedLogin": "账户已创建 — 请登录以继续",
       "redirecting": "跳转中…",
       "emailExists": "这个邮箱已经有账户了，请直接登录。",
-      "invalidEmail": "请输入有效的邮箱地址，例如 name@example.com。"
+      "invalidEmail": "请输入有效的邮箱地址，例如 name@example.com。",
+      "emailHint": "我们会给这个邮箱发一个验证码，确认是你的。"
     },
     "forgot": {
       "error": "出错了，请重试。",
@@ -249,6 +250,36 @@
       "title": "设置新密码",
       "subtitle": "为你的 MTD Buddy 账户设置新密码。",
       "loading": "加载中……"
+    },
+    "code": {
+      "title": "请查收邮件",
+      "sentTo": "我们已把 6 位验证码发到 <b>{email}</b>。在这里输入，就能完成注册。",
+      "label": "6 位验证码",
+      "confirm": "确认并继续 →",
+      "checking": "正在核对…",
+      "spam": "一分钟后还没收到？请看看垃圾邮件文件夹。",
+      "sendAgain": "重新发送",
+      "sendAgainIn": "{seconds} 秒后可重新发送",
+      "resent": "已发送，可能要一分钟左右才到。",
+      "otherEmail": "换一个邮箱",
+      "errors": {
+        "wrong_code": "验证码不对。请查看我们最新的一封邮件，再试一次。",
+        "code_expired": "这个验证码已过期，请重新发送。",
+        "too_many_tries": "输错次数太多，请重新发送验证码。",
+        "too_many_codes": "今天已经给这个邮箱发了好几次验证码。请明天再试，或使用 Google 注册。",
+        "code_not_sent": "邮件没有发出去。请过几分钟再试，或使用 Google 注册。",
+        "too_many_signups": "你所在的网络注册次数太多。请一小时后再试，或使用 Google 注册。",
+        "start_again": "这次注册已失效，请重新填写。",
+        "other": "出错了，请重试。"
+      }
+    },
+    "codeEmail": {
+      "subject": "{code} 是你的 MTD Buddy 验证码",
+      "title": "确认你的邮箱",
+      "intro": "请在注册的地方输入这个验证码：",
+      "hours": "1 小时内有效。",
+      "closed": "页面关掉了？用注册时填的邮箱和密码登录 mtdbuddy.com，就会看到输入验证码的地方。",
+      "ignore": "如果你没有注册 MTD Buddy，不用理会这封邮件。没有验证码，账户不会建立。不要把验证码告诉任何人。"
     }
   },
   "dashboard": {

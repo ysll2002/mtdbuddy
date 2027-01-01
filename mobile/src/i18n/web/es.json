@@ -265,7 +265,9 @@
   "intro": "HMRC necesita tu número de National Insurance para Self Assessment. Lo encontrarás en una nómina, un P60 o una carta de HMRC.",
   "saving": "Guardando…",
   "save": "Guardar",
-  "cancel": "Cancelar"
+  "cancel": "Cancelar",
+  "invalid": "Eso no es un número de National Insurance. Tiene dos letras, seis números y una letra final de la A a la D, por ejemplo QQ 12 34 56 A.",
+  "label": "Número de National Insurance"
  },
  "shareFiling": {
   "title": "¿Conoces a alguien más que tenga que declarar?",
@@ -293,5 +295,33 @@
   "n2": "HMRC te pregunta si das permiso a MTD Buddy. Pulsa \"Give permission\".",
   "n3": "Vuelves directamente aquí. Tarda unos 2 minutos.",
   "n4": "Conectar no envía nada a HMRC. Una declaración solo se envía cuando pulsas Enviar."
+ },
+ "auth": {
+  "code": {
+   "title": "Revisa tu correo",
+   "sentTo": "Hemos enviado un código de 6 cifras a <b>{email}</b>. Escríbelo aquí para terminar de crear tu cuenta.",
+   "label": "Código de 6 cifras",
+   "confirm": "Confirmar y continuar →",
+   "checking": "Comprobando…",
+   "spam": "¿No te ha llegado en un minuto? Mira en la carpeta de spam o correo no deseado.",
+   "sendAgain": "Enviarlo otra vez",
+   "sendAgainIn": "Enviarlo otra vez en {seconds} s",
+   "resent": "Enviado. Puede tardar un minuto en llegar.",
+   "otherEmail": "Usar otro correo",
+   "errors": {
+    "wrong_code": "Ese código no es correcto. Mira el último correo que te hemos enviado e inténtalo de nuevo.",
+    "code_expired": "Ese código ha caducado. Pide uno nuevo.",
+    "too_many_tries": "Demasiados códigos incorrectos. Pide uno nuevo.",
+    "too_many_codes": "Hoy ya hemos enviado varios códigos a esta dirección. Inténtalo mañana o continúa con Google.",
+    "code_not_sent": "No hemos podido enviar el correo. Inténtalo en unos minutos o continúa con Google.",
+    "too_many_signups": "Demasiados registros desde tu red. Inténtalo dentro de una hora o continúa con Google.",
+    "start_again": "Ese registro ya no es válido. Rellena el formulario otra vez.",
+    "other": "Algo ha fallado. Inténtalo de nuevo."
+   }
+  },
+  "register": {
+   "emailExists": "Ya existe una cuenta con este correo. Inicia sesión.",
+   "invalidEmail": "Introduce un correo electrónico válido, como nombre@example.com."
+  }
  }
 }
