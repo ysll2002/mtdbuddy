@@ -63,6 +63,7 @@ const MESSAGES: Record<string, [ns: string, key: string]> = {
   records_locked: ['app', 'errPeriodFiled'],
   figures_do_not_match_records: ['app', 'errMismatch'],
   unauthorised: ['app', 'errSignInAgain'],
+  HMRC_BUSY: ['dashboard.tasks', 'errBusy'],
   // Signing up. The website's texts for the last three suggest Google, which
   // the app does not have.
   email_exists: ['auth.register', 'emailExists'],

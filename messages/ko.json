@@ -411,6 +411,8 @@
       "errNotConnectedCta": "설정으로 이동 →",
       "errGenericTitle": "HMRC 데이터를 불러올 수 없습니다",
       "errUnreachable": "HMRC에 연결할 수 없습니다",
+      "errBusy": "지금 HMRC에 요청이 몰려 처리되지 않았습니다. 금액은 사라지지 않았습니다. 1분 후 다시 시도하세요.",
+      "errRetry": "다시 시도",
       "errReconnectTitle": "HMRC 연결이 끊어졌습니다",
       "errReconnectBody": "계속하려면 HMRC에 다시 로그인하세요. MTD Buddy에 저장한 내용은 그대로 있습니다.",
       "errReconnectCta": "HMRC 다시 연결",

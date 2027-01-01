@@ -411,6 +411,8 @@
       "errNotConnectedCta": "الانتقال إلى الإعداد →",
       "errGenericTitle": "تعذّر تحميل بيانات HMRC",
       "errUnreachable": "تعذّر الوصول إلى HMRC",
+      "errBusy": "HMRC مشغولة جدًا الآن، لذا لم تكتمل العملية. أرقامك لم تُفقد. انتظر دقيقة ثم حاول مرة أخرى.",
+      "errRetry": "حاول مرة أخرى",
       "errReconnectTitle": "توقّف اتصالك بـ HMRC عن العمل",
       "errReconnectBody": "سجّل الدخول إلى HMRC مرة أخرى للمتابعة. كل ما حفظته في MTD Buddy ما زال موجودًا.",
       "errReconnectCta": "إعادة الاتصال بـ HMRC",

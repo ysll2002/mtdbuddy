@@ -411,6 +411,8 @@
       "errNotConnectedCta": "Ir a la configuración →",
       "errGenericTitle": "No se pudieron cargar los datos de HMRC",
       "errUnreachable": "No se pudo contactar con HMRC",
+      "errBusy": "HMRC está muy saturado en este momento y la operación no se ha completado. Tus cifras no se han perdido. Espera un minuto y vuelve a intentarlo.",
+      "errRetry": "Reintentar",
       "errReconnectTitle": "Tu conexión con HMRC ha dejado de funcionar",
       "errReconnectBody": "Vuelve a iniciar sesión en HMRC para continuar. Todo lo que guardaste en MTD Buddy sigue aquí.",
       "errReconnectCta": "Volver a conectar con HMRC",

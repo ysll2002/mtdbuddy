@@ -307,6 +307,14 @@ function TasksError({ err, onRetry, onConnect, connecting }: { err: ApiError; on
       </Note>
     );
   }
+  if (err.code === 'HMRC_BUSY') {
+    return (
+      <Note tone="warn" title={t('errGenericTitle')}>
+        <Text style={{ color: '#92400E', fontSize: 14, lineHeight: 21 }}>{t('errBusy')}</Text>
+        <Button title={t('errRetry')} onPress={onRetry} />
+      </Note>
+    );
+  }
   if (err.code === 'hmrc_from_app_not_enabled') return <Banner>{ta('notInAppYet')}</Banner>;
   return <Note tone="warn" title={t('errGenericTitle')}>{err.code === 'network' || err.code === 'UNREACHABLE' ? t('errUnreachable') : err.message}</Note>;
 }
