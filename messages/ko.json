@@ -217,7 +217,8 @@
       "accountCreatedLogin": "계정이 생성되었습니다 — 계속하려면 로그인하세요",
       "redirecting": "리디렉션 중…",
       "emailExists": "이 이메일로 만든 계정이 이미 있습니다. 로그인해 주세요.",
-      "invalidEmail": "name@example.com처럼 올바른 이메일 주소를 입력하세요."
+      "invalidEmail": "name@example.com처럼 올바른 이메일 주소를 입력하세요.",
+      "emailHint": "본인 이메일인지 확인하기 위해 이 주소로 코드를 보내 드립니다."
     },
     "forgot": {
       "error": "문제가 발생했습니다. 다시 시도하세요.",
@@ -249,6 +250,36 @@
       "title": "새 비밀번호 설정",
       "subtitle": "MTD Buddy 계정의 새 비밀번호를 정하세요.",
       "loading": "불러오는 중…"
+    },
+    "code": {
+      "title": "이메일을 확인하세요",
+      "sentTo": "<b>{email}</b> 주소로 6자리 코드를 보냈습니다. 여기에 입력하면 계정이 만들어집니다.",
+      "label": "6자리 코드",
+      "confirm": "확인하고 계속 →",
+      "checking": "확인 중…",
+      "spam": "1분이 지나도 오지 않으면 스팸함을 확인하세요.",
+      "sendAgain": "다시 보내기",
+      "sendAgainIn": "{seconds}초 후 다시 보내기",
+      "resent": "보냈습니다. 도착까지 1분 정도 걸릴 수 있습니다.",
+      "otherEmail": "다른 이메일 사용",
+      "errors": {
+        "wrong_code": "코드가 맞지 않습니다. 가장 최근에 받은 이메일을 확인하고 다시 입력하세요.",
+        "code_expired": "코드가 만료되었습니다. 새 코드를 받으세요.",
+        "too_many_tries": "잘못된 코드를 너무 많이 입력했습니다. 새 코드를 받으세요.",
+        "too_many_codes": "오늘 이 주소로 코드를 여러 번 보냈습니다. 내일 다시 시도하거나 Google로 계속하세요.",
+        "code_not_sent": "이메일을 보내지 못했습니다. 몇 분 후 다시 시도하거나 Google로 계속하세요.",
+        "too_many_signups": "이 네트워크에서 가입 시도가 너무 많습니다. 1시간 후 다시 시도하거나 Google로 계속하세요.",
+        "start_again": "이 가입 신청은 더 이상 유효하지 않습니다. 양식을 다시 작성하세요.",
+        "other": "문제가 발생했습니다. 다시 시도하세요."
+      }
+    },
+    "codeEmail": {
+      "subject": "MTD Buddy 코드: {code}",
+      "title": "이메일 주소 확인",
+      "intro": "가입하던 화면에 이 코드를 입력하세요.",
+      "hours": "1시간 동안 사용할 수 있습니다.",
+      "closed": "화면을 닫으셨나요? 가입할 때 정한 이메일과 비밀번호로 mtdbuddy.com에 로그인하면 코드를 입력할 수 있습니다.",
+      "ignore": "MTD Buddy에 가입하지 않으셨다면 이 이메일을 무시하세요. 코드 없이는 계정이 만들어지지 않습니다. 코드를 다른 사람에게 알려주지 마세요."
     }
   },
   "dashboard": {

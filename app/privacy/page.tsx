@@ -29,7 +29,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p style={{ color: '#6B6256', fontSize: '0.875rem', marginBottom: '3rem' }}>
-          Last updated: 30 December 2026
+          Last updated: 1 January 2027
         </p>
 
         <div style={{ color: '#4A4035', lineHeight: 1.8 }} className="space-y-10">
@@ -57,7 +57,7 @@ export default function Privacy() {
             <P>We only collect data that is necessary for the purposes described below.</P>
 
             <H3>2.1 Account and Identity Data</H3>
-            <P>Name, email address, and profile picture (if you sign in via Google).</P>
+            <P>Name, email address, and profile picture (if you sign in via Google). If you sign up with an email address and a password, we email you a code to check that the address is yours. Until you type it in, we hold what you entered and a scrambled form of your IP address, which we use to stop mass sign-ups.</P>
             <Legal basis="Contract" detail="Necessary to create and manage your account and provide the service." />
 
             <H3>2.2 Tax and Financial Data</H3>
@@ -104,6 +104,7 @@ export default function Privacy() {
               <tbody>
                 {[
                   ['Account data', 'While your account is open, then deleted within 30 days of you deleting it', 'Service provision'],
+                  ['Sign-ups where the emailed code was not used', 'Up to 8 days', 'Checking that the email address is yours'],
                   ['Updates and returns sent to HMRC', '7 years from submission, including after you delete your account', 'HMRC record keeping requirement (6 years + buffer)'],
                   ['Income and expense records', 'While your account is open, then deleted within 30 days of you deleting it', 'Service provision'],
                   ['HMRC tokens', 'Until disconnected or expired', 'Service provision'],
@@ -133,7 +134,7 @@ export default function Privacy() {
               ['HMRC', 'Your quarterly updates, returns and the fraud prevention data HMRC requires, when you ask us to submit them.'],
               ['Supabase', 'Database and sign-in. Stores your account and records.'],
               ['Vercel', 'Hosts the website and the app\'s server, and gives us aggregated visit statistics.'],
-              ['Resend', 'Sends our emails to you (for example sign-in links and deadline reminders).'],
+              ['Resend', 'Sends our emails to you (for example sign-up codes, password reset links and deadline reminders).'],
               ['Anthropic', 'AI categorisation. When you ask us to sort imported lines, we send each line\'s date, description and amount. We do not send your name, email, National Insurance number or HMRC details. Anthropic does not use this data to train its models.'],
               ['Zoho and Google', 'Host our support mailbox (Zoho receives it and forwards it to Gmail), so they hold any emails you send us.'],
             ]} />

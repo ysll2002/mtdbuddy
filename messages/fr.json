@@ -217,7 +217,8 @@
       "accountCreatedLogin": "Compte créé — connectez-vous pour continuer",
       "redirecting": "Redirection…",
       "emailExists": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous.",
-      "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.com."
+      "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.com.",
+      "emailHint": "Nous enverrons un code à cette adresse pour vérifier que c’est bien la vôtre."
     },
     "forgot": {
       "error": "Une erreur s’est produite. Réessayez.",
@@ -249,6 +250,36 @@
       "title": "Définissez un nouveau mot de passe",
       "subtitle": "Choisissez un nouveau mot de passe pour votre compte MTD Buddy.",
       "loading": "Chargement…"
+    },
+    "code": {
+      "title": "Consultez vos e-mails",
+      "sentTo": "Nous avons envoyé un code à 6 chiffres à <b>{email}</b>. Saisissez-le ici pour terminer la création de votre compte.",
+      "label": "Code à 6 chiffres",
+      "confirm": "Confirmer et continuer →",
+      "checking": "Vérification…",
+      "spam": "Rien après une minute ? Regardez dans vos courriers indésirables.",
+      "sendAgain": "Renvoyer le code",
+      "sendAgainIn": "Renvoyer le code dans {seconds} s",
+      "resent": "Envoyé. L’e-mail peut mettre une minute à arriver.",
+      "otherEmail": "Utiliser une autre adresse",
+      "errors": {
+        "wrong_code": "Ce code n’est pas correct. Vérifiez notre dernier e-mail et réessayez.",
+        "code_expired": "Ce code a expiré. Demandez-en un nouveau.",
+        "too_many_tries": "Trop de codes incorrects. Demandez-en un nouveau.",
+        "too_many_codes": "Nous avons déjà envoyé plusieurs codes à cette adresse aujourd’hui. Réessayez demain ou continuez avec Google.",
+        "code_not_sent": "Nous n’avons pas pu envoyer l’e-mail. Réessayez dans quelques minutes ou continuez avec Google.",
+        "too_many_signups": "Trop d’inscriptions depuis votre réseau. Réessayez dans une heure ou continuez avec Google.",
+        "start_again": "Cette inscription n’est plus valable. Remplissez à nouveau le formulaire.",
+        "other": "Une erreur s’est produite. Réessayez."
+      }
+    },
+    "codeEmail": {
+      "subject": "{code} est votre code MTD Buddy",
+      "title": "Confirmez votre adresse e-mail",
+      "intro": "Saisissez ce code pour terminer votre inscription :",
+      "hours": "Il est valable 1 heure.",
+      "closed": "Vous avez fermé la page ? Connectez-vous sur mtdbuddy.com avec l’e-mail et le mot de passe que vous avez choisis : nous vous y demanderons le code.",
+      "ignore": "Si vous n’avez pas demandé de compte MTD Buddy, ignorez cet e-mail. Aucun compte n’est créé sans le code. Ne donnez ce code à personne."
     }
   },
   "dashboard": {

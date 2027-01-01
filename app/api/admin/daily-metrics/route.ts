@@ -1198,6 +1198,9 @@ export async function buildMetricsPayload(): Promise<Record<string, unknown>> {
           unique_visitors:     visitors7d,
           page_views:          events7d['page_view']            ?? 0,
           register_started:    events7d['register_started']     ?? 0,
+          // From 2027-01-01 an email sign-up has two steps: a code is sent,
+          // and typing it in completes the sign-up. Google needs no code.
+          signup_code_sent:    events7d['signup_code_sent']     ?? 0,
           register_completed:  events7d['register_completed']   ?? 0,
           // Sign-ups the server refused (any reason, any method); the reasons
           // are in analytics_events.props.code.
@@ -1219,6 +1222,7 @@ export async function buildMetricsPayload(): Promise<Record<string, unknown>> {
         last_30d: {
           unique_visitors:     visitors30d,
           page_views:          events30d['page_view']          ?? 0,
+          signup_code_sent:    events30d['signup_code_sent']    ?? 0,
           register_completed:  events30d['register_completed']  ?? 0,
           launch_subscribed:   events30d['launch_subscribed']   ?? 0,
           schedule_requested:  events30d['schedule_requested']  ?? 0,

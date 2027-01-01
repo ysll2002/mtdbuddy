@@ -24,3 +24,6 @@ export const WRONG_TYPE_ERROR: Record<AccountType, string> = {
   individual: 'agent_account',      // used the individual entry with an agent account
   agent:      'individual_account', // used the agent entry with an individual account
 };
+
+// Error code for "right password, but the code we emailed was never typed in".
+export const EMAIL_NOT_CONFIRMED = 'email_not_confirmed';

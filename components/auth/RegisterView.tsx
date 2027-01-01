@@ -7,11 +7,16 @@ import SiteHeader from '@/components/SiteHeader';
 import { trackClient, getStoredAnonId } from '@/components/PageViewTracker';
 import { rememberAccountType } from '@/components/auth/LoginView';
 import AccountTypeTabs from '@/components/auth/AccountTypeTabs';
+import EmailCodeStep, { type Waiting } from '@/components/auth/EmailCodeStep';
 import { HOME_PATH, LOGIN_PATH, type AccountType } from '@/lib/account-type';
 
 // Sign-up for one kind of account: /register (individuals) or /agent/register
 // (accountants and tax agents filing for clients). The type is fixed at
 // sign-up; see lib/account-type.ts.
+//
+// With an email address there are two steps: this form, then the code we send
+// (EmailCodeStep). `waiting` is a sign-up this browser has started already, so
+// a tab that reloads while someone looks for the email still asks for the code.
 
 declare global {
   interface Window { gtag?: (...args: unknown[]) => void }
@@ -23,10 +28,21 @@ function track(event: string, params?: Record<string, unknown>) {
   }
 }
 
-export default function RegisterView({ accountType = 'individual' }: { accountType?: AccountType }) {
+// Refusals with a text of their own; anything else shows the server's message.
+const REFUSED: Record<string, string> = {
+  email_exists: 'register.emailExists',
+  invalid_email: 'register.invalidEmail',
+  too_many_signups: 'code.errors.too_many_signups',
+  too_many_codes: 'code.errors.too_many_codes',
+  code_not_sent: 'code.errors.code_not_sent',
+};
+
+export default function RegisterView({ accountType = 'individual', waiting: started = null }: { accountType?: AccountType; waiting?: Waiting | null }) {
   const agent = accountType === 'agent';
   const t = useTranslations('auth.register');
+  const tAuth = useTranslations('auth');
   const ta = useTranslations('accounts');
+  const [waiting, setWaiting] = useState<Waiting | null>(started);
   const [form, setForm] = useState({ name: '', email: '', password: '', firm: '' });
   const [agreed, setAgreed] = useState(false);
   const [showPwd, setShowPwd] = useState(false);
@@ -80,7 +96,7 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
     // here, leaving the button disabled with no message — the user could
     // neither see what happened nor try again.
     let res: Response;
-    let data: { error?: string; code?: string } = {};
+    let data: { error?: string; code?: string; email?: string; wait?: number } = {};
     try {
       res = await fetch('/api/register', {
         method: 'POST',
@@ -105,31 +121,15 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
     }
 
     if (!res.ok) {
-      setError(data.code === 'email_exists' ? t('emailExists')
-        : data.code === 'invalid_email' ? t('invalidEmail')
-        : data.error || t('registrationFailed'));
+      const known = data.code && REFUSED[data.code];
+      setError(known ? tAuth(known) : data.error || t('registrationFailed'));
       track('register_failed', { method: 'email', reason: data.code || 'api_error' });
       setLoading(false);
       return;
     }
 
-    track('register_success', { method: 'email' });
-    rememberAccountType(accountType);
-    const result = await signIn('credentials', {
-      email: form.email,
-      password: form.password,
-      accountType,
-      redirect: false,
-    });
-
-    if (result?.error) {
-      track('register_failed', { method: 'email', reason: 'signin_after_register' });
-      setError(t('accountCreatedLogin'));
-      setLoading(false);
-      return;
-    }
-
-    window.location.href = HOME_PATH[accountType];
+    setLoading(false);
+    setWaiting({ email: data.email ?? form.email, wait: data.wait ?? 0, live: true });
   };
 
   const inputStyle = {
@@ -141,6 +141,28 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
   const errorBoxStyle = {
     backgroundColor: '#F5E4D8', color: '#A04E1C',
   };
+
+  if (waiting) {
+    return (
+      <div className="flex flex-col min-h-screen px-4" style={{ backgroundColor: '#FDFCF8' }}>
+        <SiteHeader />
+        {/* Room at the bottom to scroll clear of the chat button on a phone. */}
+        <main id="main-content" className="flex flex-col items-center justify-center flex-1 pt-12 pb-28">
+          <div className="w-full max-w-md">
+            <h1 className="text-center mb-8" style={{ fontFamily: 'var(--font-display), Playfair Display, Georgia, serif', fontSize: '2rem', fontWeight: 700, color: '#1C1208' }}>
+              {tAuth('code.title')}
+            </h1>
+            <EmailCodeStep
+              waiting={waiting}
+              accountType={accountType}
+              onConfirmed={() => track('register_success', { method: 'email' })}
+              onLeave={ended => { setError(ended ? tAuth('code.errors.start_again') : ''); setWaiting(null); }}
+            />
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col min-h-screen px-4" style={{ backgroundColor: '#FDFCF8' }}>
@@ -217,7 +239,8 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
             <div>
               <label htmlFor="email" className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('email')}</label>
               <input id="email" autoComplete="email" type="email" required placeholder={t('emailPlaceholder')} value={form.email}
-                onChange={e => setForm(f => ({ ...f, email: e.target.value }))} style={inputStyle} />
+                aria-describedby="email-hint" onChange={e => setForm(f => ({ ...f, email: e.target.value }))} style={inputStyle} />
+              <p id="email-hint" className="text-xs mt-2" style={{ color: '#6B6256' }}>{t('emailHint')}</p>
             </div>
             <div>
               <label htmlFor="password" className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('password')}</label>

@@ -217,7 +217,8 @@
       "accountCreatedLogin": "Cuenta creada — inicia sesión para continuar",
       "redirecting": "Redirigiendo…",
       "emailExists": "Ya existe una cuenta con este correo. Inicia sesión.",
-      "invalidEmail": "Introduce un correo electrónico válido, como nombre@example.com."
+      "invalidEmail": "Introduce un correo electrónico válido, como nombre@example.com.",
+      "emailHint": "Enviaremos un código a esta dirección para comprobar que es tuya."
     },
     "forgot": {
       "error": "Algo ha fallado. Inténtalo de nuevo.",
@@ -249,6 +250,36 @@
       "title": "Establece una nueva contraseña",
       "subtitle": "Elige una nueva contraseña para tu cuenta de MTD Buddy.",
       "loading": "Cargando…"
+    },
+    "code": {
+      "title": "Revisa tu correo",
+      "sentTo": "Hemos enviado un código de 6 cifras a <b>{email}</b>. Escríbelo aquí para terminar de crear tu cuenta.",
+      "label": "Código de 6 cifras",
+      "confirm": "Confirmar y continuar →",
+      "checking": "Comprobando…",
+      "spam": "¿No te ha llegado en un minuto? Mira en la carpeta de spam o correo no deseado.",
+      "sendAgain": "Enviarlo otra vez",
+      "sendAgainIn": "Enviarlo otra vez en {seconds} s",
+      "resent": "Enviado. Puede tardar un minuto en llegar.",
+      "otherEmail": "Usar otro correo",
+      "errors": {
+        "wrong_code": "Ese código no es correcto. Mira el último correo que te hemos enviado e inténtalo de nuevo.",
+        "code_expired": "Ese código ha caducado. Pide uno nuevo.",
+        "too_many_tries": "Demasiados códigos incorrectos. Pide uno nuevo.",
+        "too_many_codes": "Hoy ya hemos enviado varios códigos a esta dirección. Inténtalo mañana o continúa con Google.",
+        "code_not_sent": "No hemos podido enviar el correo. Inténtalo en unos minutos o continúa con Google.",
+        "too_many_signups": "Demasiados registros desde tu red. Inténtalo dentro de una hora o continúa con Google.",
+        "start_again": "Ese registro ya no es válido. Rellena el formulario otra vez.",
+        "other": "Algo ha fallado. Inténtalo de nuevo."
+      }
+    },
+    "codeEmail": {
+      "subject": "{code} es tu código de MTD Buddy",
+      "title": "Confirma tu correo",
+      "intro": "Escribe este código donde te has registrado:",
+      "hours": "Funciona durante 1 hora.",
+      "closed": "¿Has cerrado la página? Inicia sesión en mtdbuddy.com con el correo y la contraseña que elegiste y te pediremos el código.",
+      "ignore": "Si no te has registrado en MTD Buddy, ignora este correo. Sin el código no se crea ninguna cuenta. No des el código a nadie."
     }
   },
   "dashboard": {

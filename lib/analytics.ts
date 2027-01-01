@@ -23,9 +23,13 @@ export type AnalyticsEvent = {
 export const EVENTS = {
   pageView:            'page_view',
   registerStarted:     'register_started',
+  // Server-side only: the code that finishes an email sign-up was sent. There
+  // is no account until it is typed in, which is register_completed.
+  signupCodeSent:      'signup_code_sent',
+  signupCodeResent:    'signup_code_resent',
   registerCompleted:   'register_completed',
   // Server-side only: a sign-up the server refused, with props.code saying why
-  // (email_exists, pwd_too_short, a Postgres code, server_error…).
+  // (email_exists, pwd_too_short, wrong_code, code_not_sent, a Postgres code…).
   registerFailed:      'register_failed',
   launchSubscribed:    'launch_subscribed',
   trustViewed:         'trust_viewed',

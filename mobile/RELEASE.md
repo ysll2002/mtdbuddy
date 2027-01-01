@@ -6,7 +6,7 @@ Native iOS and Android app built with Expo (React Native), in `mobile/`. It talk
 
 Same business logic as the website's individual (sole trader / landlord) flow, through the website's own route handlers:
 
-- Email and password sign-in and sign-up (individual accounts only).
+- Email and password sign-in and sign-up (individual accounts only). From 1.2.0 signing up asks for the 6-digit code we email; there is no account before that. Older versions show a message that says to finish on mtdbuddy.com.
 - Setup: National Insurance number, then connect to HMRC in the system browser.
 - Home = the website's task list (`/api/hmrc/tasks`): overdue, due soon and upcoming quarterly updates, "year-to-date update" titles for periods longer than a quarter, the explanation box for a first update that covers part of the year, the sandbox note. Year end, VAT and payments are listed and open on mtdbuddy.com.
 - Quarterly update (self-employment): figures filled in from records, every change saved as an adjustment record dated at the period end, figures pulled again, review step with year-to-date totals, then `/hmrc/submit-quarter` (server re-checks `figuresMatchRecords`). Sendable from the day after the period ends.
