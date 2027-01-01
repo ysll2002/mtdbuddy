@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Text, View } from 'react-native';
+import { type ScrollViewInstance, Text, View } from 'react-native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { api, ApiError, type Filing, type Me, type QuarterTotals, type SelfEmployment, type UnassignedRecord } from '@/lib/api';
 import { Banner, Button, Card, Checkbox, Disclaimer, H1, H2, LinkText, Loading, MoneyField, Note, P, Row, Screen } from '@/components/ui';
@@ -80,6 +80,7 @@ function Quarter() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const pullOnFocus = useRef(false);
+  const page = useRef<ScrollViewInstance>(null);
 
   const pull = useCallback(async (): Promise<Figures | null> => {
     if (!start || !end) { setError(t('missingDates')); return null; }
@@ -222,7 +223,7 @@ function Quarter() {
       : t('changed', { from: gbp(from, locale), diff: `${to > from ? '+' : '−'}${gbp(Math.abs(round2(to - from)), locale)}` });
 
   return (
-    <Screen>
+    <Screen scrollRef={page}>
       <Stack.Screen options={{ title: t('badge', { year: end ? taxYearForEnd(end) : '' }) }} />
       <H1>{start ? fmtDate(start, locale) : t('title')}</H1>
       {end ? <P muted style={{ marginBottom: space(4) }}>{t('to', { date: fmtDate(end, locale) })}</P> : null}
@@ -250,7 +251,8 @@ function Quarter() {
         </Note>
       ) : null}
       {me && !me.hmrcFromApp ? <Banner>{ta('notInAppYet')}</Banner> : null}
-      {error ? <Banner tone="error">{error}</Banner> : null}
+      {/* Far above the button that can cause it, so the page moves to it. */}
+      {error ? <View onLayout={e => page.current?.scrollTo({ y: e.nativeEvent.layout.y - space(4) })}><Banner tone="error">{error}</Banner></View> : null}
 
       {!mustChoose && several && unassigned.length ? <UnassignedRecords records={unassigned} businesses={businesses!} onSaved={pull} /> : null}
 

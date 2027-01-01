@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { TrendingUp, TrendingDown, CheckCircle2, ChevronRight, Info, PenLine, Upload } from 'lucide-react';
-import { hmrcFetch } from '@/lib/hmrc-client';
+import { hmrcFetch, showOnScreen } from '@/lib/hmrc-client';
 import { intlLocale, pounds as gbp } from '@/lib/intl';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 import { CsvImport } from '@/app/dashboard/reconcile/RecordsClient';
@@ -431,7 +431,7 @@ function QuarterForm() {
       )}
 
       {error && (
-        <div role="alert" className="p-4 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B', overflowWrap: 'anywhere' }}>{error}</div>
+        <div ref={showOnScreen} role="alert" className="p-4 rounded-xl mb-6 text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B', overflowWrap: 'anywhere' }}>{error}</div>
       )}
 
       {!mustChoose && <>

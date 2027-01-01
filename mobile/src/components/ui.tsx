@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import type { ReactNode, RefObject } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance, type TextInputProps, type ViewStyle } from 'react-native';
 import { colors, radius, serif, space } from '@/lib/theme';
 import { useT } from '@/i18n';
 
-export function Screen({ children, scroll = true, refreshControl }: { children: ReactNode; scroll?: boolean; refreshControl?: React.ReactElement<any> }) {
+export function Screen({ children, scroll = true, refreshControl, scrollRef }: { children: ReactNode; scroll?: boolean; refreshControl?: React.ReactElement<any>; scrollRef?: RefObject<ScrollViewInstance | null> }) {
   if (!scroll) return <View style={s.screen}>{children}</View>;
   return (
-    <ScrollView style={s.screenBg} contentContainerStyle={s.screen} keyboardShouldPersistTaps="handled" refreshControl={refreshControl}>
+    <ScrollView ref={scrollRef} style={s.screenBg} contentContainerStyle={s.screen} keyboardShouldPersistTaps="handled" refreshControl={refreshControl}>
       {children}
     </ScrollView>
   );
