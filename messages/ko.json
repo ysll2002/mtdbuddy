@@ -1862,5 +1862,20 @@
       "other-property": "토지 또는 기타 부동산",
       "other-assets": "그 밖의 것"
     }
+  },
+  "heardFrom": {
+    "question": "MTD Buddy를 어떻게 알게 되셨나요?",
+    "skip": "건너뛰기",
+    "thanks": "감사합니다. 큰 도움이 됩니다.",
+    "options": {
+      "google": "Google 등 검색 엔진",
+      "ai": "ChatGPT, Claude 등 AI",
+      "friend": "친구나 가족",
+      "accountant": "회계사 또는 장부 담당자",
+      "govuk": "GOV.UK",
+      "xiaohongshu": "샤오홍슈(RedNote)",
+      "social": "다른 소셜 미디어",
+      "other": "기타"
+    }
   }
 }

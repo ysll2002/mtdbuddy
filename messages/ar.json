@@ -1862,5 +1862,20 @@
       "other-property": "أرض أو عقار آخر",
       "other-assets": "شيء آخر"
     }
+  },
+  "heardFrom": {
+    "question": "كيف عرفت عن MTD Buddy؟",
+    "skip": "تخطٍّ",
+    "thanks": "شكرًا لك، هذا يساعدنا.",
+    "options": {
+      "google": "Google أو محرك بحث آخر",
+      "ai": "ChatGPT أو Claude أو ذكاء اصطناعي آخر",
+      "friend": "صديق أو أحد أفراد العائلة",
+      "accountant": "محاسب أو ماسك دفاتر",
+      "govuk": "GOV.UK",
+      "xiaohongshu": "شياوهونغشو (RedNote)",
+      "social": "وسيلة تواصل اجتماعي أخرى",
+      "other": "مكان آخر"
+    }
   }
 }

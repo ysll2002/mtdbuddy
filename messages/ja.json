@@ -1862,5 +1862,20 @@
       "other-property": "土地・その他の不動産",
       "other-assets": "その他"
     }
+  },
+  "heardFrom": {
+    "question": "MTD Buddy をどこで知りましたか？",
+    "skip": "スキップ",
+    "thanks": "ありがとうございます。参考になります。",
+    "options": {
+      "google": "Google などの検索",
+      "ai": "ChatGPT、Claude などの AI",
+      "friend": "友人・家族",
+      "accountant": "会計士・記帳担当者",
+      "govuk": "GOV.UK",
+      "xiaohongshu": "小紅書（RedNote）",
+      "social": "その他の SNS",
+      "other": "その他"
+    }
   }
 }

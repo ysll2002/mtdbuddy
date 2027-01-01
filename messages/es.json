@@ -1862,5 +1862,20 @@
       "other-property": "Terreno u otro inmueble",
       "other-assets": "Otra cosa"
     }
+  },
+  "heardFrom": {
+    "question": "¿Cómo conociste MTD Buddy?",
+    "skip": "Omitir",
+    "thanks": "Gracias, nos ayuda mucho.",
+    "options": {
+      "google": "Google u otro buscador",
+      "ai": "ChatGPT, Claude u otra IA",
+      "friend": "Amigos o familia",
+      "accountant": "Contable o asesor",
+      "govuk": "GOV.UK",
+      "xiaohongshu": "Xiaohongshu (RedNote)",
+      "social": "Otra red social",
+      "other": "Otro sitio"
+    }
   }
 }

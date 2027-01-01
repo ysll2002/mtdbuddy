@@ -5,6 +5,8 @@ import { getTranslations } from 'next-intl/server';
 import { ChevronRight, User, Building2 } from 'lucide-react';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import FilingStatus from '@/components/FilingStatus';
+import HeardFromCard from '@/components/HeardFromCard';
+import { shouldAskHeardFrom } from '@/lib/heard-from';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { SHOW_COMPANY_TAX } from '@/lib/features';
 
@@ -38,6 +40,8 @@ export default async function DashboardHome() {
   // 2026-11-11. And once someone has asked to be emailed, it has done its
   // job and is not shown again.
   const showFilingStatus = !IS_HMRC_PRODUCTION && !(await isOnLaunchList(session?.user?.email));
+
+  const askHeardFrom = await shouldAskHeardFrom(session?.user?.profileId);
 
   return (
     <div className="p-4 sm:p-8 max-w-2xl">
@@ -81,6 +85,8 @@ export default async function DashboardHome() {
           </div>
         </Link>}
       </div>
+
+      {askHeardFrom && <HeardFromCard />}
 
     </div>
   );

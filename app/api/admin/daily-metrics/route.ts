@@ -120,6 +120,24 @@ async function eventReality(names: string[]): Promise<{
   };
 }
 
+/** Answers to "How did you hear about us?", production only, all time. The
+ *  question is asked once per account, so these are people, not clicks. */
+async function heardFrom(): Promise<Record<string, number> | null> {
+  const { data, error } = await supabase
+    .from('analytics_events')
+    .select('props')
+    .eq('name', EVENTS.heardFrom)
+    .limit(50_000);
+  if (error) return null;
+  const out: Record<string, number> = {};
+  for (const row of data ?? []) {
+    const props = row.props as { env?: string; answer?: string } | null;
+    if (props?.env !== 'production' || !props.answer) continue;
+    out[props.answer] = (out[props.answer] ?? 0) + 1;
+  }
+  return out;
+}
+
 async function countSince(
   table: 'profiles' | 'hmrc_connections' | 'bank_connections' | 'sa_filings',
   column: 'created_at' | 'connected_at',
@@ -1096,6 +1114,8 @@ export async function buildMetricsPayload(): Promise<Record<string, unknown>> {
       activation(since30d),
     ]);
 
+    const heardFromAnswers = await heardFrom();
+
     // eventCounts/uniqueVisitors take a single lower bound, so the "previous"
     // figures above actually cover 14 days. Subtracting the last 7 leaves the
     // 7 before it.
@@ -1171,6 +1191,8 @@ export async function buildMetricsPayload(): Promise<Record<string, unknown>> {
         attribution: {
           last_7d:  traffic7d,
           last_30d: traffic30d,
+          // What people told us after signing up, `skipped` included.
+          heard_from_all_time: heardFromAnswers,
         },
         last_7d: {
           unique_visitors:     visitors7d,

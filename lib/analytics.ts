@@ -82,6 +82,8 @@ export const EVENTS = {
   // Server-side, from /mcp. props.tool and props.agent (the assistant). Never
   // the figures.
   mcpToolCalled:       'mcp_tool_called',
+  // Server-side, from /api/profile/heard-from. props.answer, once per account.
+  heardFrom:           'heard_from',
 } as const;
 
 let warned = false;
