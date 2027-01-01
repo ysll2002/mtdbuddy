@@ -11,9 +11,9 @@
 - **stg-052 的漏洞已补**：老账号第一次用 Google 登录时，旧密码删掉、之前的登录全部失效；用过重置密码链接，之前的登录也失效。
 - **发信额度（新的瓶颈）**：Resend 是**免费版**，每天 100 封（UTC 0 点重置）、每月 3,000 封。超了不排队：当天用邮箱注册会停，Google 注册不受影响。每个邮箱注册用 2 封（验证码 + 欢迎信）。用量看 `signup_code_sent` 的 `emails_used_today`，01-01 18:46 是 3 封。规则见 RUNBOOK 第 6 节，升级见 BUDGET 的 S-2。
 - **统计时排除**：01-01 18:46 UTC 的 1 次 `signup_code_sent` 和 1 次 `register_failed`（wrong_code）是我们用 hello@ 测的；`pending_signups` 里那一行会自动删。
-- **App 1.2.0（versionCode 3）**已做好，代替还没上传的 1.1.0，等 owner 上传（A-15）。旧版 App 注册时会看到一句提示，让 TA 去网站输验证码。
+- **App 1.2.0（versionCode 3）**01-01 19:11 UTC 已提交 Google 审核（封闭测试，owner 拖文件、agent 提交）。一般 7 天内有结果。**通过时 Google 不发邮件**（12-16 那次就没有），要打开 Play Console 的 Publishing overview 看；通过后自动给测试名单上的 1 个人，不对外公开。旧版 App 注册时会看到一句提示，让 TA 去网站输验证码。
 - M-2（Ben Accounting）、M-3（HJI）、M-4（Tutors' Association）、M-5（Accountancy Age）owner 01-01 10:58 UTC 都已发（Sent 已核对，到 18:50 UTC 没有回信），加进每天查回信的名单。
-- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个，有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报；④ 看有没有真实用户用 Google 登录成功（`register_completed` 的 `method=google`，或没有密码的账号在上线后打开过 dashboard），上线前只用替身测过。
+- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个，有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报；④ 看有没有真实用户用 Google 登录成功（`register_completed` 的 `method=google`，或没有密码的账号在上线后打开过 dashboard），上线前只用替身测过；⑤ 用内置浏览器打开 https://play.google.com/console/u/0/developers/7666539976805503700/app/4973365369652044348/publishing 看 1.2.0 审核过了没有，被拒就当天改。
 
 ## 最新（2027-01-01 晚，owner 对话：全站测试）
 - **Production = main `07c6f0d`**（PR #309 → #310：旧文章里过时的税务说法；#311 同步）。上一版 `d9aa124`（PR #306 → #307：全站测试查出的问题；#308 同步）。再上一版 `be1b4c3`（PR #303 → #304：「从哪里知道我们的」；#305 同步）。三次都没有迁移和 env 改动。冒烟通过，207 个公开页面 0 问题，MCP 21 项全过，0 运行时错误。
