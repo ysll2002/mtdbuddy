@@ -411,6 +411,8 @@
       "errNotConnectedCta": "前往设置 →",
       "errGenericTitle": "无法加载 HMRC 数据",
       "errUnreachable": "无法连接 HMRC",
+      "errBusy": "HMRC 现在很忙，这次没有成功。你的数字没有丢，等一分钟再试一次。",
+      "errRetry": "重试",
       "errReconnectTitle": "HMRC 连接已失效",
       "errReconnectBody": "请重新登录 HMRC 后继续。你在 MTD Buddy 保存的内容都还在。",
       "errReconnectCta": "重新连接 HMRC",

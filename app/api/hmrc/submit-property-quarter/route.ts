@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getObligations, getValidToken, getBusinessDetails, submitUkPropertyCumulative, HmrcApiError } from '@/lib/hmrc';
+import { getObligations, getValidToken, getBusinessDetails, submitUkPropertyCumulative, HmrcApiError, HmrcBusyError } from '@/lib/hmrc';
 import { earlySubmissionOpensOn, isEarlySubmissionWindow, isRealDate, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
 import { findEarlyQuarterFiling, matchesOpenQuarter, saveQuarterFiling } from '@/lib/quarter-filing';
 import { propertyQuarterlyApproved } from '@/lib/hmrc-eoy/access';
@@ -17,6 +17,7 @@ import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 // Individuals only for now; agents file property in a later change.
 
 function hmrcFailure(err: unknown, periodEndDate: string) {
+  if (err instanceof HmrcBusyError) return NextResponse.json({ error: err.message, code: err.code }, { status: 503 });
   // HMRC's early window is not open yet: give the one date that is certain.
   if (err instanceof HmrcApiError && err.code === 'RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED') {
     const opensOn = submissionOpensOn(periodEndDate);
