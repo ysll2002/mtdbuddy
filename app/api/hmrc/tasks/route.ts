@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { HmrcApiError, HmrcReconnectError, getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
+import { HmrcApiError, HmrcBusyError, HmrcReconnectError, getValidToken, getObligations, getVatObligations, getSaBalanceAndTransactions } from '@/lib/hmrc';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { taxYearFor, paymentReminders, paymentTasksFromHmrc } from '@/lib/tax-tasks';
 import { refreshSelfEmployments, savedSelfEmployments } from '@/lib/hmrc-business';
@@ -194,6 +194,8 @@ export async function GET() {
           });
         }
       } catch (err) {
+        // Not "no property": a list without the property updates would mislead.
+        if (err instanceof HmrcBusyError) throw err;
         propertyFailed = true;
         console.warn('[tasks] UK property obligations unavailable:', err instanceof Error ? err.message.slice(0, 200) : err);
       }
@@ -219,7 +221,10 @@ export async function GET() {
             periodKey:     ob.periodKey,
           });
         }
-      } catch { /* VAT may not be set up */ }
+      } catch (err) {
+        if (err instanceof HmrcBusyError) throw err;
+        /* VAT may not be set up */
+      }
     }
 
     // Connected, but HMRC lists no self-employment, UK property or VAT periods.
@@ -252,6 +257,7 @@ export async function GET() {
     if (err instanceof HmrcReconnectError || (err instanceof HmrcApiError && err.status === 401 && err.code === 'INVALID_CREDENTIALS')) {
       return NextResponse.json({ error: 'HMRC_RECONNECT' }, { status: 401 });
     }
+    if (err instanceof HmrcBusyError) return NextResponse.json({ error: err.code, detail: err.message }, { status: 503 });
     const msg = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: msg }, { status: 502 });
   }

@@ -1,4 +1,5 @@
 import { cookies, headers } from 'next/headers';
+import { getTranslations } from 'next-intl/server';
 import { isCumulativeTaxYear } from '@/lib/hmrc-cumulative';
 export { isCumulativeTaxYear, CUMULATIVE_FROM_TAX_YEAR } from '@/lib/hmrc-cumulative';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
@@ -47,9 +48,22 @@ export class HmrcNotConnectedError extends Error {
   }
 }
 
+/**
+ * HMRC would not take the request because MTD Buddy is over its request limit
+ * (sendToHmrc). Nothing was processed, so trying again later is safe. The
+ * message is in the customer's language: most pages show it as it is.
+ */
+export class HmrcBusyError extends Error {
+  readonly code = 'HMRC_BUSY';
+  constructor(message: string) {
+    super(message);
+    this.name = 'HmrcBusyError';
+  }
+}
+const hmrcBusy = async () => new HmrcBusyError((await getTranslations('dashboard.tasks'))('errBusy'));
+
 async function refreshToken(userId: string, refreshToken: string) {
-  const res = await fetch(`${BASE}/oauth/token`, {
-    method: 'POST',
+  const res = await sendToHmrc('POST', '/oauth/token', {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type:    'refresh_token',
@@ -298,26 +312,75 @@ async function logHmrcCall(method: string, path: string, status: number | null, 
   } catch { /* logging must never break a filing */ }
 }
 
+const correlationIdOf = (res: Response) => res.headers.get('x-correlationid') ?? res.headers.get('x-correlation-id');
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+// HMRC lets MTD Buddy make 3 requests a second: all customers together, not
+// each (developer.service.hmrc.gov.uk, reference guide, "Rate limiting").
+// Opening one dashboard is 4 requests, so requests take turns: each server
+// starts at most 3 in any 1.2 seconds (not 1, because some take longer to
+// reach HMRC than others). If HMRC raises the limit, raise LIMIT too.
+const LIMIT = 3;
+const LIMIT_MS = 1200;
+// When the latest LIMIT requests start; some may still be waiting to.
+const starts: number[] = new Array(LIMIT).fill(-Infinity);
+const LONGEST_WAIT_MS = 10_000;
+
+/** Waits for the next free turn. False, without waiting, if it is too far off. */
+async function takeTurn(): Promise<boolean> {
+  const now = performance.now();
+  const turn = Math.max(now, starts[0] + LIMIT_MS);
+  if (turn - now > LONGEST_WAIT_MS) return false;
+  starts.push(turn);
+  starts.shift();
+  await sleep(turn - now);
+  return true;
+}
+
+const THROTTLE_RETRIES = 3;
+
+/**
+ * Sends a request to HMRC. Servers do not know of each other's turns, so HMRC
+ * can still answer 429 (MESSAGE_THROTTLED_OUT). It has then not processed the
+ * request, and the same request is sent again, a submission included: up to 3
+ * times, 1 to 2 seconds apart. Every 429 is in the call log. Nothing else is
+ * sent again: after a timeout or a 5xx, HMRC may already have the submission.
+ */
+export async function sendToHmrc(method: string, path: string, init: RequestInit): Promise<Response> {
+  for (let retries = 0; ; retries++) {
+    if (!await takeTurn()) {
+      await logHmrcCall(method, path, null, null, 'QUEUE_FULL');
+      throw await hmrcBusy();
+    }
+    let res: Response;
+    try {
+      res = await fetch(`${BASE}${path}`, { ...init, method });
+    } catch (err) {
+      await logHmrcCall(method, path, null, null);
+      throw err;
+    }
+    if (res.status !== 429) return res;
+    const { code } = parseHmrcError(await res.text().catch(() => ''));
+    await logHmrcCall(method, path, res.status, correlationIdOf(res), code ?? 'HTTP_429');
+    if (retries === THROTTLE_RETRIES) throw await hmrcBusy();
+    await sleep(1000 + Math.random() * 1000);
+  }
+}
+
 async function hmrcFetch(path: string, token: string, opts: RequestInit = {}) {
   const fh = await fraudHeaders();
   const method = (opts.method ?? 'GET').toUpperCase();
-  let res: Response;
-  try {
-    res = await fetch(`${BASE}${path}`, {
-      ...opts,
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept:        'application/vnd.hmrc.2.0+json',
-        'Content-Type': 'application/json',
-        ...fh,
-        ...(opts.headers as Record<string, string> ?? {}),
-      },
-    });
-  } catch (err) {
-    await logHmrcCall(method, path, null, null);
-    throw err;
-  }
-  const correlationId = res.headers.get('x-correlationid') ?? res.headers.get('x-correlation-id');
+  const res = await sendToHmrc(method, path, {
+    ...opts,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept:        'application/vnd.hmrc.2.0+json',
+      'Content-Type': 'application/json',
+      ...fh,
+      ...(opts.headers as Record<string, string> ?? {}),
+    },
+  });
+  const correlationId = correlationIdOf(res);
   if (res.ok) await logHmrcCall(method, path, res.status, correlationId);
   if (!res.ok) {
     const body = await res.text().catch(() => '');
@@ -363,6 +426,7 @@ export function hmrcFailure(err: unknown): { error: string; code?: string; statu
     return { error: new HmrcReconnectError().message, code: 'HMRC_RECONNECT', status: 401 };
   }
   if (error === 'CLIENT_OR_AGENT_NOT_AUTHORISED') return { error, code: error, status: 403 };
+  if (err instanceof HmrcBusyError) return { error, code: err.code, status: 503 };
   return { error, status: 502 };
 }
 
@@ -394,14 +458,8 @@ export async function hmrcRequest(
     headers['Content-Type'] = 'application/json';
     body = opts.body === undefined ? undefined : JSON.stringify(opts.body);
   }
-  let res: Response;
-  try {
-    res = await fetch(`${BASE}${path}`, { method, headers, body });
-  } catch (err) {
-    await logHmrcCall(method, path, null, null);
-    throw err;
-  }
-  const correlationId = res.headers.get('x-correlationid') ?? res.headers.get('x-correlation-id');
+  const res = await sendToHmrc(method, path, { headers, body });
+  const correlationId = correlationIdOf(res);
   const text = await res.text().catch(() => '');
   await logHmrcCall(method, path, res.status, correlationId, res.ok ? null : parseHmrcError(text).code);
   let parsed: unknown = null;

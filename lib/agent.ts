@@ -20,7 +20,7 @@
 // client's answer) stay behind SANDBOX_CLIENT_SIMULATION.
 
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { fraudHeaders } from '@/lib/hmrc';
+import { fraudHeaders, HmrcBusyError, sendToHmrc } from '@/lib/hmrc';
 import { HMRC_API_BASE as BASE, IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 
 export const AGENT_MODE_AVAILABLE = true;
@@ -95,8 +95,7 @@ export async function getValidAgentToken(userId: string): Promise<{ token: strin
     return { token: conn.access_token, arn: conn.arn };
   }
 
-  const res = await fetch(`${BASE}/oauth/token`, {
-    method: 'POST',
+  const res = await sendToHmrc('POST', '/oauth/token', {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       grant_type:    'refresh_token',
@@ -104,7 +103,7 @@ export async function getValidAgentToken(userId: string): Promise<{ token: strin
       client_secret: (process.env.HMRC_CLIENT_SECRET ?? '').trim(),
       refresh_token: conn.refresh_token,
     }),
-  });
+  }).catch(err => { throw err instanceof HmrcBusyError ? new AgentError(err.code, 503, err.message) : err; });
   if (!res.ok) throw new AgentError('AGENT_TOKEN_EXPIRED', 401, 'Your HMRC agent sign-in has expired. Sign in again.');
   const data = await res.json();
   await supabase.from('agent_connections').update({

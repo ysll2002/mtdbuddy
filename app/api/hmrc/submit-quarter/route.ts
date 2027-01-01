@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { jsonObject } from '@/lib/json-body';
-import { getObligations, getValidToken, submitQuarterlyUpdate, HmrcApiError, type QuarterlyData } from '@/lib/hmrc';
+import { getObligations, getValidToken, submitQuarterlyUpdate, HmrcApiError, HmrcBusyError, type QuarterlyData } from '@/lib/hmrc';
 import { refreshSelfEmployments, chooseBusiness, BusinessChoiceError } from '@/lib/hmrc-business';
 import { clientFilingContext, AgentError } from '@/lib/agent';
 import { submitAsAgent } from '@/lib/agent-filing';
@@ -37,6 +37,7 @@ function hmrcFailure(err: unknown, periodEndDate?: string) {
   if (err instanceof BusinessChoiceError) {
     return NextResponse.json({ error: err.message, code: err.code }, { status: 409 });
   }
+  if (err instanceof HmrcBusyError) return NextResponse.json({ error: err.message, code: err.code }, { status: 503 });
   // HMRC's early window is not open yet. Its own message does not say when to
   // come back, so give the one date that is certain: the day after the period.
   if (err instanceof HmrcApiError && err.code === 'RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED' && periodEndDate) {
