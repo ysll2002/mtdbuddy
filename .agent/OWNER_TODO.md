@@ -8,7 +8,7 @@
 
 | # | 事 | 为什么 | 用时 | 截止 | 状态 |
 |---|---|---|---|---|---|
-| O-34 | **换掉 Play 审核用的登录账号**：Play Console → App content → Sign in details → 编辑「User account」。用户名换成你 01-01 19:06 UTC 建的个人测试号，密码你自己输。说明栏贴这段英文：`Tap "I already have an account" and sign in with this email and password. No code is needed. You can then use the three tabs: Home, Sent to HMRC and Account (account deletion is under Account). Connecting to HMRC, the UK tax authority, and sending tax updates is not switched on in the app yet. Home says this and points to mtdbuddy.com. There are no payments in the app.` 填完说一声，agent 检查后送审 | 现在填的是你 11-28 建的事务所测试号，App 只让个人号登录。01-01 Google 自动检查试了 24 次都没登进去，1.2.0 可能因此被拒 | 2 分钟 | 2027-01-03 | open |
+| O-34 | ~~换掉 Play 审核用的登录账号~~ ✅ 01-01 20:31 UTC 已换成你的个人测试号并重新送审（你输密码，其余 agent 填） | 原来填的是事务所测试号，App 只让个人号登录 | — | — | done |
 | O-31 | ~~公开 Claude 目录里的 MTD Buddy~~ ✅ 12-31 已公开。剩 OpenAI：收到邮件转告 agent，通过后按 Publish | — | 1 分钟 | 收到 OpenAI 邮件时 | open |
 | O-33 | **回 Apple 的信**（工单 103042429853，12-30 14:00 到 lin@）：回你的姓名、邮箱和电话，TA 们会替你联系 Finance Panda 现有会员的账号持有人 | iOS 上架卡在这里（A-2） | 3 分钟 | 2027-01-05 | open |
 | O-32 | ~~批准给老用户发「条款更新」邮件~~ ✅ 12-31 已发 73 位，2027-01-14 起生效 | — | — | — | done |
@@ -38,15 +38,15 @@
 | A-4 | 注册 / 登录 Expo 账号，在 `mobile/` 里运行 `npx eas-cli login` 和 `npx eas-cli init`（会把 projectId 写进 app.json，那个改动我来提交） | 10 分钟，免费 | open |
 | A-5 | App Store Connect 新建 App：Bundle ID `com.mtdbuddy.app`，名称「MTD Buddy」，主语言 English (UK)。把 App ID（ascAppId）和 Team ID 告诉我，我填进 `eas.json` | 15 分钟 | open |
 | A-6 | Play Console 建 service account 下载 JSON → `mobile/play-service-account.json`（不进 git）。**现在不是必须**：AAB 已经能在本机做好，第一次可以你在 Play Console 网页上手动上传 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.aab`。以后想让我自动上传再建 | 20 分钟 | optional |
-| A-7 | 建一个审核专用的演示账号：production 上的个人账号，HMRC 已连接（审核员没法自己连 HMRC）。账号密码只填进 App Store Connect / Play 的审核信息里，别发给我。⚠️ Play 里现在填的是事务所号，App 不让登录，见 O-34 | 15 分钟 | open |
+| A-7 | 建一个审核专用的演示账号：production 上的个人账号，HMRC 已连接（审核员没法自己连 HMRC）。账号密码只填进 App Store Connect / Play 的审核信息里，别发给我。Play 里 01-01 已换成你的个人测试号（没连 HMRC，说明栏写了原因）。等 A-9 打开 HMRC 后，再换成连好 HMRC 的号，App Store 也用它 | 15 分钟 | open |
 | A-8 | ~~修隐私政策~~ ✅ 12-16 上线 production（PR #203 → main `cf51ed2`；staging 由 #202 + #204 对齐）。保留期与删号一致、新增第 4 节列出处理方、**最低年龄改为 16**（owner 决定，隐私政策和服务条款都改了，和 Play 目标受众 16-17 + 18+ 一致）。已用 curl 核对线上 /privacy 和 /terms | — | done |
 | A-9 | SDST 回复后，在 Vercel production 设 `MOBILE_HMRC_ENABLED=1`（会出现在 production 部署里，你明确说了我才动） | 2 分钟 | 等 SDST。**12-29 已起草补充材料邮件（Gmail 草稿，回复 ZDU134 那封），owner 当天已发**，每天查回信。写成「补 sandbox 证据」而不是催进度：HMRC 自动回执要求别发催进度的邮件 |
 | A-10 | 构建并提交：`npx eas-cli build --profile production --platform all`，然后 `npx eas-cli submit --platform ios` / `--platform android`（Android 默认进 internal 轨道草稿）。**提交审核、接受条款这两步由你点** | 1 小时（大部分在等构建） | 等 A-1…A-9 |
 | A-11 | ~~安卓模拟器测试~~ ✅ 12-13 本机装了安卓 SDK + 模拟器，登录 → 任务 → 季度申报 → HMRC sandbox 204 走通（PR #200）。**你可选做**：把 `~/Documents/EasyTax/builds/android/mtdbuddy-1.0.0-1.apk` 装到自己的安卓手机上看看（连的是 mtdbuddy.com，production 里 App 还不能申报，只能登录和看页面） | 10 分钟 | done |
 | A-12 | ~~Play 商店信息~~ ✅ 12-15 填好并存草稿：简短说明、完整说明、512 图标、1024×500 宣传图、3 张手机截图（文件在 `~/Documents/EasyTax/builds/android/play-listing/`）。**剩下可选**：默认语言是 English (US)，想改 English (UK) 去 Store settings；提交前确认说明里「UK property」那句还成立（房产要等 HMRC 批 ULJ714） | — | done |
-| A-13 | Play「App content」：12-15 **10/10 全部完成**（Actioned 页显示 10 项）。隐私政策、广告 No、广告 ID No、政府 No、健康 No、金融功能「无」、内容分级 PEGI 3 / Everyone（联系邮箱 hello@）、登录信息（owner 填了；01-01 发现填的是事务所号，要换，见 O-34）、目标受众 16-17 + 18+（owner 填的）、数据安全（已正式提交：姓名[可选]、邮箱、NI 号、财务数字、设备 ID；后三项声明与 HMRC 共享）。以后 app 收集的数据有变化要回来改数据安全 | — | done |
+| A-13 | Play「App content」：12-15 **10/10 全部完成**（Actioned 页显示 10 项）。隐私政策、广告 No、广告 ID No、政府 No、健康 No、金融功能「无」、内容分级 PEGI 3 / Everyone（联系邮箱 hello@）、登录信息（01-01 从事务所号换成个人号，见 O-34）、目标受众 16-17 + 18+（owner 填的）、数据安全（已正式提交：姓名[可选]、邮箱、NI 号、财务数字、设备 ID；后三项声明与 HMRC 共享）。以后 app 收集的数据有变化要回来改数据安全 | — | done |
 | A-14 | Play 内部测试：12-15 已上传 `mtdbuddy-1.0.0-1.aab`（versionCode 1 / 1.0.0，API 24+，target 36，上传密钥 Finance Panda Limited 签名），release「1.0.0 (1) – first internal test」+ en-US 说明，**存为草稿未发布**。唯一警告：没设测试者。**你要做**：① 告诉我测试者邮箱（Google 账号，最多 100 个），我建名单；② 在 Releases Review 页点「Save and publish」（内部测试不用 Google 审核，几分钟可用）。这个 AAB 的上传密钥现在已绑定，**务必备份 `~/.mtdbuddy-keys/`** | 5 分钟 | 等 owner |
-| A-15 | ✅ **Google 审核 12-16 已通过**（12-29 在 Play Console 看到：Alpha「1.0.0 (1) – closed test」12-16 19:52 起对测试者开放，没有待审改动）。封闭测试名单「MTD Buddy team」1 人。**剩下**：① ✅ 新版 1.2.0 (3) 01-01 19:11 UTC 已提交审核（一般 7 天内有结果，agent 盯着；登录账号要换，见 O-34）；② 测试者用 https://play.google.com/apps/testing/com.mtdbuddy.app 加入后安装；③ SDST 回复 → 开 `MOBILE_HMRC_ENABLED`（A-9）→ 再推到 production | 10 分钟 | 等 owner |
+| A-15 | ✅ **Google 审核 12-16 已通过**（12-29 在 Play Console 看到：Alpha「1.0.0 (1) – closed test」12-16 19:52 起对测试者开放，没有待审改动）。封闭测试名单「MTD Buddy team」1 人。**剩下**：① ✅ 新版 1.2.0 (3) 01-01 19:11 UTC 已提交审核（20:31 UTC 换了登录账号，审核重新开始；一般 7 天内有结果，agent 盯着）；② 测试者用 https://play.google.com/apps/testing/com.mtdbuddy.app 加入后安装；③ SDST 回复 → 开 `MOBILE_HMRC_ENABLED`（A-9）→ 再推到 production | 10 分钟 | 等 owner |
 
 
 ## 需要你决定
