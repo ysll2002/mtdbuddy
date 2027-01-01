@@ -12,7 +12,7 @@ import Cis from './plain/Cis';
 import Partnership from './plain/Partnership';
 import CapitalGains from './plain/CapitalGains';
 import {
-  UK_PROPERTY, EXPENSES, OTHER_EXPENSES, FOREIGN_PENSIONS, CHILD_BENEFIT, WINTER_FUEL,
+  SELF_EMPLOYMENT, UK_PROPERTY, EXPENSES, OTHER_EXPENSES, FOREIGN_PENSIONS, CHILD_BENEFIT, WINTER_FUEL,
   PENSION_CHARGES, LOSSES, LIABILITY, SECURITIES_INTEREST, FOREIGN_INTEREST, UK_DIVIDENDS,
   FOREIGN_DIVIDENDS, PENSION_RELIEFS, CHARITY, CLASS2_VOLUNTARY,
 } from './plain/topics';
@@ -32,6 +32,7 @@ type Item = {
 };
 
 const ITEMS: Item[] = [
+  { key: 'self-employment', render: p => <PlainForm topic={SELF_EMPLOYMENT} {...p} /> },
   { key: 'employment',
     render: ({ taxYear, clientId }) => <YourJobs taxYear={taxYear} clientId={clientId} /> },
   { key: 'uk-property',
@@ -67,7 +68,7 @@ const ITEMS: Item[] = [
 ];
 
 // What HMRC's detailed forms cover beyond the plain screens.
-const DETAILED_SECTIONS = ['uk-property', 'foreign-property', 'historic-fhl', 'employment', 'expenses', 'pensions', 'benefits',
+const DETAILED_SECTIONS = ['self-employment', 'uk-property', 'foreign-property', 'historic-fhl', 'employment', 'expenses', 'pensions', 'benefits',
   'savings', 'dividends', 'reliefs', 'disclosures', 'losses', 'charges', 'liability', 'cis', 'partner', 'gains'];
 
 function Detailed({ taxYear, clientId, only, olderForms }: { taxYear: string; clientId?: string; only: string[]; olderForms?: boolean }) {

@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
   description: 'Yes, up to 10 days before the period ends, if you expect no more transactions. See the earliest date for each Making Tax Digital quarterly update.',
   alternates: { canonical: CANONICAL },
   openGraph: {
+    images: SITE_CARD,
     type: 'article', url: CANONICAL,
     title: 'Can you send an MTD quarterly update early?',
     description: 'Yes, up to 10 days before the period ends. The earliest date for each update.',

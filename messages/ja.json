@@ -180,7 +180,8 @@
       "loggingIn": "ログイン中…",
       "logIn": "ログイン →",
       "noAccount": "アカウントをお持ちでないですか？",
-      "createAccount": "アカウント作成"
+      "createAccount": "アカウント作成",
+      "passwordChanged": "新しいパスワードを設定しました。ログインして続けてください。"
     },
     "register": {
       "title": "アカウント作成",
@@ -214,7 +215,9 @@
       "mustAgreeShort": "下の同意ボックスにチェックを入れてください",
       "trustSignal": "銀行レベルの暗号化 · HMRC API 連携 · GDPR準拠",
       "accountCreatedLogin": "アカウントが作成されました — 続行するにはログインしてください",
-      "redirecting": "リダイレクト中…"
+      "redirecting": "リダイレクト中…",
+      "emailExists": "このメールアドレスのアカウントはすでにあります。ログインしてください。",
+      "invalidEmail": "name@example.com のような正しいメールアドレスを入力してください。"
     },
     "forgot": {
       "error": "問題が発生しました。もう一度お試しください。",
@@ -235,7 +238,7 @@
       "tooShort": "パスワードは 8 文字以上にしてください。",
       "error": "問題が発生しました。",
       "network": "ネットワークエラーです。もう一度お試しください。",
-      "invalid": "再設定リンクが無効です。",
+      "invalid": "この再設定リンクは期限が切れているか、すでに使われています。",
       "requestNew": "新しいリンクを請求 →",
       "newPassword": "新しいパスワード",
       "minPlaceholder": "8 文字以上",
@@ -529,7 +532,9 @@
     "intro": "Self Assessment には National Insurance 番号が必要です。給与明細、P60、HMRC からの手紙に記載されています。",
     "saving": "保存中…",
     "save": "保存",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "invalid": "National Insurance 番号ではありません。英字2文字、数字6桁、最後に A〜D の1文字です。例：QQ 12 34 56 A。",
+    "label": "National Insurance 番号"
   },
   "history": {
     "quarterly": "四半期更新",
@@ -1015,7 +1020,9 @@
       "sandbox-reject": "サンドボックス：クライアントがリクエストを拒否しました。",
       "other": "完了しました。"
     },
-    "opensOn": "{date} から提出可能"
+    "opensOn": "{date} から提出可能",
+    "taxReturn": "納税申告書",
+    "adjustment": "調整"
   },
   "yearEnd": {
     "thisTaxYear": "今年度",
@@ -1058,8 +1065,7 @@
     "sendAdj": "調整を HMRC に送信",
     "noAdj": "調整は不要",
     "step3": "年度のその他すべてを追加",
-    "step3Body": "最終計算の前に、HMRC が年度の所得をすべて把握していることを確認してください。事業の資本控除と私的使用は年次調整ページにあります。その後、利息、配当、年金の払込、Gift Aid など、年度中にあったものを下でチェックしてください。チェックした項目だけ入力が必要です。",
-    "goAdjustments": "年次調整へ",
+    "step3Body": "最終計算の前に、HMRC が年度の内容をすべて把握していることを確認してください。事業用の設備や控除、利息、配当、年金の払込、Gift Aid など、該当するものを下でチェックしてください。チェックした項目だけ入力が必要です。",
     "notCovered": "MTD Buddy は譲渡所得や、ここにないその他の所得には対応していません。該当する場合は、最終申告の前に <hmrc>HMRC オンラインサービス</hmrc>または<sw>他の対応ソフト</sw>で申告してください。",
     "step4": "最終の税額計算を取得",
     "calcNote": "この計算は、HMRC が受け取った {year} のあなたの収入と経費の情報だけに基づいています。HMRC がさらに情報を受け取ると変わる場合があります。",
@@ -1112,6 +1118,7 @@
       "otherExpenses": "その他の経費"
     },
     "oi": {
+      "self-employment": "自営業：購入した設備、£1,000 の事業控除、その他の年間控除",
       "employment": "給与、または PAYE で支払われる企業年金",
       "uk-property": "英国の不動産からの家賃",
       "foreign-property": "英国外の不動産からの家賃",
@@ -1228,7 +1235,10 @@
     "adding": "追加中…",
     "fpAdd": "物件を追加",
     "cancel": "キャンセル",
-    "fpAddBtn": "+ 物件を追加"
+    "fpAddBtn": "+ 物件を追加",
+    "errMax": "HMRC がここで受け付ける上限は {max} です。",
+    "errAlone": "{one}は{others}と一緒に申告できません。どちらかを空にしてください。",
+    "errNotShown": "{names}を変更するには、下の「{link}」を開いてください。"
   },
   "yeBenefits": {
     "intro": "HMRC は課税対象の給付の多くを雇用年金省（DWP）から受け取ります。下の金額を確認してください。",
@@ -1285,9 +1295,39 @@
     }
   },
   "yePlain": {
+    "self-employment": {
+      "intro": "収入と経費は四半期更新から取り込まれます。ここでは年間の控除と調整があれば追加するだけです。",
+      "noBusiness": "HMRC にあなたの自営業がありません。自営業の場合は、四半期更新を送る前に HMRC に追加を依頼してください。",
+      "allowances_tradingIncomeAllowance": "事業控除（Trading Allowance）",
+      "allowances_tradingIncomeAllowance_hint": "最大 £1,000。経費と下の控除の代わりに申告するものです。",
+      "allowances_annualInvestmentAllowance": "事業用に購入した設備、工具、バン",
+      "allowances_annualInvestmentAllowance_hint": "年間投資控除（Annual Investment Allowance）。事業で使う割合だけを入力してください。乗用車と、すでに経費に入れたものは対象外です。",
+      "allowances_zeroEmissionsCarAllowance": "事業用の新しい電気自動車",
+      "allowances_zeroEmissionsCarAllowance_hint": "事業で使う割合だけを入力してください。",
+      "allowances_capitalAllowanceMainPool": "資本控除（通常率）",
+      "allowances_capitalAllowanceMainPool_hint": "例：CO2 排出量の少ない車、または過去の年度からの残額。",
+      "allowances_capitalAllowanceSpecialRatePool": "資本控除（特別率）",
+      "allowances_capitalAllowanceSpecialRatePool_hint": "例：CO2 排出量の多い車。",
+      "allowances_allowanceOnSales": "バランシング控除",
+      "allowances_allowanceOnSales_hint": "売却または使用をやめたものの受取額が、残りの税務上の価額より少なかったとき。",
+      "adjustments_balancingChargeOther": "バランシングチャージ",
+      "adjustments_balancingChargeOther_hint": "売却または使用をやめたものの受取額が、残りの税務上の価額より多かったとき。",
+      "adjustments_goodsAndServicesOwnUse": "自分で使った商品や在庫",
+      "adjustments_goodsAndServicesOwnUse_hint": "通常の販売価格で入力してください。",
+      "adjustments_outstandingBusinessIncome": "四半期更新に入っていない事業収入",
+      "adjustments_includedNonTaxableProfits": "四半期更新に入っているが事業利益として課税されない収入",
+      "adjustments_includedNonTaxableProfits_hint": "例：事業収入として記録した銀行利息や家賃。",
+      "adjustments_transitionProfitAmount": "この年の移行利益",
+      "adjustments_transitionProfitAmount_hint": "会計年度が税年度と一致せず、2023-24 年度の申告で追加の利益を 5 年に分けた場合だけ入力してください。",
+      "nonFinancials_class4NicsExemptionReason": "Class 4 国民保険を払わない理由",
+      "nonFinancials_class4NicsExemptionReason_hint": "当てはまるものがなければ空欄のままにしてください。",
+      "nonFinancials_class4NicsExemptionReason_opt_over-state-pension-age": "税年度の開始時に国の年金の支給開始年齢を超えていた",
+      "nonFinancials_class4NicsExemptionReason_opt_under-16": "税年度の開始時に 16 歳未満だった",
+      "nonFinancials_class4NicsExemptionReason_opt_non-resident": "英国の税務上の居住者ではなかった"
+    },
     "uk-property": {
       "allowances_propertyIncomeAllowance": "不動産控除",
-      "allowances_propertyIncomeAllowance_hint": "実費を申告する代わりに最大 £1,000。",
+      "allowances_propertyIncomeAllowance_hint": "最大 £1,000。経費、下の控除、私的使用分の代わりに申告するものです。",
       "allowances_costOfReplacingDomesticItems": "家具・家電・台所用品の買い替え",
       "allowances_costOfReplacingDomesticItems_hint": "家具付き賃貸での同等品への買い替え。",
       "allowances_annualInvestmentAllowance": "賃貸用に購入した設備",
@@ -1306,7 +1346,7 @@
     },
     "foreign-property": {
       "allowances_propertyIncomeAllowance": "不動産控除",
-      "allowances_propertyIncomeAllowance_hint": "実費を申告する代わりに最大 £1,000。",
+      "allowances_propertyIncomeAllowance_hint": "最大 £1,000。経費、下の控除、私的使用分の代わりに申告するものです。",
       "allowances_costOfReplacingDomesticItems": "家具・家電・台所用品の買い替え",
       "allowances_costOfReplacingDomesticItems_hint": "家具付き賃貸での同等品への買い替え。",
       "allowances_annualInvestmentAllowance": "賃貸用に購入した設備",
@@ -1465,39 +1505,6 @@
       "class2Nics_class2VoluntaryContributions": "この年の Class 2 国民保険を任意で払う"
     }
   },
-  "adjustmentsPage": {
-    "back": "← 戻る",
-    "title": "年次調整",
-    "intro": "課税年度 {year} — 最終申告の前に、年度末の調整、その他の所得、控除を追加してください。該当しない欄は空欄のままで構いません。",
-    "business": "事業の調整",
-    "overlap": "使用したオーバーラップ救済",
-    "overlapHint": "MTD 以前から繰り越された救済 — 今年使う額を入力してください。",
-    "accounting": "会計調整",
-    "accountingHint": "会計基準の変更による調整（例：現金主義から発生主義へ）。",
-    "balancing": "バランシングチャージ",
-    "balancingHint": "事業資産を売却し、税務上の価額より多く受け取った場合。",
-    "ownUse": "自家消費した商品・サービス",
-    "ownUseHint": "私的に使った事業用商品の価額。",
-    "otherIncome": "その他の所得",
-    "savings": "英国の預金利息",
-    "savingsHint": "銀行・住宅金融組合の口座から受け取った税引前の利息総額。",
-    "foreignDiv": "海外の配当",
-    "foreignDivHint": "海外の株式や ETF からの配当。英国の配当は HMRC に自動で報告されるため、ここに追加する必要はありません。",
-    "countryPh": "国（USA、FRA…）",
-    "grossPh": "税引前",
-    "foreignTaxPh": "外国税",
-    "stock": "株式配当",
-    "stockHint": "英国企業が現金配当の代わりに株式を交付した場合（総額）。",
-    "reliefs": "控除と非課税枠",
-    "giftAid": "Gift Aid 寄付",
-    "giftAidHint": "課税年度中の Gift Aid 寄付の合計。",
-    "pa": "基礎控除（Personal Allowance）",
-    "paHint": "標準の基礎控除（£12,570）は HMRC が自動で適用します — 操作は不要です。",
-    "submitting": "HMRC に送信中…",
-    "submit": "調整を送信 →",
-    "skipNote": "申告する調整や追加の所得がなければ、この手順は飛ばせます。",
-    "skip": "スキップ →"
-  },
   "vatPage": {
     "loadFailed": "VAT の申告義務を読み込めませんでした",
     "submitFailed": "送信に失敗しました",
@@ -1528,7 +1535,18 @@
     "box8": "EU 加盟国への供給の合計額（VAT 抜き）",
     "box9": "EU 加盟国からの取得の合計額（VAT 抜き）",
     "submitting": "HMRC に送信中…",
-    "submit": "VAT 申告を HMRC に提出"
+    "submit": "VAT 申告を HMRC に提出",
+    "errNoVrnTitle": "先に VAT 番号を登録してください",
+    "errNoVrnBody": "HMRC が VAT 申告を見つけるために必要です。",
+    "errNoVrnCta": "VAT 番号を登録する →",
+    "errNotConnectedBody": "一度 HMRC にサインインすると、VAT 申告を確認できます。",
+    "errConnect": "HMRC に接続する →",
+    "errNotAuthorisedTitle": "HMRC がこの VAT 番号の情報を表示していません",
+    "errNotAuthorisedBody": "よくある原因：VAT 登録のある事業用アカウントではなく個人アカウントで HMRC にサインインした、プロフィールの VAT 番号が間違っている、または事業がまだ Making Tax Digital for VAT に登録されていない、のいずれかです。",
+    "errNotAuthorisedClient": "HMRC によると、この顧客の VAT について権限がありません。顧客ページで権限を確認してください。",
+    "errClientPage": "顧客ページを開く →",
+    "errCheckVrn": "VAT 番号を確認する →",
+    "errOtherAccount": "別のアカウントで HMRC にサインインする →"
   },
   "reconcileChat": {
     "greeting": "こんにちは！取引の分類をお手伝いします。「Stripe の入金はすべて事業収入にして」や「Amazon からのものはすべて事業経費」などと話しかけてみてください。",

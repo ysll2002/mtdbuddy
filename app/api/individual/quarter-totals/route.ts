@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { allRows } from '@/lib/all-rows';
-import { summarise, ISO_DATE } from '@/lib/records';
+import { summarise } from '@/lib/records';
+import { isRealDate } from '@/lib/period';
 import { AgentError } from '@/lib/agent';
 import { recordsOwner, ownerFilter } from '@/lib/records-owner';
 import { quarterlyFigures, unassignedRecords } from '@/lib/records-check';
@@ -23,7 +24,7 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const start = searchParams.get('start');
   const end   = searchParams.get('end');
-  if (!start || !end || !ISO_DATE.test(start) || !ISO_DATE.test(end)) {
+  if (!isRealDate(start) || !isRealDate(end)) {
     return NextResponse.json({ error: 'missing_period' }, { status: 400 });
   }
 

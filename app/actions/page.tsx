@@ -29,7 +29,7 @@ const MOCK_ACTIONS: ActionItem[] = [
       ? `The ${NEXT_QUARTER.key} period (${NEXT_QUARTER.periodLabel}) is due ${NEXT_QUARTER.deadlineLabel} — ${daysUntil(NEXT_QUARTER.deadline)} days away.`
       : 'Send your quarterly update to HMRC.',
     cta: 'Send Update',
-    ctaLink: '/dashboard/individual/quarter',
+    ctaLink: '/dashboard/individual',
     completed: false,
   },
   {

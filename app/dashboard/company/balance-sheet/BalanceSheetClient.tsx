@@ -43,7 +43,7 @@ export default function BalanceSheetClient() {
     // Use YTD figures for balance sheet
     const from = (() => {
       const now = new Date();
-      const year = now.getMonth() >= 3 && now.getDate() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
+      const year = now >= new Date(now.getFullYear(), 3, 6) ? now.getFullYear() : now.getFullYear() - 1;
       return new Date(year, 3, 6).toISOString();
     })();
     fetch(`/api/company/report?from=${encodeURIComponent(from)}&to=${encodeURIComponent(new Date().toISOString())}`)

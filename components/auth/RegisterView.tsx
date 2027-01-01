@@ -105,7 +105,9 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
     }
 
     if (!res.ok) {
-      setError(data.error || t('registrationFailed'));
+      setError(data.code === 'email_exists' ? t('emailExists')
+        : data.code === 'invalid_email' ? t('invalidEmail')
+        : data.error || t('registrationFailed'));
       track('register_failed', { method: 'email', reason: data.code || 'api_error' });
       setLoading(false);
       return;
@@ -185,7 +187,7 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
           </button>
 
           {googleError && (
-            <p className="text-sm py-2 px-3 rounded-lg mt-3" style={errorBoxStyle}>{googleError}</p>
+            <p role="alert" className="text-sm py-2 px-3 rounded-lg mt-3" style={errorBoxStyle}>{googleError}</p>
           )}
 
           <div className="flex items-center gap-3 my-6">
@@ -206,21 +208,21 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
             )}
 
             <div>
-              <label className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>
+              <label htmlFor="name" className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>
                 {t('fullName')} <span style={{ color: '#6B6256', fontWeight: 400 }}>{t('nameOptional')}</span>
               </label>
-              <input autoComplete="name" type="text" placeholder={t('namePlaceholder')} value={form.name}
+              <input id="name" autoComplete="name" type="text" placeholder={t('namePlaceholder')} value={form.name}
                 onChange={e => setForm(f => ({ ...f, name: e.target.value }))} style={inputStyle} />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('email')}</label>
-              <input autoComplete="email" type="email" required placeholder={t('emailPlaceholder')} value={form.email}
+              <label htmlFor="email" className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('email')}</label>
+              <input id="email" autoComplete="email" type="email" required placeholder={t('emailPlaceholder')} value={form.email}
                 onChange={e => setForm(f => ({ ...f, email: e.target.value }))} style={inputStyle} />
             </div>
             <div>
-              <label className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('password')}</label>
+              <label htmlFor="password" className="block text-sm font-semibold mb-2" style={{ color: '#1C1208' }}>{t('password')}</label>
               <div style={{ position: 'relative' }}>
-                <input autoComplete="new-password"
+                <input id="password" autoComplete="new-password"
                   type={showPwd ? 'text' : 'password'}
                   required
                   placeholder={t('passwordRuleLength')}
@@ -261,7 +263,7 @@ export default function RegisterView({ accountType = 'individual' }: { accountTy
             </label>
 
             {error && (
-              <p className="text-sm py-2 px-3 rounded-lg" style={errorBoxStyle}>{error}</p>
+              <p role="alert" className="text-sm py-2 px-3 rounded-lg" style={errorBoxStyle}>{error}</p>
             )}
 
             <button type="submit" disabled={loading}

@@ -5,7 +5,7 @@ import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 import { hmrcRequest } from '@/lib/hmrc';
 import { ownerFilter } from '@/lib/records-owner';
 import { filedPeriods, inFiledPeriod } from '@/lib/records-lock';
-import { ISO_DATE } from '@/lib/records';
+import { isRealDate } from '@/lib/period';
 import {
   ENDPOINTS, SECTIONS, getEndpoint, buildPath, buildQuery, sectionOf, FILING_CALCULATION_TYPES,
 } from '@/lib/hmrc-eoy/catalog';
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
   const raw = await req.text();
   if (raw.length > MAX_BODY) return NextResponse.json({ error: 'That request is too large.' }, { status: 413 });
   let input: Body;
-  try { input = JSON.parse(raw || '{}'); } catch { return NextResponse.json({ error: 'Invalid request.' }, { status: 400 }); }
+  try { input = JSON.parse(raw || '{}') ?? {}; } catch { return NextResponse.json({ error: 'Invalid request.' }, { status: 400 }); }
 
   const e = input.endpoint ? getEndpoint(input.endpoint) : undefined;
   if (!e) return NextResponse.json({ error: 'Unknown HMRC endpoint.' }, { status: 400 });
@@ -117,7 +117,7 @@ export async function POST(req: NextRequest) {
   const rec = recordsEndpoint(e.method, e.path);
   if (rec) {
     const { fromDate, toDate, fhl } = input.records ?? {};
-    if (!fromDate || !toDate || !ISO_DATE.test(fromDate) || !ISO_DATE.test(toDate) || fromDate > toDate) {
+    if (!isRealDate(fromDate) || !isRealDate(toDate) || fromDate > toDate) {
       return NextResponse.json({ error: 'Choose the period the records are for.' }, { status: 400 });
     }
     const { data, error } = await allRows((a, b) => ownerFilter(
@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
   // A property quarterly (or period) update is a filing: keep the link to the
   // records it was built from, which also locks them (records-lock.ts).
   if (rec?.files && result.ok) {
-    const periodStart = input.records?.periodStart && ISO_DATE.test(input.records.periodStart) ? input.records.periodStart : input.records!.fromDate!;
+    const periodStart = isRealDate(input.records?.periodStart) ? input.records.periodStart : input.records!.fromDate!;
     const periods = await filedPeriods(ctx.profileId, ctx.clientId).catch(() => []);
     if (!inFiledPeriod(input.records!.toDate!, periods, rec.source)) {
       const { error } = await supabase.from('sa_filings').insert({

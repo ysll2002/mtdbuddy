@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
   description: 'Bokio UK closes 7 July 2026. Migrate to MTD Buddy — MTD ITSA quarterly updates and VAT returns for UK sole traders and the self-employed. Free, no subscription, no card to sign up.',
   alternates: { canonical: 'https://mtdbuddy.com/bokio-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'Bokio Alternative — MTD ITSA + Self Assessment + VAT',
     description: 'Bokio is closing 7 July 2026. MTD Buddy is the free, no-subscription MTD-ready alternative for UK sole traders and the self-employed.',
     url: 'https://mtdbuddy.com/bokio-alternative',

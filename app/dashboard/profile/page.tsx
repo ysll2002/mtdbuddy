@@ -1,8 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { isNino } from '@/lib/nino';
 
-type TaxIds = { nino: string; vrn: string; user: { name?: string; email?: string; image?: string; profileId?: string } };
+type TaxIds = { nino: string; vrn: string; user: { name?: string; email?: string; image?: string; profileId?: string; accountType?: string } };
 
 const inputStyle = {
   width: '100%', padding: '0.6rem 0.875rem', borderRadius: '0.75rem',
@@ -13,6 +14,7 @@ const inputStyle = {
 
 export default function ProfilePage() {
   const t = useTranslations('dashboard.profile');
+  const tn = useTranslations('nino');
   const [data, setData]     = useState<TaxIds | null>(null);
   const [nino, setNino]     = useState('');
   const [vrn, setVrn]       = useState('');
@@ -50,13 +52,14 @@ export default function ProfilePage() {
   useEffect(() => {
     fetch('/api/profile/tax-ids')
       .then(r => r.json())
-      .then((d: TaxIds) => { setData(d); setNino(d.nino); setVrn(d.vrn ?? ''); });
+      .then((d: TaxIds) => { setData(d); setNino(d.nino ?? ''); setVrn(d.vrn ?? ''); });
   }, []);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setError('');
     setWarning('');
+    if (nino.trim() && !isNino(nino)) { setError(tn('invalid')); return; }
     setSaving(true);
     try {
       const res = await fetch('/api/profile/tax-ids', {
@@ -65,7 +68,7 @@ export default function ProfilePage() {
         body: JSON.stringify({ nino: nino.trim().toUpperCase(), vrn: vrn.trim() }),
       });
       const d = await res.json();
-      if (d.error) { setError(d.error); return; }
+      if (d.error) { setError(d.code === 'INVALID_NINO' ? tn('invalid') : d.error); return; }
       // The server normalises (strips GB and spaces); show what was stored, so
       // the field matches what will actually be sent to HMRC.
       if (d.vrn !== undefined) setVrn(d.vrn);
@@ -102,7 +105,8 @@ export default function ProfilePage() {
         </button>
       </div>
 
-      <form onSubmit={handleSave}>
+      {/* A firm files with each client's numbers, kept on the client's page. */}
+      {data && data.user?.accountType !== 'agent' && <form onSubmit={handleSave}>
         <div className="p-6 rounded-2xl" style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8' }}>
           <h2 style={{ fontFamily: 'var(--font-display), Playfair Display, Georgia, serif', fontWeight: 700, color: '#1C1208', marginBottom: '0.25rem' }}>
             {t('taxIdsTitle')}
@@ -112,10 +116,10 @@ export default function ProfilePage() {
           </p>
 
           <div>
-            <label className="block text-sm font-medium mb-1.5" style={{ color: '#4A4035' }}>
+            <label htmlFor="profile-nino" className="block text-sm font-medium mb-1.5" style={{ color: '#4A4035' }}>
               {t('ninoLabel')}
             </label>
-            <input
+            <input id="profile-nino" autoComplete="off"
               type="text"
               value={nino}
               onChange={e => setNino(e.target.value)}
@@ -127,10 +131,10 @@ export default function ProfilePage() {
           </div>
 
           <div className="mt-5">
-            <label className="block text-sm font-medium mb-1.5" style={{ color: '#4A4035' }}>
+            <label htmlFor="profile-vrn" className="block text-sm font-medium mb-1.5" style={{ color: '#4A4035' }}>
               {t('vrnLabel')}
             </label>
-            <input
+            <input id="profile-vrn" autoComplete="off"
               type="text"
               inputMode="numeric"
               value={vrn}
@@ -145,11 +149,11 @@ export default function ProfilePage() {
           </div>
 
           {warning && (
-            <div className="mt-4 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FEF3C7', color: '#92400E' }}>{warning}</div>
+            <div role="status" className="mt-4 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FEF3C7', color: '#92400E' }}>{warning}</div>
           )}
 
           {error && (
-            <div className="mt-4 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B' }}>{error}</div>
+            <div role="alert" className="mt-4 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B' }}>{error}</div>
           )}
 
           <div className="flex items-center gap-3 mt-6">
@@ -164,7 +168,7 @@ export default function ProfilePage() {
             {saved && <span className="text-sm" style={{ color: '#4B6A4E' }}>{t('saved')}</span>}
           </div>
         </div>
-      </form>
+      </form>}
     </div>
   );
 }

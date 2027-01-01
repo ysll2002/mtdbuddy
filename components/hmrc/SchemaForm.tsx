@@ -99,6 +99,15 @@ export function fitToSchema(v: Json, s: JsonSchema): Json {
   return typeof v === 'string' ? v : undefined;
 }
 
+/** The schema of one field, by its dotted path: "ukProperty.allowances.otherCapitalAllowance". */
+export function schemaAt(s: JsonSchema | undefined, path: string): JsonSchema | undefined {
+  return path.split('.').reduce<JsonSchema | undefined>((cur, k) => {
+    if (!cur) return undefined;
+    const m = merged(cur);
+    return merged(variantsOf(m)?.[0] ?? m).properties?.[k];
+  }, s);
+}
+
 /** A field's label: translated by its JSON key where we have one, else HMRC's title or the key in words. */
 function useLabel(name: string, title?: string, root?: boolean): string {
   const locale = useLocale();

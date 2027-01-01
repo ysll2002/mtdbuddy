@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: pageTitle('Capital Gains and Making Tax Digital'),
   description: 'Capital gains do not go in your Making Tax Digital quarterly updates. See where they do go, when to report a property sale, and what to keep.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Capital gains and Making Tax Digital', description: 'Not in your quarterly updates. They go in your tax return after the year ends.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Capital gains and Making Tax Digital', description: 'Not in your quarterly updates. They go in your tax return after the year ends.' },
 };
 
 const faqs: Faq[] = [

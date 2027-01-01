@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import Anthropic from '@anthropic-ai/sdk';
+import { jsonObject } from '@/lib/json-body';
 
 const client = new Anthropic();
 
@@ -65,10 +66,13 @@ export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const { messages, transactions } = await req.json() as {
+  const { messages, transactions } = await jsonObject<{
     messages: Anthropic.MessageParam[];
     transactions: Tx[];
-  };
+  }>(req);
+  if (!Array.isArray(messages) || !messages.length || !Array.isArray(transactions)) {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 });
+  }
 
   const txSummary = transactions.map(t =>
     `[${t.transaction_id}] ${new Date(t.timestamp).toLocaleDateString('en-GB')} | ${t.description} | ${t.amount >= 0 ? '+' : '-'}£${Math.abs(t.amount).toFixed(2)} | ${t.category}`

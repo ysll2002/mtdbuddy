@@ -4,12 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Calculator, ChevronRight } from 'lucide-react';
 import { hmrcFetch } from '@/lib/hmrc-client';
-
-function currentTaxYear() {
-  const now = new Date();
-  const year = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
-  return `${year}-${String(year + 1).slice(2)}`;
-}
+import { intlLocale, pounds } from '@/lib/intl';
+import { taxYearOfDate, ukToday } from '@/lib/period';
 
 type Calc = {
   id:        string;
@@ -20,8 +16,8 @@ type Calc = {
 
 export default function CalculatePage() {
   const t = useTranslations('calc');
-  const locale = useLocale();
-  const [taxYear, setTaxYear] = useState(currentTaxYear());
+  const locale = intlLocale(useLocale());
+  const [taxYear, setTaxYear] = useState(() => taxYearOfDate(ukToday()));
   const [calc,    setCalc]    = useState<Calc | null>(null);
   const [loading, setLoading] = useState(false);
   const [error,   setError]   = useState('');
@@ -79,8 +75,8 @@ export default function CalculatePage() {
 
       <div className="p-6 rounded-2xl mb-6" style={{ backgroundColor: '#FDFCF8', border: '1px solid #DDD5C8' }}>
         <div className="flex items-center gap-3 mb-5">
-          <label className="text-sm font-medium" style={{ color: '#4A4035' }}>{t('taxYear')}</label>
-          <input
+          <label htmlFor="calc-year" className="text-sm font-medium" style={{ color: '#4A4035' }}>{t('taxYear')}</label>
+          <input id="calc-year"
             type="text" value={taxYear} onChange={e => setTaxYear(e.target.value)}
             style={{ border: '1px solid #DDD5C8', backgroundColor: '#FDFCF8', padding: '0.4rem 0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', width: '7rem' }}
           />
@@ -93,7 +89,7 @@ export default function CalculatePage() {
             : <>{t('cta')} <ChevronRight size={16} /></>}
         </button>
         {error && (
-          <div className="mt-4 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B' }}>{error}</div>
+          <div role="alert" className="mt-4 p-3 rounded-xl text-sm" style={{ backgroundColor: '#FEE2E2', color: '#991B1B' }}>{error}</div>
         )}
       </div>
 
@@ -106,13 +102,13 @@ export default function CalculatePage() {
           ].filter(r => r.value !== undefined).map(r => (
             <div key={r.label} className="flex justify-between text-sm mb-2" style={{ color: '#4A4035' }}>
               <span>{r.label}</span>
-              <span className="font-semibold">£{r.value!.toFixed(2)}</span>
+              <span className="font-semibold">{pounds(r.value!)}</span>
             </div>
           ))}
           {calc.totalDue !== undefined && (
             <div className="flex justify-between text-sm font-bold pt-2 mt-1" style={{ color: '#1C1208', borderTop: '1px solid #E5CFA8' }}>
               <span>{t('total')}</span>
-              <span style={{ color: '#A04E1C', fontSize: '1.15rem' }}>£{calc.totalDue.toFixed(2)}</span>
+              <span style={{ color: '#A04E1C', fontSize: '1.15rem' }}>{pounds(calc.totalDue)}</span>
             </div>
           )}
           {/* HMRC MTD-ITSA production requirement (Software Approvals checklist,

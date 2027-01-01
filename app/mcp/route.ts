@@ -139,7 +139,14 @@ const handler = createMcpHandler(
       async v => reply(mileage(startOf(v.tax_year) as 2025 | 2026, v.vehicle === 'motorcycle' ? 'motorcycle' : 'car', v.business_miles)),
     );
   },
-  { serverInfo: { name: 'mtd-buddy', version: '1.0.0' } },
+  {
+    serverInfo: { name: 'mtd-buddy', version: '1.0.0' },
+    // The tools only change when we deploy. Offering to announce changes made
+    // assistants hold a connection open until Vercel cut it off after 300
+    // seconds, as an error.
+    capabilities: { tools: { listChanged: false } },
+    maxSubscriptions: 0,
+  },
 );
 
 const CORS = {

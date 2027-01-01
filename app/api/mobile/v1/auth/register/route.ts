@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server';
 import { POST as webRegister } from '@/app/api/register/route';
-import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { normaliseEmail, profileByEmail } from '@/lib/account-email';
 import { issueMobileToken, mobileError } from '@/lib/mobile-session';
 
 // Individual sign-up from the app. Runs the website's /api/register (same
@@ -8,7 +8,7 @@ import { issueMobileToken, mobileError } from '@/lib/mobile-session';
 export async function POST(req: Request) {
   let body: { name?: unknown; email?: unknown; password?: unknown };
   try { body = await req.json(); } catch { return mobileError('bad_request', 400); }
-  const email = String(body.email ?? '').trim().toLowerCase();
+  const email = normaliseEmail(body.email);
 
   const forward = new NextRequest(new URL('/api/register', req.url), {
     method: 'POST',
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const res = await webRegister(forward);
   if (!res.ok) return res;
 
-  const { data: profile } = await supabase.from('profiles').select('id, email, name').eq('email', email).maybeSingle();
+  const profile = await profileByEmail<{ id: string; email: string; name: string | null }>(email, 'name');
   if (!profile) return mobileError('server_error', 500, 'Registration failed. Please try again.');
   const { token, expiresAt } = issueMobileToken(profile.id);
   return Response.json({ token, expiresAt, user: profile });

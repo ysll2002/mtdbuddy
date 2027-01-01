@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description: 'Looking for a QuickBooks alternative in the UK? MTD Buddy files MTD ITSA quarterly updates and VAT returns directly to HMRC. Free — no monthly subscription, no filing fee.',
   alternates: { canonical: 'https://mtdbuddy.com/quickbooks-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'QuickBooks Alternative UK — MTD ITSA + Self Assessment + VAT',
     description: 'QuickBooks charges £30+/month. MTD Buddy files MTD ITSA quarterly updates and VAT returns to HMRC free — no subscription, no filing fee.',
     url: 'https://mtdbuddy.com/quickbooks-alternative',

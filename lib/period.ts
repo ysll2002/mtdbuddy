@@ -19,6 +19,18 @@ export function addDays(date: string, days: number): string {
   return t.toISOString().slice(0, 10);
 }
 
+/** A YYYY-MM-DD date that is on the calendar: not 2026-02-30, not 2026-13-01. */
+export function isRealDate(d: unknown): d is string {
+  return typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && addDays(d, 0) === d;
+}
+
+/** "2026-07-05" → "2026-27": the tax year a date falls in (6 April to 5 April). */
+export function taxYearOfDate(date: string): string {
+  const [y, m, d] = date.split('-').map(Number);
+  const start = m > 4 || (m === 4 && d >= 6) ? y : y - 1;
+  return `${start}-${String(start + 1).slice(2)}`;
+}
+
 /** The first day a quarterly update can be sent without an early filing declaration. */
 export function submissionOpensOn(periodEnd: string): string {
   return addDays(periodEnd, 1);

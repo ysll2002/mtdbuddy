@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { pageTitle } from '@/lib/seo-meta';
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   title: pageTitle('Add MTD Clients to Your Agent Account'),
   description: 'How accountants and bookkeepers get authorised for Making Tax Digital for Income Tax: move existing Self Assessment clients across, or ask new ones.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Get authorised for your Making Tax Digital clients', description: 'Move existing Self Assessment clients across, or ask new ones.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Get authorised for your Making Tax Digital clients', description: 'Move existing Self Assessment clients across, or ask new ones.' },
 };
 
 const faqs: Faq[] = [

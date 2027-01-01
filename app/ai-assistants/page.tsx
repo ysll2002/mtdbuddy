@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   title: pageTitle('UK Tax Tools for Claude and ChatGPT'),
   description: 'Add free UK tax tools to your AI assistant: Making Tax Digital dates, late filing penalties, payments on account and mileage. No sign-in needed.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'UK tax tools for Claude and ChatGPT', description: 'Making Tax Digital dates, penalties, payments on account and mileage, inside your AI assistant.' },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'UK tax tools for Claude and ChatGPT', description: 'Making Tax Digital dates, penalties, payments on account and mileage, inside your AI assistant.' },
 };
 
 const faqs: Faq[] = [

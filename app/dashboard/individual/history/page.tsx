@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { FileText, CheckCircle2, ChevronDown, ChevronUp, TrendingUp, TrendingDown, Calendar } from 'lucide-react';
 import { hmrcFetch } from '@/lib/hmrc-client';
+import { intlLocale, pounds } from '@/lib/intl';
 
 type Filing = {
   id: string;
@@ -42,7 +43,7 @@ function FilingCard({ filing }: { filing: Filing }) {
   const [expanded, setExpanded] = useState(false);
   const t = useTranslations('history');
   const tq = useTranslations('quarter');
-  const locale = useLocale();
+  const locale = intlLocale(useLocale());
   const isQuarterly = filing.filing_type === 'quarterly';
   const isFinal     = filing.filing_type === 'final_declaration';
 
@@ -88,7 +89,7 @@ function FilingCard({ filing }: { filing: Filing }) {
             <div className="text-right">
               <p className="text-xs" style={{ color: '#6B6256' }}>{t('netProfit')}</p>
               <p className="text-sm font-bold" style={{ color: filing.net_profit >= 0 ? '#4B6A4E' : '#EF4444' }}>
-                £{filing.net_profit.toFixed(2)}
+                {pounds(filing.net_profit)}
               </p>
             </div>
           )}
@@ -116,7 +117,7 @@ function FilingCard({ filing }: { filing: Filing }) {
                   <span className="text-xs" style={{ color: '#6B6256' }}>{r.label}</span>
                 </div>
                 <p style={{ fontSize: '1.1rem', fontWeight: 700, color: r.color }}>
-                  £{(r.value ?? 0).toFixed(2)}
+                  {pounds(r.value ?? 0)}
                 </p>
               </div>
             ))}
@@ -131,7 +132,7 @@ function FilingCard({ filing }: { filing: Filing }) {
                   .map(([key, value]) => (
                     <div key={key} className="flex justify-between items-center text-sm">
                       <span style={{ color: '#4A4035' }}>{EXPENSE_KEYS.includes(key) ? t(`exp.${key}`) : key}</span>
-                      <span className="font-semibold" style={{ color: '#1C1208' }}>£{value.toFixed(2)}</span>
+                      <span className="font-semibold" style={{ color: '#1C1208' }}>{pounds(value)}</span>
                     </div>
                   ))}
               </div>

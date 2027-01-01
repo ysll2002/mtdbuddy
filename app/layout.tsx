@@ -90,7 +90,8 @@ export const metadata: Metadata = {
     description: 'MTD ITSA is live. Quarterly HMRC updates and VAT returns — free, no subscription.',
     // Likewise: inherited from the generated Open Graph card.
   },
-  alternates: { canonical: 'https://mtdbuddy.com' },
+  // No canonical here: every page would inherit it, and /login or /embed would
+  // tell search engines they are copies of the homepage.
   verification: {
     google: 'GZdrRpA0y85OwCBOYVWYrdxur7Jur44AfjMbeH8MliE',
     // Bing is one of only two search referrers the site sees at all, and it is

@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageTitle } from '@/lib/seo-meta';
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: pageTitle('Making Tax Digital for Taxi and Delivery Drivers'),
   description: 'Self-employed driver? See if Making Tax Digital applies to you, why app commission does not lower the figure HMRC looks at, and what mileage you can claim.',
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'article', url: CANONICAL, title: 'Making Tax Digital for taxi and delivery drivers', description: 'When it starts, what counts as income and what to record.' },
+  openGraph: { images: SITE_CARD, type: 'article', url: CANONICAL, title: 'Making Tax Digital for taxi and delivery drivers', description: 'When it starts, what counts as income and what to record.' },
 };
 
 const starts = [

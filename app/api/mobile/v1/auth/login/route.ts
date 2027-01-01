@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
+import { normaliseEmail, profileByEmail } from '@/lib/account-email';
 import { issueMobileToken, mobileError } from '@/lib/mobile-session';
 
 // Email + password sign-in for the native app. Returns a bearer token.
@@ -10,15 +10,13 @@ import { issueMobileToken, mobileError } from '@/lib/mobile-session';
 export async function POST(req: Request) {
   let body: { email?: unknown; password?: unknown };
   try { body = await req.json(); } catch { return mobileError('bad_request', 400); }
-  const email = String(body.email ?? '').trim().toLowerCase();
+  const email = normaliseEmail(body.email);
   const password = String(body.password ?? '');
   if (!email || !password) return mobileError('missing_fields', 400, 'Enter your email and password.');
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('id, email, name, password_hash, account_type')
-    .eq('email', email)
-    .maybeSingle();
+  const profile = await profileByEmail<{ id: string; email: string; name: string | null; password_hash: string | null; account_type: string | null }>(
+    body.email, 'name, password_hash, account_type',
+  );
 
   if (!profile) return mobileError('invalid_credentials', 401, 'Wrong email or password.');
   if (profile.account_type === 'agent') {

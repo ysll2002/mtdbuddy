@@ -8,10 +8,11 @@ import { savedSelfEmployments } from '@/lib/hmrc-business';
 import { BUSINESS_ID } from '@/lib/self-employments';
 import { filedPeriods, inFiledPeriod } from '@/lib/records-lock';
 import {
-  RECORD_CATEGORIES, EXPENSE_BUCKET_KEYS, ISO_DATE, INCOME_SOURCE_KEYS, PROPERTY_BUCKET_KEYS,
+  RECORD_CATEGORIES, EXPENSE_BUCKET_KEYS, INCOME_SOURCE_KEYS, PROPERTY_BUCKET_KEYS,
   type RecordCategory, type ExpenseBucket, type IncomeSource, type PropertyBucket,
 } from '@/lib/records';
-import { latestRecordDate } from '@/lib/period';
+import { isRealDate, latestRecordDate } from '@/lib/period';
+import { allRows } from '@/lib/all-rows';
 
 // The customer's business records (see lib/records.ts).
 //   GET    ?start=YYYY-MM-DD&end=YYYY-MM-DD   list records in a period
@@ -72,13 +73,15 @@ export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
   const start = sp.get('start');
   const end = sp.get('end');
-  if ((start && !ISO_DATE.test(start)) || (end && !ISO_DATE.test(end))) return bad('invalid_period');
+  if ((start && !isRealDate(start)) || (end && !isRealDate(end))) return bad('invalid_period');
 
-  let q = ownerFilter(supabase.from('business_records').select(COLUMNS).eq('user_id', uid), clientId);
-  if (start) q = q.gte('txn_date', start);
-  if (end) q = q.lte('txn_date', end);
   const [{ data, error }, periods] = await Promise.all([
-    q.order('txn_date', { ascending: false }).order('created_at', { ascending: false }).limit(5000),
+    allRows((from, to) => {
+      let q = ownerFilter(supabase.from('business_records').select(COLUMNS).eq('user_id', uid), clientId);
+      if (start) q = q.gte('txn_date', start);
+      if (end) q = q.lte('txn_date', end);
+      return q.order('txn_date', { ascending: false }).order('created_at', { ascending: false }).order('id').range(from, to);
+    }),
     filedPeriods(uid, clientId),
   ]);
   if (error) return bad('db_error', 500);
@@ -107,7 +110,7 @@ export async function POST(req: NextRequest) {
   const seen = new Map<string, number>();
   const rows = [];
   for (const r of input) {
-    const date = typeof r.date === 'string' && ISO_DATE.test(r.date) ? r.date : null;
+    const date = isRealDate(r.date) ? r.date : null;
     const description = typeof r.description === 'string' ? r.description.trim().slice(0, 200) : '';
     const amount = typeof r.amount === 'number' && Number.isFinite(r.amount) ? Math.round(r.amount * 100) / 100 : null;
     if (!date || !description || amount == null || amount === 0 || Math.abs(amount) >= 1e12) return bad('invalid_record');

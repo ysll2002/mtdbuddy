@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import { pageTitle } from '@/lib/seo-meta';
 import Link from 'next/link';
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description: 'Looking for a Coconut alternative? MTD Buddy offers MTD ITSA quarterly updates and VAT returns free — no subscription, no filing fee, no card to sign up. Built for UK sole traders and the self-employed.',
   alternates: { canonical: 'https://mtdbuddy.com/coconut-alternative' },
   openGraph: {
+    images: SITE_CARD,
     title: 'Coconut Alternative — MTD ITSA Software for UK Sole Traders',
     description: 'MTD ITSA software for sole traders and the self-employed. Free, no subscription.',
     url: 'https://mtdbuddy.com/coconut-alternative',

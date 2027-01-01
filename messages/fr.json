@@ -180,7 +180,8 @@
       "loggingIn": "Connexion…",
       "logIn": "Connexion →",
       "noAccount": "Pas encore de compte ?",
-      "createAccount": "Créer un compte"
+      "createAccount": "Créer un compte",
+      "passwordChanged": "Votre nouveau mot de passe est enregistré. Connectez-vous pour continuer."
     },
     "register": {
       "title": "Créez votre compte",
@@ -214,7 +215,9 @@
       "mustAgreeShort": "Veuillez d'abord cocher la case ci-dessous",
       "trustSignal": "Chiffrement bancaire · Basé sur les API HMRC · Conforme RGPD",
       "accountCreatedLogin": "Compte créé — connectez-vous pour continuer",
-      "redirecting": "Redirection…"
+      "redirecting": "Redirection…",
+      "emailExists": "Un compte existe déjà avec cette adresse e-mail. Connectez-vous.",
+      "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.com."
     },
     "forgot": {
       "error": "Une erreur s’est produite. Réessayez.",
@@ -235,7 +238,7 @@
       "tooShort": "Le mot de passe doit comporter au moins 8 caractères.",
       "error": "Une erreur s’est produite.",
       "network": "Erreur réseau. Réessayez.",
-      "invalid": "Lien de réinitialisation non valide.",
+      "invalid": "Ce lien a expiré ou a déjà été utilisé.",
       "requestNew": "En demander un nouveau →",
       "newPassword": "Nouveau mot de passe",
       "minPlaceholder": "8 caractères min.",
@@ -529,7 +532,9 @@
     "intro": "HMRC a besoin de votre numéro de National Insurance pour Self Assessment. Il figure sur une fiche de paie, un P60 ou un courrier de HMRC.",
     "saving": "Enregistrement…",
     "save": "Enregistrer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "invalid": "Ce n’est pas un numéro de National Insurance. Il comporte deux lettres, six chiffres et une lettre finale de A à D, par exemple QQ 12 34 56 A.",
+    "label": "Numéro de National Insurance"
   },
   "history": {
     "quarterly": "Mise à jour trimestrielle",
@@ -1015,7 +1020,9 @@
       "sandbox-reject": "Bac à sable : le client a refusé la demande.",
       "other": "Terminé."
     },
-    "opensOn": "Envoi possible dès le {date}"
+    "opensOn": "Envoi possible dès le {date}",
+    "taxReturn": "Déclaration de revenus",
+    "adjustment": "Ajustement"
   },
   "yearEnd": {
     "thisTaxYear": "cette année fiscale",
@@ -1058,8 +1065,7 @@
     "sendAdj": "Envoyer les ajustements à HMRC",
     "noAdj": "Aucun ajustement nécessaire",
     "step3": "Ajoutez tout le reste pour l’année",
-    "step3Body": "Avant le calcul final, assurez-vous que HMRC dispose de tous vos revenus de l’année. Les déductions pour investissement et l’usage privé de votre activité se trouvent sur la page des ajustements annuels. Cochez ensuite ci-dessous tout ce que vous avez eu d’autre dans l’année, comme des intérêts, des dividendes, des versements de retraite ou du Gift Aid. Seul ce que vous cochez est à remplir.",
-    "goAdjustments": "Aller aux ajustements annuels",
+    "step3Body": "Avant le calcul final, assurez-vous que HMRC dispose de tout pour l’année. Cochez ci-dessous ce que vous avez eu : équipement ou déductions pour votre activité, intérêts, dividendes, versements de retraite, Gift Aid, etc. Seul ce que vous cochez est à remplir.",
     "notCovered": "MTD Buddy ne couvre pas les plus-values ni les autres revenus non listés ici. Si vous en avez, déclarez-les via les <hmrc>services en ligne de HMRC</hmrc> ou un <sw>autre logiciel compatible</sw> avant la déclaration finale.",
     "step4": "Obtenez votre calcul d’impôt final",
     "calcNote": "Ce calcul repose uniquement sur les informations reçues par HMRC concernant vos revenus et dépenses de {year}. Il peut changer si HMRC reçoit d’autres informations.",
@@ -1112,6 +1118,7 @@
       "otherExpenses": "Autres dépenses"
     },
     "oi": {
+      "self-employment": "Activité indépendante : équipement acheté, Trading Allowance de £1,000 ou autres déductions annuelles",
       "employment": "Salaire d’un emploi, ou pension professionnelle versée via PAYE",
       "uk-property": "Loyers de biens au Royaume-Uni",
       "foreign-property": "Loyers de biens hors du Royaume-Uni",
@@ -1228,7 +1235,10 @@
     "adding": "Ajout…",
     "fpAdd": "Ajouter le bien",
     "cancel": "Annuler",
-    "fpAddBtn": "+ Ajouter un bien"
+    "fpAddBtn": "+ Ajouter un bien",
+    "errMax": "le maximum accepté ici par HMRC est de {max}.",
+    "errAlone": "{one} ne peut pas être demandé en même temps que {others}. Effacez l’un ou l’autre.",
+    "errNotShown": "Pour modifier {names}, ouvrez « {link} » ci-dessous."
   },
   "yeBenefits": {
     "intro": "HMRC reçoit la plupart des prestations imposables du Department for Work and Pensions. Vérifiez les montants ci-dessous.",
@@ -1285,9 +1295,39 @@
     }
   },
   "yePlain": {
+    "self-employment": {
+      "intro": "Vos revenus et frais proviennent de vos mises à jour trimestrielles. Ici, vous ajoutez seulement les déductions et ajustements annuels, le cas échéant.",
+      "noBusiness": "HMRC n’a aucune activité indépendante pour vous. Si vous travaillez à votre compte, demandez à HMRC de l’ajouter avant d’envoyer vos mises à jour trimestrielles.",
+      "allowances_tradingIncomeAllowance": "Abattement commercial (Trading Allowance)",
+      "allowances_tradingIncomeAllowance_hint": "Jusqu’à £1,000. À demander à la place de vos frais et des déductions ci-dessous.",
+      "allowances_annualInvestmentAllowance": "Équipement, outils ou camionnette achetés pour l’activité",
+      "allowances_annualInvestmentAllowance_hint": "Annual Investment Allowance. Indiquez seulement la part professionnelle. Pas les voitures, ni ce qui figure déjà dans vos frais.",
+      "allowances_zeroEmissionsCarAllowance": "Voiture électrique neuve pour l’activité",
+      "allowances_zeroEmissionsCarAllowance_hint": "La part professionnelle seulement.",
+      "allowances_capitalAllowanceMainPool": "Déductions pour investissement au taux principal",
+      "allowances_capitalAllowanceMainPool_hint": "Par exemple une voiture à faibles émissions de CO2, ou le solde des années précédentes.",
+      "allowances_capitalAllowanceSpecialRatePool": "Déductions pour investissement au taux spécial",
+      "allowances_capitalAllowanceSpecialRatePool_hint": "Par exemple une voiture à émissions de CO2 plus élevées.",
+      "allowances_allowanceOnSales": "Déduction d’équilibrage",
+      "allowances_allowanceOnSales_hint": "Quand vous avez vendu ou cessé d’utiliser un bien pour moins que sa valeur fiscale restante.",
+      "adjustments_balancingChargeOther": "Charge d’équilibrage",
+      "adjustments_balancingChargeOther_hint": "Quand vous avez vendu ou cessé d’utiliser un bien pour plus que sa valeur fiscale restante.",
+      "adjustments_goodsAndServicesOwnUse": "Marchandises ou stock pris pour vous-même",
+      "adjustments_goodsAndServicesOwnUse_hint": "Au prix auquel vous les auriez normalement vendus.",
+      "adjustments_outstandingBusinessIncome": "Revenus de l’activité absents de vos mises à jour trimestrielles",
+      "adjustments_includedNonTaxableProfits": "Revenus de vos mises à jour non imposables comme bénéfice d’activité",
+      "adjustments_includedNonTaxableProfits_hint": "Par exemple des intérêts bancaires ou des loyers saisis comme revenus d’activité.",
+      "adjustments_transitionProfitAmount": "Bénéfice de transition pour cette année",
+      "adjustments_transitionProfitAmount_hint": "Seulement si votre déclaration 2023-24 comportait un bénéfice supplémentaire étalé sur 5 ans, parce que votre exercice comptable ne coïncidait pas avec l’année fiscale.",
+      "nonFinancials_class4NicsExemptionReason": "Raison pour laquelle vous ne payez pas la National Insurance de classe 4",
+      "nonFinancials_class4NicsExemptionReason_hint": "Laissez vide si aucune ne s’applique.",
+      "nonFinancials_class4NicsExemptionReason_opt_over-state-pension-age": "J’avais dépassé l’âge de la pension d’État au début de l’année fiscale",
+      "nonFinancials_class4NicsExemptionReason_opt_under-16": "J’avais moins de 16 ans au début de l’année fiscale",
+      "nonFinancials_class4NicsExemptionReason_opt_non-resident": "Je n’étais pas résident fiscal au Royaume-Uni"
+    },
     "uk-property": {
       "allowances_propertyIncomeAllowance": "Abattement immobilier",
-      "allowances_propertyIncomeAllowance_hint": "Jusqu’à £1,000, au lieu de déduire vos frais réels.",
+      "allowances_propertyIncomeAllowance_hint": "Jusqu’à £1,000. À demander à la place de vos frais, des abattements ci-dessous et de l’usage privé.",
       "allowances_costOfReplacingDomesticItems": "Remplacement de meubles, d’appareils ou d’ustensiles de cuisine",
       "allowances_costOfReplacingDomesticItems_hint": "Remplacements à l’identique dans une location meublée.",
       "allowances_annualInvestmentAllowance": "Équipement acheté pour la location",
@@ -1306,7 +1346,7 @@
     },
     "foreign-property": {
       "allowances_propertyIncomeAllowance": "Abattement immobilier",
-      "allowances_propertyIncomeAllowance_hint": "Jusqu’à £1,000, au lieu de déduire vos frais réels.",
+      "allowances_propertyIncomeAllowance_hint": "Jusqu’à £1,000. À demander à la place de vos frais, des abattements ci-dessous et de l’usage privé.",
       "allowances_costOfReplacingDomesticItems": "Remplacement de meubles, d’appareils ou d’ustensiles de cuisine",
       "allowances_costOfReplacingDomesticItems_hint": "Remplacements à l’identique dans une location meublée.",
       "allowances_annualInvestmentAllowance": "Équipement acheté pour la location",
@@ -1465,39 +1505,6 @@
       "class2Nics_class2VoluntaryContributions": "Je veux payer volontairement la National Insurance de classe 2 pour cette année"
     }
   },
-  "adjustmentsPage": {
-    "back": "← Retour",
-    "title": "Ajustements annuels",
-    "intro": "Année fiscale {year} — ajoutez les ajustements de fin d’année, les autres revenus et les allègements avant votre déclaration finale. Laissez vides les champs sans objet.",
-    "business": "Ajustements d’activité",
-    "overlap": "Overlap relief utilisé",
-    "overlapHint": "Allègement reporté d’avant MTD — saisissez le montant utilisé cette année.",
-    "accounting": "Ajustement comptable",
-    "accountingHint": "Ajustement pour changement de base comptable (ex. trésorerie vers engagement).",
-    "balancing": "Charge d’équilibrage",
-    "balancingHint": "Si vous avez vendu des actifs professionnels pour plus que leur valeur fiscale.",
-    "ownUse": "Biens/services à usage personnel",
-    "ownUseHint": "Valeur des biens professionnels utilisés à titre personnel.",
-    "otherIncome": "Autres revenus",
-    "savings": "Intérêts d’épargne au Royaume-Uni",
-    "savingsHint": "Total des intérêts bruts des comptes bancaires ou de building society avant impôt.",
-    "foreignDiv": "Dividendes étrangers",
-    "foreignDivHint": "Dividendes d’actions ou d’ETF étrangers. Les dividendes britanniques sont déclarés automatiquement par HMRC et n’ont pas à être ajoutés ici.",
-    "countryPh": "Pays (USA, FRA…)",
-    "grossPh": "Brut",
-    "foreignTaxPh": "Impôt étranger",
-    "stock": "Dividendes en actions",
-    "stockHint": "Une société britannique vous a remis des actions au lieu d’un dividende en espèces (valeur brute).",
-    "reliefs": "Allègements et abattements",
-    "giftAid": "Dons Gift Aid",
-    "giftAidHint": "Total des dons Gift Aid effectués pendant l’année fiscale.",
-    "pa": "Abattement personnel",
-    "paHint": "L’abattement personnel standard (£12,570) est appliqué automatiquement par HMRC — aucune action requise.",
-    "submitting": "Envoi à HMRC…",
-    "submit": "Envoyer les ajustements →",
-    "skipNote": "Vous pouvez passer cette étape si vous n’avez ni ajustement ni revenu supplémentaire à déclarer.",
-    "skip": "Passer →"
-  },
   "vatPage": {
     "loadFailed": "Impossible de charger les obligations de TVA",
     "submitFailed": "Échec de l’envoi",
@@ -1528,7 +1535,18 @@
     "box8": "Valeur totale des livraisons vers des États membres de l’UE (HT)",
     "box9": "Valeur totale des acquisitions auprès d’États membres de l’UE (HT)",
     "submitting": "Envoi à HMRC…",
-    "submit": "Soumettre la déclaration de TVA à HMRC"
+    "submit": "Soumettre la déclaration de TVA à HMRC",
+    "errNoVrnTitle": "Ajoutez d’abord votre numéro de TVA",
+    "errNoVrnBody": "HMRC en a besoin pour trouver vos déclarations de TVA.",
+    "errNoVrnCta": "Ajouter votre numéro de TVA →",
+    "errNotConnectedBody": "Connectez-vous une fois à HMRC pour que nous puissions trouver vos déclarations de TVA.",
+    "errConnect": "Se connecter à HMRC →",
+    "errNotAuthorisedTitle": "HMRC ne nous laisse pas voir ce numéro de TVA",
+    "errNotAuthorisedBody": "Les raisons habituelles : vous vous êtes connecté à HMRC avec un compte personnel au lieu du compte professionnel qui porte l’immatriculation TVA, le numéro de TVA de votre profil est erroné, ou l’entreprise n’est pas encore inscrite à Making Tax Digital pour la TVA.",
+    "errNotAuthorisedClient": "HMRC indique que vous n’êtes pas autorisé pour la TVA de ce client. Vérifiez l’autorisation sur la page du client.",
+    "errClientPage": "Ouvrir la page du client →",
+    "errCheckVrn": "Vérifier votre numéro de TVA →",
+    "errOtherAccount": "Se connecter à HMRC avec un autre compte →"
   },
   "reconcileChat": {
     "greeting": "Bonjour ! Je peux vous aider à classer vos opérations. Essayez « marque tous les paiements Stripe comme recettes professionnelles » ou « tout ce qui vient d’Amazon est une dépense professionnelle ».",

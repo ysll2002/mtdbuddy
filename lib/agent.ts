@@ -39,7 +39,7 @@ export const AGENT_SCOPES = [
 ];
 
 export const ARN_PATTERN = /^[A-Z]ARN\d{7}$/;
-export const NINO_PATTERN = /^[ABCEGHJKLMNOPRSTWXYZ][ABCEGHJKLMNPRSTWXYZ]\d{6}[A-D]$/;
+export { NINO_RE as NINO_PATTERN } from '@/lib/nino';
 export const POSTCODE_PATTERN = /^[A-Z]{1,2}[0-9][0-9A-Z]?\s?[0-9][A-Z]{2}$|^BFPO\s?[0-9]{1,5}$/;
 export const VRN_PATTERN = /^\d{9}$/;
 

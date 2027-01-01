@@ -2,6 +2,7 @@ import { LOSSES_FROM_TAX_YEAR } from '@/lib/hmrc-eoy/catalog';
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
+import { jsonObject } from '@/lib/json-body';
 import { soleSelfEmployment, MultipleBusinessesError } from '@/lib/hmrc-business';
 import { eoyContext, EoyError, yearEndApproved } from '@/lib/hmrc-eoy/access';
 import {
@@ -102,7 +103,7 @@ export async function POST(req: NextRequest) {
   }
   const profileId = ctx.profileId;
 
-  const body = (await req.json().catch(() => ({}))) as Body;
+  const body = await jsonObject<Body>(req);
   const mode = body.mode === 'amend' ? 'amend' : 'finalise';
   // Never honoured against the live API.
   const ignoreErrors = !IS_HMRC_PRODUCTION && body.sandboxIgnoreErrors === true;

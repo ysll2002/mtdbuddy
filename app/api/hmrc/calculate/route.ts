@@ -2,13 +2,18 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
 import { getValidToken, triggerCalculation, getCalculation } from '@/lib/hmrc';
+import { jsonObject } from '@/lib/json-body';
+
+const TAX_YEAR_RE = /^\d{4}-\d{2}$/;
+const badYear = () => NextResponse.json({ error: 'Tax year must look like 2025-26.' }, { status: 400 });
 
 export async function POST(req: NextRequest) {
   const session = await auth();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   const profileId = session.user.profileId;
-  const { taxYear } = await req.json();
+  const { taxYear } = await jsonObject<{ taxYear: unknown }>(req);
+  if (typeof taxYear !== 'string' || !TAX_YEAR_RE.test(taxYear)) return badYear();
 
   const { data: hmrc } = await supabase
     .from('hmrc_connections')
@@ -35,8 +40,10 @@ export async function GET(req: NextRequest) {
 
   const profileId = session.user.profileId;
   const { searchParams } = new URL(req.url);
-  const taxYear       = searchParams.get('taxYear')!;
-  const calculationId = searchParams.get('calculationId')!;
+  const taxYear       = searchParams.get('taxYear') ?? '';
+  const calculationId = searchParams.get('calculationId') ?? '';
+  if (!TAX_YEAR_RE.test(taxYear)) return badYear();
+  if (!/^[0-9a-f-]{8,36}$/i.test(calculationId)) return NextResponse.json({ error: 'Invalid calculation ID.' }, { status: 400 });
 
   const { data: hmrc } = await supabase
     .from('hmrc_connections')

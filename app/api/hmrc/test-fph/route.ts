@@ -3,12 +3,15 @@ import { currentSession } from '@/lib/mobile-session';
 import { getValidToken, fraudHeaders } from '@/lib/hmrc';
 
 // Sandbox on purpose: the Test Fraud Prevention Headers API is sandbox-only.
-import { HMRC_SANDBOX_BASE as SANDBOX } from '@/lib/hmrc-env';
+import { HMRC_SANDBOX_BASE as SANDBOX, IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 
 // Diagnostic endpoint — hits HMRC's own fraud-prevention-headers validator
 // with the exact headers our regular API paths would send, so we can see
 // what HMRC's rule engine returns without touching a real MTD endpoint.
 export async function GET() {
+  // Sandbox tool: on the live site it would send a real customer's HMRC token to
+  // HMRC's test service.
+  if (IS_HMRC_PRODUCTION) return NextResponse.json({ error: 'not_found' }, { status: 404 });
   // currentSession(): the app runs this too (/api/mobile/v1/hmrc/test-fph),
   // to check the mobile header set against HMRC's validator.
   const session = await currentSession();

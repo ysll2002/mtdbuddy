@@ -1,3 +1,4 @@
+import { SITE_CARD } from '@/lib/og-card';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   title: pageTitle('MTD Software for Bookkeepers: Prices by Client'),
   description: `Send Making Tax Digital quarterly updates for your bookkeeping clients. First ${FIRM_FREE_CLIENTS} clients free, then £${FIRM_PRICE_PER_CLIENT} per client per month plus VAT. HMRC recognised.`,
   alternates: { canonical: CANONICAL },
-  openGraph: { type: 'website', url: CANONICAL, title: 'MTD software for bookkeepers', description: `First ${FIRM_FREE_CLIENTS} clients free, then £${FIRM_PRICE_PER_CLIENT} per client per month plus VAT.` },
+  openGraph: { images: SITE_CARD, type: 'website', url: CANONICAL, title: 'MTD software for bookkeepers', description: `First ${FIRM_FREE_CLIENTS} clients free, then £${FIRM_PRICE_PER_CLIENT} per client per month plus VAT.` },
 };
 
 const sizes = [5, 10, 20, 50];
