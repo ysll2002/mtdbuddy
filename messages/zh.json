@@ -1862,5 +1862,20 @@
       "other-property": "土地或其他房产",
       "other-assets": "其他东西"
     }
+  },
+  "heardFrom": {
+    "question": "你是从哪里知道 MTD Buddy 的？",
+    "skip": "跳过",
+    "thanks": "谢谢，这对我们很有帮助。",
+    "options": {
+      "google": "Google 或其他搜索引擎",
+      "ai": "ChatGPT、Claude 或其他 AI",
+      "friend": "朋友或家人",
+      "accountant": "会计或记账员",
+      "govuk": "GOV.UK",
+      "xiaohongshu": "小红书",
+      "social": "其他社交媒体",
+      "other": "其他地方"
+    }
   }
 }

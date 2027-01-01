@@ -81,7 +81,7 @@ export default function Privacy() {
             <Legal basis="Legal obligation" detail="Required under HMRC's Fraud Prevention Headers specification (TxM standard)." />
 
             <H3>2.7 Usage Data</H3>
-            <P>Pages visited, features used, and error logs. Used solely to improve the product and diagnose issues.</P>
+            <P>Pages visited, features used, error logs, and how you heard about us if you choose to tell us. Used solely to improve the product and diagnose issues.</P>
             <Legal basis="Legitimate interests" detail="We have a legitimate interest in maintaining and improving our service. This data is aggregated and not used to profile individuals." />
 
             <H3>2.8 Tools Used Through an AI Assistant</H3>
