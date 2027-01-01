@@ -9,7 +9,7 @@
 - **HMRC 每秒只收 3 个请求（整个软件合计），超了回 429。**现在分两层：① 每台服务器排队，1.2 秒内最多发 3 个，要等超过 10 秒就不发，直接提示；② 还是撞到 429，就等 1–2 秒把同一个请求再发一次，最多再发 3 次（一共 4 次）。只重发 429，其他错误和超时都不重发。个人和事务所续 HMRC 登录也走这里。
 - **都不行时**，网页和 App 显示一句话（7 种语言）：「HMRC 现在很忙，这次没有成功。你的数字没有丢，等一分钟再试一次。」自雇季度页会自动移到这句话；VAT 页失败后表单和数字还在（以前会消失）。App 的改动要等下一个版本，审核中的 1.2.0 没有；production 里 App 调 HMRC 本来就关着。
 - **看日志**：`hmrc_api_log` 里，429 后几秒同一个人同一个接口有 2xx，就是自动重试成功；后面没有 2xx，或者 `error_code='QUEUE_FULL'`，就是用户看到了那句话（RUNBOOK 3.3 和 `hmrc/2027-01-window/monitoring.sql` 已写）。Production 到 20:07 UTC 是 0 次 429，线上还没真正触发过。
-- **没包括**：事务所「加客户 / 查授权」（`lib/agent.ts` 的 `agentApi`）不排队也不重试。排队只管一台服务器，HMRC 的额度是所有服务器共用的；429 变多时，要请 HMRC 提高额度，并把 `lib/hmrc.ts` 的 `LIMIT` 一起改大。
+- **没包括**：事务所「加客户 / 查授权」（`lib/agent.ts` 的 `agentApi`），还有第一次连接 HMRC 时换令牌那一步（stg-056），都不排队也不重试。排队只管一台服务器，HMRC 的额度是所有服务器共用的；429 变多时，要请 HMRC 提高额度，并把 `lib/hmrc.ts` 的 `LIMIT` 一起改大。
 - **测试时发现、还没修（stg-055）**：网页的自雇季度页，填完支出后第一次点「核对并提交」可能没反应，再点一次才行；手机和电脑都有。建议 1-06 前修。
 - **staging 里的测试痕迹，不是故障**：13 个 `sitetest-throttle-*` 账号；`hmrc_api_log` 在 01-01 19:11–19:57 UTC 有 613 条 429 和 71 条 `QUEUE_FULL`，几乎都是用假 HMRC 测出来的。
 
@@ -19,10 +19,12 @@
 - **老账号没有被要求补验证**：56 个密码账号 `email_verified_at` 是空的，照常登录。owner 当天定：**先不要**让 TA 们补验证（D-8）。
 - **stg-052 的漏洞已补**：老账号第一次用 Google 登录时，旧密码删掉、之前的登录全部失效；用过重置密码链接，之前的登录也失效。
 - **发信额度（新的瓶颈）**：Resend 是**免费版**，每天 100 封（UTC 0 点重置）、每月 3,000 封。超了不排队：当天用邮箱注册会停，Google 注册不受影响。每个邮箱注册用 2 封（验证码 + 欢迎信）。用量看 `signup_code_sent` 的 `emails_used_today`，01-01 18:46 是 3 封。规则见 RUNBOOK 第 6 节，升级见 BUDGET 的 S-2。
-- **统计时排除**：01-01 18:46 UTC 的 1 次 `signup_code_sent` 和 1 次 `register_failed`（wrong_code）是我们用 hello@ 测的；`pending_signups` 里那一行会自动删。
+- **统计时排除（01-01，UTC）**：① 18:46 的 1 次 `signup_code_sent` 和 1 次 `register_failed`（wrong_code）是我们用 hello@ 测的；② 19:02–19:06 的 2 次 `signup_code_sent` 和 1 个新账号（`a220c31d`）是 owner 自己测的；③ 19:16–19:18 的 18 次 `register_failed`（email_exists）是 Google 自动检查 App 时打的，不是用户。`pending_signups` 里剩的 2 行会自动删。
+- **验证码注册在线上走通了一次**（owner 自己）：19:05:56 发码 → 19:06:06 建好账号 → 19:06:07 欢迎信。
 - **App 1.2.0（versionCode 3）**01-01 19:11 UTC 已提交 Google 审核（封闭测试，owner 拖文件、agent 提交）。一般 7 天内有结果。**通过时 Google 不发邮件**（12-16 那次就没有），要打开 Play Console 的 Publishing overview 看；通过后自动给测试名单上的 1 个人，不对外公开。旧版 App 注册时会看到一句提示，让 TA 去网站输验证码。
+- ⚠️ **Google 审核员现在登不进 App**：Play「Sign in details」里填的是 owner 的事务所测试号（`f61eca1b`），App 只让个人号登录。19:15–19:20 UTC 自动检查试了 24 次登录、18 次注册，一次都没进去。12-16 那次审核通过了，所以不一定会被拒，但 Google 写明「登不进去可能拒」。要换成个人号 → OWNER_TODO O-34。
 - M-2（Ben Accounting）、M-3（HJI）、M-4（Tutors' Association）、M-5（Accountancy Age）owner 01-01 10:58 UTC 都已发（Sent 已核对，到 18:50 UTC 没有回信），加进每天查回信的名单。
-- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个，有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报；④ 看有没有真实用户用 Google 登录成功（`register_completed` 的 `method=google`，或没有密码的账号在上线后打开过 dashboard），上线前只用替身测过；⑤ 用内置浏览器打开 https://play.google.com/console/u/0/developers/7666539976805503700/app/4973365369652044348/publishing 看 1.2.0 审核过了没有，被拒就当天改。
+- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个（先减掉上面「统计时排除」那几次），有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报；④ 看有没有真实用户用 Google 登录成功（`register_completed` 的 `method=google`，或没有密码的账号在上线后打开过 dashboard），上线前只用替身测过；⑤ 用内置浏览器打开 https://play.google.com/console/u/0/developers/7666539976805503700/app/4973365369652044348/publishing 看 1.2.0 审核过了没有，被拒就当天改；O-34 的登录账号换了没有。
 
 ## 最新（2027-01-01 晚，owner 对话：全站测试）
 - **Production = main `07c6f0d`**（PR #309 → #310：旧文章里过时的税务说法；#311 同步）。上一版 `d9aa124`（PR #306 → #307：全站测试查出的问题；#308 同步）。再上一版 `be1b4c3`（PR #303 → #304：「从哪里知道我们的」；#305 同步）。三次都没有迁移和 env 改动。冒烟通过，207 个公开页面 0 问题，MCP 21 项全过，0 运行时错误。
