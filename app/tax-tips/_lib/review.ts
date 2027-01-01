@@ -13,11 +13,21 @@
 // empty archive. Losing the gate for a few minutes is recoverable; silently
 // unpublishing 140 indexed pages is not.
 
+import { correctedArticle } from '@/lib/article-fixes';
+
 /** Postgres `undefined_column`, and the two shapes PostgREST reports it as
  *  when the schema cache or the query parser rejects the filter first. */
 const MISSING_COLUMN = new Set(['42703', 'PGRST204', 'PGRST100']);
 
-type SupabaseResult = { error: { code?: string | null } | null };
+type SupabaseResult = { error: { code?: string | null } | null; data?: unknown };
+
+/** Every public page, feed and card reads articles through this file, so the
+ *  corrections are made here and none of them can show the old text. */
+function withCorrections<R extends SupabaseResult>(result: R): R {
+  const { data } = result;
+  if (!data || typeof data !== 'object') return result;
+  return { ...result, data: Array.isArray(data) ? data.map(correctedArticle) : correctedArticle(data) };
+}
 
 /** Cached across requests within a warm lambda: `null` until we have tried
  *  once, then `true`/`false`. Only ever set from an observed query result, so
@@ -40,7 +50,7 @@ let gateAvailable: boolean | null = null;
 export async function selectPublished<R extends SupabaseResult>(
   run: (gated: boolean) => PromiseLike<R>,
 ): Promise<R> {
-  if (gateAvailable === false) return run(false);
+  if (gateAvailable === false) return withCorrections(await run(false));
 
   const result = await run(true);
 
@@ -51,11 +61,11 @@ export async function selectPublished<R extends SupabaseResult>(
         'supabase/migrations/20260906_editorial_and_scorecard.sql. ' +
         'Serving the archive unfiltered until it exists.',
     );
-    return run(false);
+    return withCorrections(await run(false));
   }
 
   if (!result.error) gateAvailable = true;
-  return result;
+  return withCorrections(result);
 }
 
 /** Test seam: forget what we learned about the column. */

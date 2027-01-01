@@ -7,6 +7,7 @@ import {
   publishedArticles,
   recordLlmsFetch,
 } from '@/lib/llms';
+import { articleNotes } from '@/lib/article-fixes';
 
 // /llms-full.txt — every published article's text, in one file.
 //
@@ -41,6 +42,7 @@ export async function GET(req: Request) {
   const body = articles
     .map(a => {
       const text = htmlToText(a.content ?? '');
+      const notes = articleNotes(a.content).map(n => `Correction: ${n.title} ${n.text}\n`).join('');
       return [
         '---',
         '',
@@ -50,6 +52,7 @@ export async function GET(req: Request) {
         `Published: ${a.published_at.slice(0, 10)}`,
         '',
         a.excerpt ? `${a.excerpt}\n` : '',
+        notes,
         text,
         '',
       ]

@@ -51,17 +51,23 @@ const FIGURES: [string, string][] = [
    '<li><strong>Quarterly updates and the tax return:</strong> The threshold is 4 points before a financial penalty applies.</li>'],
   ['Late final declarations are subject to the same penalty regime that applied to late Self Assessment returns: a £100 fixed penalty immediately after the 31 January deadline, with further daily and percentage-based penalties beyond three months.',
    'A late tax return earns a penalty point too, from your first year.'],
+  // A summary, so no note can stand next to it.
+  ['Yes, but the annual return is replaced by an End of Period Statement and a Final Declaration — not a traditional SA return.',
+   'Yes. You send four quarterly updates during the year, then one tax return by 31 January, all through your software.'],
 ];
 
-export function correctedArticle<T extends { content?: string | null; sources?: unknown }>(article: T): T {
-  const fixed = { ...article };
-  if (typeof fixed.content === 'string') {
-    fixed.content = [...WORDING, ...FIGURES].reduce((text, [from, to]) => text.replaceAll(from, to), fixed.content);
+const corrected = (text: string) => [...WORDING, ...FIGURES].reduce((t, [from, to]) => t.replaceAll(from, to), text);
+
+/** Takes a whole row or only some of its columns. */
+export function correctedArticle<T extends object>(article: T): T {
+  const row = { ...article } as Record<string, unknown>;
+  for (const field of ['excerpt', 'content']) {
+    if (typeof row[field] === 'string') row[field] = corrected(row[field]);
   }
-  if (Array.isArray(fixed.sources)) {
-    fixed.sources = fixed.sources.map(s => (s?.url && LINKS[s.url] ? { ...s, url: LINKS[s.url] } : s));
+  if (Array.isArray(row.sources)) {
+    row.sources = row.sources.map(s => (s?.url && LINKS[s.url] ? { ...s, url: LINKS[s.url] } : s));
   }
-  return fixed;
+  return row as T;
 }
 
 export type ArticleNote = { title: string; text: string; href: string; link: string };
