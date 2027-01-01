@@ -20,10 +20,11 @@ export type QuarterFilingTiming = {
 
 export async function findEarlyQuarterFiling(
   userId: string, clientId: string | null, periodEndDate: string, businessId: string | null,
+  incomeSource: 'self-employment' | 'uk-property' = 'self-employment',
 ): Promise<EarlyQuarterFiling | null> {
   let query = supabase.from('sa_filings')
     .select('id, period_start, early_submission_on, submitted_at, hmrc_response, record_ids')
-    .eq('user_id', userId).eq('income_source', 'self-employment').eq('filing_type', 'quarterly')
+    .eq('user_id', userId).eq('income_source', incomeSource).eq('filing_type', 'quarterly')
     .eq('period_end', periodEndDate)
     .not('early_submission_on', 'is', null);
   // A filing saved before filings named their business has none.

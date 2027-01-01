@@ -165,10 +165,17 @@ export async function GET() {
     // which leaves the list as it was.
     if (nino && propertyQuarterlyApproved()) {
       try {
-        const propObs = await getObligations(nino, token, 'uk-property');
+        const [propObs, { data: propEarly }] = await Promise.all([
+          getObligations(nino, token, 'uk-property'),
+          supabase.from('sa_filings').select('period_start, period_end, submitted_at')
+            .eq('user_id', profileId).is('client_id', null)
+            .eq('filing_type', 'quarterly').eq('income_source', 'uk-property')
+            .not('early_submission_on', 'is', null),
+        ]);
         for (const ob of propObs) {
           if (ob.periodKey === '#001') continue;
           const taxYear = taxYearFor(new Date(ob.periodEndDate));
+          const earlyFiling = (propEarly ?? []).find(f => f.period_end === ob.periodEndDate);
           tasks.push({
             id:            `property-quarterly-${ob.periodStartDate}-${ob.periodEndDate}`,
             type:          'quarterly_mtd',
@@ -176,9 +183,10 @@ export async function GET() {
             title:         `UK property update · ${fmtPeriod(ob.periodStartDate, ob.periodEndDate)}`,
             subtitle:      `MTD ITSA · UK property · Tax year ${taxYear}`,
             dueDate:       ob.dueDate,
-            status:        taskStatus(ob.dueDate, ob.status === 'Fulfilled'),
-            completedDate: ob.receivedDate,
-            actionHref:    `/dashboard/individual/property-quarter?start=${ob.periodStartDate}&end=${ob.periodEndDate}`,
+            status:        taskStatus(ob.dueDate, ob.status === 'Fulfilled' || !!earlyFiling),
+            completedDate: ob.receivedDate ?? earlyFiling?.submitted_at,
+            actionHref:    `/dashboard/individual/property-quarter?start=${earlyFiling?.period_start ?? ob.periodStartDate}&end=${ob.periodEndDate}`,
+            earlySubmitted: !!earlyFiling,
             periodStart:   ob.periodStartDate,
             periodEnd:     ob.periodEndDate,
             periodKey:     ob.periodKey,
