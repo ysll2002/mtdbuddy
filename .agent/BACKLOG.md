@@ -79,6 +79,9 @@ owner 2026-12-18 把 agent 改成**增长 agent**（RUNBOOK v3）：目标只有
 | stg-043 | 年终步骤支持多个自雇生意 | 待做，2027-04 前 | HIGH | 每个生意各自做年终调整，再一起出最终申报 | stg-042 | 现在遇到多个生意会停下并说明，不会报错数 |
 | stg-044 | 多个生意的小缺口 | 待做 | 低（邮件）/ HIGH（App） | 窗口邮件按生意判断；App 提交时带 businessId | stg-042 | 现在报了其中一个生意的人不会再收到窗口邮件；手机 App 遇到多个生意会被拒绝（App 的 HMRC 功能在 production 本来就关着） |
 | stg-048 | 公开 MCP server + /ai-assistants | **done 12-30**，已上 production（PR #273/#274） | LOW | 19 项检查三个环境都过 | — | 上架等 O-31；在 AI 里直接申报暂不做（HMRC 授权和用户税务数据风险大，两家目录规则也没写明） |
+| stg-049 | 房东在期末前也能录数字：房产季度页加「保存」按钮，概览页「先存数字」卡片也给房产（E-270101-10） | 排队（01-01 发现；登录后的页面，要 owner 在场预览） | MEDIUM | 本地 + staging 库：期末前存数字、读回、期末后能提交 | — | 参考自雇季度页的先存做法；`TasksTimeline.tsx` 的 toPrepare 去掉房产排除 |
+| stg-050 | 年终工作区：税年没结束时，先提醒「这是年度数据，不是季度更新」再写 HMRC；同时记下 HMRC 的错误码 | 排队（01-01 分析日报 P1；要 sandbox 测 + owner 在场预览） | HIGH（eoy 写入路径） | sandbox PUT 一次成功一次 400，日志里有错误码 | — | `hmrcRequest` 记日志时没传错误码，所以 12-31 那 4 次 400 查不到原因 |
+| stg-051 | 全站把「final declaration」改成「tax return」 | 排队（HMRC 12-31 简报：面向客户的产品不再用「final declaration」；约 30 个公开页面和组件、几种语言） | MEDIUM | grep 为 0（HMRC 接口名和代码除外） | — | MCP 工具说明在 OpenAI 审核期间不能动，等结果出来再改。登录后的页面要预览 |
 | stg-045 | 多个生意：HMRC 没给更新日期的生意，记录会被悄悄漏掉 | 排队（12-30 发现；要 owner 在场预览，动提交流程要 sandbox 测） | HIGH | 分记录和确认页写明「HMRC 没有要求这个生意提交，这里的记录不会发送」；确认页列出会被漏掉的记录 | stg-042 | 第一位申报用户的 2 条费用分到了没有更新日期的生意，合计为 0，这次数字没错 |
 | stg-047 | 年终支持资本利得（Individuals Capital Gains Income 3.0） | **代码 done 12-30**，已上 production（PR #270/#271，`8ddff6b`），被权限开关挡着；申请信 12-30 已发，等 HMRC 批准 | HIGH（HMRC 申报代码，sandbox 9/9 通过） | 批准后加 env、改公开页面、通知用户 | HMRC | 普通表单只问主要住所减免；BADR、EIS 等走详细表单 |
 | stg-046 | 提交成功后记一个统计事件，并在成功页写下一次更新的日期 | 排队（同上） | HIGH（submit-quarter） | sandbox 提交一次 → 有事件，不含金额 | — | 12-30 的成功只能从 sa_filings 看到 |
