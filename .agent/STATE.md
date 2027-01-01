@@ -8,11 +8,11 @@
 - **Production = main `f3d25f8`**（PR #298 发布 #297；#299 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟、MCP 自检 21 项全过，0 运行时错误。上一版 `f209d9e`。
 - 目标：近 30 天真实注册 **20**，计划线 46 → 🔴 43%；收入 £0 → 🟡。近 7 天新访客 84（前 7 天 147）、注册 6、连 HMRC 5、申报成功 2。真实事务所 0。预算已花 £0。12-31 注册 3 人，是最多的一天。
 - **房东卡住（P1，没修完）**：12-31 第一位只有房产的用户转了约 45 分钟，没录数字，在年终工作区往 HMRC 写了 2026-27 年度数据（4 次 400、3 次 200）。房产季度页在期末前不能保存，所以要先加保存再加入口（stg-049），年终工作区要加提醒和错误码（stg-050）。都要 owner 在场预览。给 TA 的信是 M-1 草稿。
-- **「HMRC 已收下」确认邮件已对用户打开**（`FILED_RECEIPT_LIVE=true`）。每天查 `email_sends` 里 `filed-receipt:` 的行。
+- **「HMRC 已收下」确认邮件已对用户打开**（`FILED_RECEIPT_LIVE=true`），1-01 09:04 发出 2 封，0 失败。每天查 `email_sends` 里 `filed-receipt:` 的行。
 - **HMRC 12 月开发者简报（第 10 期）**：12 月底给没有会计的人寄信，2–3 月寄给所有 2027-04 加入的人；2027-04 加入的人 2027/28 季度更新迟交不扣分；面向客户不再用「final declaration」，改「tax return」（stg-051）；Supplementary Information API 1.0 计划 2027-03 上 production，属于 2026/27 报税表的最低功能要求；Losses V7 从 2026/27 起必须用；ITSA Status 接口 12-15 恢复 `CLIENT_NOT_MTD_ENROLLED`（我们没用这个错误码）。下一期 1-29。
 - 第一次有人从外联信进来：ICPA 那封，1 人看了 /for-accountants/demo，没回信。
 - 等点头：M-1（房东）、M-2（Ben Accounting）、M-3（HJI）、M-4（Tutors' Association）、M-5（Accountancy Age）、P-1（X，1-04 前）、P-2（X）、A-1、S-1（£140）。等决定：D-7（条款第 8 节）。
-- 1-02 要做：① 看确认邮件发了没有、有没有失败；② 发信前先查 Sent；③ 1-04 复盘 E-261222-04、E-261221-04；④ 1-05 的 cron 发 window-open 样信，1-06 发给用户；⑤ 1-06 看首页 home_window_open 出现没有。
+- 1-02 要做：① 看确认邮件有没有带来退订或 friend 访问；② 发信前先查 Sent；③ 1-04 复盘 E-261222-04、E-261221-04；④ 1-05 的 cron 发 window-open 样信，1-06 发给用户；⑤ 1-06 看首页 home_window_open 出现没有。
 
 ## 最新（2026-12-31，增长 agent）
 - **Production = main `f209d9e`**（PR #295 发布 #294：用户评价；#296 同步）。冒烟通过。上一版 `08551bd`（#292：Claude 目录链接）。再上一版 `d143cb3`（PR #289 发布 #288；#290 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟 13 项和 MCP 自检 21 项全过，上线后几分钟内 0 个运行时错误。
