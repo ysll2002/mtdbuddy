@@ -5,7 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { type VatObligation } from '@/lib/hmrc';
-import { hmrcFetch } from '@/lib/hmrc-client';
+import { hmrcFetch, showOnScreen } from '@/lib/hmrc-client';
 import { intlLocale, pounds } from '@/lib/intl';
 import ShareAfterFiling from '@/components/ShareAfterFiling';
 
@@ -170,7 +170,7 @@ function VatReturn() {
 
       {loading && <p style={{ color: '#6B6256' }}>{t('loading')}</p>}
       {error && (
-        <div role="alert" className="p-4 rounded-xl mb-6" style={{ backgroundColor: '#F5E4D8', color: '#7A3A12', fontSize: '0.9rem', lineHeight: 1.6 }}>
+        <div ref={showOnScreen} role="alert" className="p-4 rounded-xl mb-6" style={{ backgroundColor: '#F5E4D8', color: '#7A3A12', fontSize: '0.9rem', lineHeight: 1.6 }}>
           {problem ? (
             <>
               <p className="font-semibold mb-1">{problem.title}</p>
@@ -181,7 +181,8 @@ function VatReturn() {
         </div>
       )}
 
-      {!loading && !error && (
+      {/* A return that did not go through keeps its figures, so it can be sent again. */}
+      {!loading && (!error || selected) && (
         <>
           {/* Obligation selector */}
           <div className="mb-6">
