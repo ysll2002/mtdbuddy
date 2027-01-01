@@ -5,7 +5,7 @@ import StartFreeCard from '@/components/StartFreeCard';
 import UserQuote from '@/components/UserQuote';
 import TrackedCta from '@/components/TrackedCta';
 import { TOOLS } from '@/lib/tools';
-import { isEarlySubmissionWindow } from '@/lib/period';
+import { isEarlySubmissionWindow, periodHasEnded } from '@/lib/period';
 import { OFFER_JSONLD } from '@/lib/pricing';
 import { Landmark, Sparkles, Send, CheckCircle2, Clock, ShieldCheck, Calendar, FileText, BarChart2, Receipt, Building2, User, Users, AlertTriangle, Wallet, ArrowRight } from 'lucide-react';
 import { auth } from '@/auth';
@@ -77,6 +77,9 @@ export default async function Home() {
   // "0 days" — see lib/mtd-dates.ts.
   const nextDeadline = nextQuarterDeadline();
   const earlyOpen = !!nextDeadline && isEarlySubmissionWindow(nextDeadline.periodEnd.toISOString().slice(0, 10));
+  // From the day after the period ends until its deadline (E-270101-09). The
+  // early line above goes away on 6 January, just as everyone can send.
+  const windowOpen = !!nextDeadline && periodHasEnded(nextDeadline.periodEnd.toISOString().slice(0, 10));
   const daysToNext = nextDeadline ? daysUntil(nextDeadline.deadline) : 0;
 
   const faqPairs = [
@@ -163,6 +166,13 @@ export default async function Home() {
                   <p className="text-sm mb-5" style={{ marginTop: '-0.5rem' }}>
                     <TrackedCta href="/send-mtd-update-early" placement="home_send_early" style={{ color: '#A04E1C', fontWeight: 600 }}>
                       {t('hero.sendEarly')}
+                    </TrackedCta>
+                  </p>
+                )}
+                {windowOpen && nextDeadline && (
+                  <p className="text-sm mb-5" style={{ marginTop: '-0.5rem' }}>
+                    <TrackedCta href="/first-mtd-quarterly-update" placement="home_window_open" style={{ color: '#A04E1C', fontWeight: 600 }}>
+                      {t('hero.windowOpen', { date: nextDeadline.deadlineLabel })}
                     </TrackedCta>
                   </p>
                 )}
