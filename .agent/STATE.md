@@ -4,13 +4,24 @@
 
 **最后更新：2027-01-01（增长 agent）。agent 自 2026-12-07 起任项目负责人：作战计划见 BACKLOG 顶部，owner 待办见 OWNER_TODO.md**
 
+## 最新（2027-01-01 深夜，owner 对话：注册要验证邮箱）
+- **Production = main `8008482`**（PR #312 → #313，18:46 UTC 上线；#314 同步回 staging）。上一版 `07c6f0d`。**有迁移**：production 约 18:37 UTC 已加 `20270101_confirm_email`（新表 `pending_signups`、新列 `profiles.email_verified_at`，只加不改）。要回滚只撤代码，库不用动。冒烟通过，0 运行时错误；上线前当天在 HMRC sandbox 走通（新账号 → 验证码 → 连接 → 自雇 204、房产 204，网页和 App 各一遍；老账号 204）。
+- **用邮箱注册，要先输我们发的 6 位验证码，才会有账号**（owner：「所有的用户注册的时候都需要验证邮箱，否则的话无法进入系统」）。个人、事务所、App 都一样。Google 注册不用验证码，算已验证。验证码 60 分钟有效，错 5 次作废，60 秒后能重发；没完成的注册 7 天后自动删。
+- **老账号没有被要求补验证**：56 个密码账号 `email_verified_at` 是空的，照常登录。要不要也验证，等 owner 决定（D-8）。
+- **stg-052 的漏洞已补**：老账号第一次用 Google 登录时，旧密码删掉、之前的登录全部失效；用过重置密码链接，之前的登录也失效。
+- **发信额度（新的瓶颈）**：Resend 是**免费版**，每天 100 封（UTC 0 点重置）、每月 3,000 封。超了不排队：当天用邮箱注册会停，Google 注册不受影响。每个邮箱注册用 2 封（验证码 + 欢迎信）。用量看 `signup_code_sent` 的 `emails_used_today`，01-01 18:46 是 3 封。规则见 RUNBOOK 第 6 节，升级见 BUDGET 的 S-2。
+- **统计时排除**：01-01 18:46 UTC 的 1 次 `signup_code_sent` 和 1 次 `register_failed`（wrong_code）是我们用 hello@ 测的；`pending_signups` 里那一行会自动删。
+- **App 1.2.0（versionCode 3）**已做好，代替还没上传的 1.1.0，等 owner 上传（A-15）。旧版 App 注册时会看到一句提示，让 TA 去网站输验证码。
+- M-2（Ben Accounting）、M-3（HJI）、M-4（Tutors' Association）、M-5（Accountancy Age）owner 01-01 10:58 UTC 都已发（Sent 已核对，到 18:50 UTC 没有回信），加进每天查回信的名单。
+- **1-02 要做**：① 看早上的 cron 里 `old-signups` 这一步有没有成功；② 看 `signup_code_sent` 比 `register_completed` 多几个，有没有人卡在验证码；③ 查 GA 里 176 次「直接访问」是什么，写进日报。
+
 ## 最新（2027-01-01 晚，owner 对话：全站测试）
 - **Production = main `07c6f0d`**（PR #309 → #310：旧文章里过时的税务说法；#311 同步）。上一版 `d9aa124`（PR #306 → #307：全站测试查出的问题；#308 同步）。再上一版 `be1b4c3`（PR #303 → #304：「从哪里知道我们的」；#305 同步）。三次都没有迁移和 env 改动。冒烟通过，207 个公开页面 0 问题，MCP 21 项全过，0 运行时错误。
 - **全站测试结果**：公开页、注册登录、记录、季度申报（sandbox）、年终（sandbox）、事务所、7 种语言都测过。查出 20 多个问题，都已修好、复测、上线，清单在 JOURNAL。已知受影响的真实用户只有 12-31 那位房东（年终保存被拒 4 次，后来存成功）。
 - **这次测不了**：新用户第一次登录 HMRC、Google 登录、事务所邀请客户和 HMRC 代理登录、VAT（没有 VAT 授权）。
 - **自雇年终免税额 / 补贴现在有普通表单**（stg-028 完成；HMRC 12-09 批过，开关早已打开），旧「年度调整」页已删，打开会跳到年终页。
 - **「从哪里知道我们的」**：注册后问一次，可以跳过。答案看 `/api/admin/daily-metrics` 的 `attribution.heard_from_all_time`。隐私政策 2.7 加了半句。
-- **待决定**：stg-052，注册不验证邮箱的安全漏洞。
+- stg-052（注册不验证邮箱）当晚已由 owner 决定并上线，见上一节。
 
 ## 最新（2027-01-01，增长 agent）
 - 当时的 Production = main `5e71d6d`（PR #301 发布 #300：房产先存数字 + 提前提交；#302 同步；无迁移 / env 改动）。上一版 `f3d25f8`（PR #298 发布 #297；#299 同步回 staging；无迁移 / env / HMRC 申报代码改动）。冒烟、MCP 自检 21 项全过，0 运行时错误。上一版 `f209d9e`。
@@ -19,7 +30,7 @@
 - **「HMRC 已收下」确认邮件已对用户打开**（`FILED_RECEIPT_LIVE=true`），1-01 09:04 发出 2 封，0 失败。每天查 `email_sends` 里 `filed-receipt:` 的行。
 - **HMRC 12 月开发者简报（第 10 期）**：12 月底给没有会计的人寄信，2–3 月寄给所有 2027-04 加入的人；2027-04 加入的人 2027/28 季度更新迟交不扣分；面向客户不再用「final declaration」，改「tax return」（stg-051）；Supplementary Information API 1.0 计划 2027-03 上 production，属于 2026/27 报税表的最低功能要求；Losses V7 从 2026/27 起必须用；ITSA Status 接口 12-15 恢复 `CLIENT_NOT_MTD_ENROLLED`（我们没用这个错误码）。下一期 1-29。
 - 第一次有人从外联信进来：ICPA 那封，1 人看了 /for-accountants/demo，没回信。
-- 等点头：M-2（Ben Accounting）、M-3（HJI）、M-4（Tutors' Association）、M-5（Accountancy Age）、P-1（X，1-04 前）、P-2（X）、A-1、S-1（£140）。等决定：D-7（条款第 8 节）。
+- 等点头：P-1（X，1-04 前）、P-2（X）、A-1、S-1（£140）。M-2 到 M-5 当天 10:58 UTC 已发。等决定：D-7（条款第 8 节）。
 - 1-02 要做：① 看确认邮件有没有带来退订或 friend 访问；② 发信前先查 Sent；③ 1-04 复盘 E-261222-04、E-261221-04；④ 1-05 的 cron 发 window-open 样信，1-06 发给用户；⑤ 1-06 看首页 home_window_open 出现没有。
 
 ## 最新（2026-12-31，增长 agent）

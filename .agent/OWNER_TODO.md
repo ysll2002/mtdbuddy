@@ -45,13 +45,14 @@
 | A-12 | ~~Play 商店信息~~ ✅ 12-15 填好并存草稿：简短说明、完整说明、512 图标、1024×500 宣传图、3 张手机截图（文件在 `~/Documents/EasyTax/builds/android/play-listing/`）。**剩下可选**：默认语言是 English (US)，想改 English (UK) 去 Store settings；提交前确认说明里「UK property」那句还成立（房产要等 HMRC 批 ULJ714） | — | done |
 | A-13 | Play「App content」：12-15 **10/10 全部完成**（Actioned 页显示 10 项）。隐私政策、广告 No、广告 ID No、政府 No、健康 No、金融功能「无」、内容分级 PEGI 3 / Everyone（联系邮箱 hello@）、登录信息（owner 填了演示账号）、目标受众 16-17 + 18+（owner 填的）、数据安全（已正式提交：姓名[可选]、邮箱、NI 号、财务数字、设备 ID；后三项声明与 HMRC 共享）。以后 app 收集的数据有变化要回来改数据安全 | — | done |
 | A-14 | Play 内部测试：12-15 已上传 `mtdbuddy-1.0.0-1.aab`（versionCode 1 / 1.0.0，API 24+，target 36，上传密钥 Finance Panda Limited 签名），release「1.0.0 (1) – first internal test」+ en-US 说明，**存为草稿未发布**。唯一警告：没设测试者。**你要做**：① 告诉我测试者邮箱（Google 账号，最多 100 个），我建名单；② 在 Releases Review 页点「Save and publish」（内部测试不用 Google 审核，几分钟可用）。这个 AAB 的上传密钥现在已绑定，**务必备份 `~/.mtdbuddy-keys/`** | 5 分钟 | 等 owner |
-| A-15 | ✅ **Google 审核 12-16 已通过**（12-29 在 Play Console 看到：Alpha「1.0.0 (1) – closed test」12-16 19:52 起对测试者开放，没有待审改动）。封闭测试名单「MTD Buddy team」1 人。**剩下**：① 上传第 2 版 `builds/android/mtdbuddy-1.1.0-2.aab` 到 Closed testing → Create new release（内置浏览器传不了文件，要你拖进去）；② 测试者用 https://play.google.com/apps/testing/com.mtdbuddy.app 加入后安装；③ SDST 回复 → 开 `MOBILE_HMRC_ENABLED`（A-9）→ 再推到 production | 10 分钟 | 等 owner |
+| A-15 | ✅ **Google 审核 12-16 已通过**（12-29 在 Play Console 看到：Alpha「1.0.0 (1) – closed test」12-16 19:52 起对测试者开放，没有待审改动）。封闭测试名单「MTD Buddy team」1 人。**剩下**：① 上传新版 `builds/android/mtdbuddy-1.2.0-3.aab`（01-01 做好，代替 1.1.0-2，加了注册验证码页面）到 Closed testing → Create new release（内置浏览器传不了文件，要你拖进去）；② 测试者用 https://play.google.com/apps/testing/com.mtdbuddy.app 加入后安装；③ SDST 回复 → 开 `MOBILE_HMRC_ENABLED`（A-9）→ 再推到 production | 10 分钟 | 等 owner |
 
 
 ## 需要你决定
 
 | # | 问题 | 我的推荐 | 截止 |
 |---|---|---|---|
+| D-8 | 01-01 之前注册的 56 个密码账号，要不要也验证一次邮箱？现在只有新注册的要验证 | **先不要。**1-06 起要申报，填错邮箱的人收不到验证码，会被锁在外面。要做的话放到 2-08 之后，先看有多少人的邮箱收不到信 | 不急 |
 | D-7 | 条款第 8 节要不要改成「个人永久免费，事务所第 6 个客户起 £3/客户/月 + VAT」？现在写着「没有付费版、不收卡」，和定价页、已打开的收款矛盾 | **改。**真实事务所是 0 家，没有老客户要等 30 天，新注册的从上线那天起适用。文字在 `marketing/legal/2027-01-01-terms-section-8.md`，你回「批准 D-7」我当天上线 | 2027-01-08 |
 | D-3 | production 现在要不要打开年终功能？HMRC 12-09 已把 BSAS、Losses、Tax Liability Adjustments 加到 production。要开得改 Vercel 的 `HMRC_PRODUCTION_EOY_APIS`，加上这三个 key 和 `year-end` | **先不开，2027-03 再开。**2026-27 税年 4 月 6 日才结束，现在开了用户也提交不了，只会看到 HMRC 报错。3 月我先做 staging 演练，再请你改变量，并在 production 冒烟一遍。另外：12-10 已查清，因为这个变量 12-06 起非空，production 年终页显示的是「最终申报暂不可用」说明 + 其他收入表单，里面的调用全部被挡住，不会发到 HMRC。不算故障，3 月打开时我顺手把判断改成只看年终 API | 12-20 |
 | D-2 | 2 月之前还请波兰语、罗马尼亚语兼职吗？（11-26 决定过先请） | **先不请，推迟到 2-15 复盘之后。**界面现在没有这两种语言，请来的人没东西可推；1 月最该花钱的地方是申报截止前的搜索广告。这 £1,300 先留着不动 | 12-14 |
@@ -73,6 +74,7 @@
 - **HMRC ULJ714**：必选的 BSAS / Losses / Tax Liability Adjustments 12-09 已加；房产等 7 个非必选 API 12-22 已全部加上。12-22 17:47 UTC 又申请了 Individual Calculations 9.0 和 CIS Deductions 3.0。**12-30 回复：Calculations 9.0 已加；CIS 3.0 和 Partner Income 1.0 要重测；同日已重测，8 个接口全成功，回信草稿 M-2 等点头。**Software Choices 条目不用再写信：Kelly 确认 2027-01-08（周五下午）把 Private pension income 改成 Ready now，到时核对页面。
 
 ## 已完成
+- 2027-01-01 M-1 到 M-5 已发：owner 10:57–10:58 UTC 从 lin@ 发出（Sent 已核对）。agent 每天查回信。
 - 2026-12-28 M-5 至 M-7、O-29 关闭：owner 说这三位之前已经联系过，agent 不用管，不再提醒、不再写信。
 - 2026-12-26 O-15 完成：改成 Auto 后，12-25 和 12-26 两次定时运行都没有停在批准上。
 - 2026-12-25 O-17 完成：owner 登录后，agent 给 sandbox 应用订阅了 Individual Calculations 9.0，重新加载后仍在；8.0 也还订阅着。

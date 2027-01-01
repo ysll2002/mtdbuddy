@@ -126,13 +126,14 @@
    ```
    再减去排除名单里落在窗口内的号。同时拉 metrics 接口（key 在 `agent/.env.local`）核对。
 2. **收入**：Stripe 接好之后，用 Stripe API 查近 30 天成功收款减退款（不含 VAT）。没接好就是 £0，写「收款系统未上线」。
-3. **漏斗**：近 7 天独立访客、注册、连 HMRC、真实申报（`hmrc_api_log` 2xx 的 POST/PUT）。
+3. **漏斗**：近 7 天独立访客、注册、连 HMRC、真实申报（`hmrc_api_log` 2xx 的 POST/PUT）。2027-01-01 起邮箱注册分两步：`signup_code_sent`（验证码已发）→ `register_completed`（`props.method=password`，输对了才有账号）；Google 只有第二步。日报写两步各几人，差得多就查 `register_failed` 的 `code`（`wrong_code`、`code_expired`、`code_not_sent` 等）。
 4. **分析日报**：Gmail 搜 `subject:"[MTD Buddy] 日报" newer_than:1d`（云端任务 `trig_01KKM4VKC6TEKdjFkPb6uwGz` 07:55 发）。直接用它的 GA4 渠道、巡检、P0/P1 问题清单，不重复拉。
 5. **昨天从外面带来的新访客**：第一次来的访客数，去掉爬虫、HMRC 登录回跳和 owner 自己，按来源拆开（搜索 / 社媒 / GOV.UK 列表 / 合作和外联 / 广告 / 直接）。用 GA4 或 `analytics_events`，写明用的哪个；取不到就写「没取到」，不估。用户自己填的「从哪里知道我们的」在 metrics 接口的 `attribution.heard_from_all_time`（2027-01-01 起），从 App、熟人或 AI 来的人只能从这里看到。
 6. **每个在跑实验的数字**（第 4.3 节的追踪方式）。
 
 ### 3.3 P0 检查（有就先修，修完再做实验）
 
+- **验证码发不出去**：近 24 小时有 `register_failed` 且 `code=code_not_sent`，或 `signup_code_sent` ≥ 3 而邮箱注册完成是 0 → 新人进不来。先看 `signup_code_sent` 的 `props.emails_used_today` 是不是接近 100（Resend 免费版每天的上限），再看 Resend 状态。
 - `hmrc_api_log` 近 24 小时有 4xx/5xx 的 POST/PUT → 真实用户卡住了：查原因、修、上线，起草给该用户的邮件。
 - `hmrc_api_log` 近 24 小时新连上 HMRC 的用户，逐人看 GET：没有任何一次 Obligations 200 的，查原因（2026-12-26 加：房东故障只表现为 GET 404）。
 - 分析日报的 P0、production 运行时错误、站点打不开。
@@ -269,6 +270,7 @@ gh pr create --base staging --head main --title "Sync main back to staging" --bo
 - 只发给 `profiles.reminder_opt_out = false` 的用户；每封都带一键退订（`lib/email-optout.ts`）。
 - 和报税 / 产品相关的通知、提醒、新功能介绍可以发；纯营销（推荐朋友、促销）每人**每周最多 1 封**。
 - 新模板先在 staging 给测试账号发一遍，看过渲染再上 production。
+- **给验证码留额度**（2027-01-01 起）：Resend 免费版每天 100 封（UTC），用完那天没人能用邮箱注册。群发前看 `emails_used_today`，一天的群发最多 60 封，人更多就分几天。某天用到 60 封，把 BUDGET 的 S-2（升级 $20/月）提给 owner。
 - 每次发送写进 `email_sends`；日报里写发了几封、退订几个。退订率 > 2% 立刻停这个模板。
 - **不发**给没注册的人；不买、不爬邮箱名单（英国 PECR）。
 
