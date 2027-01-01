@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { currentSession } from '@/lib/mobile-session';
 import { supabaseAdmin as supabase } from '@/lib/supabase-admin';
-import { getValidToken, getBusinessDetails, submitUkPropertyCumulative, HmrcApiError } from '@/lib/hmrc';
+import { getObligations, getValidToken, getBusinessDetails, submitUkPropertyCumulative, HmrcApiError } from '@/lib/hmrc';
 import { ISO_DATE } from '@/lib/records';
-import { periodHasEnded, submissionOpensOn } from '@/lib/period';
+import { addDays, earlySubmissionOpensOn, isEarlySubmissionWindow, periodHasEnded, submissionOpensOn, ukToday } from '@/lib/period';
+import { findEarlyQuarterFiling, matchesOpenQuarter, saveQuarterFiling } from '@/lib/quarter-filing';
 import { propertyQuarterlyApproved } from '@/lib/hmrc-eoy/access';
 import { propertyQuarterTotals, figuresMatch, ukCumulativeBody, type PropertyFigures } from '@/lib/property-quarter';
 import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
@@ -11,11 +12,21 @@ import { IS_HMRC_PRODUCTION } from '@/lib/hmrc-env';
 // UK property quarterly update (Property Business API 6.0, cumulative period
 // summary). HIGH risk: this files with HMRC. Same rules as the
 // self-employment route (app/api/hmrc/submit-quarter): the period must have
-// ended, the figures on the page must match the records, and what HMRC
+// ended, or be in its last days with the customer confirming that nothing more
+// is expected; the figures on the page must match the records; and what HMRC
 // receives is built on the server from the records, 6 April to period end.
 // Individuals only for now; agents file property in a later change.
 
-function hmrcFailure(err: unknown) {
+function hmrcFailure(err: unknown, periodEndDate: string) {
+  // HMRC's early window is not open yet: give the one date that is certain.
+  if (err instanceof HmrcApiError && err.code === 'RULE_EARLY_DATA_SUBMISSION_NOT_ACCEPTED') {
+    const opensOn = submissionOpensOn(periodEndDate);
+    return NextResponse.json({
+      error: `HMRC is not accepting this update yet, so nothing has been filed. Your figures are saved. Try again tomorrow, or send it from ${opensOn}, after the period ends.`,
+      code: 'EARLY_NOT_ACCEPTED_YET', periodEndDate, opensOn,
+      hmrcStatus: err.status, hmrcCode: err.code, hmrcMessage: err.hmrcMessage, correlationId: err.correlationId,
+    }, { status: 422 });
+  }
   if (err instanceof HmrcApiError) {
     const parts = ['HMRC did not accept this update, so nothing has been filed.'];
     if (err.hmrcMessage || err.code) parts.push(`HMRC said: "${err.hmrcMessage ?? err.code}"${err.hmrcMessage && err.code ? ` (${err.code})` : ''}.`);
@@ -35,16 +46,31 @@ export async function POST(req: NextRequest) {
   if (!propertyQuarterlyApproved()) return NextResponse.json({ error: 'UK property updates are not available yet.', code: 'NOT_AVAILABLE' }, { status: 404 });
 
   const profileId = session.user.profileId;
-  const body = await req.json().catch(() => null) as (PropertyFigures & { periodStartDate?: string; periodEndDate?: string }) | null;
+  const body = await req.json().catch(() => null) as (PropertyFigures & { periodStartDate?: string; periodEndDate?: string; expectsNoFurtherTransactions?: boolean; resendEarlyUpdate?: boolean }) | null;
   const start = body?.periodStartDate, end = body?.periodEndDate;
-  if (typeof start !== 'string' || typeof end !== 'string' || !ISO_DATE.test(start) || !ISO_DATE.test(end)) {
+  if (typeof start !== 'string' || typeof end !== 'string' || !ISO_DATE.test(start) || !ISO_DATE.test(end)
+      || addDays(start, 0) !== start || addDays(end, 0) !== end || start > end) {
     return NextResponse.json({ error: 'Missing period dates.', code: 'MISSING_DATES' }, { status: 400 });
   }
-  if (!periodHasEnded(end)) {
+  const today = ukToday();
+  const ended = periodHasEnded(end, today);
+  const resending = body!.resendEarlyUpdate === true;
+  const firstEarlyDate = earlySubmissionOpensOn(end);
+  const earlyOpensOn = start > firstEarlyDate ? start : firstEarlyDate;
+  const early = !resending && today >= start && isEarlySubmissionWindow(end, today);
+  if (!ended && !early) {
     const opensOn = submissionOpensOn(end);
     return NextResponse.json({
-      error: `This period has not ended yet. It runs to ${end}, and HMRC accepts the update for it from ${opensOn}.`,
-      code: 'PERIOD_NOT_ENDED', periodEndDate: end, opensOn,
+      error: resending
+        ? `You can resend this update from ${opensOn}, after the period ends.`
+        : `You can send this update early from ${earlyOpensOn} if you expect no further transactions, or from ${opensOn} otherwise.`,
+      code: 'PERIOD_NOT_ENDED', periodEndDate: end, opensOn, ...(resending ? {} : { earlyOpensOn }),
+    }, { status: 422 });
+  }
+  if (early && body!.expectsNoFurtherTransactions !== true) {
+    return NextResponse.json({
+      error: 'Confirm that you expect no further transactions before sending this update early.',
+      code: 'EARLY_SUBMISSION_CONFIRMATION_REQUIRED',
     }, { status: 422 });
   }
 
@@ -80,9 +106,28 @@ export async function POST(req: NextRequest) {
     if (!businessId && !IS_HMRC_PRODUCTION) businessId = 'XPIS12345678901';
     if (!businessId) return NextResponse.json({ error: 'HMRC has no UK property business for you.', code: 'NO_PROPERTY_BUSINESS' }, { status: 404 });
 
+    const previous = await findEarlyQuarterFiling(profileId, null, end, businessId, 'uk-property');
+    if (previous && !resending) {
+      return NextResponse.json({
+        error: ended ? 'This update was sent early. Use the resend link in your tax tasks to send it again.'
+          : 'This update was already sent early. You can resend it after the period ends.',
+        code: 'EARLY_UPDATE_ALREADY_SUBMITTED',
+      }, { status: 409 });
+    }
+    if (resending && previous?.period_start !== start) {
+      return NextResponse.json({ error: 'There is no early update for this period to resend.', code: 'EARLY_UPDATE_NOT_FOUND' }, { status: 409 });
+    }
+    // A person has one UK property business, so the dates alone identify it.
+    if (early && !matchesOpenQuarter(await getObligations(nino, token, 'uk-property'), { periodStartDate: start, periodEndDate: end }, { businessId, sole: true })) {
+      return NextResponse.json({
+        error: 'HMRC does not show an open quarterly update with these dates. Refresh your tax tasks and try again.',
+        code: 'OPEN_QUARTER_NOT_FOUND',
+      }, { status: 422 });
+    }
+
     const result = await submitUkPropertyCumulative(nino, businessId, totals.taxYear, built.body, token);
 
-    const { error: saveError } = await supabase.from('sa_filings').insert({
+    const { error: saveError } = await saveQuarterFiling({
       user_id:       profileId,
       tax_year:      totals.taxYear,
       filing_type:   'quarterly',
@@ -92,11 +137,11 @@ export async function POST(req: NextRequest) {
       period_end:    end,
       hmrc_response: { result, sent: built.body, environment: IS_HMRC_PRODUCTION ? 'production' : 'sandbox' },
       record_ids:    totals.periodRecordIds,
-    });
+    }, { earlySubmissionOn: early ? today : null, previous: previous ?? undefined });
     if (saveError && saveError.code !== '23505') console.warn('[submit-property-quarter] sa_filings insert failed:', saveError.message);
 
     return NextResponse.json({ success: true, sent: built.body });
   } catch (err) {
-    return hmrcFailure(err);
+    return hmrcFailure(err, end);
   }
 }

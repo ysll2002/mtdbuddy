@@ -45,7 +45,7 @@ export default function SendEarlyPage() {
     { q: 'Does sending early change the deadline or my tax bill?', a: 'No. The deadline stays the same, and a quarterly update is a summary, not a tax return. You do not pay anything when you send one.' },
     { q: 'I have no income this quarter. Do I still send an update?', a: 'Yes. GOV.UK says you must still send a quarterly update if you had no income or expenses in the period.' },
     { q: 'I use calendar quarters. What are my dates?', a: 'Your periods end on 30 June, 30 September, 31 December and 31 March, and the same 10-day rule applies. The deadlines are the same as in the table.' },
-    { q: 'Can I send a property update early with MTD Buddy?', a: 'Not yet. MTD Buddy sends self-employment updates early. For rental income you can enter your figures now and send them once the period has ended.' },
+    { q: 'Can I send a property update early with MTD Buddy?', a: 'Yes, for UK property. GOV.UK gives the same 10-day rule for every quarterly update. You can also save your rental figures at any time in the period and send them later.' },
   ];
 
   return (
@@ -91,7 +91,7 @@ export default function SendEarlyPage() {
             If you get the error, try again the next day, or wait until the period has ended.
           </p>
           <p className="mt-3" style={{ color: '#4A4035', lineHeight: 1.7 }}>
-            HMRC accepted early updates sent through MTD Buddy on 30 and 31 December 2026, 6 and 5 days before the period to 5 January 2027 ended, and marked both as fulfilled. The second customer had signed up about 20 minutes earlier. <Link href="/first-mtd-quarterly-update" style={{ color: '#A04E1C' }}>See the steps</Link>.
+            HMRC accepted early self-employment updates sent through MTD Buddy on 30 and 31 December 2026, 6 and 5 days before the period to 5 January 2027 ended, and marked both as fulfilled. The second customer had signed up about 20 minutes earlier. <Link href="/first-mtd-quarterly-update" style={{ color: '#A04E1C' }}>See the steps</Link>.
           </p>
 
           <h2 className="mt-12 mb-3" style={{ fontFamily: display, fontSize: '1.5rem', fontWeight: 700 }}>When it makes sense</h2>
