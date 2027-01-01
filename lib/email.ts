@@ -54,9 +54,51 @@ export async function sendPasswordResetEmail(to: string, resetUrl: string) {
 
 // Resend does not throw when it refuses an email: it answers { error }. Every
 // sender here goes through this, so "sent" means Resend accepted it.
-async function send(message: CreateEmailOptions): Promise<void> {
-  const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send(message);
+// usedToday: emails sent today out of the free plan's 100. Resend only says so
+// on that plan; null on a paid one.
+async function send(message: CreateEmailOptions): Promise<{ usedToday: number | null }> {
+  const { error, headers } = await new Resend(process.env.RESEND_API_KEY).emails.send(message);
   if (error) throw new Error(`${error.name}: ${error.message}`);
+  const used = parseInt(headers?.['x-resend-daily-quota'] ?? '', 10);
+  return { usedToday: Number.isNaN(used) ? null : used };
+}
+
+export type CodeEmail = { lang: string; rtl: boolean; code: string }
+  & Record<'subject' | 'title' | 'intro' | 'hours' | 'closed' | 'ignore', string>;
+
+/** The code that finishes a sign-up (lib/signup.ts). The texts come from
+ *  messages/<language>.json. Nothing the person typed goes into it: anyone can
+ *  type anybody's address into the form. */
+export function sendSignupCodeEmail(to: string, m: CodeEmail): Promise<{ usedToday: number | null }> {
+  const p = (text: string, style: string) => `<p style="margin:0 0 20px;${style}">${escapeHtml(text)}</p>`;
+  return send({
+    from: MAIL_FROM,
+    to,
+    subject: m.subject,
+    html: `<!DOCTYPE html>
+<html lang="${m.lang}" dir="${m.rtl ? 'rtl' : 'ltr'}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#F0EBE1;font-family:'DM Sans',Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F0EBE1;padding:40px 20px">
+    <tr><td align="center">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FDFCF8;border-radius:16px;border:1px solid #DDD5C8;overflow:hidden;text-align:${m.rtl ? 'right' : 'left'}">
+        <tr><td style="background:#1C1208;padding:24px 32px">
+          <p style="margin:0;font-size:20px;font-weight:700;color:#E07A45;font-family:Georgia,serif">MTD Buddy</p>
+        </td></tr>
+        <tr><td style="padding:32px">
+          <p style="margin:0 0 8px;font-size:22px;font-weight:700;color:#1C1208;font-family:Georgia,serif">${escapeHtml(m.title)}</p>
+          ${p(m.intro, 'font-size:15px;color:#4A4035;line-height:1.6')}
+          <p dir="ltr" style="margin:0 0 20px;padding:18px;background:#F0EBE1;border-radius:12px;text-align:center;font-size:32px;font-weight:700;letter-spacing:8px;color:#1C1208;font-family:'Courier New',monospace">${m.code}</p>
+          ${p(m.hours, 'font-size:15px;color:#4A4035;line-height:1.6')}
+          ${p(m.closed, 'font-size:14px;color:#6B6256;line-height:1.6')}
+          <p style="margin:0;font-size:14px;color:#6B6256;line-height:1.6">${escapeHtml(m.ignore)}</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`,
+  });
 }
 
 type WelcomeStep = [icon: string, title: string, desc: string];

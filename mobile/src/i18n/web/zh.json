@@ -265,7 +265,9 @@
   "intro": "HMRC 处理 Self Assessment 需要你的 National Insurance 号码。可以在工资单、P60 或 HMRC 的来信上找到。",
   "saving": "保存中…",
   "save": "保存",
-  "cancel": "取消"
+  "cancel": "取消",
+  "invalid": "这不是有效的 National Insurance 号码。它由两个字母、六个数字和最后一个字母（A 到 D）组成，例如 QQ 12 34 56 A。",
+  "label": "National Insurance 号码"
  },
  "shareFiling": {
   "title": "身边还有人要报税吗？",
@@ -293,5 +295,33 @@
   "n2": "HMRC 会问你是否授权 MTD Buddy，点「Give permission」。",
   "n3": "然后直接回到这里，大约 2 分钟。",
   "n4": "连接本身不会向 HMRC 提交任何东西。只有你按「发送」时才会提交申报。"
+ },
+ "auth": {
+  "code": {
+   "title": "请查收邮件",
+   "sentTo": "我们已把 6 位验证码发到 <b>{email}</b>。在这里输入，就能完成注册。",
+   "label": "6 位验证码",
+   "confirm": "确认并继续 →",
+   "checking": "正在核对…",
+   "spam": "一分钟后还没收到？请看看垃圾邮件文件夹。",
+   "sendAgain": "重新发送",
+   "sendAgainIn": "{seconds} 秒后可重新发送",
+   "resent": "已发送，可能要一分钟左右才到。",
+   "otherEmail": "换一个邮箱",
+   "errors": {
+    "wrong_code": "验证码不对。请查看我们最新的一封邮件，再试一次。",
+    "code_expired": "这个验证码已过期，请重新发送。",
+    "too_many_tries": "输错次数太多，请重新发送验证码。",
+    "too_many_codes": "今天已经给这个邮箱发了好几次验证码。请明天再试，或使用 Google 注册。",
+    "code_not_sent": "邮件没有发出去。请过几分钟再试，或使用 Google 注册。",
+    "too_many_signups": "你所在的网络注册次数太多。请一小时后再试，或使用 Google 注册。",
+    "start_again": "这次注册已失效，请重新填写。",
+    "other": "出错了，请重试。"
+   }
+  },
+  "register": {
+   "emailExists": "这个邮箱已经有账户了，请直接登录。",
+   "invalidEmail": "请输入有效的邮箱地址，例如 name@example.com。"
+  }
  }
 }

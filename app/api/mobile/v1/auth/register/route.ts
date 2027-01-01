@@ -1,25 +1,10 @@
-import { NextRequest } from 'next/server';
-import { POST as webRegister } from '@/app/api/register/route';
-import { normaliseEmail, profileByEmail } from '@/lib/account-email';
-import { issueMobileToken, mobileError } from '@/lib/mobile-session';
+import { clientIp, requestSignup } from '@/lib/signup';
+import { codeNeeded, mobileError } from '@/lib/mobile-session';
 
-// Individual sign-up from the app. Runs the website's /api/register (same
-// validation, welcome email and analytics), then issues an app token.
+// Individual sign-up from the app, step one: the website's checks, then a code
+// by email. Step two is ../confirm.
 export async function POST(req: Request) {
-  let body: { name?: unknown; email?: unknown; password?: unknown };
-  try { body = await req.json(); } catch { return mobileError('bad_request', 400); }
-  const email = normaliseEmail(body.email);
-
-  const forward = new NextRequest(new URL('/api/register', req.url), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ name: body.name, email, password: body.password, accountType: 'individual' }),
-  });
-  const res = await webRegister(forward);
-  if (!res.ok) return res;
-
-  const profile = await profileByEmail<{ id: string; email: string; name: string | null }>(email, 'name');
-  if (!profile) return mobileError('server_error', 500, 'Registration failed. Please try again.');
-  const { token, expiresAt } = issueMobileToken(profile.id);
-  return Response.json({ token, expiresAt, user: profile });
+  const body = await req.json().catch(() => null) as { locale?: unknown } | null;
+  const result = await requestSignup(body && { ...body, accountType: 'individual' }, { ip: clientIp(req), locale: body?.locale });
+  return result.ok ? codeNeeded(result) : mobileError(result.code, result.status, result.message);
 }

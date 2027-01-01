@@ -11,6 +11,7 @@ import { runMtdReminder, type CronResult } from '@/lib/mtd-reminder';
 import { runPreviewCopy, runWindowOpenEmail } from '@/lib/window-open-email';
 import { runFiledReceipts } from '@/lib/filed-receipt-email';
 import { syncAllQuantities } from '@/lib/billing';
+import { deleteOldSignups } from '@/lib/signup';
 
 // One cron for everything that happens once a day and is not slow.
 //
@@ -240,6 +241,9 @@ export async function GET(req: NextRequest) {
   // Keep each paying firm's Stripe quantity equal to its authorised clients.
   // Does nothing until Stripe is configured.
   steps.push(await run('billing-sync', () => syncAllQuantities()));
+
+  // Sign-ups nobody confirmed. The privacy policy says how long we keep them.
+  steps.push(await run('old-signups', () => deleteOldSignups()));
 
   // The editorial freeze alarm.
   //

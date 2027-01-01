@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import * as WebBrowser from 'expo-web-browser';
+import { router } from 'expo-router';
 import { Banner, Button, Field, H1, LinkText, P, Screen } from '@/components/ui';
 import { useAuth } from '@/lib/auth';
 import { WEB_BASE } from '@/lib/config';
@@ -16,7 +17,7 @@ export default function SignIn() {
 
   async function submit() {
     setError(''); setBusy(true);
-    try { await signIn(email.trim(), password); }
+    try { if (!(await signIn(email.trim(), password))) router.push('/(auth)/confirm'); }
     catch (e) { setError(e instanceof Error ? e.message : t('signInFailed')); }
     finally { setBusy(false); }
   }

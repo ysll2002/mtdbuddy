@@ -9,7 +9,7 @@ import AccountTypeTabs from '@/components/auth/AccountTypeTabs';
 import TrackedCta from '@/components/TrackedCta';
 import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT } from '@/lib/pricing';
 import {
-  ACCOUNT_TYPE_COOKIE, HOME_PATH, LOGIN_PATH, REGISTER_PATH, WRONG_TYPE_ERROR, type AccountType,
+  ACCOUNT_TYPE_COOKIE, EMAIL_NOT_CONFIRMED, HOME_PATH, LOGIN_PATH, REGISTER_PATH, WRONG_TYPE_ERROR, type AccountType,
 } from '@/lib/account-type';
 
 // Sign-in for one kind of account: /login (individuals) or /agent/login
@@ -33,25 +33,28 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
   const t = useTranslations('auth.login');
   const ta = useTranslations('accounts');
   const tf = useTranslations('auth.forgot');
+  const tc = useTranslations('auth.code');
+  const tr = useTranslations('auth.register');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState('');
   const [wrongType, setWrongType] = useState<'agent' | 'individual' | null>(null);
-  const [passwordChanged, setPasswordChanged] = useState(false);
+  const [notice, setNotice] = useState('');
 
   // Google sign-in with the other kind of account comes back as ?error=, and so
   // does a Google sign-in that failed for any other reason. ?reset=1 comes from
-  // the page where a new password was just set.
+  // the page where a new password was just set, ?confirmed=1 from the sign-up
+  // code when the account was made but signing in straight away did not work.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const code = q.get('error');
     const wrong = wrongTypeKind(code);
     setWrongType(wrong);
     if (code && !wrong) setError(tf('error'));
-    setPasswordChanged(q.get('reset') === '1');
-  }, [tf]);
+    setNotice(q.get('reset') === '1' ? t('passwordChanged') : q.get('confirmed') === '1' ? tr('accountCreatedLogin') : '');
+  }, [t, tf, tr]);
 
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
@@ -61,7 +64,7 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true); setError(''); setWrongType(null); setPasswordChanged(false);
+    setLoading(true); setError(''); setWrongType(null); setNotice('');
     rememberAccountType(accountType);
     const result = await signIn('credentials', {
       email,
@@ -69,6 +72,18 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
       accountType,
       redirect: false,
     });
+    if (result?.code === EMAIL_NOT_CONFIRMED) {
+      // They signed up and never typed in the code. Send it (again); the
+      // sign-up page then asks for it.
+      const res = await fetch('/api/register/code', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }),
+      }).catch(() => null);
+      if (res?.ok) { window.location.href = REGISTER_PATH[accountType]; return; }
+      const code = String((await res?.json().catch(() => null))?.code ?? '');
+      setError(tc.has(`errors.${code}`) ? tc(`errors.${code}`) : tf('error'));
+      setLoading(false);
+      return;
+    }
     if (result?.error) {
       const wrong = wrongTypeKind(result.code ?? null);
       if (wrong) setWrongType(wrong); else setError(t('invalidCredentials'));
@@ -193,8 +208,8 @@ export default function LoginView({ accountType = 'individual' }: { accountType?
               />
             </div>
 
-            {passwordChanged && (
-              <p role="status" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#E7F0E8', color: '#2F4A31' }}>{t('passwordChanged')}</p>
+            {notice && (
+              <p role="status" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#E7F0E8', color: '#2F4A31' }}>{notice}</p>
             )}
             {wrongType && (
               <p role="alert" className="text-sm text-center py-2 px-3 rounded-lg" style={{ backgroundColor: '#F5E4D8', color: '#A04E1C' }}>
