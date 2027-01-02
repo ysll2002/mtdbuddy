@@ -11,6 +11,7 @@
 | O-34 | ~~换掉 Play 审核用的登录账号~~ ✅ 01-01 20:31 UTC 已换成你的个人测试号并重新送审（你输密码，其余 agent 填） | 原来填的是事务所测试号，App 只让个人号登录 | — | — | done |
 | O-35 | **一起测季度页的修复**：在对话里说「测季度页」。我开预览，在手机和电脑尺寸上各点一遍，再往 HMRC sandbox 交一次，然后上线 | 填完支出后第一次点「核对并提交」可能没反应（stg-055，草稿 PR #322）。1-06 起会有更多人来报 | 10 分钟 | 2027-01-05 | open |
 | O-31 | ~~公开 Claude 目录里的 MTD Buddy~~ ✅ 12-31 已公开。剩 OpenAI：收到邮件转告 agent，通过后按 Publish | — | 1 分钟 | 收到 OpenAI 邮件时 | open |
+| O-36 | **Google Ads：在 Google 的「Verify it's you」里验证身份**（01-02 起等）。验证完广告会提交；告诉 agent，agent 马上暂停广告，补否定关键词、起止日期（1-04 到 1-10）、关掉自动生成素材，1-04 开投 | | | | |
 | O-33 | ~~回 Apple 的信~~ ✅ 01-02 09:50 UTC owner 已从 lin@ 发出（工单 103042429853，Sent 已核对）。owner 在信里补了：已有会员很可能是 TA 自己 Gmail 的那个 Apple ID。agent 每天查回信。**可以先自己试**：用那个 Apple ID 登录 developer.apple.com/account，看有没有 Finance Panda 的团队。**01-02 owner 登录看了**：那是个人会员（Individual，中国区，2017-07 到期），不是 Finance Panda 的公司会员，别续费。这个账号下没有别的团队。2019 年客服那封信只说「有 team account」，没提 Finance Panda（第一封回信里写错了）。**更正信已起草**（Gmail 草稿，同一封信下面），等 owner 从 lin@ 发。owner 说已发，但 01-02 核对时 Gmail 里还是草稿，要再确认。lin@ 登录后没有「完成报名 / 付款」的提示。01-08 还没回就请 owner 在 developer.apple.com/contact 申请回电 | iOS 上架卡在这里（A-2） | 3 分钟 | — | 等 Apple |
 | O-32 | ~~批准给老用户发「条款更新」邮件~~ ✅ 12-31 已发 73 位，2027-01-14 起生效 | — | — | — | done |
 | O-20 | 发 Reddit 帖子（你 12-21 已批准，内置浏览器进不了 Reddit）：全文 `marketing/reddit/2026-12-21-first-mtd-update.md` | 1 月窗口前讨论最多（E-261221-03） | 5 分钟 | 2027-01-05（最好 1-02 之后发） | open |

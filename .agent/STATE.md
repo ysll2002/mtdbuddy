@@ -6,13 +6,15 @@
 
 ## 最新（2027-01-02，增长 agent）
 - **Production = main `01ad287`**（PR #321 → #323，约 09:48 UTC 上线；#324 同步回 staging）。上一版 `7418fd8`。无迁移 / env / HMRC 申报代码改动。冒烟、MCP 自检全过，0 运行时错误。
+- **之后又上线**：#325 → #326（Google Analytics 不写 cookie + 隐私政策）。GA 报表从此基本没数据，看 `analytics_events`。
+- **Google Ads（S-1）已批准 £140**：草稿填好，等 owner 在 Google 验证身份（O-36）。提交后要做的 6 步在 JOURNAL 01-02「Google Ads」。1-04 起每天核对花费和 `utm_campaign=exp-e-261230-05` 的注册。
 - 目标：近 30 天真实注册 **21**，计划线 49 → 🔴 43%；收入 £0 → 🟡。近 7 天新访客 94（前 7 天 136），其中搜索 19（前 7 天 5）；注册 7、连 HMRC 6、申报成功 2。真实事务所 0。预算已花 £0。
 - **验证码上线后还没有真实的邮箱注册**。云端日报说的「1 位真实用户卡在验证码」是 owner 自己的浏览器（19:02 那次和 `a220c31d` 是同一个 anon_id）。
 - **01-01 15:32 注册的用户（`28bd3a5d`）**：录了 3 条自雇记录，15:45 和 18:18 两次回到季度页都没交，没有任何 PUT。原因不知道；stg-055（第一次点「核对并提交」没反应）可能有关。
 - **stg-055 已写好，没合**：草稿 PR #322（`agent/2027-01-02-first-click`，worktree `easytax-wt-firstclick`）。要 owner 在场：手机和电脑尺寸各点一遍，再 sandbox 提交一次，1-05 前上线。
 - 首页 02:12 出过 1 次 `useSession()` undefined 的服务器报错，SiteHeader 已加保护，根本原因没查到。
 - 新页面：/amend-self-assessment-return、/mtd-for-childminders；/tools/mtd-client-fee-calculator 加了客户名单分组。没人看过排版。
-- 等点头：S-1、P-1（1-04 前）、P-2、P-3、M-1（Childminding UK）、M-2（TechRadar Pro）、M-3（NMTF）、M-4（Accountancy Kids）、A-1（1-03 到期）。等决定：D-7。
+- 等点头：P-1（1-04 前）、P-2、P-3、M-1（Childminding UK）、M-2（TechRadar Pro）、M-3（NMTF）、M-4（Accountancy Kids）、A-1（1-03 到期）。等决定：D-7。
 - 1-03 要做：① 先查 Sent；② 看 `28bd3a5d` 交了没有；③ A-1 到期拿掉；④ 1-04 复盘 E-261222-04、E-261221-04；⑤ 1-05 的 cron 发 window-open 样信，1-06 发给用户；⑥ 1-08 看 `pending_signups` 里 01-01 的 2 行有没有自动删，Kelly 说 1-08 改 Software Choices 条目。
 
 ## 最新（2027-01-01 深夜，HMRC 限流自动重试，stg-054）

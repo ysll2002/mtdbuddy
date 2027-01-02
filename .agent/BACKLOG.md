@@ -102,7 +102,8 @@ owner 2026-12-18 把 agent 改成**增长 agent**（RUNBOOK v3）：目标只有
 
 - **申报页数字可以改，但不能脱离 records**（2026-11-15）：owner 要求季度申报页可上传 CSV、预填、每个数字可改；问过合规取舍后，owner 选「改动自动存成调整记录」。不要做「提交页随意改数字、不留记录」的方案（违反 MTD In-Year #6 数字链接要求，影响 HMRC 审批）。submit-quarter 已在服务端校验提交数字 = records 汇总（PR #52），不要去掉。2026-11-21 起已申报季度的记录被锁定（PR #68，API + 数据库触发器），更正放到当前季度，不要解锁或绕过。
 
-- **Google Analytics 改成不写 cookie + 更新隐私政策**（2027-01-01 owner：「先不改」）：不要自己动手改，也不要每天重提。现状：正式站的 GA4（G-ZF21G9RTJW）会写 `_ga` 和 `_ga_ZF21G9RTJW`，没有征求同意；隐私政策第 6 条写「不用跟踪 cookie」，第 4 条没列 Google 的访问统计，两处都和实际不符。改好之前，新文案、信件、上架表单里**不要说「不用跟踪 cookie」**。要投 Google Ads、有人来问隐私、或 owner 主动提起时，再问一次。
+- ✅ **Google Analytics 不写 cookie + 隐私政策改准**：2027-01-02 owner 同意后上线（#325、#326）。GA4 用 consent denied；owner 知道 GA 报表以后基本没数据，访问、注册、来源一律看 `analytics_events`。`client_storage: none` 在 GA4 无效（实测照写 cookie），别再试。
+- **访问记录保留期和隐私政策不符**（01-02 发现）：第 3 条写访问 / 错误日志保留 90 天，production `analytics_events` 里有 1,110 条更早的，代码里没有清理。等 owner 决定：改写保留期，或定期清掉身份信息。不要自己删数据。
 
 - **每日自动生成 SEO 文章 + 「N 天没发布」提醒邮件**（2026-12-01 owner 叫停）：每天发文章没有带来任何帮助（archive 47 天没发布、8 篇草稿积压，也没带来流量）。PR #100（基于 main）去掉 daily-article cron 和 review-alarm 邮件；已发布文章保留。不要再提议恢复每日文章或重开这封邮件；内容方向要做也只能是 owner 点名的单篇。
 
