@@ -70,7 +70,7 @@
 - 新页面 /mtd-capital-gains 写明我们不能报资本利得：HMRC 批准前保持不变。
 - **M-6（HMRC 申请资本利得 3.0）12-30 10:29 UTC、M-1（第一位成功用户）10:30 UTC 由 owner 发出**（Sent 已核对），每天查两封回信。
 - 等点头：M-3（Intelligent Instructor）、M-4（Bookkeepers' Podcast）、M-5（PHTM）、P-1（X 提前提交）、P-2（Property118）、P-3（X 两个生意）、S-1（Google Ads £140）、A-1（AlternativeTo）。P-2 和 A-1 12-31 到期。
-- 每天查回信：Professional Builder（休到 1-04）、ByteStart、3 家会中文的事务所、startups.co.uk、ICB、IAB、LandlordZONE、SDST ZDU134（App）。
+- 每天查回信：Professional Builder（休到 1-04）、ByteStart、3 家会中文的事务所、startups.co.uk、ICB、IAB、LandlordZONE、SDST ZDU134（App）、Apple 103042429853（01-02 已回信）。
 - 12-31 要做：① 看有没有第 7 天之后的新申报；② P-1（X）只在 1-04 前有用；③ window-early 点击还是 0，1-06 的邮件把主链接直接指到录入页；④ 1-05 前在 staging 发一封 window-open 样信看渲染。
 
 ## 最新（2026-12-29，增长 agent）
