@@ -2,14 +2,15 @@
 
 import { usePathname } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/next';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import Script from 'next/script';
 import { isEmbedPath } from '@/lib/embed';
+import { gaSetup } from '@/lib/ga';
 
 // Google Analytics and Vercel Analytics, everywhere except inside the widget.
 //
 // This exists for one reason. `/embed/*` renders inside somebody else's page,
 // and the root layout would otherwise load both of these there — putting our
-// analytics, and Google's cookies, in front of visitors who came to read an
+// analytics, and Google's script, in front of visitors who came to read an
 // accountant's blog and have consented to nothing of ours. That is not our
 // consent to collect, it is a compliance problem we would be handing to the
 // person who did us the favour of embedding, and /tools/embed promises in
@@ -28,7 +29,8 @@ export default function SiteAnalytics({ gaId }: { gaId: string }) {
   return (
     <>
       <Analytics />
-      <GoogleAnalytics gaId={gaId} />
+      <Script id="ga-setup" dangerouslySetInnerHTML={{ __html: gaSetup(gaId) }} />
+      <Script id="ga" src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
     </>
   );
 }
