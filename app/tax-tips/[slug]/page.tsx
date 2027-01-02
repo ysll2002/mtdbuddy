@@ -192,6 +192,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </p>
           )}
 
+          {/* These two get the most search visits and were written after the
+              2023 to 2024 window closed, so neither gives this date (E-270102-01). */}
+          {/^how-to-correct-(past|old)-self-assessment/.test(slug) && (
+            <p className="text-sm mb-6 p-4 rounded-xl" style={{ backgroundColor: '#F0EBE1', color: '#1C1208', lineHeight: 1.6 }}>
+              You can usually change your 2024 to 2025 tax return until 31 January 2027.{' '}
+              <TrackedCta href="/amend-self-assessment-return" placement="article_top_amend" style={{ color: '#A04E1C', fontWeight: 600, textDecoration: 'underline' }}>See the steps and the dates for other years</TrackedCta>
+            </p>
+          )}
+
           {/* Topic chips. A reader who arrived here from search gets a route to
               the dozen other guides on the same subject, and the article gains
               an outbound link to a topically related hub rather than only to

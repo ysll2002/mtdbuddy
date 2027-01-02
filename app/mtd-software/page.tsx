@@ -361,6 +361,7 @@ export default async function MtdSoftware() {
                 ['/hmrc-mtd-error-messages', 'HMRC error messages'],
                 ['/mtd-exemption-checker', 'Check if you are exempt'],
                 ['/mtd-for-cis-subcontractors', 'CIS subcontractors'],
+                ['/mtd-for-childminders', 'Childminders'],
                 ['/mtd-for-drivers', 'Taxi and delivery drivers'],
                 ['/landlord-tax-software', 'Landlords'],
                 ['/mtd-software-for-bookkeepers', 'Bookkeepers'],
