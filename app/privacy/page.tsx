@@ -29,7 +29,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <p style={{ color: '#6B6256', fontSize: '0.875rem', marginBottom: '3rem' }}>
-          Last updated: 1 January 2027
+          Last updated: 2 January 2027
         </p>
 
         <div style={{ color: '#4A4035', lineHeight: 1.8 }} className="space-y-10">
@@ -81,8 +81,8 @@ export default function Privacy() {
             <Legal basis="Legal obligation" detail="Required under HMRC's Fraud Prevention Headers specification (TxM standard)." />
 
             <H3>2.7 Usage Data</H3>
-            <P>Pages visited, features used, error logs, and how you heard about us if you choose to tell us. Used solely to improve the product and diagnose issues.</P>
-            <Legal basis="Legitimate interests" detail="We have a legitimate interest in maintaining and improving our service. This data is aggregated and not used to profile individuals." />
+            <P>Pages visited, features used, error logs, the website, search or advert you came from, and how you heard about us if you choose to tell us. We use this to improve the product, diagnose issues and see which pages and adverts bring people to us. To count visits we keep a random number in your browser&apos;s storage. It says nothing about you or your device. If you sign up, we link it to your account so we can see how you found us. We also use Google Analytics, set up so that it does not store cookies on your device.</P>
+            <Legal basis="Legitimate interests" detail="We have a legitimate interest in maintaining and improving our service. We look at it in totals and do not use it to build a profile of you." />
 
             <H3>2.8 Tools Used Through an AI Assistant</H3>
             <P>If you use our free tax tools inside an assistant such as ChatGPT or Claude, the assistant sends us the figures needed for the calculation (for example income, dates or miles). We use them to work out the answer and do not store them. We record which tool was used, when, and which assistant called it. These tools do not ask for your name, National Insurance number or Unique Taxpayer Reference, and they cannot see your MTD Buddy account. The assistant&apos;s own provider handles your chat under its own privacy policy.</P>
@@ -134,6 +134,7 @@ export default function Privacy() {
               ['HMRC', 'Your quarterly updates, returns and the fraud prevention data HMRC requires, when you ask us to submit them.'],
               ['Supabase', 'Database and sign-in. Stores your account and records.'],
               ['Vercel', 'Hosts the website and the app\'s server, and gives us aggregated visit statistics.'],
+              ['Google Analytics', 'Visit statistics. Google receives the pages you open, the site you came from, and your browser and device type, and uses your IP address to work out a rough location. We have switched off its cookies and its advertising features.'],
               ['Resend', 'Sends our emails to you (for example sign-up codes, password reset links and deadline reminders).'],
               ['Anthropic', 'AI categorisation. When you ask us to sort imported lines, we send each line\'s date, description and amount. We do not send your name, email, National Insurance number or HMRC details. Anthropic does not use this data to train its models.'],
               ['Zoho and Google', 'Host our support mailbox (Zoho receives it and forwards it to Gmail), so they hold any emails you send us.'],
@@ -167,7 +168,8 @@ export default function Privacy() {
           {/* 6 */}
           <section>
             <H2>6. Cookies</H2>
-            <P>We use only technically necessary cookies (session authentication). We do not use advertising or tracking cookies. No cookie consent banner is required for strictly necessary cookies.</P>
+            <P>We only set cookies the site needs to work: keeping you signed in, connecting to HMRC, finishing a sign-up and remembering your language. We do not use advertising or tracking cookies, and Google Analytics runs without cookies.</P>
+            <P>We also keep a few things in your browser&apos;s own storage, which are not cookies: a device number that HMRC requires for fraud prevention, and the random number and the link you arrived from, which we use to count visits (see 2.7). You can remove them at any time by clearing the data for mtdbuddy.com in your browser settings, or email <a href="mailto:privacy@mtdbuddy.com" style={{ color: '#A04E1C' }}>privacy@mtdbuddy.com</a> to object to being counted.</P>
           </section>
 
           {/* 7 */}
