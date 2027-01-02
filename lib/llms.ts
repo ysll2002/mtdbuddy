@@ -241,6 +241,16 @@ export const KEY_PAGES: readonly { url: string; title: string; note: string }[] 
     note: 'HMRC wrote in late December 2026 to people without an agent, to help them prepare for April 2027. It plans to write in February to March 2027 to everyone who must join on 6 April 2027. Choosing software does not sign you up: that is done on GOV.UK.',
   },
   {
+    url: `${SITE}/amend-self-assessment-return`,
+    title: 'How to change a Self Assessment tax return you already sent',
+    note: 'The 2024 to 2025 return can usually be changed until 31 January 2027. For earlier years you write to HMRC, and can claim overpaid tax back for 4 years after the end of the tax year.',
+  },
+  {
+    url: `${SITE}/mtd-for-childminders`,
+    title: 'Making Tax Digital for childminders',
+    note: 'In MTD, childminders claim actual costs. The 10% wear and tear allowance and fixed household percentages are only for childminders who are not in MTD.',
+  },
+  {
     url: `${SITE}/first-mtd-quarterly-update`,
     title: 'Your first MTD quarterly update, step by step',
     note: 'What to have ready, the five steps, and how long it takes. A new customer went from sign-up to HMRC accepting the update in about 20 minutes.',

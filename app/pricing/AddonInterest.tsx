@@ -11,6 +11,8 @@ const ADDONS = [
   { key: 'pre_send_check', exp: 'E-261228-07', price: 29, name: 'A check before you send', per: 'once', body: 'An accountant looks through your figures and categories and tells you what to fix. You still send the update yourself.' },
   { key: 'records_done', exp: 'E-261229-08', price: 39, name: 'We sort your records', per: 'for each update', body: 'You send your bank statement as a CSV. A person sorts it into income and expenses, ready for you to check and send.' },
   { key: 'gains_report', exp: 'E-261230-08', price: 19, name: 'Capital gains worked out', per: 'a year', body: 'You list what you bought and sold. You get each gain or loss worked out, with the totals for your tax return.' },
+  // A referral: the customer pays us nothing, so there is no price (E-270102-09).
+  { key: 'find_accountant', exp: 'E-270102-09', price: 0, name: 'Find me an accountant', per: '', body: 'We introduce you to an accountant or bookkeeper who works in MTD Buddy. You agree their fee with them.' },
   { key: 'priority_support', exp: 'E-261221-10', price: 4, name: 'Priority support', per: 'a month', body: 'A reply from a person within one working day, all year.' },
   { key: 'annual_report', exp: 'E-261221-10', price: 9, name: 'Yearly report', per: 'a year', body: 'Your year’s income, expenses and submissions in one tidy PDF for your files or a lender.' },
 ];
@@ -30,7 +32,7 @@ export default function AddonInterest() {
             return (
               <li key={a.key} className="p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center gap-3" style={{ backgroundColor: '#FFFFFF', border: '1px solid #E8E2DA' }}>
                 <div className="flex-1 text-sm" style={{ color: '#4A4035', lineHeight: 1.55 }}>
-                  <p className="font-semibold" style={{ color: '#1C1208' }}>{a.name}, £{a.price} {a.per}</p>
+                  <p className="font-semibold" style={{ color: '#1C1208' }}>{a.price > 0 ? `${a.name}, £${a.price} ${a.per}` : a.name}</p>
                   <p>{a.body}</p>
                 </div>
                 <button

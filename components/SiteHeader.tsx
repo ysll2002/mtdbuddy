@@ -8,7 +8,9 @@ import LanguageSwitcher from './LanguageSwitcher';
 import MtdStatusBar from './MtdStatusBar';
 
 export default function SiteHeader() {
-  const { data: session } = useSession();
+  // useSession() was undefined once while rendering / on the server
+  // (2027-01-02), which took the whole page down. Without it: logged out.
+  const session = useSession()?.data;
   const t = useTranslations('nav');
   const ta = useTranslations('accounts');
   // Agents land on their clients, individuals on their own dashboard.
