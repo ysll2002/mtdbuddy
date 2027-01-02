@@ -532,10 +532,12 @@ function QuarterForm() {
                     )}
                     <div className="relative">
                       <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm" style={{ color: '#6B6256' }}>£</span>
+                      {/* No onBlur: hiding the hint as the button below is pressed moved that
+                          button up, and the first click was lost (stg-055). */}
                       <input
                         type="number" min="0" step="0.01" inputMode="decimal"
                         aria-label={tE(f.key)} aria-describedby={`hint-${f.key}`}
-                        onFocus={() => setHinted(f.key)} onBlur={() => setHinted(h => h === f.key ? null : h)}
+                        onFocus={() => setHinted(f.key)}
                         value={expenses[f.key] ?? ''}
                         placeholder="0.00" disabled={!pulledAt}
                         onChange={e => { const v = e.target.value; setExpenses(x => ({ ...x, [f.key]: v })); setConfirming(false); }}
