@@ -9,6 +9,7 @@ import TrackedCta from '@/components/TrackedCta';
 import FaqSection, { type Faq } from '@/components/FaqSection';
 import { FIRM_FREE_CLIENTS, FIRM_PRICE_PER_CLIENT } from '@/lib/pricing';
 import FeeCalculator from './FeeCalculator';
+import ClientSorter from './ClientSorter';
 
 // "What should I charge clients for MTD?" for accountants and bookkeepers (E-261225-04).
 
@@ -38,6 +39,7 @@ export default function FeeCalculatorPage() {
           For accountants and bookkeepers. One tax return a year becomes four updates and a return. Put in your own time and costs to see the fee that covers them.
         </p>
         <FeeCalculator />
+        <ClientSorter />
         <section className="mt-10 p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center gap-4" style={{ backgroundColor: '#F0EBE1' }}>
           <div className="flex-1">
             <h2 className="font-semibold mb-1">Keep the software cost low</h2>
